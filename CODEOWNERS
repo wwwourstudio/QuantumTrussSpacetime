@@ -1,0 +1,6 @@
+# The guards outside Zeptoverse: changing any of these needs the owner's review.
+/ZeptoverseAudit.lean          @wwwourstudio
+/Zeptoverse.sha256   @wwwourstudio
+/.github/                  @wwwourstudio
+/lakefile.toml             @wwwourstudio
+/lean-toolchain            @wwwourstudio
