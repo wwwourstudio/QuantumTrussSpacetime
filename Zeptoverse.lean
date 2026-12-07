@@ -1,13 +1,10 @@
 /-
-  Zeptoverse — the verified core.
+  Zeptoverse — one small, formally verified state machine that holds money and decides who may
+  move it. Every guarantee is proved to hold after EVERY possible sequence of events.
 
-  One small state machine: a ledger, a settlement queue, a quarantine list and a fixed set of
-  approvers. Six events: submit, cancel, settle, quarantine, release, tick. Every guarantee
-  below is proved to hold after EVERY possible sequence of events, not just for single calls.
-
-  Zeptoverse is deliberately light: each event is a few list lookups and at most two balance
-  updates, so it runs on any CPU. Heavy work (proof generation, bulk hashing, batch signature
-  checks) lives outside Zeptoverse, on GPUs, and can only feed it signed events.
+  It is deliberately light: each event is a few list scans and at most two balance updates, so
+  it runs on any CPU. Heavy work (proof generation, bulk hashing, batch signature checks) runs
+  outside, on GPUs, and reaches Zeptoverse only as signed events.
 -/
 import Lean
 
@@ -15,14 +12,23 @@ set_option warningAsError true
 
 namespace Zeptoverse
 
-/-! ## Signatures (idealized) -/
+/-! ## Primitives -/
 
-/-- Zeptoverse only ever asks one question of the signature scheme: does this signature verify
-for this key and this exact message? What that guarantees (unforgeability: only the key's owner
-can make one) is the scheme's job — Ed25519 / ML-DSA in deployment — and is stated in the README
-as the one cryptographic assumption. -/
+/-- Toy 64-bit mixer, stand-in for SHA3 / BLAKE3 (used only for the config fingerprint). -/
+def mix (a b : Nat) : Nat := (a * 6364136223846793005 + b * 1442695040888963407 + 1) % 2 ^ 64
+
+def hashList (xs : List Nat) : Nat := xs.foldl mix (mix 0 xs.length)
+
+/-- xorshift64* — deterministic randomness for the random-storm tests. -/
+def xorshiftStar (s : UInt64) : UInt64 :=
+  let s := s ^^^ (s >>> 12)
+  let s := s ^^^ (s <<< 25)
+  s ^^^ (s >>> 27)
+
+/-- The one question Zeptoverse asks a signature scheme: does this signature verify for this key
+and this exact message? Unforgeability (Ed25519 / ML-DSA in deployment) is the one assumption. -/
 structure AuthScheme (Sig : Type) where
-  verify : Nat → List Nat → Sig → Bool              -- public key → message → signature
+  verify : Nat → List Nat → Sig → Bool
 
 /-! ## Velocity holds -/
 
@@ -47,17 +53,42 @@ theorem heavier_waits_longer {w₁ w₂ : Nat} (h : w₁ ≤ w₂) : holdFor w�
   unfold holdFor
   exact Nat.mul_le_mul_left 6 (filter_le_length_mono _ h)
 
-/-! ## State and events -/
+/-! ## Configuration -/
 
-/-- Fixed at genesis; no event can change it. -/
+/-- At least two different approvers. -/
+def validApprovers (l : List Nat) : Bool := l.any fun a => l.any fun b => a != b
+
+def twoApprove (approvers approvals : List Nat) : Bool :=
+  approvers.any fun a => approvers.any fun b => a != b && approvals.contains a && approvals.contains b
+
+/-- Fixed at genesis; no event can change it. Genesis is rejected unless the accounts are
+distinct and there are at least two different approvers. -/
 structure Config where
-  gatewayId : Nat
+  salt : Nat                       -- random per deployment, so no two gateways share a fingerprint
   accounts : List Nat
   accounts_nodup : accounts.Nodup
   approvers : List Nat
-  maxQueued : Nat                -- most transfers one payer may have waiting
+  approvers_ok : validApprovers approvers = true
+  clockKey : Nat                   -- the only key that can move time
+  maxQueued : Nat
+  windowLen : Nat                  -- how far back velocity looks
+  freezeLen : Nat                  -- how long a one-approver freeze lasts
 
-/-- A signed transfer waiting in the settlement queue. -/
+/-- Fingerprint of the whole configuration; every signed message carries it. -/
+def configHash (c : Config) : Nat :=
+  hashList ([c.salt, c.accounts.length] ++ c.accounts ++ [c.approvers.length] ++ c.approvers ++
+            [c.clockKey, c.maxQueued, c.windowLen, c.freezeLen])
+
+/-- **A valid configuration can always release:** if every approver signs, two different ones did. -/
+theorem config_can_release (c : Config) : twoApprove c.approvers c.approvers = true := by
+  have h := c.approvers_ok
+  simp only [validApprovers, List.any_eq_true, bne_iff_ne, ne_eq] at h
+  obtain ⟨a, ha, b, hb, hab⟩ := h
+  simp only [twoApprove, List.any_eq_true, Bool.and_eq_true, bne_iff_ne, ne_eq, List.contains_iff_mem]
+  exact ⟨a, ha, b, hb, ⟨hab, ha⟩, hb⟩
+
+/-! ## State and events -/
+
 structure Entry (S : Type) where
   id : Nat
   payer : Nat
@@ -74,27 +105,36 @@ structure State (S : Type) where
   bal : Nat → Nat
   supply : Nat
   nextId : Nat
-  used : List (Nat × Nat)          -- (payer, nonce) already submitted
+  lastNonce : Nat → Nat              -- each payer's nonces must rise: O(1) replay check
   queue : List (Entry S)
-  settled : List (Entry S × Nat)   -- with the time it settled
+  settled : List (Entry S × Nat)     -- with the time it settled (history; never scanned at run time)
+  recent : List (Nat × Nat × Nat)    -- (payer, amount, settledAt) inside the velocity window only
   cancelled : List Nat
-  quarantine : List Nat
-  captures : Nat → Nat             -- how many times each key has been quarantined
+  frozen : List Nat                  -- lasting freezes (two approvers)
+  tempFrozen : List (Nat × Nat)      -- one-approver freezes: (key, until)
+  tempUsed : List Nat                -- keys that already had their one single-approver freeze
+  captures : Nat → Nat               -- freeze count per key
 
 inductive Event (S : Type)
   | submit (payer payee amount nonce : Nat) (sig : S)
   | cancel (id : Nat) (sig : S)
   | settle (id : Nat)
-  | quarantine (key approver : Nat) (sig : S)
+  | freeze (key : Nat) (approvals : List (Nat × S))
   | release (key : Nat) (approvals : List (Nat × S))
-  | tick (dt : Nat)
+  | tick (newNow : Nat) (sig : S)
 
-/-! ## Signed messages: every one names the gateway -/
+/-! ## Signed messages: every one carries the configuration fingerprint -/
 
-def payMsg (c : Config) (payer payee amount nonce : Nat) : List Nat := [1, c.gatewayId, payer, payee, amount, nonce]
-def cancelMsg (c : Config) (id : Nat) : List Nat := [2, c.gatewayId, id]
-def quarMsg (c : Config) (k n : Nat) : List Nat := [3, c.gatewayId, k, n]
-def relMsg (c : Config) (k n : Nat) : List Nat := [4, c.gatewayId, k, n]
+def payMsg (c : Config) (payer payee amount nonce : Nat) : List Nat := [1, configHash c, payer, payee, amount, nonce]
+def cancelMsg (c : Config) (id : Nat) : List Nat := [2, configHash c, id]
+def freezeMsg (c : Config) (k n : Nat) : List Nat := [3, configHash c, k, n]
+def relMsg (c : Config) (k n : Nat) : List Nat := [4, configHash c, k, n]
+def tickMsg (c : Config) (t : Nat) : List Nat := [5, configHash c, t]
+
+/-- **Every signed message is bound to one configuration.** -/
+theorem pay_binds_config (c c' : Config) (p q a n : Nat) (h : payMsg c p q a n = payMsg c' p q a n) :
+    configHash c = configHash c' := by
+  simp [payMsg] at h; exact h
 
 /-! ## Helpers -/
 
@@ -102,39 +142,53 @@ def upd (f : Nat → Nat) (a v : Nat) : Nat → Nat := fun x => if x = a then v 
 
 def total (accts : List Nat) (f : Nat → Nat) : Nat := (accts.map f).sum
 
-def queuedBy {S : Type} (s : State S) (p : Nat) : Nat := ((s.queue.filter (·.payer == p)).map (·.amount)).sum
+/-- Amount queued by payer `p` in a list of entries. -/
+def qsum {S : Type} : List (Entry S) → Nat → Nat
+  | [], _ => 0
+  | x :: xs, p => (if x.payer == p then x.amount else 0) + qsum xs p
+
+def queuedBy {S : Type} (s : State S) (p : Nat) : Nat := qsum s.queue p
 def queuedAll {S : Type} (s : State S) : Nat := (s.queue.map (·.amount)).sum
 
-/-- The hold, computed by Zeptoverse: the larger of the payer's own queued flow and the whole
-queue's, including this transfer. The sender has no say in it. -/
-def holdOf {S : Type} (s : State S) (p amt : Nat) : Nat :=
-  max (holdFor (queuedBy s p + amt)) (holdFor (queuedAll s + amt))
+/-- What `p` moved out within the velocity window. -/
+def recentOut {S : Type} (s : State S) (p : Nat) : Nat :=
+  ((s.recent.filter fun x => x.1 == p && decide (s.now < x.2.2 + s.cfg.windowLen)).map (·.2.1)).sum
 
-def twoApprove (approvers approvals : List Nat) : Bool :=
-  approvers.any fun a => approvers.any fun b => a != b && approvals.contains a && approvals.contains b
+def recentAll {S : Type} (s : State S) : Nat :=
+  ((s.recent.filter fun x => decide (s.now < x.2.2 + s.cfg.windowLen)).map (·.2.1)).sum
+
+/-- The hold, computed by Zeptoverse: what this payer moved recently + has queued + this transfer,
+or the same for everyone together, whichever is larger. Splitting over time or across keys
+doesn't shorten it, and the sender has no input into it. -/
+def holdOf {S : Type} (s : State S) (p amt : Nat) : Nat :=
+  max (holdFor (recentOut s p + queuedBy s p + amt)) (holdFor (recentAll s + queuedAll s + amt))
+
+def isFrozen {S : Type} (s : State S) (k : Nat) : Bool :=
+  s.frozen.contains k || s.tempFrozen.any fun t => t.1 == k && decide (s.now < t.2)
 
 def verifiedBy {S : Type} (A : AuthScheme S) (msg : List Nat) (approvals : List (Nat × S)) : List Nat :=
   approvals.filterMap fun a => if A.verify a.1 msg a.2 then some a.1 else none
 
-/-- Conditions for a submission to be accepted into the queue. -/
 def submitOK {S : Type} (A : AuthScheme S) (s : State S) (payer payee amount nonce : Nat) (sig : S) : Bool :=
-  A.verify payer (payMsg s.cfg payer payee amount nonce) sig && !s.used.contains (payer, nonce) &&
+  A.verify payer (payMsg s.cfg payer payee amount nonce) sig && decide (s.lastNonce payer < nonce) &&
   payer != payee && s.cfg.accounts.contains payer && s.cfg.accounts.contains payee &&
-  decide (0 < amount) && !s.quarantine.contains payer &&
-  decide ((s.queue.filter (·.payer == payer)).length < s.cfg.maxQueued)
+  decide (0 < amount) && !isFrozen s payer &&
+  decide ((s.queue.filter (·.payer == payer)).length < s.cfg.maxQueued) &&
+  decide (queuedBy s payer + amount ≤ s.bal payer)
 
-/-- Conditions for a queued transfer to settle. -/
+/-- Only the payer's oldest queued transfer may settle. -/
+def isOldest {S : Type} (s : State S) (e : Entry S) : Bool := s.queue.all fun x => x.payer != e.payer || decide (e.id ≤ x.id)
+
 def settleOK {S : Type} (s : State S) (e : Entry S) : Bool :=
-  decide (e.submittedAt + e.hold ≤ s.now) && !s.quarantine.contains e.payer && decide (e.amount ≤ s.bal e.payer)
+  decide (e.submittedAt + e.hold ≤ s.now) && !isFrozen s e.payer && decide (e.amount ≤ s.bal e.payer) && isOldest s e
 
-/-- The new queue entry: id, time and hold all chosen by Zeptoverse. -/
 def newEntry {S : Type} (s : State S) (payer payee amount nonce : Nat) (sig : S) : Entry S :=
   ⟨s.nextId, payer, payee, amount, nonce, sig, s.now, holdOf s payer amount⟩
 
 def afterSubmit {S : Type} (s : State S) (payer payee amount nonce : Nat) (sig : S) : State S :=
   { s with
     nextId := s.nextId + 1
-    used := (payer, nonce) :: s.used
+    lastNonce := upd s.lastNonce payer nonce
     queue := newEntry s payer payee amount nonce sig :: s.queue }
 
 /-! ## The step function -/
@@ -154,25 +208,36 @@ def step {S : Type} (A : AuthScheme S) (s : State S) : Event S → State S
     | some e =>
       if settleOK s e then
         { s with bal := upd (upd s.bal e.payer (s.bal e.payer - e.amount)) e.payee (s.bal e.payee + e.amount),
-                 queue := s.queue.filter (·.id != id), settled := (e, s.now) :: s.settled }
+                 queue := s.queue.filter (·.id != id), settled := (e, s.now) :: s.settled,
+                 recent := (e.payer, e.amount, s.now) :: s.recent }
       else s
     | none => s
-  | .quarantine k a sig =>
-    if s.cfg.approvers.contains a && A.verify a (quarMsg s.cfg k (s.captures k)) sig && s.cfg.accounts.contains k then
-      { s with quarantine := k :: s.quarantine, captures := upd s.captures k (s.captures k + 1) }
+  | .freeze k approvals =>
+    let v := (verifiedBy A (freezeMsg s.cfg k (s.captures k)) approvals).filter s.cfg.approvers.contains
+    if !s.cfg.accounts.contains k then s
+    else if twoApprove s.cfg.approvers v then
+      { s with frozen := k :: s.frozen, captures := upd s.captures k (s.captures k + 1) }
+    else if !v.isEmpty && !s.tempUsed.contains k then
+      { s with tempFrozen := (k, s.now + s.cfg.freezeLen) :: s.tempFrozen, tempUsed := k :: s.tempUsed,
+               captures := upd s.captures k (s.captures k + 1) }
     else s
   | .release k approvals =>
     if twoApprove s.cfg.approvers (verifiedBy A (relMsg s.cfg k (s.captures k)) approvals) then
-      { s with quarantine := s.quarantine.filter (· != k) }
+      { s with frozen := s.frozen.filter (· != k), tempFrozen := s.tempFrozen.filter (·.1 != k),
+               tempUsed := s.tempUsed.filter (· != k), captures := upd s.captures k (s.captures k + 1) }
     else s
-  | .tick dt => { s with now := s.now + dt }
+  | .tick t sig =>
+    if decide (s.now < t) && A.verify s.cfg.clockKey (tickMsg s.cfg t) sig then
+      { s with now := t, recent := s.recent.filter (fun r => decide (t < r.2.2 + s.cfg.windowLen)),
+               tempFrozen := s.tempFrozen.filter (fun x => decide (t < x.2)) }
+    else s
 
 def run {S : Type} (A : AuthScheme S) : State S → List (Event S) → State S
   | s, [] => s
   | s, e :: es => run A (step A s e) es
 
 def genesis {S : Type} (cfg : Config) (bal : Nat → Nat) : State S :=
-  ⟨cfg, 0, bal, total cfg.accounts bal, 0, [], [], [], [], [], fun _ => 0⟩
+  ⟨cfg, 0, bal, total cfg.accounts bal, 0, fun _ => 0, [], [], [], [], [], [], [], fun _ => 0⟩
 
 /-! ## Ledger arithmetic -/
 
@@ -209,7 +274,6 @@ theorem total_upd (l : List Nat) (hn : l.Nodup) (f : Nat → Nat) (a v : Nat) (h
       rw [hux]
       omega
 
-/-- **Moving money between two different accounts conserves the total.** -/
 theorem transfer_conserves (l : List Nat) (hn : l.Nodup) (f : Nat → Nat) (p q amt : Nat)
     (hp : p ∈ l) (hq : q ∈ l) (hpq : p ≠ q) (hamt : amt ≤ f p) :
     total l (upd (upd f p (f p - amt)) q (f q + amt)) = total l f := by
@@ -217,6 +281,36 @@ theorem transfer_conserves (l : List Nat) (hn : l.Nodup) (f : Nat → Nat) (p q 
   have h2 := total_upd l hn (upd f p (f p - amt)) q (f q + amt) hq
   have hq' : upd f p (f p - amt) q = f q := by simp [upd, Ne.symm hpq]
   rw [hq'] at h2
+  omega
+
+/-! ## Queue arithmetic -/
+
+theorem qsum_filter_le {S : Type} (l : List (Entry S)) (r : Entry S → Bool) (p : Nat) :
+    qsum (l.filter r) p ≤ qsum l p := by
+  induction l with
+  | nil => simp [qsum]
+  | cons x xs ih =>
+    by_cases hr : r x = true
+    · simp only [List.filter_cons, hr, ↓reduceIte, qsum]; omega
+    · simp only [List.filter_cons, hr, qsum]; simp; omega
+
+/-- Removing an entry `x` (and anything else `r` rejects) lowers its payer's queued total by at
+least `x.amount`. -/
+theorem qsum_remove {S : Type} (l : List (Entry S)) (r : Entry S → Bool) (x : Entry S)
+    (hx : x ∈ l) (hr : r x = false) : qsum (l.filter r) x.payer + x.amount ≤ qsum l x.payer := by
+  induction l with
+  | nil => simp at hx
+  | cons y ys ih =>
+    rcases List.mem_cons.1 hx with rfl | hx
+    · have := qsum_filter_le ys r x.payer
+      simp only [List.filter_cons, hr, qsum]; simp; omega
+    · have := ih hx
+      by_cases hy : r y = true
+      · simp only [List.filter_cons, hy, ↓reduceIte, qsum]; omega
+      · simp only [List.filter_cons, hy, qsum]; simp; omega
+
+theorem amount_le_qsum {S : Type} (l : List (Entry S)) (x : Entry S) (hx : x ∈ l) : x.amount ≤ qsum l x.payer := by
+  have := qsum_remove l (fun _ => false) x hx rfl
   omega
 
 /-! ## The invariant -/
@@ -248,20 +342,22 @@ structure Inv {S : Type} (A : AuthScheme S) (s : State S) : Prop where
   cancelledLt : ∀ c ∈ s.cancelled, c < s.nextId
   qsDisjoint : ∀ e ∈ s.queue, ∀ p ∈ s.settled, e.id ≠ p.1.id
   idLt : ∀ e ∈ entries s, e.id < s.nextId
-  usedAll : ∀ e ∈ entries s, (e.payer, e.nonce) ∈ s.used
+  nonceLe : ∀ e ∈ entries s, e.nonce ≤ s.lastNonce e.payer
   noReplay : ∀ x ∈ entries s, ∀ y ∈ entries s, x.payer = y.payer → x.nonce = y.nonce → x.id = y.id
   idsUnique : ∀ x ∈ entries s, ∀ y ∈ entries s, x.id = y.id → x = y
+  /-- Every payer can cover everything they have queued. -/
+  solvent : ∀ p, qsum s.queue p ≤ s.bal p
 
 theorem inv_genesis {S : Type} (A : AuthScheme S) (cfg : Config) (bal : Nat → Nat) :
     Inv A (genesis (S := S) cfg bal) := by
-  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp [genesis, entries]
+  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp [genesis, entries, qsum]
 
 theorem find_mem {S : Type} {q : List (Entry S)} {id : Nat} {e : Entry S}
     (h : q.find? (·.id == id) = some e) : e ∈ q ∧ e.id = id :=
   ⟨List.mem_of_find?_eq_some h, by simpa using List.find?_some h⟩
 
-/-- No event changes the configuration (gateway, accounts, approvers, limits)… -/
+/-- No event changes the configuration… -/
 theorem step_cfg {S : Type} (A : AuthScheme S) (s : State S) (e : Event S) : (step A s e).cfg = s.cfg := by
   cases e <;> simp only [step] <;> (repeat' split) <;> rfl
 
@@ -269,6 +365,18 @@ theorem step_cfg {S : Type} (A : AuthScheme S) (s : State S) (e : Event S) : (st
 theorem step_supply {S : Type} (A : AuthScheme S) (s : State S) (e : Event S) :
     (step A s e).supply = s.supply := by
   cases e <;> simp only [step] <;> (repeat' split) <;> rfl
+
+/-- If a step only removes entries and keeps ids and nonces, the entry invariants carry over. -/
+theorem entries_sub {S : Type} {A : AuthScheme S} {s s' : State S} (h : Inv A s)
+    (hsub : ∀ x, x ∈ entries s' → x ∈ entries s) (hn : s'.nextId = s.nextId) (hu : s'.lastNonce = s.lastNonce) :
+    (∀ e ∈ entries s', e.id < s'.nextId) ∧ (∀ e ∈ entries s', e.nonce ≤ s'.lastNonce e.payer) ∧
+    (∀ x ∈ entries s', ∀ y ∈ entries s', x.payer = y.payer → x.nonce = y.nonce → x.id = y.id) ∧
+    (∀ x ∈ entries s', ∀ y ∈ entries s', x.id = y.id → x = y) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro e he; rw [hn]; exact h.idLt e (hsub e he)
+  · intro e he; rw [hu]; exact h.nonceLe e (hsub e he)
+  · intro x hx y hy; exact h.noReplay x (hsub x hx) y (hsub y hy)
+  · intro x hx y hy; exact h.idsUnique x (hsub x hx) y (hsub y hy)
 
 /-! ### Each event preserves the invariant -/
 
@@ -284,14 +392,13 @@ theorem inv_submit (payer payee amount nonce : Nat) (sig : S) :
   case isTrue hok =>
     simp only [submitOK, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq, bne_iff_ne, ne_eq,
       List.contains_iff_mem] at hok
-    obtain ⟨⟨⟨⟨⟨⟨⟨hv, hu⟩, hne⟩, hp⟩, hq⟩, _⟩, _⟩, _⟩ := hok
-    have hu' : (payer, nonce) ∉ s.used := by simpa using hu
+    obtain ⟨⟨⟨⟨⟨⟨⟨⟨hv, hfresh⟩, hne⟩, hp⟩, hq⟩, _⟩, _⟩, _⟩, hfund⟩ := hok
     have hent : ∀ x, x ∈ entries (afterSubmit s payer payee amount nonce sig) ↔
         x = newEntry s payer payee amount nonce sig ∨ x ∈ entries s := by
       intro x; simp [entries, afterSubmit]
     simp only [afterSubmit] at hent
     unfold afterSubmit
-    refine ⟨h.conserve, ?_, ?_, ?_, ?_, h.sauth, h.saged, h.shold, h.sNotCancelled, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨h.conserve, ?_, ?_, ?_, ?_, h.sauth, h.saged, h.shold, h.sNotCancelled, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro e he
       rcases List.mem_cons.1 he with rfl | he
       · exact ⟨by simpa [newEntry] using hne, by simpa [newEntry] using hp, by simpa [newEntry] using hq⟩
@@ -319,13 +426,16 @@ theorem inv_submit (payer payee amount nonce : Nat) (sig : S) :
       · exact Nat.lt_succ_of_lt (h.idLt x hx)
     · intro x hx
       rcases (hent x).1 hx with rfl | hx
-      · exact List.mem_cons_self ..
-      · exact List.mem_cons_of_mem _ (h.usedAll x hx)
+      · simp [newEntry, upd]
+      · have := h.nonceLe x hx
+        by_cases hxp : x.payer = payer
+        · simp only [upd, hxp, ↓reduceIte]; rw [hxp] at this; omega
+        · simp only [upd, hxp, ↓reduceIte]; exact this
     · intro x hx y hy hpay hnon
       rcases (hent x).1 hx with rfl | hx <;> rcases (hent y).1 hy with rfl | hy
       · rfl
-      · exact absurd (by have := h.usedAll y hy; rw [← hpay, ← hnon] at this; exact this) hu'
-      · exact absurd (by have := h.usedAll x hx; rw [hpay, hnon] at this; exact this) hu'
+      · exfalso; have := h.nonceLe y hy; simp only [newEntry] at hpay hnon; rw [← hpay, ← hnon] at this; omega
+      · exfalso; have := h.nonceLe x hx; simp only [newEntry] at hpay hnon; rw [hpay, hnon] at this; omega
       · exact h.noReplay x hx y hy hpay hnon
     · intro x hx y hy hid
       rcases (hent x).1 hx with rfl | hx <;> rcases (hent y).1 hy with rfl | hy
@@ -333,24 +443,11 @@ theorem inv_submit (payer payee amount nonce : Nat) (sig : S) :
       · exact absurd hid (Nat.ne_of_gt (h.idLt y hy))
       · exact absurd hid (Nat.ne_of_lt (h.idLt x hx))
       · exact h.idsUnique x hx y hy hid
-
-end Preserve
-
-/-- If a step only removes entries and keeps ids and nonces, the entry invariants carry over. -/
-theorem entries_sub {S : Type} {A : AuthScheme S} {s s' : State S} (h : Inv A s)
-    (hsub : ∀ x, x ∈ entries s' → x ∈ entries s) (hn : s'.nextId = s.nextId) (hu : s'.used = s.used) :
-    (∀ e ∈ entries s', e.id < s'.nextId) ∧ (∀ e ∈ entries s', (e.payer, e.nonce) ∈ s'.used) ∧
-    (∀ x ∈ entries s', ∀ y ∈ entries s', x.payer = y.payer → x.nonce = y.nonce → x.id = y.id) ∧
-    (∀ x ∈ entries s', ∀ y ∈ entries s', x.id = y.id → x = y) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro e he; rw [hn]; exact h.idLt e (hsub e he)
-  · intro e he; rw [hu]; exact h.usedAll e (hsub e he)
-  · intro x hx y hy; exact h.noReplay x (hsub x hx) y (hsub y hy)
-  · intro x hx y hy; exact h.idsUnique x (hsub x hx) y (hsub y hy)
-
-section Preserve2
-variable {S : Type} (A : AuthScheme S) (s : State S) (h : Inv A s)
-include h
+    · intro p
+      simp only [qsum, newEntry]
+      by_cases hpp : payer = p
+      · subst hpp; simp only [queuedBy] at hfund; simp; omega
+      · simp [hpp]; exact h.solvent p
 
 theorem inv_cancel (id : Nat) (sig : S) : Inv A (step A s (.cancel id sig)) := by
   simp only [step]
@@ -368,7 +465,7 @@ theorem inv_cancel (id : Nat) (sig : S) : Inv A (step A s (.cancel id sig)) := b
         · exact Or.inl hx
         · exact Or.inr hx
       obtain ⟨i1, i2, i3, i4⟩ := entries_sub h hsub rfl rfl
-      refine ⟨h.conserve, ?_, ?_, ?_, ?_, h.sauth, h.saged, h.shold, ?_, ?_, ?_, i1, i2, i3, i4⟩
+      refine ⟨h.conserve, ?_, ?_, ?_, ?_, h.sauth, h.saged, h.shold, ?_, ?_, ?_, i1, i2, i3, i4, ?_⟩
       · intro x hx; exact h.qwf x (List.mem_filter.1 hx).1
       · intro x hx; exact h.qauth x (List.mem_filter.1 hx).1
       · intro x hx; exact h.qhold x (List.mem_filter.1 hx).1
@@ -389,6 +486,7 @@ theorem inv_cancel (id : Nat) (sig : S) : Inv A (step A s (.cancel id sig)) := b
         · exact h.cancelledLt c hc
       · intro x hx p hp
         exact h.qsDisjoint x (List.mem_filter.1 hx).1 p hp
+      · intro p; exact Nat.le_trans (qsum_filter_le _ _ _) (h.solvent p)
     · simp only [hv]; simpa using h
 
 theorem inv_settle (id : Nat) : Inv A (step A s (.settle id)) := by
@@ -400,7 +498,7 @@ theorem inv_settle (id : Nat) : Inv A (step A s (.settle id)) := by
     by_cases hok : settleOK s e = true
     · simp only [hok, ↓reduceIte]
       simp only [settleOK, Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at hok
-      obtain ⟨⟨haged, _⟩, hamt⟩ := hok
+      obtain ⟨⟨⟨haged, _⟩, hamt⟩, _⟩ := hok
       obtain ⟨hne, hp, hq⟩ := h.qwf e he
       have hsub : ∀ x, x ∈ entries { s with
           bal := upd (upd s.bal e.payer (s.bal e.payer - e.amount)) e.payee (s.bal e.payee + e.amount),
@@ -412,7 +510,7 @@ theorem inv_settle (id : Nat) : Inv A (step A s (.settle id)) := by
         · exact Or.inl he
         · exact Or.inr hx
       obtain ⟨i1, i2, i3, i4⟩ := entries_sub h hsub rfl rfl
-      refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, h.cancelledLt, ?_, i1, i2, i3, i4⟩
+      refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, h.cancelledLt, ?_, i1, i2, i3, i4, ?_⟩
       · rw [← h.conserve]
         exact transfer_conserves _ s.cfg.accounts_nodup s.bal _ _ _ hp hq hne hamt
       · intro x hx; exact h.qwf x (List.mem_filter.1 hx).1
@@ -441,25 +539,43 @@ theorem inv_settle (id : Nat) : Inv A (step A s (.settle id)) := by
         rcases List.mem_cons.1 hp with rfl | hp
         · simpa [hid] using hne'
         · exact h.qsDisjoint x hx p hp
+      · intro p
+        have hr : (fun x : Entry S => x.id != id) e = false := by simp [hid]
+        have hf1 := qsum_filter_le s.queue (fun x : Entry S => x.id != id) p
+        have hs := h.solvent p
+        by_cases hpq : p = e.payee
+        · rw [hpq] at hf1 hs ⊢; simp only [upd, ↓reduceIte]; omega
+        · by_cases hpp : p = e.payer
+          · rw [hpp] at hs ⊢
+            have hrm := qsum_remove s.queue (fun x : Entry S => x.id != id) e he hr
+            simp only [upd, hne, ↓reduceIte]; omega
+          · simp only [upd, hpq, hpp, ↓reduceIte]; exact Nat.le_trans hf1 hs
     · simp only [hok]; simpa using h
 
-theorem inv_quarantine (k a : Nat) (sig : S) : Inv A (step A s (.quarantine k a sig)) := by
+/-- Events that touch only time, freezes or capture counts keep the invariant. -/
+theorem inv_keep (s' : State S) (hcfg : s'.cfg = s.cfg) (hbal : s'.bal = s.bal) (hsup : s'.supply = s.supply)
+    (hn : s'.nextId = s.nextId) (hu : s'.lastNonce = s.lastNonce) (hq : s'.queue = s.queue)
+    (hs : s'.settled = s.settled) (hc : s'.cancelled = s.cancelled) : Inv A s' := by
+  have he : entries s' = entries s := by simp [entries, hq, hs]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp only [hcfg, hbal, hsup, hn, hu, hq, hs, hc, he] <;>
+    (first | exact h.conserve | exact h.qwf | exact h.qauth | exact h.qhold | exact h.qNotCancelled | exact h.sauth | exact h.saged | exact h.shold | exact h.sNotCancelled | exact h.cancelledLt | exact h.qsDisjoint | exact h.idLt | exact h.nonceLe | exact h.noReplay | exact h.idsUnique | exact h.solvent)
+
+theorem inv_freeze (k : Nat) (approvals : List (Nat × S)) : Inv A (step A s (.freeze k approvals)) := by
   simp only [step]
-  split
-  · exact ⟨h.conserve, h.qwf, h.qauth, h.qhold, h.qNotCancelled, h.sauth, h.saged, h.shold,
-      h.sNotCancelled, h.cancelledLt, h.qsDisjoint, h.idLt, h.usedAll, h.noReplay, h.idsUnique⟩
-  · exact h
+  (repeat' split) <;> first | exact h | exact inv_keep A s h _ rfl rfl rfl rfl rfl rfl rfl rfl
 
 theorem inv_release (k : Nat) (approvals : List (Nat × S)) : Inv A (step A s (.release k approvals)) := by
   simp only [step]
   split
-  · exact ⟨h.conserve, h.qwf, h.qauth, h.qhold, h.qNotCancelled, h.sauth, h.saged, h.shold,
-      h.sNotCancelled, h.cancelledLt, h.qsDisjoint, h.idLt, h.usedAll, h.noReplay, h.idsUnique⟩
+  · exact inv_keep A s h _ rfl rfl rfl rfl rfl rfl rfl rfl
   · exact h
 
-theorem inv_tick (dt : Nat) : Inv A (step A s (.tick dt)) :=
-  ⟨h.conserve, h.qwf, h.qauth, h.qhold, h.qNotCancelled, h.sauth, h.saged, h.shold,
-    h.sNotCancelled, h.cancelledLt, h.qsDisjoint, h.idLt, h.usedAll, h.noReplay, h.idsUnique⟩
+theorem inv_tick (t : Nat) (sig : S) : Inv A (step A s (.tick t sig)) := by
+  simp only [step]
+  split
+  · exact inv_keep A s h _ rfl rfl rfl rfl rfl rfl rfl rfl
+  · exact h
 
 /-- **Every event preserves the invariant.** -/
 theorem inv_step (e : Event S) : Inv A (step A s e) := by
@@ -467,11 +583,11 @@ theorem inv_step (e : Event S) : Inv A (step A s e) := by
   | submit payer payee amount nonce sig => exact inv_submit A s h payer payee amount nonce sig
   | cancel id sig => exact inv_cancel A s h id sig
   | settle id => exact inv_settle A s h id
-  | quarantine k a sig => exact inv_quarantine A s h k a sig
+  | freeze k approvals => exact inv_freeze A s h k approvals
   | release k approvals => exact inv_release A s h k approvals
-  | tick dt => exact inv_tick A s h dt
+  | tick t sig => exact inv_tick A s h t sig
 
-end Preserve2
+end Preserve
 
 /-- **…so it holds after every possible sequence of events.** -/
 theorem inv_run {S : Type} (A : AuthScheme S) (s : State S) (h : Inv A s) (es : List (Event S)) :
@@ -491,11 +607,11 @@ theorem run_supply {S : Type} (A : AuthScheme S) (s : State S) (es : List (Event
   | nil => rfl
   | cons e es ih => simp only [run]; rw [ih, step_supply]
 
-/-! ## The six guarantees
+/-! ## The guarantees
 
 Each holds from genesis, after every possible sequence of events. Guarantees about a single
-moment (1, 3, 6) follow from the invariant; guarantees about change (2, 4, 5) are proved for
-every transition and then lifted to every transition of every sequence. -/
+moment follow from the invariant; guarantees about change are proved for every transition and
+then lifted to every transition of every sequence. -/
 
 /-- Every (before, event, after) along a sequence of events. -/
 def transitions {S : Type} (A : AuthScheme S) : State S → List (Event S) → List (State S × Event S × State S)
@@ -516,25 +632,38 @@ theorem every_transition {S : Type} (A : AuthScheme S) (P : State S → Event S 
     · exact hP s e h
     · exact ih _ (inv_step A s h e) t ht
 
+/-- Every state along a sequence keeps the starting configuration. -/
+theorem transitions_cfg {S : Type} (A : AuthScheme S) (s : State S) (es : List (Event S)) :
+    ∀ t ∈ transitions A s es, t.1.cfg = s.cfg := by
+  induction es generalizing s with
+  | nil => intro t ht; simp [transitions] at ht
+  | cons e es ih =>
+    intro t ht
+    simp only [transitions, List.mem_cons] at ht
+    rcases ht with rfl | ht
+    · rfl
+    · rw [ih _ t ht, step_cfg]
+
 section Guarantees
 variable {S : Type} (A : AuthScheme S) (cfg : Config) (bal0 : Nat → Nat)
 
 /-- **1. Money is conserved.** After any sequence of events, the accounts hold exactly what they
-held at genesis: nothing is created, nothing is destroyed. -/
+held at genesis. -/
 theorem money_conserved (es : List (Event S)) :
     total cfg.accounts (run A (genesis (S := S) cfg bal0) es).bal = total cfg.accounts bal0 := by
   have hc := (inv_run A _ (inv_genesis A cfg bal0) es).conserve
   rw [run_cfg, run_supply] at hc
   simpa [genesis] using hc
 
-/-- **2. Money leaves an account only by its owner's transfer.** If any event lowers a balance,
-it settled a queued transfer from that account: signed by the owner over this gateway's exact
-message, aged past its hold, never cancelled, and covered by the balance — so no overdraft. -/
+/-- **2. Money leaves an account only by its owner's transfer, oldest first.** If any event lowers
+a balance, it settled a queued transfer from that account: signed by the owner over this
+configuration's exact message, aged past its hold, never cancelled, not frozen, covered by the
+balance, and the payer's oldest queued transfer. -/
 theorem debit_only_by_owner (s : State S) (h : Inv A s) (e : Event S) (k : Nat)
     (hd : (step A s e).bal k < s.bal k) :
     ∃ x ∈ s.queue, x.payer = k ∧ x.amount ≤ s.bal k ∧ (step A s e).bal k = s.bal k - x.amount ∧
       A.verify k (payMsg s.cfg k x.payee x.amount x.nonce) x.sig = true ∧
-      x.submittedAt + x.hold ≤ s.now ∧ x.id ∉ s.cancelled ∧ s.quarantine.contains k = false := by
+      x.submittedAt + x.hold ≤ s.now ∧ x.id ∉ s.cancelled ∧ isFrozen s k = false ∧ isOldest s x = true := by
   cases e with
   | settle id =>
     simp only [step] at hd ⊢
@@ -547,11 +676,11 @@ theorem debit_only_by_owner (s : State S) (h : Inv A s) (e : Event S) (k : Nat)
       · simp only [hok, ↓reduceIte] at hd ⊢
         have hok' := hok
         simp only [settleOK, Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at hok'
-        obtain ⟨⟨haged, hnq⟩, hamt⟩ := hok'
+        obtain ⟨⟨⟨haged, hnf⟩, hamt⟩, hold⟩ := hok'
         obtain ⟨hne, _, _⟩ := h.qwf x hx
         by_cases hkp : k = x.payer
         · subst hkp
-          refine ⟨x, hx, rfl, hamt, ?_, h.qauth x hx, haged, h.qNotCancelled x hx, hnq⟩
+          refine ⟨x, hx, rfl, hamt, ?_, h.qauth x hx, haged, h.qNotCancelled x hx, hnf, hold⟩
           simp [upd, hne]
         · exfalso
           by_cases hkq : k = x.payee
@@ -564,19 +693,19 @@ theorem debit_only_by_owner (s : State S) (h : Inv A s) (e : Event S) (k : Nat)
     split at hd
     · split at hd <;> simp at hd
     · simp at hd
-  | quarantine => simp only [step] at hd; split at hd <;> simp at hd
+  | freeze => simp only [step] at hd; (repeat' split at hd) <;> simp at hd
   | release => simp only [step] at hd; split at hd <;> simp at hd
-  | tick => simp [step] at hd
+  | tick => simp only [step] at hd; split at hd <;> simp at hd
 
-/-- Guarantee 2 on every transition of every sequence from genesis. -/
 theorem debit_only_by_owner_always (es : List (Event S)) :
     ∀ t ∈ transitions A (genesis (S := S) cfg bal0) es, ∀ k, t.2.2.bal k < t.1.bal k →
       ∃ x ∈ t.1.queue, x.payer = k ∧ x.amount ≤ t.1.bal k ∧ t.2.2.bal k = t.1.bal k - x.amount ∧
         A.verify k (payMsg t.1.cfg k x.payee x.amount x.nonce) x.sig = true ∧
-        x.submittedAt + x.hold ≤ t.1.now ∧ x.id ∉ t.1.cancelled ∧ t.1.quarantine.contains k = false :=
+        x.submittedAt + x.hold ≤ t.1.now ∧ x.id ∉ t.1.cancelled ∧ isFrozen t.1 k = false ∧
+        isOldest t.1 x = true :=
   every_transition A (fun a _ b => ∀ k, b.bal k < a.bal k → ∃ x ∈ a.queue, x.payer = k ∧ x.amount ≤ a.bal k ∧
       b.bal k = a.bal k - x.amount ∧ A.verify k (payMsg a.cfg k x.payee x.amount x.nonce) x.sig = true ∧
-      x.submittedAt + x.hold ≤ a.now ∧ x.id ∉ a.cancelled ∧ a.quarantine.contains k = false)
+      x.submittedAt + x.hold ≤ a.now ∧ x.id ∉ a.cancelled ∧ isFrozen a k = false ∧ isOldest a x = true)
     (fun s e h k hd => debit_only_by_owner A s h e k hd) _ (inv_genesis A cfg bal0) es
 
 /-- **3. Every settled transfer was signed by its payer, waited out its hold, and was never
@@ -595,24 +724,22 @@ theorem settled_were_authorized (es : List (Event S)) :
   rw [hcfg] at this
   exact this
 
-/-- **4. Quarantine freezes an account:** while a key is quarantined, no event lowers its balance. -/
-theorem quarantine_freezes (s : State S) (h : Inv A s) (e : Event S) (k : Nat) (hk : k ∈ s.quarantine) :
+/-- **4. A freeze freezes:** while a key is frozen (lasting or temporary), no event lowers its balance. -/
+theorem freeze_freezes (s : State S) (h : Inv A s) (e : Event S) (k : Nat) (hk : isFrozen s k = true) :
     s.bal k ≤ (step A s e).bal k := by
   apply Nat.le_of_not_lt
   intro hlt
-  obtain ⟨_, _, _, _, _, _, _, _, hnq⟩ := debit_only_by_owner A s h e k hlt
-  simp [hk] at hnq
+  obtain ⟨_, _, _, _, _, _, _, _, hnf, _⟩ := debit_only_by_owner A s h e k hlt
+  rw [hk] at hnf; exact Bool.noConfusion hnf
 
-theorem quarantine_freezes_always (es : List (Event S)) :
-    ∀ t ∈ transitions A (genesis (S := S) cfg bal0) es, ∀ k ∈ t.1.quarantine, t.1.bal k ≤ t.2.2.bal k :=
-  every_transition A (fun a _ b => ∀ k ∈ a.quarantine, a.bal k ≤ b.bal k)
-    (fun s e h k hk => quarantine_freezes A s h e k hk) _ (inv_genesis A cfg bal0) es
+theorem freeze_freezes_always (es : List (Event S)) :
+    ∀ t ∈ transitions A (genesis (S := S) cfg bal0) es, ∀ k, isFrozen t.1 k = true → t.1.bal k ≤ t.2.2.bal k :=
+  every_transition A (fun a _ b => ∀ k, isFrozen a k = true → a.bal k ≤ b.bal k)
+    (fun s e h k hk => freeze_freezes A s h e k hk) _ (inv_genesis A cfg bal0) es
 
-/-- **5. Only two configured approvers can release a key.** If a quarantined key comes out,
-the event was a release carrying valid signatures from two different approvers in the gateway's
-fixed configuration, over this gateway, this key and this quarantine count. -/
-theorem release_needs_two_approvers (s : State S) (e : Event S) (k : Nat) (hk : k ∈ s.quarantine)
-    (hout : k ∉ (step A s e).quarantine) :
+/-- **5a. Only two configured approvers can lift a lasting freeze.** -/
+theorem release_needs_two_approvers (s : State S) (e : Event S) (k : Nat) (hk : k ∈ s.frozen)
+    (hout : k ∉ (step A s e).frozen) :
     ∃ approvals, e = .release k approvals ∧
       twoApprove s.cfg.approvers (verifiedBy A (relMsg s.cfg k (s.captures k)) approvals) = true := by
   cases e with
@@ -637,41 +764,74 @@ theorem release_needs_two_approvers (s : State S) (e : Event S) (k : Nat) (hk : 
     split
     · split <;> simp [hk]
     · exact hk
-  | quarantine k' a sig =>
+  | freeze k' approvals =>
     exfalso; apply hout; simp only [step]
-    split
-    · exact List.mem_cons_of_mem _ hk
-    · exact hk
-  | tick => exact absurd hk (by simpa [step] using hout)
+    (repeat' split) <;> simp [hk]
+  | tick => exfalso; apply hout; simp only [step]; split <;> simp [hk]
+
+/-- **5b. Only two configured approvers can impose a lasting freeze.** One approver alone can
+freeze a key only temporarily (`freezeLen`), so a single stolen approver key can't lock an
+account for good. -/
+theorem lasting_freeze_needs_two (s : State S) (e : Event S) (k : Nat) (hk : k ∉ s.frozen)
+    (hin : k ∈ (step A s e).frozen) :
+    ∃ approvals, e = .freeze k approvals ∧
+      twoApprove s.cfg.approvers ((verifiedBy A (freezeMsg s.cfg k (s.captures k)) approvals).filter
+        s.cfg.approvers.contains) = true := by
+  cases e with
+  | freeze k' approvals =>
+    simp only [step] at hin
+    split at hin
+    · exact absurd hin hk
+    · split at hin
+      · rename_i hok
+        rcases List.mem_cons.1 hin with rfl | hin
+        · exact ⟨approvals, rfl, hok⟩
+        · exact absurd hin hk
+      · split at hin <;> exact absurd hin hk
+  | submit => exfalso; apply hk; simp only [step] at hin; split at hin <;> simpa [afterSubmit] using hin
+  | cancel id sig =>
+    exfalso; apply hk; simp only [step] at hin
+    split at hin
+    · split at hin <;> simpa using hin
+    · exact hin
+  | settle id =>
+    exfalso; apply hk; simp only [step] at hin
+    split at hin
+    · split at hin <;> simpa using hin
+    · exact hin
+  | release k' approvals =>
+    exfalso; apply hk; simp only [step] at hin
+    split at hin
+    · exact (List.mem_filter.1 hin).1
+    · exact hin
+  | tick => exfalso; apply hk; simp only [step] at hin; split at hin <;> simpa using hin
 
 theorem release_needs_two_approvers_always (es : List (Event S)) :
-    ∀ t ∈ transitions A (genesis (S := S) cfg bal0) es, ∀ k ∈ t.1.quarantine, k ∉ t.2.2.quarantine →
+    ∀ t ∈ transitions A (genesis (S := S) cfg bal0) es, ∀ k ∈ t.1.frozen, k ∉ t.2.2.frozen →
       ∃ approvals, t.2.1 = .release k approvals ∧
         twoApprove cfg.approvers (verifiedBy A (relMsg cfg k (t.1.captures k)) approvals) = true := by
-  have hcfg : ∀ t ∈ transitions A (genesis (S := S) cfg bal0) es, t.1.cfg = cfg := by
-    have := every_transition A (fun a _ _ => True) (fun _ _ _ => trivial) _ (inv_genesis A cfg bal0) es
-    clear this
-    -- every state along a sequence keeps the genesis configuration
-    suffices ∀ (s : State S) (es : List (Event S)), ∀ t ∈ transitions A s es, t.1.cfg = s.cfg by
-      intro t ht; rw [this _ _ t ht]; rfl
-    intro s es
-    induction es generalizing s with
-    | nil => intro t ht; simp [transitions] at ht
-    | cons e es ih =>
-      intro t ht
-      simp only [transitions, List.mem_cons] at ht
-      rcases ht with rfl | ht
-      · rfl
-      · rw [ih _ t ht, step_cfg]
   have hstep : ∀ t ∈ transitions A (genesis (S := S) cfg bal0) es, t.2.2 = step A t.1 t.2.1 :=
     every_transition A (fun a e b => b = step A a e) (fun _ _ _ => rfl) _ (inv_genesis A cfg bal0) es
   intro t ht k hk hout
   rw [hstep t ht] at hout
   obtain ⟨approvals, he, hok⟩ := release_needs_two_approvers A t.1 t.2.1 k hk hout
-  rw [hcfg t ht] at hok
+  rw [transitions_cfg A _ es t ht] at hok
   exact ⟨approvals, he, hok⟩
 
-/-- One approval is never enough. -/
+theorem lasting_freeze_needs_two_always (es : List (Event S)) :
+    ∀ t ∈ transitions A (genesis (S := S) cfg bal0) es, ∀ k, k ∉ t.1.frozen → k ∈ t.2.2.frozen →
+      ∃ approvals, t.2.1 = .freeze k approvals ∧
+        twoApprove cfg.approvers ((verifiedBy A (freezeMsg cfg k (t.1.captures k)) approvals).filter
+          cfg.approvers.contains) = true := by
+  have hstep : ∀ t ∈ transitions A (genesis (S := S) cfg bal0) es, t.2.2 = step A t.1 t.2.1 :=
+    every_transition A (fun a e b => b = step A a e) (fun _ _ _ => rfl) _ (inv_genesis A cfg bal0) es
+  intro t ht k hk hin
+  rw [hstep t ht] at hin
+  obtain ⟨approvals, he, hok⟩ := lasting_freeze_needs_two A t.1 t.2.1 k hk hin
+  rw [transitions_cfg A _ es t ht] at hok
+  exact ⟨approvals, he, hok⟩
+
+/-- One approval is never enough for anything lasting. -/
 theorem one_approval_never_enough (approvers : List Nat) (x : Nat) : twoApprove approvers [x] = false := by
   cases h : twoApprove approvers [x] with
   | false => rfl
@@ -681,8 +841,43 @@ theorem one_approval_never_enough (approvers : List Nat) (x : Nat) : twoApprove 
     obtain ⟨a, _, b, _, ⟨hab, ha⟩, hb⟩ := h
     exact absurd (ha.trans hb.symm) hab
 
+/-- **5c. A single approver gets one temporary freeze per key.** Once a key has had its
+single-approver freeze, no event adds another temporary freeze on it until two approvers
+release it. So one stolen approver key can lock an account for at most `freezeLen`. -/
+theorem one_temp_freeze_per_key (s : State S) (e : Event S) (k : Nat) (hk : k ∈ s.tempUsed)
+    (hnot : ∀ approvals, e = .release k approvals →
+      twoApprove s.cfg.approvers (verifiedBy A (relMsg s.cfg k (s.captures k)) approvals) = false) :
+    ∀ x ∈ (step A s e).tempFrozen, x.1 = k → x ∈ s.tempFrozen := by
+  intro x hx hxk
+  cases e with
+  | freeze k' approvals =>
+    simp only [step] at hx
+    split at hx
+    · exact hx
+    · split at hx
+      · exact hx
+      · split at hx
+        · rename_i hok
+          rcases List.mem_cons.1 hx with rfl | hx
+          · simp only at hxk; subst hxk; simp [hk] at hok
+          · exact hx
+        · exact hx
+  | release k' approvals =>
+    simp only [step] at hx
+    split at hx
+    · exact (List.mem_filter.1 hx).1
+    · exact hx
+  | submit => simp only [step] at hx; split at hx <;> simpa [afterSubmit] using hx
+  | cancel => simp only [step] at hx; (repeat' split at hx) <;> simpa using hx
+  | settle => simp only [step] at hx; (repeat' split at hx) <;> simpa using hx
+  | tick =>
+    simp only [step] at hx
+    split at hx
+    · exact (List.mem_filter.1 hx).1
+    · exact hx
+
 /-- **6. Nothing replays.** No two transfers — queued or settled, after any sequence — share a
-payer and nonce: one signed message produces at most one transfer. -/
+payer and nonce. -/
 theorem nothing_replays (es : List (Event S)) :
     ∀ x ∈ entries (run A (genesis (S := S) cfg bal0) es), ∀ y ∈ entries (run A (genesis (S := S) cfg bal0) es),
       x.payer = y.payer → x.nonce = y.nonce → x = y := by
@@ -692,10 +887,67 @@ theorem nothing_replays (es : List (Event S)) :
 
 /-- Re-submitting a used (payer, nonce) changes nothing. -/
 theorem replay_ignored (s : State S) (payer payee amount nonce : Nat) (sig : S)
-    (hu : (payer, nonce) ∈ s.used) : step A s (.submit payer payee amount nonce sig) = s := by
+    (hu : nonce ≤ s.lastNonce payer) : step A s (.submit payer payee amount nonce sig) = s := by
   have : submitOK A s payer payee amount nonce sig = false := by
-    simp [submitOK, hu]
+    simp [submitOK, Nat.not_lt.2 hu]
   simp [step, this]
+
+/-- **7. Only the clock key moves time, and only forward.** -/
+theorem clock_only_by_clock_key (s : State S) (e : Event S) (hne : (step A s e).now ≠ s.now) :
+    ∃ t sig, e = .tick t sig ∧ s.now < t ∧ A.verify s.cfg.clockKey (tickMsg s.cfg t) sig = true ∧
+      (step A s e).now = t := by
+  cases e with
+  | tick t sig =>
+    simp only [step] at hne ⊢
+    split at hne
+    · rename_i hok
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at hok
+      simp only [hok]
+      exact ⟨t, sig, rfl, hok.1, hok.2, rfl⟩
+    · exact absurd rfl hne
+  | submit => exfalso; apply hne; simp only [step]; split <;> rfl
+  | cancel => exfalso; apply hne; simp only [step]; (repeat' split) <;> rfl
+  | settle => exfalso; apply hne; simp only [step]; (repeat' split) <;> rfl
+  | freeze => exfalso; apply hne; simp only [step]; (repeat' split) <;> rfl
+  | release => exfalso; apply hne; simp only [step]; (repeat' split) <;> rfl
+
+theorem clock_only_by_clock_key_always (es : List (Event S)) :
+    ∀ t ∈ transitions A (genesis (S := S) cfg bal0) es, t.2.2.now ≠ t.1.now →
+      ∃ n sig, t.2.1 = .tick n sig ∧ t.1.now < n ∧ A.verify cfg.clockKey (tickMsg cfg n) sig = true := by
+  have hstep : ∀ t ∈ transitions A (genesis (S := S) cfg bal0) es, t.2.2 = step A t.1 t.2.1 :=
+    every_transition A (fun a e b => b = step A a e) (fun _ _ _ => rfl) _ (inv_genesis A cfg bal0) es
+  intro t ht hne
+  rw [hstep t ht] at hne
+  obtain ⟨n, sig, he, hlt, hv, _⟩ := clock_only_by_clock_key A t.1 t.2.1 hne
+  rw [transitions_cfg A _ es t ht] at hv
+  exact ⟨n, sig, he, hlt, hv⟩
+
+/-- **8. Everyone stays solvent:** after any sequence, no payer has queued more than they hold. -/
+theorem always_solvent (es : List (Event S)) (p : Nat) :
+    queuedBy (run A (genesis (S := S) cfg bal0) es) p ≤ (run A (genesis (S := S) cfg bal0) es).bal p :=
+  (inv_run A _ (inv_genesis A cfg bal0) es).solvent p
+
+/-- **9. Honest transfers can't be starved.** In any reachable state, a payer's oldest queued
+transfer that has waited out its hold and isn't frozen settles — the funds are guaranteed to be
+there. -/
+theorem oldest_funded_settles (s : State S) (h : Inv A s) (e : Entry S) (he : e ∈ s.queue)
+    (hold : isOldest s e = true) (haged : e.submittedAt + e.hold ≤ s.now) (hnf : isFrozen s e.payer = false) :
+    (step A s (.settle e.id)).settled = (e, s.now) :: s.settled := by
+  have hamt : e.amount ≤ s.bal e.payer := Nat.le_trans (amount_le_qsum _ e he) (h.solvent _)
+  have hok : settleOK s e = true := by simp [settleOK, haged, hnf, hamt, hold]
+  have hsome : (s.queue.find? (·.id == e.id)).isSome := List.find?_isSome.2 ⟨e, he, by simp⟩
+  cases hf : s.queue.find? (·.id == e.id) with
+  | none => simp [hf] at hsome
+  | some x =>
+    obtain ⟨hx, hid⟩ := find_mem hf
+    have hxe : x = e := h.idsUnique x ((mem_entries s x).2 (Or.inl hx)) e ((mem_entries s e).2 (Or.inl he)) hid
+    subst hxe
+    simp [step, hf, hok]
+
+/-- **10. The hold counts what the payer already moved.** Splitting a large sum over time doesn't
+shorten the wait: the hold covers recent outflow + queued + this transfer. -/
+theorem hold_counts_recent (s : State S) (p amt : Nat) :
+    holdFor (recentOut s p + queuedBy s p + amt) ≤ holdOf s p amt := Nat.le_max_left _ _
 
 end Guarantees
 
@@ -737,8 +989,12 @@ def alice : Nat := 111
 def bob : Nat := 222
 def mallory : Nat := 666
 def carol : Nat := 777
+def clock : Nat := 9000
 
-def demoCfg : Config := ⟨1, [alice, bob, mallory, carol], by decide, [1, 2, 3], 3⟩
+def demoCfg : Config := ⟨1, [alice, bob, mallory, carol], by decide, [1, 2, 3], by decide, clock, 3, 500, 300⟩
+
+/-- The same deployment with a different salt: a different fingerprint. -/
+def otherCfg : Config := ⟨2, [alice, bob, mallory, carol], by decide, [1, 2, 3], by decide, clock, 3, 500, 300⟩
 
 def bal0 : Nat → Nat := fun k => if k = alice ∨ k = mallory then 1000000000 else 0
 
@@ -752,20 +1008,21 @@ def pay (payer payee amount nonce : Nat) : Event Sig :=
 
 def cancelBy (signer id : Nat) : Event Sig := .cancel id (sign signer (cancelMsg demoCfg id))
 
-def quarantineBy (approver k n : Nat) : Event Sig := .quarantine k approver (sign approver (quarMsg demoCfg k n))
+def freezeBy (signers : List Nat) (k n : Nat) : Event Sig :=
+  .freeze k (signers.map fun a => (a, sign a (freezeMsg demoCfg k n)))
 
-def approvalsFor (signers : List Nat) (k n : Nat) : List (Nat × Sig) :=
-  signers.map fun a => (a, sign a (relMsg demoCfg k n))
+def releaseBy (signers : List Nat) (k n : Nat) : Event Sig :=
+  .release k (signers.map fun a => (a, sign a (relMsg demoCfg k n)))
+
+/-- The clock service, signing the new time with the clock key. -/
+def at' (t : Nat) : Event Sig := .tick t (sign clock (tickMsg demoCfg t))
 
 def go (es : List (Event Sig)) : State Sig := run demoAuth g0 es
 
-def wait : Event Sig := .tick 200       -- longer than any hold (max 102)
-
 /-! ## The attacks, rerun against Zeptoverse
 
-All 25 from three red-team rounds. Each is a real sequence of events; each test passes only if
-the attack fails. Attacks on parts that no longer exist are rerun against Zeptoverse's version
-of the same weakness. -/
+Every attack from six red-team rounds. Each is a real sequence of events; each test passes only
+if the attack fails. Times are absolute and signed by the clock key; 200 outlasts any hold (max 102). -/
 
 def attackTests : List (String × Bool) :=
   [-- Round 1
@@ -774,84 +1031,168 @@ def attackTests : List (String × Bool) :=
    ("1.2 someone else using nonces 1–5 doesn't block Alice's nonce 1",
       ((go ((List.range 5).map (fun n => pay mallory carol 10 (n + 1)) ++ [pay alice bob 10 1])).queue.any
         (·.payer == alice))),
-   ("1.3 a heavy attacker can't stop or quarantine Alice; her transfer still settles",
-      let s := go [pay mallory carol 900000000 1, pay alice bob 1000 1]
-      let s := run demoAuth s [wait, .settle 1]
-      s.bal bob == 1000 && !s.quarantine.contains alice),
-   ("1.4 an amount past 2^64 doesn't wrap; it never settles without the funds",
-      (go [pay alice bob (2 ^ 64 + 5) 1, wait, .settle 0]).bal alice == 1000000000),
+   ("1.3 a heavy attacker can't stop or freeze Alice; her transfer still settles",
+      let s := go [pay mallory carol 900000000 1, pay alice bob 1000 1, at' 200, .settle 1]
+      s.bal bob == 1000 && !isFrozen s alice),
+   ("1.4 an amount past 2^64 is refused at the door: it isn't funded",
+      let s := go [pay alice bob (2 ^ 64 + 5) 1, at' 200, .settle 0]
+      s.queue.isEmpty && s.bal alice == 1000000000),
    ("1.5 forged approver signatures release nobody",
-      let s := go [quarantineBy 1 mallory 0]
+      let s := go [freezeBy [1, 2] mallory 0]
       (run demoAuth s [.release mallory [(1, sign mallory (relMsg demoCfg mallory 1)),
-                                         (2, sign mallory (relMsg demoCfg mallory 1))]]).quarantine.contains mallory),
+                                         (2, sign mallory (relMsg demoCfg mallory 1))]]).frozen.contains mallory),
    ("1.6 the hold is Zeptoverse's, not the sender's: nonce and signature can't change it",
-      (List.range 20).all fun n => ((go [pay alice bob 900000000 n]).queue.head?.map (·.hold)) == some (holdFor 900000000)),
+      (List.range 20).all fun n => ((go [pay alice bob 900000000 (n + 1)]).queue.head?.map (·.hold)) == some (holdFor 900000000)),
    ("1.7 Mallory signing with her own key as Alice is rejected",
       (go [.submit alice mallory 100 1 (sign mallory (payMsg demoCfg alice mallory 100 1))]).queue.isEmpty),
    -- Round 2
    ("2.A no backdating: settling right after submitting fails; after the hold it works",
       (go [pay alice bob 900000000 1, .settle 0]).bal bob == 0 &&
-      (go [pay alice bob 900000000 1, wait, .settle 0]).bal bob == 900000000),
+      (go [pay alice bob 900000000 1, at' 200, .settle 0]).bal bob == 900000000),
    ("2.B nothing can force a settle early: one tick short of the hold, repeated settles all fail",
       let h := holdFor 900000000
-      (go ([pay alice bob 900000000 1, .tick (h - 1)] ++ List.replicate 10 (.settle 0))).bal bob == 0),
-   ("2.C splitting into ten transfers still waits for the total",
+      (go ([pay alice bob 900000000 1, at' (h - 1)] ++ List.replicate 10 (.settle 0))).bal bob == 0),
+   ("2.C splitting into three transfers still waits for the total",
       let s := go ((List.range 3).map fun n => pay alice bob 300000000 (n + 1))
       s.queue.any (fun e => decide (holdFor 900000000 ≤ e.hold))),
    ("2.D no free spam: a payer can't queue more than the limit",
       (go ((List.range 6).map fun n => pay alice bob 10 (n + 1))).queue.length == 3),
-   ("2.E a transfer signed for another gateway is rejected",
-      (go [.submit alice bob 100 1 (sign alice [1, 2, alice, bob, 100, 1])]).queue.isEmpty),
-   ("2.F approvals expire when the key is quarantined again",
-      let s := go [quarantineBy 1 mallory 0, .release mallory (approvalsFor [1, 2] mallory 1)]
-      let s := run demoAuth s [quarantineBy 1 mallory 1, .release mallory (approvalsFor [1, 2] mallory 1)]
-      s.quarantine.contains mallory),
+   ("2.E a transfer signed for another deployment is rejected",
+      (go [.submit alice bob 100 1 (sign alice (payMsg otherCfg alice bob 100 1))]).queue.isEmpty),
+   ("2.F approvals expire when the key is frozen again",
+      let s := go [freezeBy [1, 2] mallory 0, releaseBy [1, 2] mallory 1]
+      let s := run demoAuth s [freezeBy [1, 2] mallory 2, releaseBy [1, 2] mallory 1]
+      s.frozen.contains mallory),
    ("2.G replaying a signed transfer doesn't create a second one",
       (go [pay alice bob 100 1, pay alice bob 100 1, pay alice bob 100 1]).queue.length == 1),
    ("2.H zero amounts are rejected (negative ones can't be written)",
       (go [pay alice bob 0 1]).queue.isEmpty),
    ("2.I no money is printed: after a busy mixed sequence the total is unchanged",
-      let s := go [pay alice bob 300000000 1, pay mallory carol 200000000 1, wait, .settle 0, .settle 1,
-                   pay bob carol 100000000 1, wait, .settle 2, pay alice carol 2000000000 2, wait, .settle 3]
+      let s := go [pay alice bob 300000000 1, pay mallory carol 200000000 1, at' 200, .settle 0, .settle 1,
+                   pay bob carol 100000000 1, at' 400, .settle 2, pay alice carol 2000000000 2, at' 600, .settle 3]
       total demoCfg.accounts s.bal == total demoCfg.accounts bal0),
    -- Round 3
    ("3.A no pre-aged tickets: the hold starts at submission, and the owner can cancel during it",
-      let s := go [pay alice bob 900000000 1, cancelBy alice 0, wait, .settle 0]
+      let s := go [pay alice bob 900000000 1, cancelBy alice 0, at' 200, .settle 0]
       s.bal bob == 0 && s.cancelled.contains 0),
    ("3.A′ only the payer can cancel",
-      (go [pay alice bob 900000000 1, cancelBy mallory 0, wait, .settle 0]).bal bob == 900000000),
+      (go [pay alice bob 900000000 1, cancelBy mallory 0, at' 200, .settle 0]).bal bob == 900000000),
    ("3.B1 the amount can't lie: exactly the amount moves",
-      let s := go [pay alice bob 123456 1, wait, .settle 0]
+      let s := go [pay alice bob 123456 1, at' 200, .settle 0]
       s.bal bob == 123456 && s.bal alice == 1000000000 - 123456),
-   ("3.B2 no overdraft: spending more than the balance never settles",
-      (go [pay alice bob 2000000000 1, wait, .settle 0]).bal alice == 1000000000),
-   ("3.B3 no double spend: two 600M transfers from 1,000M — only one settles",
-      let s := go [pay alice bob 600000000 1, pay alice carol 600000000 2, wait, .settle 0, .settle 1]
-      s.bal bob + s.bal carol == 600000000 && s.bal alice == 400000000),
+   ("3.B2 no overdraft: spending more than the balance is refused",
+      let s := go [pay alice bob 2000000000 1, at' 200, .settle 0]
+      s.queue.isEmpty && s.bal alice == 1000000000),
+   ("3.B3 no double spend: two 600M transfers from 1,000M — the second is refused at the door",
+      let s := go [pay alice bob 600000000 1, pay alice carol 600000000 2, at' 200, .settle 0, .settle 1]
+      s.bal bob == 600000000 && s.bal carol == 0 && s.bal alice == 400000000),
    ("3.C path traversal is rejected at the edge",
       !safePath "/api/../admin/delete" && !safePath "/api/%2e%2e/admin" && !safePath "/api//x" &&
       safePath "/api/orders/7"),
    ("3.D self-chosen approvers can't release anyone",
-      let s := go [quarantineBy 1 mallory 0]
-      (run demoAuth s [.release mallory (approvalsFor [900, 901] mallory 1)]).quarantine.contains mallory),
+      let s := go [freezeBy [1, 2] mallory 0]
+      (run demoAuth s [releaseBy [900, 901] mallory 1]).frozen.contains mallory),
    ("3.E a transfer in someone else's name without their signature is rejected",
       (go [.submit alice mallory 100 1 (sign 0 [])]).queue.isEmpty),
    ("3.F proof entries must be bytes",
       !proofBytesOK [10 ^ 50] && proofBytesOK [0, 255, 7]),
-   -- Found while fixing round 2: one failure masking another
-   ("+ two simultaneous faults can't cancel out: a replayed transfer for another gateway is still rejected",
-      (go [pay alice bob 100 1, .submit alice bob 100 1 (sign alice [1, 2, alice, bob, 100, 1])]).queue.length == 1),
-   ("+ quarantine freezes: a quarantined key can't move money but can still receive it",
-      let s := go [pay mallory carol 100 1, pay alice mallory 50 1, quarantineBy 1 mallory 0, wait, .settle 0, .settle 1]
-      s.bal mallory == 1000000050 && s.bal carol == 0)]
+   ("+ two simultaneous faults can't cancel out: a replayed transfer for another deployment is still rejected",
+      (go [pay alice bob 100 1, .submit alice bob 100 1 (sign alice (payMsg otherCfg alice bob 100 1))]).queue.length == 1),
+   ("+ a freeze freezes: a frozen key can't move money but can still receive it",
+      let s := go [pay mallory carol 100 1, pay alice mallory 50 1, freezeBy [1, 2] mallory 0, at' 200, .settle 0, .settle 1]
+      s.bal mallory == 1000000050 && s.bal carol == 0),
+   -- Round 4
+   ("4.A only the clock key moves time: a thief's tick, a backwards tick and another deployment's tick do nothing",
+      let s := go [pay alice mallory 900000000 1, .tick 100000 (sign mallory (tickMsg demoCfg 100000)),
+                   .tick 100000 (sign clock (tickMsg otherCfg 100000)), .settle 0]
+      let s2 := go [at' 300, at' 100]
+      s.now == 0 && s.bal mallory == 1000000000 && s2.now == 300),
+   ("4.B draining over time doesn't dodge the hold: what was just moved counts",
+      let s := go [pay alice bob 300000000 1, at' 200, .settle 0, pay alice bob 300000000 2]
+      decide (holdFor 300000000 < holdFor 600000000) && s.queue.any (fun e => decide (holdFor 600000000 ≤ e.hold))),
+   ("4.C first in, first out: a later transfer can't jump the payer's queue",
+      let s := go [pay alice bob 100 1, pay alice carol 200 2, at' 200, .settle 1]
+      let s2 := run demoAuth s [.settle 0, .settle 1]
+      s.bal carol == 0 && s2.bal bob == 100 && s2.bal carol == 200),
+   ("4.D one approver can only freeze temporarily, and can't make it lasting or lift a lasting one",
+      let s := go [freezeBy [1] alice 0]
+      let s2 := run demoAuth s [at' 400]
+      let s3 := go [freezeBy [1, 2] mallory 0, releaseBy [1] mallory 1]
+      isFrozen s alice && !s.frozen.contains alice && !isFrozen s2 alice && s3.frozen.contains mallory),
+   ("4.E genesis is checked: duplicate accounts or fewer than two approvers can't start",
+      !validApprovers [1] && !validApprovers [1, 1] && validApprovers [1, 2] &&
+      !decide (([alice, alice] : List Nat).Nodup) && twoApprove demoCfg.approvers demoCfg.approvers),
+   ("4.F every message is bound to the configuration: change the salt and every signature dies",
+      configHash demoCfg != configHash otherCfg &&
+      (go [.freeze mallory [(1, sign 1 (freezeMsg otherCfg mallory 0)), (2, sign 2 (freezeMsg otherCfg mallory 0))]]).frozen.isEmpty),
+   ("4.G a flood can't starve an honest transfer: Alice's oldest funded transfer settles",
+      let s := go [pay mallory carol 300000000 1, pay mallory carol 300000000 2, pay mallory carol 300000000 3,
+                   pay alice bob 1000 1, at' 200, .settle 3]
+      s.bal bob == 1000),
+   ("4.H queued money is reserved: nobody can queue more than they hold",
+      let s := go [pay alice bob 700000000 1, pay alice carol 700000000 2, pay alice carol 300000000 3]
+      s.queue.length == 2 && queuedBy s alice ≤ s.bal alice),
+   -- Round 5
+   ("5.A one stolen approver key can't keep an account frozen: one temporary freeze per key, rotation included",
+      let s := go [freezeBy [1] alice 0, at' 301, freezeBy [1] alice 1, freezeBy [2] alice 1, freezeBy [3] alice 1]
+      let s2 := run demoAuth s [releaseBy [1, 2] alice 1, freezeBy [3] alice 2]
+      !isFrozen s alice && isFrozen s2 alice),
+   -- Round 6
+   ("6.A a release voids every approval signed before it: old freeze signatures can't re-freeze",
+      let s := go [freezeBy [1, 2] mallory 0, releaseBy [1, 2] mallory 1, freezeBy [1, 2] mallory 1]
+      !isFrozen s mallory),
+   ("6.B history doesn't slow the door: velocity keeps only the window, replay checks are O(1)",
+      let s := go [pay alice bob 1000 1, pay alice bob 1000 2, at' 200, .settle 0, .settle 1, at' 300,
+                   pay alice bob 1000 3, pay alice bob 1000 2, at' 2000]
+      s.recent.isEmpty && s.settled.length == 2 && s.queue.length == 1 && s.lastNonce alice == 3)]
 
 def attackTestsOK : Bool := attackTests.all (·.2)
+
+/-! ## Random storms
+
+Long random sequences of signed and forged events. After every step: money is conserved, every
+payer can cover their queue, and no frozen key loses money. -/
+
+def stormEvent (r : UInt64) (s : State Sig) : Event Sig :=
+  let n := r.toNat
+  let accts := demoCfg.accounts
+  let pick (k : Nat) : Nat := accts.getD ((n / k) % 4) 0
+  let amt := ((n / 7) % 6 + 1) * 10000000
+  let qid := (s.queue.getD ((n / 19) % (s.queue.length + 1)) ⟨s.nextId, 0, 0, 0, 0, (0, []), 0, 0⟩).id
+  match n % 16 with
+  | 0 | 1 | 2 | 3 => pay (pick 11) (pick 13) amt (s.lastNonce (pick 11) + (n / 17) % 3)
+  | 4 => .submit (pick 11) (pick 13) amt (s.lastNonce (pick 11) + 1) (sign mallory (payMsg demoCfg (pick 11) (pick 13) amt 0))
+  | 5 | 6 | 7 | 8 => .settle qid
+  | 9 => cancelBy ([pick 23, (s.queue.find? (·.id == qid)).elim 0 (·.payer)].getD ((n / 43) % 2) 0) qid
+  | 10 => freezeBy ([[1], [1, 2], [900, 901], [2, 3]].getD ((n / 29) % 4) []) (pick 31) (s.captures (pick 31))
+  | 11 => releaseBy ([[1], [1, 2], [900, 901], [2, 3]].getD ((n / 29) % 4) []) (pick 31) (s.captures (pick 31))
+  | 12 => .tick (s.now + 500) (sign mallory (tickMsg demoCfg (s.now + 500)))
+  | _ => at' (s.now + (n / 41) % 60 + 1)
+
+def stepOK (a b : State Sig) : Bool :=
+  total demoCfg.accounts b.bal == total demoCfg.accounts bal0 &&
+  demoCfg.accounts.all (fun p => decide (queuedBy b p ≤ b.bal p)) &&
+  demoCfg.accounts.all (fun p => !isFrozen a p || decide (a.bal p ≤ b.bal p))
+
+def storm (seed : UInt64) (len : Nat) : Bool := Id.run do
+  let mut r := seed
+  let mut s := g0
+  let mut ok := true
+  for _ in [0:len] do
+    r := xorshiftStar r
+    let s' := step demoAuth s (stormEvent r s)
+    ok := ok && stepOK s s'
+    s := s'
+  return ok
+
+def stormsOK (count len : Nat) : Bool :=
+  (List.range count).all fun i => storm (UInt64.ofNat (i * 2654435761 + 12345)) len
 
 open Lean Elab Command in
 #eval show CommandElabM Unit from do
   let failing := attackTests.filter (!·.2)
-  if failing.isEmpty then
-    logInfo m!"✅ ATTACK TESTS: all {attackTests.length} tests pass — every attack from three red-team rounds fails against Zeptoverse."
+  if failing.isEmpty && stormsOK 300 200 then
+    logInfo m!"✅ ATTACK TESTS: all {attackTests.length} tests pass — every attack from six red-team rounds fails; 300 random storms × 200 events, no violation."
   else
     throwError m!"🚨 ATTACK TESTS FAILED — everything fails:\n{failing.map (·.1)}"
 
@@ -882,7 +1223,8 @@ open Lean Elab Command in
       let bad := axs.filter (fun a => !allowed.contains a)
       unless bad.isEmpty do problems := problems.push s!"{n} uses {bad}"
   unless Zeptoverse.attackTestsOK do problems := problems.push "attack tests failed"
+  unless Zeptoverse.stormsOK 100 200 do problems := problems.push "random storms failed"
   if problems.isEmpty then
-    logInfo m!"✅ ZEPTOVERSE MASTER GATE: all {checked} declarations verified — standard axioms only, no swapped code, all attack tests pass."
+    logInfo m!"✅ ZEPTOVERSE MASTER GATE: all {checked} declarations verified — standard axioms only, no swapped code, all attack tests and storms pass."
   else
     throwError m!"⛔ ZEPTOVERSE MASTER GATE BLOCKED:\n{problems.toList}"

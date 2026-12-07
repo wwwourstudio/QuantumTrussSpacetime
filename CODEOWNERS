@@ -4,3 +4,6 @@
 /.github/                  @wwwourstudio
 /lakefile.toml             @wwwourstudio
 /lean-toolchain            @wwwourstudio
+/Conformance.lean          @wwwourstudio
+/service/tests/            @wwwourstudio
+/service/src/engine.rs     @wwwourstudio
