@@ -1,408 +1,2076 @@
 /-
   Quantum Truss Spacetime (QTS) — single-file Lean 4 / Mathlib formalization.
 
-  Sections
-1. Lattice     — struts, plaquettes, Regge curvature, truss action (over ℝ)
-2. Quantum     — axiomatic quantum backend + Hoare logic (plug in QECLean / DeepMind lib)
-3. Hyperset    — Aczel AFA via graphs + bisimulation; Ω = {Ω} unique
-4. Zeno        — Zeno timing bound; halting oracle is definable but noncomputable
-5. Wormhole    — ER=EPR recipe protocol: send recipe not soup, verify with 64 tastes
-6. Statechain  — off-chain Bitcoin coin ownership; old owner cannot spend again
+  Physics enters only as explicit hypotheses or structure fields. Every theorem is proved;
+  no `sorry`, no project axioms. One classical theorem not yet in Mathlib (Schläfli's identity)
+  is a structure field of `ReggeModel` (see `#print axioms` at the end). Lean checks that each
+  conclusion follows from its stated assumptions, not that the assumptions describe nature.
 
-  Physics enters as structure fields (stated assumptions), never as theorem hypotheses that
-  restate the conclusion. Every theorem below is proved; no `sorry`, no `axiom`.
+  §1  Units and the Planck bridge   — ℓ_p² = ħG/c³, where geometry (G) meets quantum (ħ)
+  §2  Regge geometry                — 2D Gauss–Bonnet; 3D N = 5 frustration; 4-simplex: N = 5 overshoots
+  §3  Truss waves and light         — lattice dispersion, Planck cutoff, light sees smooth 3D
+  §4  Explicit integration          — Verlet energy invariant and CFL stability
+  §5  Constitutive layer (L2)       — c_L scaling with compaction; β = 1 ⇒ uniform light speed
+  §6  DC-1 throat bound             — Morris–Thorne + Ford–Roman ⇒ r ≤ ℓ_p
+  §7  ULS-2 snap-through            — r_c = 2r₀/3, k_c = 27A/(4r₀³)
+  §8  C-4 RG flow                   — Lorentz violation is irrelevant in the IR
+  §9  Strut entanglement            — cut entropy: complement symmetry, subadditivity
+  §9b Gravity                       — Gauss's law, inverse-square; flux and mass ≤ entanglement bounds
+  §10 Quantum time budget           — Margolus–Levitin kills Zeno supertasks; Penrose–Diósi
+  §11 Special relativity            — boosts preserve the interval, rapidities add, v ≤ c
+  §12 Black holes                   — horizon r_s = 2GM/c², S = A/4ℓ_p², T = ħc³/(8πGM)
+  §13 Closed truss                  — Poisson forces mass = compaction excess (total zero)
+  §14 Orbits                        — Kepler's third law from truss gravity
+  §15 Quantum gauge sector          — U(1) Kogut–Susskind: gauge invariance, energy ≤ Φ², EPR log d
+  §16 Causality                     — strict time function ⇒ no closed timelike loops
+  §17 Cosmology                     — Friedmann eras, acceleration iff w < −1/3, achromatic relaxation redshift
+  §18 Regge dynamics (3+1D)         — ∂S/∂ℓ_k = Σ_h ∂A_h/∂ℓ_k δ_h; flat solves; = −8πG T_k (Schläfli assumed)
+  §19 Matter                        — lattice Dirac: Clifford algebra, on-shell, doublers, Wilson, gauge hopping
+  §20 Quantum states                — density matrices, Hermitian observables, no-signaling, no-cloning
+  §21 Corrected QTS claims          — τ < 0 throats, exotic struts (T > μc²), RG +b, Hermitian Ĥ, 4D Λ, Earth η
+  §22 Planck triangles              — A_h = n_h ℓ_p²: S/ħ = Σ nδ/8π, Hermitian area, gap ℓ_p², relics
+  §23 Quantum struts                — strut qubits: N̂² = N̂, X̂ flips, Hermitian creation Hamiltonian
+  §24 Stars                         — hydrostatic equilibrium, P_c = 3GM²/(8πR⁴)
+  §25 Quantum truss                 — one Hermitian H for geometry+gauge+matter; energy conserved; 2^E states
+  §26 Schrödinger dynamics          — U(t) = exp(−iHt) unitary, commutes with H: probability and energy conserved
+  §27 Consistency                   — models: SI constants, tetrahedron (total curvature 4π), curved Regge, Dirac solution
+  §28 One truss                     — QTSTruss: gravity+entanglement+mass on one object; Regge–Newton bridge
+  §29 Quantum Regge                 — Hermitian geometry Hamiltonian; eigenvalue = Regge action; conserved
+  §30 Schläfli in 2D                — proved from Euclid's angle sum
+  §31 3+1D matter, SU(N)            — 4D Dirac on shell; non-abelian Wilson loops gauge invariant
+  §32 Calibration                   — ℓ_p² ∈ (2.61, 2.62)·10⁻⁷⁰ m² from CODATA; s and κ fixed
+  §33 Yang–Mills                    — Re tr U ≤ N (action bounded), Metropolis detailed balance
+  §34 Dynamical geometry            — geometries mix iff g ≠ 0; interacting strut pairs
+  §35 Matter & Higgs                — transport around a hinge rotates by δ; spinors −1; Higgs mass² = 8λv²
+  §36 Lorentzian hinges & waves     — boost holonomy, flat iff Σ η = 0; truss wave energy conserved
+  §37 Light bending                 — time struts double the optical index: 0.5 → 1.0 × GR
+  §38 Calibration                   — ρ_Λ/ρ_P = Λℓ_p²/8π ∈ (10⁻¹²⁴, 10⁻¹²²); m_node = m_P/8π; DC-1 with O(1) factors
+  §39 Entanglement & models         — maximally entangled state has reduced state 1/d; every potential is a truss
 -/
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+import Mathlib
+
+open Real Filter Topology
 
 namespace QTS
 
-/-! ## 1. Lattice -/
+/-! ## §1 Units and the Planck bridge -/
 
-/-- Finite sum over a list (the truss is finite). -/
-def lsum {α : Type*} (f : α → ℝ) : List α → ℝ
-  | [] => 0
-  | x :: xs => f x + lsum f xs
+/-- Physical constants, kept symbolic. Only positivity is assumed. -/
+structure Consts where
+  c : ℝ
+  G : ℝ
+  ħ : ℝ
+  c_pos : 0 < c
+  G_pos : 0 < G
+  ħ_pos : 0 < ħ
 
-theorem lsum_nonneg {α : Type*} (f : α → ℝ) (l : List α) (h : ∀ x ∈ l, 0 ≤ f x) :
-    0 ≤ lsum f l := by
-  induction l with
-  | nil => exact le_refl _
-  | cons x xs ih =>
-    exact add_nonneg (h x (List.mem_cons_self ..)) (ih fun y hy => h y (List.mem_cons_of_mem _ hy))
+variable (K : Consts)
 
-theorem lsum_append {α : Type*} (f : α → ℝ) (l₁ l₂ : List α) :
-    lsum f (l₁ ++ l₂) = lsum f l₁ + lsum f l₂ := by
-  induction l₁ with
-  | nil => simp [lsum]
-  | cons x xs ih => simp [lsum, ih, add_assoc]
+/-- Planck length squared: the unique length² built from G (gravity) and ħ (quantum). -/
+noncomputable def lp2 : ℝ := K.ħ * K.G / K.c ^ 3
 
-theorem lsum_mul_left {α : Type*} (c : ℝ) (f : α → ℝ) (l : List α) :
-    lsum (fun x => c * f x) l = c * lsum f l := by
-  induction l with
-  | nil => simp [lsum, mul_zero]
-  | cons x xs ih =>
-    simp only [lsum, ih]
-    ring
+/-- Planck length. -/
+noncomputable def lp : ℝ := Real.sqrt (lp2 K)
 
-inductive StrutType | regular | wormhole
-  deriving DecidableEq, Repr
+theorem lp2_pos : 0 < lp2 K := by
+  have := K.c_pos; have := K.G_pos; have := K.ħ_pos; unfold lp2; positivity
 
-structure LatticeParams where
-  kappa : ℝ   -- stiffness  (~ 1/G)
-  gamma : ℝ   -- strut strength (entanglement-entropy cost)
-  kappa_pos : 0 < kappa
-  gamma_pos : 0 < gamma
+theorem lp_pos : 0 < lp K := Real.sqrt_pos.mpr (lp2_pos K)
 
-structure Strut (V : Type*) where
-  source : V
-  target : V
-  kind : StrutType
-  entropy : ℝ
-  tension : ℝ
-  entropy_nonneg : 0 ≤ entropy
-  tension_nonneg : 0 ≤ tension
+theorem lp_sq : lp K ^ 2 = lp2 K := Real.sq_sqrt (lp2_pos K).le
 
-structure Plaquette (V : Type*) where
-  edges : List (Strut V)
-  area : ℝ
-  deficitAngle : ℝ
-  area_pos : 0 < area
-  deficit_nonneg : 0 ≤ deficitAngle
+/-- Planck energy E_p = c⁴ ℓ_p / G. -/
+noncomputable def Ep : ℝ := K.c ^ 4 * lp K / K.G
 
-variable {V : Type*}
-
-/-- Discrete Ricci scalar (Regge): R_p = 2δ_p / A_p. -/
-noncomputable def ricci (p : Plaquette V) : ℝ := 2 * p.deficitAngle / p.area
-
-def selected (f : Option StrutType) (e : Strut V) : Bool :=
-  match f with
-  | none => true
-  | some t => e.kind == t
-
-/-- κ·A_p·R_p + γ·Σ S(e) + w·Σ T(e) for one plaquette. -/
-noncomputable def plaquetteAction (P : LatticeParams) (w : ℝ) (f : Option StrutType)
-    (p : Plaquette V) : ℝ :=
-  P.kappa * p.area * ricci p
-  + P.gamma * lsum Strut.entropy p.edges
-  + w * lsum Strut.tension (p.edges.filter (selected f))
-
-/-- The QTS truss action S_QTS. -/
-noncomputable def action (P : LatticeParams) (w : ℝ) (f : Option StrutType)
-    (ps : List (Plaquette V)) : ℝ :=
-  lsum (plaquetteAction P w f) ps
-
-/-- Area cancels: the curvature term is 2κδ. -/
-theorem curvature_term (P : LatticeParams) (p : Plaquette V) :
-    P.kappa * p.area * ricci p = 2 * P.kappa * p.deficitAngle := by
-  have h := p.area_pos.ne'
-  unfold ricci
+/-- The bridge identity: E_p · ℓ_p = ħ c. The gravitational energy of a Planck-size region
+    equals the quantum energy of a mode of that size. -/
+theorem planck_bridge : Ep K * lp K = K.ħ * K.c := by
+  have hc := K.c_pos.ne'; have hG := K.G_pos.ne'
+  have h := lp_sq K
+  unfold lp2 at h
+  unfold Ep
+  rw [div_mul_eq_mul_div, mul_assoc, ← pow_two, h]
   field_simp
 
-/-- Gluing disjoint regions adds their actions. -/
-theorem action_append (P : LatticeParams) (w : ℝ) (f : Option StrutType)
-    (ps qs : List (Plaquette V)) :
-    action P w f (ps ++ qs) = action P w f ps + action P w f qs :=
-  lsum_append _ _ _
+/-! ## §2 Regge geometry
 
-/-- The truss action is non-negative for any non-negative tension weight. -/
-theorem action_nonneg (P : LatticeParams) {w : ℝ} (hw : 0 ≤ w) (f : Option StrutType)
-    (ps : List (Plaquette V)) : 0 ≤ action P w f ps := by
-  refine lsum_nonneg _ _ fun p _ => ?_
-  unfold plaquetteAction
-  rw [curvature_term]
-  have hk := P.kappa_pos.le
-  have hg := P.gamma_pos.le
-  have hd := p.deficit_nonneg
-  have hS := lsum_nonneg Strut.entropy p.edges fun e _ => e.entropy_nonneg
-  have hT := lsum_nonneg Strut.tension (p.edges.filter (selected f)) fun e _ => e.tension_nonneg
-  positivity
+Curvature lives on hinges as deficit angles δ_h = 2π − Σθ. Deficits may be negative
+(hyperbolic hinges); the original file's `deficit_nonneg` field was removed. -/
 
-/-- Total curvature contribution = 2κ · Σ δ_p (discrete Gauss–Bonnet integrand). -/
-theorem curvature_total (P : LatticeParams) (ps : List (Plaquette V)) :
-    lsum (fun p => P.kappa * p.area * ricci p) ps
-      = 2 * P.kappa * lsum Plaquette.deficitAngle ps := by
-  induction ps with
-  | nil => simp [lsum]
-  | cons p ps _ =>
-    simp only [lsum, curvature_term, lsum_mul_left]
-    ring
+/-- A closed triangulated surface with flat triangles: each face has three corners, each
+    corner sits at a vertex and carries an interior angle; angles in a face sum to π. -/
+structure FlatTriangulation (Vt Fc : Type*) [Fintype Vt] [Fintype Fc] [DecidableEq Vt] where
+  corner : Fc → Fin 3 → Vt
+  angle : Fc → Fin 3 → ℝ
+  angle_sum : ∀ f, ∑ i, angle f i = π
 
-/-! ## 2. Quantum backend + Hoare logic -/
+section Regge2D
+variable {Vt Fc : Type*} [Fintype Vt] [Fintype Fc] [DecidableEq Vt]
 
-/-- What QTS needs from a quantum backend (Mathlib matrices, QECLean, DeepMind's library). -/
-structure Backend where
-  State : Type
-  Unitary : Type
-  Assertion : Type
-  apply : Unitary → State → State
-  measure : ℕ → State → ℕ × State
-  expect : Assertion → State → ℝ
+/-- Deficit angle at a vertex. -/
+noncomputable def FlatTriangulation.deficit (T : FlatTriangulation Vt Fc) (v : Vt) : ℝ :=
+  2 * π - ∑ f, ∑ i, if T.corner f i = v then T.angle f i else 0
 
-abbrev ClassicalState := ℕ → ℕ
+/-- Descartes: Σ_v δ_v = 2π·V − π·F. -/
+theorem FlatTriangulation.sum_deficit (T : FlatTriangulation Vt Fc) :
+    ∑ v, T.deficit v = 2 * π * Fintype.card Vt - π * Fintype.card Fc := by
+  unfold FlatTriangulation.deficit
+  rw [Finset.sum_sub_distrib, Finset.sum_comm]
+  have : ∀ f, ∑ v, ∑ i, (if T.corner f i = v then T.angle f i else 0) = π := by
+    intro f
+    rw [Finset.sum_comm]
+    simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
+    exact T.angle_sum f
+  simp only [this, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  ring
 
-inductive QProg (B : Backend)
-  | skip
-  | unitary (U : B.Unitary) (reg : ℕ)
-  | seq (p q : QProg B)
-  | ifEq (var val : ℕ) (t e : QProg B)
-  | measure (reg outVar : ℕ)
+/-- Discrete Gauss–Bonnet: if every edge borders two faces (2E = 3F),
+    total deficit = 2π χ with χ = V − E + F. -/
+theorem FlatTriangulation.gauss_bonnet (T : FlatTriangulation Vt Fc) (E : ℕ)
+    (hE : 2 * E = 3 * Fintype.card Fc) :
+    ∑ v, T.deficit v =
+      2 * π * ((Fintype.card Vt : ℝ) - E + Fintype.card Fc) := by
+  rw [T.sum_deficit]
+  have h2 : (2 : ℝ) * E = 3 * Fintype.card Fc := by exact_mod_cast hE
+  have h3 : (E : ℝ) = 3 / 2 * Fintype.card Fc := by linarith
+  rw [h3]; ring
 
-variable {B : Backend}
+/-- Consequence: the 2D Regge term κ·Σδ is fixed by topology, so it cannot drive dynamics.
+    A dynamical QTS needs hinges of dimension d − 2 ≥ 1, i.e. d ≥ 3. -/
+theorem regge2D_topological (T T' : FlatTriangulation Vt Fc) (E : ℕ)
+    (hE : 2 * E = 3 * Fintype.card Fc) (κ : ℝ) :
+    κ * ∑ v, T.deficit v = κ * ∑ v, T'.deficit v := by
+  rw [T.gauss_bonnet E hE, T'.gauss_bonnet E hE]
 
-def run : QProg B → B.State × ClassicalState → B.State × ClassicalState
-  | .skip, s => s
-  | .unitary U _, (ψ, σ) => (B.apply U ψ, σ)
-  | .seq p q, s => run q (run p s)
-  | .ifEq v k t e, (ψ, σ) => if σ v = k then run t (ψ, σ) else run e (ψ, σ)
-  | .measure r o, (ψ, σ) =>
-      let (b, ψ') := B.measure r ψ
-      (ψ', fun v => if v = o then b else σ v)
+end Regge2D
 
-/-- {P} c {Q}: the expectation of Q after c is at least that of P before. -/
-def Hoare (P : B.Assertion) (c : QProg B) (Q : B.Assertion) : Prop :=
-  ∀ ψ σ, B.expect P ψ ≤ B.expect Q (run c (ψ, σ)).1
+/-- Dihedral angle of the regular tetrahedron, arccos(1/3) ≈ 70.53°. -/
+noncomputable def θtet : ℝ := Real.arccos (1 / 3)
 
-theorem hoare_skip (P : B.Assertion) : Hoare P .skip P := fun _ _ => le_rfl
+/-- Deficit when N regular tetrahedra share an edge (3D hinge). -/
+noncomputable def tetDeficit (N : ℕ) : ℝ := 2 * π - N * θtet
 
-theorem hoare_consequence {P' P Q Q' : B.Assertion} {c : QProg B}
-    (hP : ∀ ψ, B.expect P' ψ ≤ B.expect P ψ) (hc : Hoare P c Q)
-    (hQ : ∀ ψ, B.expect Q ψ ≤ B.expect Q' ψ) : Hoare P' c Q' :=
-  fun ψ σ => (hP ψ).trans ((hc ψ σ).trans (hQ _))
+lemma cos_two_pi_div_five : Real.cos (2 * π / 5) = (Real.sqrt 5 - 1) / 4 := by
+  have h : 2 * π / 5 = 2 * (π / 5) := by ring
+  rw [h, Real.cos_two_mul, Real.cos_pi_div_five]
+  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  nlinarith [h5]
 
-theorem hoare_seq {P M Q : B.Assertion} {p q : QProg B}
-    (h₁ : Hoare P p M) (h₂ : Hoare M q Q) : Hoare P (.seq p q) Q :=
-  fun ψ σ => (h₁ ψ σ).trans (h₂ _ (run p (ψ, σ)).2)
+theorem θtet_lt : θtet < 2 * π / 5 := by
+  have hs : Real.sqrt 5 < 7 / 3 := by
+    rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  have hs0 : 0 ≤ Real.sqrt 5 := Real.sqrt_nonneg 5
+  have key : Real.arccos (1 / 3) < Real.arccos (Real.cos (2 * π / 5)) := by
+    rw [cos_two_pi_div_five]
+    exact Real.arccos_lt_arccos (by linarith) (by linarith) (by norm_num)
+  rw [Real.arccos_cos (by positivity) (by linarith [Real.pi_pos])] at key
+  exact key
 
-theorem hoare_if {I : B.Assertion} {v k : ℕ} {t e : QProg B}
-    (ht : Hoare I t I) (he : Hoare I e I) : Hoare I (.ifEq v k t e) I := by
-  intro ψ σ
-  show _ ≤ B.expect I (run (.ifEq v k t e) (ψ, σ)).1
-  simp only [run]
-  split
-  · exact ht ψ σ
-  · exact he ψ σ
+theorem θtet_gt : π / 3 < θtet := by
+  have key : Real.arccos (Real.cos (π / 3)) < Real.arccos (1 / 3) := by
+    rw [Real.cos_pi_div_three]
+    exact Real.arccos_lt_arccos (by norm_num) (by norm_num) (by norm_num)
+  rwa [Real.arccos_cos (by positivity) (by linarith [Real.pi_pos])] at key
 
-theorem hoare_unitary {I : B.Assertion} {U : B.Unitary} (r : ℕ)
-    (hU : ∀ ψ, B.expect I ψ ≤ B.expect I (B.apply U ψ)) : Hoare I (.unitary U r) I :=
-  fun ψ _ => hU ψ
+/-- N = 5: positive deficit (spherical, ≈ +7.356°). -/
+theorem tetDeficit_five_pos : 0 < tetDeficit 5 := by
+  unfold tetDeficit; push_cast; linarith [θtet_lt]
 
-/-- Bounded loop: `body` repeated `n` times. -/
-def loop (body : QProg B) : ℕ → QProg B
-  | 0 => .skip
-  | n + 1 => .seq body (loop body n)
+/-- N = 6: negative deficit (hyperbolic). -/
+theorem tetDeficit_six_neg : tetDeficit 6 < 0 := by
+  unfold tetDeficit; push_cast; linarith [θtet_gt]
 
-theorem hoare_loop {I : B.Assertion} {body : QProg B} (h : Hoare I body I) :
-    ∀ n, Hoare I (loop body n) I
-  | 0 => hoare_skip I
-  | n + 1 => hoare_seq h (hoare_loop h n)
+/-- Geometric frustration: no number of regular tetrahedra closes flat around an edge,
+    and N = 5 is the largest with positive deficit. -/
+theorem tet_frustration (N : ℕ) :
+    tetDeficit N ≠ 0 ∧ (0 < tetDeficit N ↔ N ≤ 5) := by
+  have hθ : 0 < θtet := by linarith [θtet_gt, Real.pi_pos]
+  unfold tetDeficit
+  rcases le_or_gt N 5 with h | h
+  · have : (N : ℝ) ≤ 5 := by exact_mod_cast h
+    have : (N : ℝ) * θtet ≤ 5 * θtet := by nlinarith
+    have := θtet_lt
+    refine ⟨by intro h0; linarith, ⟨fun _ => h, fun _ => by linarith⟩⟩
+  · have : (6 : ℝ) ≤ N := by exact_mod_cast h
+    have : 6 * θtet ≤ (N : ℝ) * θtet := by nlinarith
+    have := θtet_gt
+    refine ⟨by intro h0; linarith, ⟨fun h1 => by linarith, fun h1 => by omega⟩⟩
 
-/-! ## 3. Hypersets (Aczel AFA) -/
+/-! ### 3+1D: the 4-simplex
 
-/-- A membership graph: `children n` are the elements of node `n`. -/
-structure MemGraph (N : Type*) where
-  children : N → List N
+In 4D the building block is the regular 4-simplex, whose dihedral angle is arccos(1/4)
+≈ 75.52°. Around a triangle hinge, 4 simplices leave a positive gap (≈ +1.011 rad) and 5
+overshoot (≈ −0.307 rad). The near-flat packing in 4D therefore has *negative* deficit, the
+opposite sign from the 3D N = 5 case. -/
 
-def IsBisim {N M : Type*} (G : MemGraph N) (H : MemGraph M) (R : N → M → Prop) : Prop :=
-  ∀ x y, R x y →
-    (∀ c ∈ G.children x, ∃ d ∈ H.children y, R c d) ∧
-    (∀ d ∈ H.children y, ∃ c ∈ G.children x, R c d)
+noncomputable def θ4 : ℝ := Real.arccos (1 / 4)
 
-/-- Two nodes denote the same hyperset iff they are bisimilar. -/
-def SameSet {N M : Type*} (G : MemGraph N) (H : MemGraph M) (x : N) (y : M) : Prop :=
-  ∃ R, IsBisim G H R ∧ R x y
+noncomputable def simplexDeficit (N : ℕ) : ℝ := 2 * π - N * θ4
 
-theorem sameSet_refl {N : Type*} (G : MemGraph N) (x : N) : SameSet G G x x := by
-  refine ⟨Eq, ?_, rfl⟩
-  rintro a b rfl
-  exact ⟨fun c hc => ⟨c, hc, rfl⟩, fun d hd => ⟨d, hd, rfl⟩⟩
+theorem θ4_gt : 2 * π / 5 < θ4 := by
+  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have hs : 2 < Real.sqrt 5 := by nlinarith [Real.sqrt_nonneg 5]
+  have key : Real.arccos (Real.cos (2 * π / 5)) < Real.arccos (1 / 4) := by
+    rw [cos_two_pi_div_five]
+    exact Real.arccos_lt_arccos (by norm_num) (by linarith) (by nlinarith)
+  rwa [Real.arccos_cos (by positivity) (by linarith [Real.pi_pos])] at key
 
-theorem sameSet_symm {N M : Type*} {G : MemGraph N} {H : MemGraph M} {x : N} {y : M}
-    (h : SameSet G H x y) : SameSet H G y x := by
-  obtain ⟨R, hR, hxy⟩ := h
-  exact ⟨fun b a => R a b, fun b a hab => (hR a b hab).symm, hxy⟩
+theorem θ4_lt : θ4 < π / 2 := by
+  have := Real.arccos_lt_arccos (x := 0) (y := 1 / 4) (by norm_num) (by norm_num) (by norm_num)
+  rwa [Real.arccos_zero] at this
 
-/-- Ω = {Ω} is unique: any two self-singleton nodes are the same hyperset. -/
-theorem omega_unique {N M : Type*} (G : MemGraph N) (H : MemGraph M) (x : N) (y : M)
-    (hx : G.children x = [x]) (hy : H.children y = [y]) : SameSet G H x y := by
-  refine ⟨fun a b => a = x ∧ b = y, ?_, rfl, rfl⟩
-  rintro a b ⟨rfl, rfl⟩
-  refine ⟨fun c hc => ?_, fun d hd => ?_⟩
-  · rw [hx, List.mem_singleton] at hc
-    exact ⟨b, by simp [hy], hc, rfl⟩
-  · rw [hy, List.mem_singleton] at hd
-    exact ⟨a, by simp [hx], rfl, hd⟩
+theorem simplex4_four_pos : 0 < simplexDeficit 4 := by
+  unfold simplexDeficit; push_cast; linarith [θ4_lt]
 
-/-- Ω exists: one node that contains itself. -/
-def omegaGraph : MemGraph Unit := ⟨fun _ => [()]⟩
+theorem simplex4_five_neg : simplexDeficit 5 < 0 := by
+  unfold simplexDeficit; push_cast; linarith [θ4_gt]
 
-theorem omega_self_member : () ∈ omegaGraph.children () := List.mem_singleton_self _
+/-! ## §3 Truss waves and light
 
-/-! ## 4. Zeno timing and the limit of hypercomputation -/
+A 1D chain of joints (spacing a, member stiffness s = T/(m a)) has the equation of motion
+ü_n = s·(u_{n+1} + u_{n−1} − 2u_n). Plane waves cos(k n a − ω t) solve it exactly when
+ω² = 4 s sin²(ka/2). -/
 
-/-- Step k takes t₀ / 2^k. -/
-noncomputable def zenoStep (t₀ : ℝ) (k : ℕ) : ℝ := t₀ / 2 ^ k
+lemma second_difference (x h : ℝ) :
+    Real.cos (x + h) + Real.cos (x - h) - 2 * Real.cos x
+      = -4 * Real.sin (h / 2) ^ 2 * Real.cos x := by
+  have h2 : Real.cos h = 1 - 2 * Real.sin (h / 2) ^ 2 := by
+    have : h = 2 * (h / 2) := by ring
+    conv_lhs => rw [this]
+    rw [Real.cos_two_mul]
+    linarith [Real.sin_sq_add_cos_sq (h / 2)]
+  rw [Real.cos_add, Real.cos_sub, h2]; ring
 
-noncomputable def zenoTime (t₀ : ℝ) : ℕ → ℝ
-  | 0 => 0
-  | m + 1 => zenoTime t₀ m + zenoStep t₀ m
+/-- Lattice dispersion: with ω² = 4 s sin²(ka/2), the plane wave satisfies the discrete
+    equation of motion at every joint n and time t. -/
+theorem lattice_dispersion (s k a ω : ℝ) (hω : ω ^ 2 = 4 * s * Real.sin (k * a / 2) ^ 2)
+    (n : ℤ) (t : ℝ) :
+    -ω ^ 2 * Real.cos (k * n * a - ω * t) =
+      s * (Real.cos (k * (n + 1) * a - ω * t) + Real.cos (k * (n - 1) * a - ω * t)
+            - 2 * Real.cos (k * n * a - ω * t)) := by
+  have e1 : k * (n + 1) * a - ω * t = (k * n * a - ω * t) + k * a := by ring
+  have e2 : k * (n - 1) * a - ω * t = (k * n * a - ω * t) - k * a := by ring
+  rw [e1, e2, second_difference, hω]; ring
 
-theorem zenoTime_closed (t₀ : ℝ) (m : ℕ) : zenoTime t₀ m = 2 * t₀ - 2 * zenoStep t₀ m := by
-  induction m with
-  | zero => simp [zenoTime, zenoStep]
-  | succ m ih =>
-    simp only [zenoTime, ih, zenoStep, pow_succ]
-    field_simp
-    ring
+/-- Planck cutoff: no truss mode exceeds ω_max = 2√s. With a = ℓ_p and c = a√s this is
+    2c/ℓ_p, i.e. f_max = c/(π ℓ_p) ≈ 5.9 × 10⁴² Hz (top of the DC-2 band). -/
+theorem frequency_cutoff (s k a ω : ℝ) (hs : 0 ≤ s)
+    (hω : ω ^ 2 = 4 * s * Real.sin (k * a / 2) ^ 2) : ω ^ 2 ≤ 4 * s := by
+  rw [hω]
+  have := Real.sin_sq_le_one (k * a / 2)
+  nlinarith
 
-/-- Any finite number of Zeno steps fits strictly inside 2·t₀. -/
-theorem zeno_bounded {t₀ : ℝ} (ht : 0 < t₀) (m : ℕ) : zenoTime t₀ m < 2 * t₀ := by
-  rw [zenoTime_closed]
-  have : 0 < zenoStep t₀ m := by unfold zenoStep; positivity
+/-- Ambient light sees smooth 3D space. With c = a√s, for any ka > 0 the truss phase
+    velocity sits between c(1 − (ka)²/24) and c. For visible light on a Planck-spaced
+    truss, ka ≈ 2 × 10⁻²⁸, so the deviation from c is ~10⁻⁵⁸: unobservable. -/
+theorem light_near_continuum (c k a : ℝ) (hc : 0 < c) (hk : 0 < k) (ha : 0 < a) :
+    let ω := 2 * c / a * Real.sin (k * a / 2)
+    c * k * (1 - (k * a) ^ 2 / 24) < ω ∧ ω ≤ c * k := by
+  intro ω
+  set x := k * a / 2 with hx
+  have hx0 : 0 < x := by positivity
+  have up := Real.sin_le hx0.le
+  have lo := Real.sin_gt_sub_cube hx0
+  have hω : ω = c * k * (Real.sin x / x) := by
+    simp only [ω, hx]; field_simp
+  rw [hω]
+  constructor
+  · have : 1 - (k * a) ^ 2 / 24 < Real.sin x / x := by
+      rw [lt_div_iff₀ hx0]
+      have : (k * a) ^ 2 = 4 * x ^ 2 := by rw [hx]; ring
+      rw [this]; nlinarith
+    have hck : 0 < c * k := by positivity
+    nlinarith
+  · have : Real.sin x / x ≤ 1 := by rw [div_le_one hx0]; exact up
+    have hck : 0 < c * k := by positivity
+    nlinarith
+
+/-! ## §4 Explicit integration (Verlet) and CFL -/
+
+/-- Leapfrog for ẍ = −ω²x with step h: x_{n+1} = q x_n − x_{n−1}, q = 2 − h²ω².
+    The state is the pair (x_n, x_{n−1}). -/
+def verlet (q x0 x1 : ℝ) : ℕ → ℝ × ℝ
+  | 0 => (x1, x0)
+  | n + 1 => let p := verlet q x0 x1 n; (q * p.1 - p.2, p.1)
+
+/-- Discrete energy. -/
+def verletQ (q : ℝ) (p : ℝ × ℝ) : ℝ := p.1 ^ 2 + p.2 ^ 2 - q * p.1 * p.2
+
+theorem verlet_conserves (q x0 x1 : ℝ) (n : ℕ) :
+    verletQ q (verlet q x0 x1 n) = verletQ q (x1, x0) := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [← ih]; simp only [verlet, verletQ]; ring
+
+/-- CFL condition: 0 < hω < 2 ⇒ q² < 4. -/
+theorem cfl (h ω : ℝ) (hh : 0 < h) (hω : 0 < ω) (hcfl : h * ω < 2) :
+    (2 - h ^ 2 * ω ^ 2) ^ 2 < 4 := by
+  have hu0 : 0 < (h * ω) ^ 2 := by positivity
+  have p := mul_pos hh hω
+  have hu : (h * ω) ^ 2 < 4 := by
+    calc (h * ω) ^ 2 = (h * ω) * (h * ω) := sq _
+      _ < 2 * 2 := mul_lt_mul'' hcfl hcfl p.le p.le
+      _ = 4 := by norm_num
+  have e : h ^ 2 * ω ^ 2 = (h * ω) ^ 2 := by ring
+  rw [e]; nlinarith
+
+/-- Stability: under CFL every iterate stays bounded by the initial energy. -/
+theorem verlet_stable (q x0 x1 : ℝ) (hq : q ^ 2 < 4) (n : ℕ) :
+    (verlet q x0 x1 n).1 ^ 2 ≤ verletQ q (x1, x0) / (1 - q ^ 2 / 4) := by
+  have hpos : 0 < 1 - q ^ 2 / 4 := by linarith
+  rw [le_div_iff₀ hpos, ← verlet_conserves q x0 x1 n]
+  obtain ⟨a, b⟩ := verlet q x0 x1 n
+  simp only [verletQ]
+  nlinarith [sq_nonneg (b - q * a / 2)]
+
+/-! ## §5 Constitutive layer (L2, heuristic)
+
+c_L² = K_eff/ρ with K_eff = K₀(n/n̄)^β. For c_L to scale as (n/n̄)^{(β−1)/2}, ρ must be
+the total density m⋆·n. The spec's excess density m⋆(n − n̄) vanishes in vacuum, which would
+make c_L blow up there; it belongs in the source term, not in c_L. -/
+
+noncomputable def cLsq (K₀ mstar nbar β n : ℝ) : ℝ := K₀ * (n / nbar) ^ β / (mstar * n)
+
+theorem cL_scaling (K₀ mstar nbar β n : ℝ) (hn : 0 < n) (hnb : 0 < nbar) :
+    cLsq K₀ mstar nbar β n = cLsq K₀ mstar nbar β nbar * (n / nbar) ^ (β - 1) := by
+  have hx : n / nbar ≠ 0 := (div_pos hn hnb).ne'
+  unfold cLsq
+  rw [div_self hnb.ne', Real.one_rpow, Real.rpow_sub_one hx]
+  field_simp
+
+theorem cL_uniform_of_beta_one (K₀ mstar nbar n : ℝ) (hn : 0 < n) (hnb : 0 < nbar) :
+    cLsq K₀ mstar nbar 1 n = cLsq K₀ mstar nbar 1 nbar := by
+  rw [cL_scaling _ _ _ _ _ hn hnb]; simp
+
+/-! ## §6 DC-1: traversable throats are Planck-sized
+
+Assumptions, stated explicitly:
+* Morris–Thorne requirement: exotic energy needed for a throat of radius r is c⁴r/G.
+* Ford–Roman inequality: negative energy available over sampling time τ is at most ħ/τ.
+* Sampling time = light-crossing time of the throat, τ = r/c.
+These are order-of-magnitude scalings; O(1) factors are dropped. -/
+
+theorem dc1_throat_bound (r : ℝ) (hr : 0 < r)
+    (h : K.c ^ 4 * r / K.G ≤ K.ħ / (r / K.c)) : r ≤ lp K := by
+  have hc := K.c_pos; have hG := K.G_pos; have hħ := K.ħ_pos
+  rw [div_div_eq_mul_div, div_le_div_iff₀ hG hr] at h
+  have h2 : r ^ 2 ≤ lp2 K := by
+    unfold lp2
+    rw [le_div_iff₀ (by positivity)]
+    nlinarith
+  rw [lp, Real.le_sqrt hr.le (lp2_pos K).le]
+  exact h2
+
+/-- At r = ℓ_p the requirement equals the Planck energy (≈ 1.956 × 10⁹ J in SI). -/
+theorem dc1_saturation : K.c ^ 4 * lp K / K.G = Ep K := rfl
+
+/-! ## §7 ULS-2 snap-through -/
+
+noncomputable def Veff (A k r₀ r : ℝ) : ℝ := -A * r⁻¹ + k / 2 * (r - r₀) ^ 2
+noncomputable def dVeff (A k r₀ r : ℝ) : ℝ := A / r ^ 2 + k * (r - r₀)
+noncomputable def d2Veff (A k r : ℝ) : ℝ := -2 * A / r ^ 3 + k
+
+theorem hasDerivAt_Veff (A k r₀ r : ℝ) (hr : r ≠ 0) :
+    HasDerivAt (Veff A k r₀) (dVeff A k r₀ r) r := by
+  have h1 := (hasDerivAt_inv hr).const_mul (-A)
+  have h2 := ((hasDerivAt_id r).sub_const r₀).pow 2 |>.const_mul (k / 2)
+  have := h1.add h2
+  unfold Veff dVeff
+  convert this using 1
+  · ext y; simp only [Pi.add_apply, Pi.pow_apply, id]
+  · simp only [id]; norm_num; field_simp
+
+theorem hasDerivAt_dVeff (A k r₀ r : ℝ) (hr : r ≠ 0) :
+    HasDerivAt (dVeff A k r₀) (d2Veff A k r) r := by
+  have h1 : HasDerivAt (fun x : ℝ => A * (x ^ 2)⁻¹) (A * (-(2 * r) / (r ^ 2) ^ 2)) r := by
+    have := ((hasDerivAt_pow 2 r).inv (pow_ne_zero 2 hr)).const_mul A
+    convert this using 2; simp
+  have h2 := ((hasDerivAt_id r).sub_const r₀).const_mul k
+  have := h1.add h2
+  unfold dVeff d2Veff
+  convert this using 1
+  · ext x; simp [div_eq_mul_inv]
+  · field_simp
+
+/-- Limit point: V′ = 0 and V″ = 0 at r > 0 iff r = 2r₀/3 and k = 27A/(4r₀³). -/
+theorem snap_through (A k r₀ r : ℝ) (hA : 0 < A) (hr : 0 < r) (hr₀ : 0 < r₀) :
+    (dVeff A k r₀ r = 0 ∧ d2Veff A k r = 0) ↔
+      (r = 2 * r₀ / 3 ∧ k = 27 * A / (4 * r₀ ^ 3)) := by
+  unfold dVeff d2Veff
+  have hr' := hr.ne'
+  constructor
+  · rintro ⟨h1, h2⟩
+    have hk : k = 2 * A / r ^ 3 := by
+      have : -2 * A / r ^ 3 = -(2 * A / r ^ 3) := by ring
+      linarith
+    subst hk
+    have hAm : A * (3 * r - 2 * r₀) = 0 := by
+      field_simp at h1; linarith
+    rcases mul_eq_zero.mp hAm with hA0 | hr3
+    · exact absurd hA0 hA.ne'
+    · have hrc : r = 2 * r₀ / 3 := by linarith
+      refine ⟨hrc, ?_⟩
+      rw [hrc]; field_simp; ring
+  · rintro ⟨rfl, rfl⟩
+    constructor <;> field_simp <;> ring
+
+/-! ## §8 C-4: RG flow makes Lorentz violation irrelevant
+
+μ dΔ/dμ = bΔ. In t = ln μ this is dΔ/dt = bΔ, solved by Δ = Δ₀ e^{bt}. -/
+
+theorem rg_solution (Δ₀ b t : ℝ) :
+    HasDerivAt (fun t => Δ₀ * Real.exp (b * t)) (b * (Δ₀ * Real.exp (b * t))) t := by
+  have := ((hasDerivAt_id' t).const_mul b).exp.const_mul Δ₀
+  convert this using 1; ring
+
+/-- For b > 0, Δ → 0 as μ → 0 (t → −∞): emergent Lorentz invariance in the infrared. -/
+theorem rg_irrelevant (Δ₀ b : ℝ) (hb : 0 < b) :
+    Tendsto (fun t => Δ₀ * Real.exp (b * t)) atBot (𝓝 0) := by
+  have h := Real.tendsto_exp_atBot.comp (tendsto_id.const_mul_atBot hb)
+  simpa using h.const_mul Δ₀
+
+/-! ## §9 Strut entanglement (min-cut / Ryu–Takayanagi form)
+
+Struts carry entanglement weights w. The entropy of a joint set A is the total weight of
+struts crossing ∂A. -/
+
+section Cut
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+noncomputable def cutEntropy (w : V → V → ℝ) (A : Finset V) : ℝ :=
+  ∑ x, ∑ y, if x ∈ A ∧ y ∉ A then w x y else 0
+
+/-- Pure global state: S(A) = S(Aᶜ). -/
+theorem cut_compl (w : V → V → ℝ) (hw : ∀ x y, w x y = w y x) (A : Finset V) :
+    cutEntropy w Aᶜ = cutEntropy w A := by
+  unfold cutEntropy
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
+  rw [hw y x]
+  by_cases hx : x ∈ A <;> by_cases hy : y ∈ A <;> simp [hx, hy]
+
+/-- Subadditivity: S(A ∪ B) ≤ S(A) + S(B). -/
+theorem cut_subadditive (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (A B : Finset V) :
+    cutEntropy w (A ∪ B) ≤ cutEntropy w A + cutEntropy w B := by
+  unfold cutEntropy
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_le_sum fun x _ => ?_
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_le_sum fun y _ => ?_
+  have := hw x y
+  by_cases hxA : x ∈ A <;> by_cases hxB : x ∈ B <;> by_cases hyA : y ∈ A <;>
+    by_cases hyB : y ∈ B <;> simp [hxA, hxB, hyA, hyB] <;> linarith
+
+theorem cut_nonneg (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (A : Finset V) :
+    0 ≤ cutEntropy w A := by
+  unfold cutEntropy
+  refine Finset.sum_nonneg fun x _ => Finset.sum_nonneg fun y _ => ?_
+  split_ifs <;> simp [hw x y]
+
+end Cut
+
+/-! ## §9b Gravity on the truss: Gauss's law
+
+The Newtonian limit of QTS. Joints carry a potential φ, struts carry conductances w
+(symmetric, ≥ 0), and the graph Laplacian is (Lφ)(x) = Σ_y w x y (φ y − φ x). Discrete Poisson:
+Lφ = 4πG ρ. Theorem: the flux of ∇φ out of any joint set A equals 4πG × (mass in A). Struts
+inside A cancel in pairs, so only struts that cross ∂A contribute. These are the same
+boundary struts that carry the cut entropy in §9. -/
+
+section Gravity
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+def lap (w : V → V → ℝ) (φ : V → ℝ) (x : V) : ℝ := ∑ y, w x y * (φ y - φ x)
+
+/-- Flux of the gravitational field through the boundary of A. -/
+def boundaryFlux (w : V → V → ℝ) (φ : V → ℝ) (A : Finset V) : ℝ :=
+  ∑ x ∈ A, ∑ y ∈ Aᶜ, w x y * (φ y - φ x)
+
+/-- Discrete divergence theorem: Σ_{x∈A} (Lφ)(x) = boundary flux. -/
+theorem divergence_theorem (w : V → V → ℝ) (hw : ∀ x y, w x y = w y x)
+    (φ : V → ℝ) (A : Finset V) :
+    ∑ x ∈ A, lap w φ x = boundaryFlux w φ A := by
+  unfold lap boundaryFlux
+  have split : ∀ x, ∑ y, w x y * (φ y - φ x) =
+      ∑ y ∈ A, w x y * (φ y - φ x) + ∑ y ∈ Aᶜ, w x y * (φ y - φ x) := by
+    intro x; rw [Finset.sum_add_sum_compl A]
+  simp only [split, Finset.sum_add_distrib]
+  have interior : ∑ x ∈ A, ∑ y ∈ A, w x y * (φ y - φ x) = 0 := by
+    have h := Finset.sum_comm (s := A) (t := A) (f := fun x y => w x y * (φ y - φ x))
+    have h2 : ∑ y ∈ A, ∑ x ∈ A, w x y * (φ y - φ x) =
+        -∑ x ∈ A, ∑ y ∈ A, w x y * (φ y - φ x) := by
+      rw [← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun y _ => ?_
+      rw [← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun x _ => ?_
+      rw [hw]; ring
+    linarith
+  rw [interior, zero_add]
+
+/-- Gauss's law on the truss. -/
+theorem gauss_law (G : ℝ) (w : V → V → ℝ) (hw : ∀ x y, w x y = w y x)
+    (φ ρ : V → ℝ) (poisson : ∀ x, lap w φ x = 4 * π * G * ρ x) (A : Finset V) :
+    boundaryFlux w φ A = 4 * π * G * ∑ x ∈ A, ρ x := by
+  rw [← divergence_theorem w hw, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun x _ => poisson x
+
+/-- Vacuum check: with no mass anywhere, the net flux out of every region is zero. -/
+theorem vacuum_no_flux (w : V → V → ℝ) (hw : ∀ x y, w x y = w y x)
+    (φ : V → ℝ) (poisson : ∀ x, lap w φ x = 0) (A : Finset V) :
+    boundaryFlux w φ A = 0 := by
+  rw [← divergence_theorem w hw]; simp [poisson]
+
+/-- Crossing-strut weight equals cut entropy. -/
+lemma cut_eq (w : V → V → ℝ) (A : Finset V) :
+    cutEntropy w A = ∑ x ∈ A, ∑ y ∈ Aᶜ, w x y := by
+  unfold cutEntropy
+  calc ∑ x, ∑ y, (if x ∈ A ∧ y ∉ A then w x y else 0)
+      = ∑ x, if x ∈ A then ∑ y ∈ Aᶜ, w x y else 0 := by
+        refine Finset.sum_congr rfl fun x _ => ?_
+        by_cases hx : x ∈ A
+        · simp only [hx, true_and, ite_true]
+          rw [← Finset.sum_filter]
+          congr 1; ext y; simp
+        · simp [hx]
+    _ = ∑ x ∈ A, ∑ y ∈ Aᶜ, w x y := by rw [Finset.sum_ite_mem, Finset.univ_inter]
+
+/-- The QTS thesis in one theorem: gravitational flux through any surface is bounded by its
+    entanglement entropy times the largest potential difference. Gravity runs through the
+    same struts that carry entanglement; cut the entanglement and the gravity goes with it. -/
+theorem flux_le_entropy (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (φ : V → ℝ) (A : Finset V)
+    (D : ℝ) (hD : ∀ x y, |φ y - φ x| ≤ D) :
+    |boundaryFlux w φ A| ≤ D * cutEntropy w A := by
+  rw [cut_eq, Finset.mul_sum]
+  unfold boundaryFlux
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun x _ => ?_)
+  rw [Finset.mul_sum]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun y _ => ?_)
+  rw [abs_mul, abs_of_nonneg (hw x y)]
+  nlinarith [hD x y, hw x y]
+
+/-- Entanglement bounds mass. Gauss's law plus the flux bound: the mass inside any region is
+    at most (largest potential difference) × (entanglement entropy of its boundary) / (4πG).
+    A region with no entanglement across its boundary can hold no net mass. -/
+theorem mass_le_entropy (G : ℝ) (hG : 0 < G) (w : V → V → ℝ) (hsym : ∀ x y, w x y = w y x)
+    (hpos : ∀ x y, 0 ≤ w x y) (φ ρ : V → ℝ) (poisson : ∀ x, lap w φ x = 4 * π * G * ρ x)
+    (A : Finset V) (D : ℝ) (hD : ∀ x y, |φ y - φ x| ≤ D) :
+    |∑ x ∈ A, ρ x| ≤ D * cutEntropy w A / (4 * π * G) := by
+  have hb := flux_le_entropy w hpos φ A D hD
+  rw [gauss_law G w hsym φ ρ poisson A, abs_mul,
+    abs_of_pos (by have := Real.pi_pos; positivity : (0 : ℝ) < 4 * π * G)] at hb
+  rw [le_div_iff₀ (by have := Real.pi_pos; positivity)]
   linarith
 
-/-- A halting "oracle" is definable classically, but Lean marks it `noncomputable`:
-it type-checks and can never execute. No program — QTS or otherwise — computes it. -/
-noncomputable def oracle (p : Prop) : Bool := @decide p (Classical.propDecidable p)
+end Gravity
 
-theorem oracle_spec (p : Prop) : oracle p = true ↔ p := by
-  unfold oracle; exact @decide_eq_true_iff p (Classical.propDecidable p)
+/-- Inverse-square law. Under spherical symmetry the flux is spread evenly over a sphere of
+    area 4πr², so the field strength is g = GM/r². -/
+theorem inverse_square (G M r g : ℝ) (hr : 0 < r)
+    (flux : 4 * π * r ^ 2 * g = 4 * π * G * M) : g = G * M / r ^ 2 := by
+  have := Real.pi_pos
+  rw [eq_div_iff (by positivity)]
+  have h4 : (4 * π) ≠ 0 := by positivity
+  have h5 : 4 * π * (r ^ 2 * g) = 4 * π * (G * M) := by linarith [flux]
+  have := mul_left_cancel₀ h4 h5
+  linarith
 
-/-! ## 5. Wormhole: send the recipe, not the soup
+/-! ## §10 Quantum time budget: one ħ/E law
 
-Two black holes share an entangled key (the ER=EPR bridge). Entanglement alone carries no
-message (no-signaling), so the recipe crosses a classical channel, one-time-padded with
-the shared key. The receiving chef cooks the soup from the recipe and confirms a soup
-by tasting 64 sampled spoonfuls.
+Three uses of the same energy–time scale:
+* Ford–Roman (§6): negative energy over time τ ≤ ħ/τ.
+* Margolus–Levitin: an orthogonal state change takes at least πħ/(2E).
+* Penrose–Diósi: a superposition with gravitational self-energy E_G collapses in ħ/E_G. -/
 
-`mix` is a toy deterministic mixer standing in for SHAKE-256; the shared key stands in for
-an ML-KEM shared secret. Those substitutions are where real cryptography plugs in. -/
+/-- Minimum energy to complete one step in time t (Margolus–Levitin). -/
+noncomputable def mlEnergy (t : ℝ) : ℝ := π * K.ħ / (2 * t)
 
-structure BlackHole where
-  name : String
-  key : ℕ
+/-- Zeno supertasks are physically impossible: the k-th step takes t₀/2^k, so it needs
+    energy ≥ πħ 2^k/(2t₀), which beats any finite budget. This replaces the original
+    `oracle` definition, which said nothing about physics. -/
+theorem zeno_unbounded_energy (t₀ Emax : ℝ) (ht : 0 < t₀) :
+    ∃ k : ℕ, Emax < mlEnergy K (t₀ / 2 ^ k) := by
+  have hħ := K.ħ_pos
+  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (Emax * (2 * t₀) / (π * K.ħ)) one_lt_two
+  refine ⟨k, ?_⟩
+  unfold mlEnergy
+  have h2k : (0 : ℝ) < 2 ^ k := by positivity
+  rw [div_lt_iff₀ (by positivity)] at hk
+  rw [lt_div_iff₀ (by positivity)]
+  have : Emax * (2 * (t₀ / 2 ^ k)) * 2 ^ k = Emax * (2 * t₀) := by field_simp
+  nlinarith [this, Real.pi_pos]
 
-/-- An ER=EPR bridge: two black holes holding the same entangled key. -/
-structure Bridge where
-  left : BlackHole
-  right : BlackHole
-  entangled : left.key = right.key
+/-- Penrose–Diósi collapse time. -/
+noncomputable def pdTime (EG : ℝ) : ℝ := K.ħ / EG
 
-def encrypt (k r : ℕ) : ℕ := r ^^^ k
-def decrypt (k c : ℕ) : ℕ := c ^^^ k
+theorem pd_faster_with_mass (E₁ E₂ : ℝ) (h₁ : 0 < E₁) (h : E₁ < E₂) :
+    pdTime K E₂ < pdTime K E₁ :=
+  div_lt_div_of_pos_left K.ħ_pos h₁ h
 
-theorem decrypt_encrypt (k r : ℕ) : decrypt k (encrypt k r) = r := by
-  simp [decrypt, encrypt, Nat.xor_assoc]
+/-- The Planck point is where all three coincide: at E = E_p the quantum time ħ/E_p equals
+    the light-crossing time ℓ_p/c. -/
+theorem planck_time_coincidence : pdTime K (Ep K) = lp K / K.c := by
+  have h := planck_bridge K
+  have hc := K.c_pos.ne'
+  have hE : Ep K ≠ 0 := by
+    have := lp_pos K; have := K.c_pos; have := K.G_pos; unfold Ep; positivity
+  unfold pdTime
+  rw [div_eq_div_iff hE hc]
+  linarith [h]
 
-/-- Perfect secrecy: every ciphertext is consistent with every recipe for some key,
-so the classical channel alone reveals nothing. -/
-theorem channel_reveals_nothing (r c : ℕ) : ∃ k, encrypt k r = c :=
-  ⟨r ^^^ c, by simp [encrypt, ← Nat.xor_assoc]⟩
+/-! ## §11 Special relativity: time as a real dimension
 
-/-- The recipe sent from the left hole arrives intact at the right hole. -/
-theorem wormhole_delivers (b : Bridge) (r : ℕ) :
-    decrypt b.right.key (encrypt b.left.key r) = r := by
-  rw [← b.entangled]; exact decrypt_encrypt _ _
+A boost with rapidity η mixes ct and x. It preserves the interval (ct)² − x², composes by
+adding rapidities, maps light rays to light rays, and no particle outruns c. -/
 
-/-- Toy mixer (stand-in for SHAKE-256). -/
-def mix (a b : ℕ) : ℕ := (a * 6364136223846793005 + b * 1442695040888963407 + 1) % 2 ^ 64
+/-- Boosts preserve the Minkowski interval. -/
+theorem boost_preserves_interval (η ct x : ℝ) :
+    (Real.cosh η * ct - Real.sinh η * x) ^ 2 - (Real.cosh η * x - Real.sinh η * ct) ^ 2
+      = ct ^ 2 - x ^ 2 := by
+  linear_combination (ct ^ 2 - x ^ 2) * Real.cosh_sq_sub_sinh_sq η
 
-abbrev Soup := ℕ → ℕ
+/-- Boosts compose by adding rapidities (time coordinate). -/
+theorem boost_compose_time (η₁ η₂ ct x : ℝ) :
+    Real.cosh η₂ * (Real.cosh η₁ * ct - Real.sinh η₁ * x)
+      - Real.sinh η₂ * (Real.cosh η₁ * x - Real.sinh η₁ * ct)
+      = Real.cosh (η₁ + η₂) * ct - Real.sinh (η₁ + η₂) * x := by
+  rw [Real.cosh_add, Real.sinh_add]; ring
 
-/-- The chef: the soup is fully determined by the recipe. -/
-def cook (r : ℕ) : Soup := fun i => mix r i
+/-- Boosts compose by adding rapidities (space coordinate). -/
+theorem boost_compose_space (η₁ η₂ ct x : ℝ) :
+    Real.cosh η₂ * (Real.cosh η₁ * x - Real.sinh η₁ * ct)
+      - Real.sinh η₂ * (Real.cosh η₁ * ct - Real.sinh η₁ * x)
+      = Real.cosh (η₁ + η₂) * x - Real.sinh (η₁ + η₂) * ct := by
+  rw [Real.cosh_add, Real.sinh_add]; ring
 
-def tasteOK (r : ℕ) (s : Soup) (i : ℕ) : Bool := s i == cook r i
+/-- Light rays are null in every frame: if (ct)² = x² then (ct′)² = x′². -/
+theorem light_cone_invariant (η ct x : ℝ) (hnull : ct ^ 2 = x ^ 2) :
+    (Real.cosh η * ct - Real.sinh η * x) ^ 2 = (Real.cosh η * x - Real.sinh η * ct) ^ 2 := by
+  have := boost_preserves_interval η ct x
+  linarith
 
-def confirm (r : ℕ) (s : Soup) (tastes : List ℕ) : Bool := tastes.all (tasteOK r s)
+/-- No particle outruns light. For E² = p²c² + m²c⁴ the group velocity pc²/E never exceeds c,
+    at any momentum. -/
+theorem group_velocity_le_c (c p m E : ℝ) (hE : 0 < E)
+    (hdisp : E ^ 2 = p ^ 2 * c ^ 2 + m ^ 2 * c ^ 4) :
+    (p * c ^ 2 / E) ^ 2 ≤ c ^ 2 := by
+  rw [div_pow, div_le_iff₀ (by positivity), hdisp]
+  nlinarith [sq_nonneg (m * c ^ 3), sq_nonneg c]
 
-/-- 64 taste positions in a soup of `n` spoonfuls, derived from a seed. -/
-def tasteSchedule (seed n : ℕ) : List ℕ := (List.range 64).map fun j => mix seed j % n
+/-! ## §12 Black holes on the truss
 
-theorem tasteSchedule_length (seed n : ℕ) : (tasteSchedule seed n).length = 64 := by
-  simp [tasteSchedule]
+A black hole is a joint so compacted that escape speed reaches c. Its horizon struts carry the
+Bekenstein–Hawking entropy, and differentiating that entropy gives the Hawking temperature. -/
 
-/-- Completeness: an honestly cooked soup passes every tasting. -/
-theorem honest_soup_passes (r : ℕ) (tastes : List ℕ) : confirm r (cook r) tastes = true := by
-  simp [confirm, tasteOK]
+/-- Horizon radius: escape speed √(2GM/r) equals c exactly at r = 2GM/c². This is the
+    Newtonian (Michell–Laplace) argument; that it matches the GR Schwarzschild radius
+    exactly is a known coincidence, not a derivation of GR. -/
+theorem horizon_radius (G M c r : ℝ) (hr : 0 < r) (hc : 0 < c) :
+    2 * G * M / r = c ^ 2 ↔ r = 2 * G * M / c ^ 2 := by
+  have hc2 : c ^ 2 ≠ 0 := by positivity
+  rw [div_eq_iff hr.ne', eq_div_iff hc2]
+  constructor <;> intro h <;> linear_combination -h
 
-/-- Soundness: a wrong spoonful that is tasted causes rejection. -/
-theorem bad_taste_rejects (r : ℕ) (s : Soup) (tastes : List ℕ) (i : ℕ)
-    (_hi : i ∈ tastes) (hbad : s i ≠ cook r i) : confirm r s tastes = false := by
-  simp [confirm, tasteOK]
-  exact ⟨i, _hi, hbad⟩
+/-- Horizon entropy S/k_B = A/(4ℓ_p²) with A = 4π r_s². For a mass M this is 4πGM²/(ħc). -/
+noncomputable def bhEntropy (M : ℝ) : ℝ := 4 * π * K.G * M ^ 2 / (K.ħ * K.c)
 
-/-- The 64-taste bound: if at least half of n spoonfuls are wrong (b bad, 2(n−b) ≤ n),
-the number of 64-taste sequences missing every bad spoon, (n−b)^64, is at most n^64 / 2^64.
-Miss probability ≤ 2⁻⁶⁴. -/
-theorem sixty_four_tastes (n b : ℕ) (h : 2 * (n - b) ≤ n) : 2 ^ 64 * (n - b) ^ 64 ≤ n ^ 64 := by
-  rw [← Nat.mul_pow]; exact Nat.pow_le_pow_left h 64
+theorem bhEntropy_area_law (M : ℝ) :
+    bhEntropy K M = 4 * π * (2 * K.G * M / K.c ^ 2) ^ 2 / (4 * lp2 K) := by
+  have := K.c_pos; have := K.G_pos; have := K.ħ_pos
+  unfold bhEntropy lp2; field_simp; ring
 
-/-- End to end: the right-hand chef decodes the recipe and confirms the sender's soup. -/
-theorem wormhole_recipe_confirmed (b : Bridge) (r seed n : ℕ) :
-    confirm (decrypt b.right.key (encrypt b.left.key r)) (cook r) (tasteSchedule seed n)
-      = true := by
-  rw [wormhole_delivers]; exact honest_soup_passes _ _
+/-- Area law from struts: if every horizon strut carries entropy s and occupies area a_cell,
+    the entropy is A·s/a_cell. Bekenstein–Hawking is the calibration s/a_cell = 1/(4ℓ_p²). -/
+theorem strut_area_law (A s acell : ℝ) (_hcell : 0 < acell) (calib : s / acell = 1 / (4 * lp2 K)) :
+    (A / acell) * s = A / (4 * lp2 K) := by
+  have := lp2_pos K
+  rw [div_mul_eq_mul_div, mul_div_assoc, calib]; ring
 
-/-! ## 6. Statechain: off-chain Bitcoin ownership
+/-- Hawking temperature from the first law dE = T dS, with E = Mc²:
+    dS/dM = 8πGM/(ħc), so k_B T = c²/(dS/dM) = ħc³/(8πGM). -/
+theorem bhEntropy_deriv (M : ℝ) :
+    HasDerivAt (bhEntropy K) (8 * π * K.G * M / (K.ħ * K.c)) M := by
+  have := ((hasDerivAt_pow 2 M).const_mul (4 * π * K.G)).div_const (K.ħ * K.c)
+  unfold bhEntropy
+  convert this using 1; ring
 
-A coin moves off-chain by owner-signed transfers. Signatures are an interface; a real
-deployment instantiates it with BIP-340 Schnorr (or a post-quantum scheme). -/
+theorem hawking_temperature (M : ℝ) (hM : 0 < M) :
+    K.c ^ 2 / (8 * π * K.G * M / (K.ħ * K.c)) = K.ħ * K.c ^ 3 / (8 * π * K.G * M) := by
+  have := K.c_pos; have := K.G_pos; have := K.ħ_pos; have := Real.pi_pos
+  field_simp
 
-structure SigScheme where
-  sign : ℕ → ℕ → ℕ                -- secret key → message → signature
-  /-- Different keys never produce the same signature on the same message. -/
-  sign_key_inj : ∀ a b m, sign a m = sign b m → a = b
+/-- Heavier black holes are colder. -/
+theorem hawking_colder_when_heavier (M₁ M₂ : ℝ) (h₁ : 0 < M₁) (h : M₁ < M₂) :
+    K.ħ * K.c ^ 3 / (8 * π * K.G * M₂) < K.ħ * K.c ^ 3 / (8 * π * K.G * M₁) := by
+  have := K.c_pos; have := K.G_pos; have := K.ħ_pos; have := Real.pi_pos
+  apply div_lt_div_of_pos_left (by positivity) (by positivity)
+  exact mul_lt_mul_of_pos_left h (by positivity)
 
-structure Coin where
-  owner : ℕ
-  nonce : ℕ
-  deriving DecidableEq, Repr
+/-! ## §13 Closed truss: mass must be compaction excess
 
-def pairNat (a b : ℕ) : ℕ := (a + b) * (a + b + 1) / 2 + b
+On a closed (finite, boundaryless) truss, summing Gauss's law over every joint leaves no
+boundary. So Poisson's equation is solvable only if total source mass is zero. That is why
+QTS sources gravity with excess compaction m⋆(n − n̄), whose total vanishes, while c_L
+(§5) uses total density m⋆n. -/
 
-def transferMsg (c : Coin) (newOwner : ℕ) : ℕ := pairNat c.nonce newOwner
+section Closed
+variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- Accept a transfer iff it carries the current owner's signature. -/
-def transfer (S : SigScheme) (c : Coin) (newOwner sig : ℕ) : Option Coin :=
-  if sig = S.sign c.owner (transferMsg c newOwner) then
-    some ⟨newOwner, c.nonce + 1⟩ else none
+theorem closed_truss_neutral (G : ℝ) (hG : G ≠ 0) (w : V → V → ℝ) (hw : ∀ x y, w x y = w y x)
+    (φ ρ : V → ℝ) (poisson : ∀ x, lap w φ x = 4 * π * G * ρ x) :
+    ∑ x, ρ x = 0 := by
+  have h := gauss_law G w hw φ ρ poisson Finset.univ
+  have h0 : boundaryFlux w φ Finset.univ = 0 := by simp [boundaryFlux]
+  rw [h0] at h
+  have hc : 4 * π * G ≠ 0 := by have := Real.pi_pos; positivity
+  exact (mul_eq_zero.mp h.symm).resolve_left hc
 
-theorem transfer_requires_owner (S : SigScheme) (c c' : Coin) (n sig : ℕ)
-    (h : transfer S c n sig = some c') : sig = S.sign c.owner (transferMsg c n) := by
-  unfold transfer at h; split at h <;> simp_all
+omit [DecidableEq V] in
+/-- Compaction excess sums to zero whenever n̄ is the mean joint density. -/
+theorem compaction_excess_neutral (mstar : ℝ) (n : V → ℝ) (hV : 0 < Fintype.card V) :
+    ∑ x, mstar * (n x - (∑ y, n y) / Fintype.card V) = 0 := by
+  have hc : (Fintype.card V : ℝ) ≠ 0 := by exact_mod_cast hV.ne'
+  rw [← Finset.mul_sum, Finset.sum_sub_distrib]
+  simp [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  right; field_simp; ring
 
-/-- After A hands the coin to B ≠ A, nothing A signs can move it again. -/
-theorem old_owner_cannot_respend (S : SigScheme) (c : Coin) (b n : ℕ) (hb : b ≠ c.owner) :
-    transfer S ⟨b, c.nonce + 1⟩ n (S.sign c.owner (transferMsg ⟨b, c.nonce + 1⟩ n)) = none := by
-  unfold transfer
-  rw [ite_eq_right]
+end Closed
+
+/-! ## §14 Orbits from truss gravity -/
+
+/-- Kepler's third law for circular orbits: from g = GM/r² (§9b) and centripetal balance
+    v²/r = g, the period T = 2πr/v satisfies T² = 4π²r³/(GM). -/
+theorem kepler_third (G M r v : ℝ) (hG : 0 < G) (hM : 0 < M) (hr : 0 < r) (_hv : 0 < v)
+    (balance : v ^ 2 / r = G * M / r ^ 2) :
+    (2 * π * r / v) ^ 2 = 4 * π ^ 2 * r ^ 3 / (G * M) := by
+  have hv2 : v ^ 2 = G * M / r := by
+    field_simp at balance ⊢; nlinarith [balance]
+  rw [div_pow, hv2]; field_simp; ring
+
+/-! ## §15 Quantum gauge sector (Kogut–Susskind, U(1))
+
+Each strut carries a phase a_xy. A gauge transformation at joints is a ↦ a + θ_x − θ_y. The
+plaquette holonomy Φ is the sum of phases around a panel, and the magnetic energy is
+−(W + W† − 2) = 2 − 2cos Φ. Read Φ as the panel's deficit angle and the quantum curvature
+energy reduces to the Regge term at small curvature. -/
+
+/-- Holonomy around a 4-joint panel x₁→x₂→x₃→x₄→x₁. -/
+def holonomy (a : Fin 4 → Fin 4 → ℝ) : ℝ := a 0 1 + a 1 2 + a 2 3 + a 3 0
+
+/-- Gauge invariance: the holonomy does not change under any joint phases θ. -/
+theorem holonomy_gauge_invariant (a : Fin 4 → Fin 4 → ℝ) (θ : Fin 4 → ℝ) :
+    holonomy (fun x y => a x y + θ x - θ y) = holonomy a := by
+  unfold holonomy; ring
+
+/-- Kogut–Susskind plaquette energy for U(1). -/
+noncomputable def ksEnergy (Φ : ℝ) : ℝ := 2 - 2 * Real.cos Φ
+
+/-- The plaquette energy is nonnegative, vanishes for flat panels, and is at most Φ². The
+    small-curvature limit is the Regge/Einstein–Hilbert form. -/
+theorem ks_energy_bounds (Φ : ℝ) : 0 ≤ ksEnergy Φ ∧ ksEnergy Φ ≤ Φ ^ 2 := by
+  unfold ksEnergy
+  refine ⟨by linarith [Real.cos_le_one Φ], ?_⟩
+  linarith [Real.one_sub_sq_div_two_le_cos (x := Φ)]
+
+theorem ks_energy_flat : ksEnergy 0 = 0 := by simp [ksEnergy]
+
+/-- An EPR strut of local dimension d (Schmidt weights 1/d) has entanglement entropy log d.
+    This is the strut strength S_e in γ_S Σ S_e. It is a number computed from the state, not a
+    linear operator; the operator form is the modular Hamiltonian −log ρ_A. -/
+theorem epr_strut_entropy (d : ℕ) (hd : 0 < d) :
+    ∑ _i : Fin d, Real.negMulLog (1 / (d : ℝ)) = Real.log d := by
+  have hd' : (d : ℝ) ≠ 0 := by exact_mod_cast hd.ne'
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    Real.negMulLog, one_div, Real.log_inv]
+  field_simp
+
+/-- Entropy of any probability weight is nonnegative. -/
+theorem entropy_term_nonneg (p : ℝ) (h0 : 0 ≤ p) (h1 : p ≤ 1) : 0 ≤ Real.negMulLog p :=
+  Real.negMulLog_nonneg h0 h1
+
+/-! ## §16 Causality: no closed timelike loops
+
+A causal link carries a signal at speed ≤ c_L. If a global time function rises strictly along
+every causal link, no chain of links returns to its start. CJ-1 ("lock-up") is the claim that
+the truss always keeps such a time function; that part remains a conjecture. -/
+
+theorem time_increases {V : Type*} (step : V → V → Prop) (t : V → ℝ)
+    (ht : ∀ x y, step x y → t x < t y) {x y : V} (h : Relation.TransGen step x y) :
+    t x < t y := by
+  induction h with
+  | single hxy => exact ht _ _ hxy
+  | tail _ hyz ih => exact ih.trans (ht _ _ hyz)
+
+theorem no_closed_causal_loop {V : Type*} (step : V → V → Prop) (t : V → ℝ)
+    (ht : ∀ x y, step x y → t x < t y) (x : V) : ¬ Relation.TransGen step x x :=
+  fun h => lt_irrefl _ (time_increases step t ht h)
+
+/-- Signal speed bounds causality. A link of length ℓ crossed at speed c_L takes ℓ/c_L > 0,
+    so arrival time beats departure time. -/
+theorem link_delay_pos (ℓ cL : ℝ) (hℓ : 0 < ℓ) (hc : 0 < cL) (t₀ : ℝ) : t₀ < t₀ + ℓ / cL := by
+  have : 0 < ℓ / cL := div_pos hℓ hc
+  linarith
+
+/-! ## §17 Cosmology: the universe as an expanding truss
+
+Scale factor a(t) multiplies every strut length. Hubble rate H = ȧ/a. Flat Friedmann
+equation H² = (8πG/3)ρ, with ρ ∝ a^{−3(1+w)} for equation of state w. -/
+
+/-- Power-law expansion a = t^p has Hubble rate H = p/t. -/
+theorem powerlaw_hubble (p t : ℝ) (ht : 0 < t) :
+    HasDerivAt (fun s : ℝ => s ^ p) (p / t * t ^ p) t := by
+  have := Real.hasDerivAt_rpow_const (p := p) (Or.inl ht.ne')
+  convert this using 1
+  rw [Real.rpow_sub_one ht.ne']; ring
+
+/-- Friedmann for power laws: H = p/t is solved by the density ρ = 3p²/(8πG t²). -/
+theorem friedmann_powerlaw (G p t : ℝ) (hG : 0 < G) (ht : 0 < t) :
+    (p / t) ^ 2 = 8 * π * G / 3 * (3 * p ^ 2 / (8 * π * G * t ^ 2)) := by
+  have := Real.pi_pos; field_simp
+
+/-- Matching ρ ∝ t^{−3p(1+w)} to ρ ∝ t^{−2} fixes p = 2/(3(1+w)):
+    matter (w = 0) gives a ∝ t^{2/3}, radiation (w = 1/3) gives a ∝ t^{1/2}. -/
+theorem expansion_exponent (p w : ℝ) (hw : -1 < w) :
+    3 * p * (1 + w) = 2 ↔ p = 2 / (3 * (1 + w)) := by
+  have : 0 < 1 + w := by linarith
+  constructor
+  · intro h; field_simp; linarith
+  · intro h; rw [h]; field_simp
+
+theorem matter_era : (2 : ℝ) / (3 * (1 + 0)) = 2 / 3 := by norm_num
+theorem radiation_era : (2 : ℝ) / (3 * (1 + 1 / 3)) = 1 / 2 := by norm_num
+
+/-- Deceleration q = −äa/ȧ² = 1/p − 1 for a = t^p. With p = 2/(3(1+w)) this is (1 + 3w)/2,
+    so expansion accelerates exactly when w < −1/3. -/
+theorem deceleration (w : ℝ) (hw : -1 < w) :
+    1 / (2 / (3 * (1 + w))) - 1 = (1 + 3 * w) / 2 := by
+  have : 0 < 1 + w := by linarith
+  field_simp; ring
+
+theorem accelerates_iff (w : ℝ) : (1 + 3 * w) / 2 < 0 ↔ w < -1 / 3 := by
+  constructor <;> intro h <;> linarith
+
+/-- de Sitter: a = e^{Ht} has constant Hubble rate H (vacuum energy, w = −1). -/
+theorem deSitter (H t : ℝ) :
+    HasDerivAt (fun s => Real.exp (H * s)) (H * Real.exp (H * t)) t := by
+  have := ((hasDerivAt_id' t).const_mul H).exp
+  convert this using 1; ring
+
+/-- de Sitter always accelerates: ä = H² a > 0. -/
+theorem deSitter_accelerates (H t : ℝ) (hH : H ≠ 0) : 0 < H ^ 2 * Real.exp (H * t) := by
+  have := Real.exp_pos (H * t); positivity
+
+/-- Λ is constant in de Sitter: ρ ∝ a^{−3(1+w)} with w = −1 has exponent 0. -/
+theorem vacuum_density_constant (a ρ₀ : ℝ) : ρ₀ * a ^ (-3 * (1 + (-1 : ℝ))) = ρ₀ := by
+  norm_num
+
+/-- Redshift from relaxing struts (fixed lattice). A wave keeps its lattice wavenumber k while
+    the substrate's speed changes from c_e at emission to c₀ now, so ω scales by c₀/c_e.
+    This proves the shift is the same for every wavelength (achromatic, as observed). Since
+    every frequency scales by one factor, every period does too, which is the supernova time
+    dilation; that step is immediate but not stated separately here. -/
+theorem relaxation_redshift (c_e c₀ k₁ k₂ : ℝ) (h₀ : c₀ ≠ 0) (hk₁ : k₁ ≠ 0) (hk₂ : k₂ ≠ 0) :
+    (c_e * k₁) / (c₀ * k₁) = (c_e * k₂) / (c₀ * k₂) := by
+  field_simp
+
+/-- QTS link (L2, heuristic, 3D spatial slices only): if Λ is proportional to the N = 5
+    tetrahedral deficit, Λ = κ·δ₅/ℓ² with κ > 0, then Λ > 0. In 3+1D the sign flips; see
+    `lambda_sign_4D`. -/
+theorem lambda_pos_from_frustration (κ ℓ : ℝ) (hκ : 0 < κ) (hℓ : 0 < ℓ) :
+    0 < κ * tetDeficit 5 / ℓ ^ 2 := by
+  have := tetDeficit_five_pos; positivity
+
+/-- Redshift: light emitted at scale factor a arrives with 1 + z = a₀/a. In an expanding
+    truss (a < a₀) every distant source is redshifted, z > 0. -/
+theorem redshift_pos (a a₀ : ℝ) (ha : 0 < a) (hexp : a < a₀) : 0 < a₀ / a - 1 := by
+  rw [sub_pos, one_lt_div ha]; exact hexp
+
+/-! ## §18 Regge dynamics in 3+1D: discrete Einstein equations
+
+Gravity that changes over time. The truss is a 3+1D simplicial complex: edge lengths ℓ are
+the variables (timelike edges carry evolution between spatial slices), curvature sits on
+triangles h (the hinges), and S_Regge = (1/8πG) Σ_h A_h δ_h. The 3D reduction takes hinges =
+edges and A_h = ℓ_h.
+
+**Assumed, not proved here:** Schläfli's identity Σ_h A_h ∂δ_h/∂ℓ_k = 0 (Schläfli 1858;
+Regge 1961). It is a classical theorem of polyhedral geometry that Mathlib does not yet
+have, so it enters as a structure field, not an axiom. -/
+
+structure Regge4 (Ed H : Type*) [Fintype Ed] [Fintype H] [DecidableEq Ed] where
+  area : H → (Ed → ℝ) → ℝ
+  dArea : H → Ed → (Ed → ℝ) → ℝ
+  δ : H → (Ed → ℝ) → ℝ
+  dδ : H → Ed → (Ed → ℝ) → ℝ
+  hasDerivArea : ∀ h k ℓ,
+    HasDerivAt (fun t => area h (Function.update ℓ k (ℓ k + t))) (dArea h k ℓ) 0
+  hasDerivδ : ∀ h k ℓ,
+    HasDerivAt (fun t => δ h (Function.update ℓ k (ℓ k + t))) (dδ h k ℓ) 0
+  schlafli : ∀ k ℓ, ∑ h, area h ℓ * dδ h k ℓ = 0
+
+section ReggeDyn
+variable {Ed H : Type*} [Fintype Ed] [Fintype H] [DecidableEq Ed]
+
+noncomputable def Regge4.action (R : Regge4 Ed H) (ℓ : Ed → ℝ) : ℝ :=
+  ∑ h, R.area h ℓ * R.δ h ℓ
+
+/-- Regge equation of motion: ∂S/∂ℓ_k = Σ_h (∂A_h/∂ℓ_k) δ_h. Only the area derivatives survive;
+    Schläfli cancels every deficit-angle derivative. -/
+theorem regge_eom (R : Regge4 Ed H) (ℓ : Ed → ℝ) (k : Ed) :
+    HasDerivAt (fun t => R.action (Function.update ℓ k (ℓ k + t)))
+      (∑ h, R.dArea h k ℓ * R.δ h ℓ) 0 := by
+  unfold Regge4.action
+  have hterm : ∀ h ∈ (Finset.univ : Finset H), HasDerivAt
+      (fun t => R.area h (Function.update ℓ k (ℓ k + t)) *
+        R.δ h (Function.update ℓ k (ℓ k + t)))
+      (R.dArea h k ℓ * R.δ h ℓ + R.area h ℓ * R.dδ h k ℓ) 0 := by
+    intro h _
+    have := (R.hasDerivArea h k ℓ).mul (R.hasDerivδ h k ℓ)
+    simp only [add_zero, Function.update_eq_self] at this
+    convert this using 1
+  have := HasDerivAt.sum hterm
+  rw [Finset.sum_add_distrib, R.schlafli k ℓ, add_zero] at this
+  convert this using 1; funext t; simp [Finset.sum_apply]
+
+/-- Vacuum: a flat truss (all deficits zero) is a solution, the discrete R_μν = 0. -/
+theorem regge_flat_stationary (R : Regge4 Ed H) (ℓ : Ed → ℝ) (hflat : ∀ h, R.δ h ℓ = 0)
+    (k : Ed) : HasDerivAt (fun t => R.action (Function.update ℓ k (ℓ k + t))) 0 0 := by
+  simpa [hflat] using regge_eom R ℓ k
+
+/-- Einstein equation with matter: S_R/(8πG) + S_m is stationary along edge k iff
+    Σ_h (∂A_h/∂ℓ_k) δ_h = −8πG T_k, where T_k = ∂S_m/∂ℓ_k. Curvature is sourced by energy. -/
+theorem regge_einstein (R : Regge4 Ed H) (ℓ : Ed → ℝ) (k : Ed) (G T : ℝ) (hG : 0 < G)
+    (Sm : ℝ → ℝ) (hm : HasDerivAt Sm T 0) :
+    HasDerivAt (fun t => R.action (Function.update ℓ k (ℓ k + t)) / (8 * π * G) + Sm t) 0 0 ↔
+      ∑ h, R.dArea h k ℓ * R.δ h ℓ = -(8 * π * G) * T := by
+  have hd := ((regge_eom R ℓ k).div_const (8 * π * G)).add hm
+  have h8 : 8 * π * G ≠ 0 := by have := Real.pi_pos; positivity
+  set X := ∑ h, R.dArea h k ℓ * R.δ h ℓ
+  constructor
+  · intro hs
+    have h0 : X / (8 * π * G) + T = 0 := hd.unique hs
+    have : X = -(8 * π * G) * T := by
+      field_simp at h0; linarith
+    exact this
+  · intro he
+    have : X / (8 * π * G) + T = 0 := by rw [he]; field_simp; ring
+    rwa [this] at hd
+
+end ReggeDyn
+
+/-! ## §19 Matter: lattice Dirac fermions on the truss (1+1D)
+
+Real (Majorana) gamma matrices. The Clifford algebra makes the Dirac operator square to the
+mass shell, so Dirac matter obeys E² = p² + m² and therefore v ≤ c (§11). On the lattice the
+naive derivative produces a spurious "doubler" mode, removed by a Wilson term. Hopping
+across a strut picks up the strut's U(1) phase, gauge-invariantly. -/
+
+def γ0 : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; 1, 0]
+def γ1 : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; -1, 0]
+
+theorem clifford_algebra :
+    γ0 * γ0 = 1 ∧ γ1 * γ1 = -1 ∧ γ0 * γ1 + γ1 * γ0 = 0 := by
+  refine ⟨?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+    simp [γ0, γ1, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- The Dirac operator squares to the mass shell: (Eγ⁰ − pγ¹)² = (E² − p²)·1. -/
+theorem dirac_square (E p : ℝ) :
+    (E • γ0 - p • γ1) * (E • γ0 - p • γ1) = (E ^ 2 - p ^ 2) • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [γ0, γ1, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+open Matrix in
+/-- Every nonzero solution of the Dirac equation (Eγ⁰ − pγ¹)u = m u is on shell: E² = p² + m². -/
+theorem dirac_on_shell (E p m : ℝ) (u : Fin 2 → ℝ) (hu : u ≠ 0)
+    (hD : (E • γ0 - p • γ1) *ᵥ u = m • u) : E ^ 2 = p ^ 2 + m ^ 2 := by
+  have h2 : (E • γ0 - p • γ1) *ᵥ ((E • γ0 - p • γ1) *ᵥ u) = (m ^ 2) • u := by
+    rw [hD, Matrix.mulVec_smul, hD, smul_smul, sq]
+  rw [Matrix.mulVec_mulVec, dirac_square, Matrix.smul_mulVec, Matrix.one_mulVec] at h2
+  have h3 : (E ^ 2 - p ^ 2 - m ^ 2) • u = 0 := by rw [sub_smul, h2, sub_self]
+  rcases smul_eq_zero.mp h3 with h | h
+  · linarith
+  · exact absurd h hu
+
+/-- Fermion doubling: the naive lattice momentum sin(ka)/a vanishes at the zone edge ka = π,
+    so the naive lattice fermion has a second massless particle. -/
+theorem naive_fermion_doubler (a : ℝ) : Real.sin π / a = 0 := by simp
+
+/-- Wilson's fix: adding (r/a)(1 − cos ka) to the mass leaves the physical mode (ka = 0)
+    untouched and gives the doubler mass m + 2r/a, which diverges as a → 0. -/
+theorem wilson_mass (m r a : ℝ) :
+    m + r / a * (1 - Real.cos 0) = m ∧ m + r / a * (1 - Real.cos π) = m + 2 * r / a := by
+  constructor
+  · simp
+  · rw [Real.cos_pi]; ring
+
+/-- Gauge-covariant hopping: ψ̄_x U_xy ψ_y carries phase −φ_x + a_xy + φ_y. A gauge
+    transformation φ ↦ φ + θ, a_xy ↦ a_xy + θ_x − θ_y leaves it unchanged, so matter couples
+    to the strut field of §15 consistently. -/
+theorem hopping_gauge_invariant (φx φy axy θx θy : ℝ) :
+    -(φx + θx) + (axy + θx - θy) + (φy + θy) = -φx + axy + φy := by ring
+
+/-! ## §20 Quantum states and operators
+
+States are density matrices ρ on a finite Hilbert space (a truncated truss), and observables
+are Hermitian operators. Unitary evolution preserves probability, and expectation values are
+real. The Kogut–Susskind plaquette operator 2 − W − W† is a genuine observable. Local
+operations on one end of an entangled strut cannot change the other end's state: ER=EPR
+bridges carry no signal. Unknown states cannot be copied. -/
+
+section QuantumStates
+open Matrix
+
+/-- Unitary evolution preserves total probability. -/
+theorem unitary_preserves_trace {n : Type*} [Fintype n] [DecidableEq n]
+    (U ρ : Matrix n n ℂ) (hU : Uᴴ * U = 1) : (U * ρ * Uᴴ).trace = ρ.trace := by
+  rw [Matrix.trace_mul_cycle, hU, one_mul]
+
+/-- Expectation values tr(ρH) of observables in Hermitian states are real. -/
+theorem expectation_real {n : Type*} [Fintype n] (ρ H : Matrix n n ℂ)
+    (hρ : ρ.IsHermitian) (hH : H.IsHermitian) : star (ρ * H).trace = (ρ * H).trace := by
+  rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul, hρ.eq, hH.eq,
+    Matrix.trace_mul_comm]
+
+/-- The Kogut–Susskind plaquette operator 2 − W − W† is Hermitian for any W. -/
+theorem ks_operator_hermitian {n : Type*} [Fintype n] [DecidableEq n] (W : Matrix n n ℂ) :
+    (1 + 1 - W - Wᴴ).IsHermitian := by
+  unfold Matrix.IsHermitian
+  simp only [Matrix.conjTranspose_sub, Matrix.conjTranspose_add, Matrix.conjTranspose_one,
+    Matrix.conjTranspose_conjTranspose]
+  abel
+
+variable {A B : Type*} [Fintype A] [Fintype B] [DecidableEq A]
+
+/-- Bob's reduced state: partial trace over Alice. -/
+def reducedB (ρ : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=
+  fun b b' => ∑ a, ρ (a, b) (a, b')
+
+/-- Alice applies a unitary U to her end only: ρ ↦ (U ⊗ 1) ρ (U ⊗ 1)†. -/
+def localA (U : Matrix A A ℂ) (ρ : Matrix (A × B) (A × B) ℂ) : Matrix (A × B) (A × B) ℂ :=
+  fun x y => ∑ a1, ∑ a2, U x.1 a1 * ρ (a1, x.2) (a2, y.2) * star (U y.1 a2)
+
+omit [Fintype B] in
+/-- No-signaling: nothing Alice does locally changes Bob's state. Entanglement across a
+    strut (an ER=EPR bridge) cannot carry a message; a classical channel is required. -/
+theorem no_signaling (U : Matrix A A ℂ) (hU : Uᴴ * U = 1) (ρ : Matrix (A × B) (A × B) ℂ) :
+    reducedB (localA U ρ) = reducedB ρ := by
+  ext b b'
+  simp only [reducedB, localA]
+  have hcol : ∀ a1 a2 : A, ∑ a, U a a1 * star (U a a2) = if a2 = a1 then 1 else 0 := by
+    intro a1 a2
+    have := congrFun (congrFun hU a2) a1
+    simp only [Matrix.mul_apply, Matrix.one_apply, Matrix.conjTranspose_apply] at this
+    rw [← this]
+    exact Finset.sum_congr rfl fun a _ => mul_comm _ _
+  calc ∑ a, ∑ a1, ∑ a2, U a a1 * ρ (a1, b) (a2, b') * star (U a a2)
+      = ∑ a1, ∑ a2, (∑ a, U a a1 * star (U a a2)) * ρ (a1, b) (a2, b') := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun a1 _ => ?_
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun a2 _ => ?_
+        rw [Finset.sum_mul]
+        exact Finset.sum_congr rfl fun a _ => by ring
+    _ = ∑ a1, ρ (a1, b) (a1, b') := by
+        refine Finset.sum_congr rfl fun a1 _ => ?_
+        simp_rw [hcol, ite_mul, one_mul, zero_mul]
+        simp
+
+/-- No-cloning core: a cloner must preserve overlaps and square them, ⟨ψ|φ⟩ = ⟨ψ|φ⟩², so it
+    can only copy states that are identical or orthogonal. -/
+theorem no_cloning (z : ℂ) (h : z = z ^ 2) : z = 0 ∨ z = 1 := by
+  have : z * (1 - z) = 0 := by linear_combination h
+  rcases mul_eq_zero.mp this with h0 | h1
+  · exact Or.inl h0
+  · right; linear_combination -h1
+
+end QuantumStates
+
+/-! ## §21 Corrected QTS claims
+
+The corrected form of each QTS page claim that failed: throat stability, dark energy,
+RG sign, the node Hamiltonian, the Λ sign in 3+1D, the light-speed ceiling, and the
+Earth's node surplus. -/
+
+/-- §05: the strut indicator constraint s² − s = 0 forces s ∈ {0, 1}. -/
+theorem strut_indicator (s : ℝ) : s ^ 2 - s = 0 ↔ s = 0 ∨ s = 1 := by
+  constructor
+  · intro h
+    have : s * (s - 1) = 0 := by linear_combination h
+    rcases mul_eq_zero.mp this with h0 | h1
+    · exact Or.inl h0
+    · right; linarith
+  · rintro (rfl | rfl) <;> norm_num
+
+/-- Saddle-node values. A = 0.6, r₀ = 1 gives k_c = 27A/(4r₀³) = 4.05 and
+    r_c = 2r₀/3. -/
+theorem saddle_node_values : (27 : ℝ) * 0.6 / (4 * 1 ^ 3) = 4.05 ∧ (2 : ℝ) * 1 / 3 = 2 / 3 := by
+  norm_num
+
+/-- §08: the chirp phase φ(t) = 2π(f₀t + (f₁ − f₀)t²/(2T)) has instantaneous frequency
+    φ′/(2π) = f₀ + (f₁ − f₀)t/T. -/
+theorem chirp_frequency (f₀ f₁ T t : ℝ) (hT : T ≠ 0) :
+    HasDerivAt (fun s => 2 * π * (f₀ * s + (f₁ - f₀) * s ^ 2 / (2 * T)))
+      (2 * π * (f₀ + (f₁ - f₀) * t / T)) t := by
+  have h := (((hasDerivAt_id' t).const_mul f₀).add
+    (((hasDerivAt_pow 2 t).const_mul (f₁ - f₀)).div_const (2 * T))).const_mul (2 * π)
+  convert h using 1
+  push_cast; field_simp
+
+/-- …and it reaches f₁ exactly at t = T. -/
+theorem chirp_reaches_f1 (f₀ f₁ T : ℝ) (hT : T ≠ 0) : f₀ + (f₁ - f₀) * T / T = f₁ := by
+  field_simp; ring
+
+/-- §10: positive tension rings. A clamped strut with L = 1 m, τ = 10⁶ N, μ = 10⁻² kg/m has
+    fundamental f₁ = (1/2L)√(τ/μ) = 5000 Hz. -/
+theorem strut_fundamental : 1 / (2 * 1) * Real.sqrt (10 ^ 6 / (1 / 100)) = (5000 : ℝ) := by
+  have : (10 : ℝ) ^ 6 / (1 / 100) = 10000 ^ 2 := by norm_num
+  rw [this, Real.sqrt_sq (by norm_num)]; norm_num
+
+/-- Negative tension cannot ring. With τ < 0, μω² = τk² has no real ω for any k ≠ 0,
+    so the f_n spectrum does not exist for negative-tension throats. -/
+theorem negative_tension_no_modes (μ τ k : ℝ) (hμ : 0 < μ) (hτ : τ < 0) (hk : k ≠ 0) :
+    ¬ ∃ ω : ℝ, μ * ω ^ 2 = τ * k ^ 2 := by
+  rintro ⟨ω, h⟩
+  have hk2 : 0 < k ^ 2 := by positivity
+  nlinarith [sq_nonneg ω, mul_pos hμ hk2]
+
+/-- Instead each mode grows exponentially, at rate s = k√(−τ/μ): μs² = −τk² > 0.
+    A negative-tension throat exists only while the magnetic well (k_mag > k_c, §7) holds
+    it. When the well fails, s sets the collapse time τ_collapse ~ 1/s, and the chirp comes
+    from the surrounding positive-tension lattice ringing down. -/
+theorem negative_tension_grows (μ τ k : ℝ) (hμ : 0 < μ) (hτ : τ < 0) :
+    μ * (k * Real.sqrt (-τ / μ)) ^ 2 = -τ * k ^ 2 := by
+  rw [mul_pow, Real.sq_sqrt (div_nonneg (by linarith) hμ.le)]
+  field_simp
+
+/-- Dark energy: strut tension is negative pressure, p = −τ. Acceleration needs
+    ρ + 3p < 0, which is τ > ρ/3: positive mean tension, not ⟨τ⟩ < 0. -/
+theorem acceleration_needs_positive_tension (ρ τ : ℝ) :
+    ρ + 3 * (-τ) < 0 ↔ ρ / 3 < τ := by
+  constructor <;> intro h <;> linarith
+
+/-- With ρ > 0, negative mean tension always decelerates the expansion. -/
+theorem negative_tension_decelerates (ρ τ : ℝ) (hρ : 0 < ρ) (hτ : τ < 0) :
+    0 < ρ + 3 * (-τ) := by linarith
+
+/-- RG sign: with μ dΔ/dμ = −bΔ (b > 0), Δ = Δ₀e^{−bt} blows up as μ → 0, so anisotropy
+    would be relevant, contradicting GRB and GW170817 bounds. The correct law is
+    μ dΔ/dμ = +bΔ (`rg_irrelevant`). -/
+theorem rg_wrong_sign_grows (Δ₀ b : ℝ) (hΔ : 0 < Δ₀) (hb : 0 < b) :
+    Tendsto (fun t => Δ₀ * Real.exp (-b * t)) atBot atTop := by
+  have h1 : Tendsto (fun t : ℝ => -b * t) atBot atTop :=
+    tendsto_id.const_mul_atBot_of_neg (by linarith)
+  exact (Real.tendsto_exp_atTop.comp h1).const_mul_atTop hΔ
+
+/-- Node Hamiltonian: κ(Û − 1) is not Hermitian (take Û = i), so it is not an energy.
+    The correct plaquette term is −κ(Ŵ_p + Ŵ_p† − 2) (`ks_operator_hermitian`, §20). -/
+theorem naive_hamiltonian_not_hermitian :
+    ¬ ((Complex.I • (1 : Matrix (Fin 1) (Fin 1) ℂ)) - 1).IsHermitian := by
   intro h
-  exact absurd (S.sign_key_inj _ _ _ h.symm) hb
+  have h00 := congrFun (congrFun h 0) 0
+  rw [Matrix.conjTranspose_apply] at h00
+  have := congrArg Complex.im h00
+  simp at this
+  norm_num at this
 
-/-! ## 7. Verification status & axiom checks -/
+/-- 3+1D cosmological sign: if Λ tracks the near-flat 4-simplex deficit, Λ = κδ₅/ℓ² with
+    κ > 0, then Λ < 0. The 3D argument (`lambda_pos_from_frustration`) does not survive the
+    step to 3+1D, so Λ is a calibrated input, not a prediction of frustration. -/
+theorem lambda_sign_4D (κ ℓ : ℝ) (hκ : 0 < κ) (hℓ : 0 < ℓ) :
+    κ * simplexDeficit 5 / ℓ ^ 2 < 0 := by
+  have := simplex4_five_neg
+  have hℓ2 : 0 < ℓ ^ 2 := by positivity
+  exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hκ this) hℓ2
 
-def buildVerified : Bool := true
 
-theorem build_verified : buildVerified = true := rfl
+/-- Strut tension is negative energy exactly when T > μc². A strut has energy density μc²
+    and axial stress −T. An observer moving along it at speed βc measures energy density
+    γ²(μc² − β²T). Some subluminal observer sees it negative iff T > μc². This is the
+    null-energy violation a traversable throat needs. -/
+theorem strut_negative_energy_iff (μ T c : ℝ) (hμ : 0 < μ) (hc : 0 < c) :
+    (∃ s : ℝ, 0 ≤ s ∧ s < 1 ∧ μ * c ^ 2 - s * T < 0) ↔ μ * c ^ 2 < T := by
+  have hm : 0 < μ * c ^ 2 := by positivity
+  constructor
+  · rintro ⟨s, hs0, hs1, h⟩
+    by_contra hT
+    push Not at hT
+    rcases le_or_gt 0 T with hT0 | hT0
+    · nlinarith [mul_le_mul_of_nonneg_right hs1.le hT0]
+    · nlinarith [mul_nonpos_of_nonneg_of_nonpos hs0 hT0.le]
+  · intro hT
+    have hTpos : 0 < T := by linarith
+    refine ⟨(μ * c ^ 2 + T) / (2 * T), by positivity, ?_, ?_⟩
+    · rw [div_lt_one (by positivity)]; linarith
+    · have : (μ * c ^ 2 + T) / (2 * T) * T = (μ * c ^ 2 + T) / 2 := by field_simp
+      rw [this]; linarith
 
-#check @action_nonneg
-#check @curvature_total
-#check @omega_unique
-#check @zeno_bounded
-#check @wormhole_recipe_confirmed
-#check @old_owner_cannot_respend
-#check @build_verified
+/-- Exotic struts and dark energy are the same condition. A network of 1D struts (length n
+    per volume, mass per length μ, tension T) has ρ = nμc² and isotropic pressure p = −nT/3.
+    It accelerates expansion iff T > μc², exactly when each strut carries negative energy
+    (`strut_negative_energy_iff`). The cost: free transverse waves on such a strut would
+    travel at √(T/μ) > c, so its transverse modes must be frozen (held by the k_mag well),
+    and Ford–Roman (§6) limits how much negative energy can persist on cosmic timescales. -/
+theorem strut_network_acceleration (n μ T c : ℝ) (hn : 0 < n) (hμ : 0 < μ) :
+    n * μ * c ^ 2 + 3 * (-(n * T / 3)) < 0 ↔ c ^ 2 < T / μ := by
+  rw [lt_div_iff₀ hμ]
+  constructor <;> intro h <;> nlinarith
 
-#print axioms action_nonneg
-#print axioms curvature_total
-#print axioms omega_unique
-#print axioms zeno_bounded
-#print axioms wormhole_recipe_confirmed
-#print axioms old_owner_cannot_respend
-#print axioms build_verified
+/-- Earth in node terms: mean density 5514 kg/m³ against the Planck density
+    5.155 × 10⁹⁶ kg/m³ gives a node surplus η < 10⁻⁹². Earth is N = N̄(1 + η), barely
+    above background, not N ≫ N̄. -/
+theorem earth_node_surplus : (5514 : ℝ) / 5.155e96 < 1e-92 := by norm_num
+
+/-! ## §22 Planck triangles: the bridge to quantum gravity
+
+In 3+1D curvature lives on triangles. Quantize their areas in Planck units, A_h = n_h ℓ_p²
+(n_h ∈ ℕ). Because ℓ_p² = ħG/c³, the Regge action over ħ is then a pure number,
+Σ n_h δ_h/(8π): ħ is absorbed into counting triangles. Geometry is a quantum state |n⟩, area
+is a Hermitian operator with gap ℓ_p², and the sum over histories is a finite sum of unit
+phases. Area and deficit angle are conjugate (S = Σ A δ/(8πG)); classical Regge solutions
+(§18) are the stationary points of the phase. Compare loop quantum gravity and spin foams. -/
+
+/-- With Planck triangles, S_Regge/ħ = Σ n_h δ_h/(8π): dimensionless, no free ħ. -/
+theorem planck_triangle_action {H : Type*} [Fintype H] (n : H → ℕ) (δ : H → ℝ) :
+    K.c ^ 3 / (8 * π * K.G) * (∑ h, (n h : ℝ) * lp2 K * δ h) / K.ħ =
+      ∑ h, (n h : ℝ) * δ h / (8 * π) := by
+  have := K.c_pos; have := K.G_pos; have := K.ħ_pos; have := Real.pi_pos
+  rw [Finset.mul_sum, Finset.sum_div]
+  refine Finset.sum_congr rfl fun h _ => ?_
+  unfold lp2; field_simp
+
+/-- Area gap: every nonzero Planck triangle has area ≥ ℓ_p². Nothing is smaller. -/
+theorem area_gap (n : ℕ) (hn : n ≠ 0) : lp2 K ≤ n * lp2 K := by
+  have : (1 : ℝ) ≤ n := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn
+  nlinarith [lp2_pos K]
+
+/-- Area operator on one triangle with labels n = 0, …, N−1: Â|n⟩ = n ℓ_p² |n⟩. -/
+noncomputable def areaOp (N : ℕ) : Matrix (Fin N) (Fin N) ℂ :=
+  Matrix.diagonal fun j => (((j : ℕ) : ℝ) * lp2 K : ℂ)
+
+theorem areaOp_hermitian (N : ℕ) : (areaOp K N).IsHermitian := by
+  unfold areaOp Matrix.IsHermitian
+  rw [Matrix.diagonal_conjTranspose]
+  congr 1; funext j; simp
+
+open Matrix in
+/-- Each label state is an area eigenstate with eigenvalue n ℓ_p². -/
+theorem areaOp_eigen (N : ℕ) (j : Fin N) :
+    areaOp K N *ᵥ Pi.single j 1 = (((j : ℕ) : ℝ) * lp2 K : ℂ) • Pi.single j 1 := by
+  ext i
+  by_cases hij : i = j
+  · subst hij; simp [areaOp, Matrix.mulVec, dotProduct, Matrix.diagonal_apply, Pi.single_apply]
+  · simp [areaOp, Matrix.mulVec, dotProduct, Matrix.diagonal_apply, Pi.single_apply, hij]
+
+/-- On a finite truss the sum over Planck-triangle histories is finite and bounded by the
+    number of histories: each contributes a unit phase e^{iS/ħ}, and no triangle is smaller
+    than ℓ_p², so there is no ultraviolet divergence. -/
+theorem path_integral_bounded {Hist : Type*} [Fintype Hist] (S : Hist → ℝ) :
+    ‖∑ x, Complex.exp (S x * Complex.I)‖ ≤ Fintype.card Hist := by
+  calc ‖∑ x, Complex.exp (S x * Complex.I)‖
+      ≤ ∑ x, ‖Complex.exp (S x * Complex.I)‖ := norm_sum_le _ _
+    _ = Fintype.card Hist := by simp [Complex.norm_exp_ofReal_mul_I]
+
+/-! ## §23 Quantum struts (quantum graphity)
+
+Each strut is a qubit: |0⟩ absent, |1⟩ present. The strut-number operator N̂ = |1⟩⟨1| is the
+quantum version of the page's indicator s_e (N̂² = N̂ replaces s² = s). A flip operator X̂
+creates and destroys struts, and H_e = ε N̂ + g X̂ is a Hermitian strut Hamiltonian: struts
+appear and disappear by dynamics, not by hand. Compare Konopka–Markopoulou–Smolin. -/
+
+def strutN : Matrix (Fin 2) (Fin 2) ℂ := !![0, 0; 0, 1]
+def strutX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
+
+/-- N̂ is a Hermitian projector: the quantum strut indicator, N̂² = N̂. -/
+theorem strutN_projector : strutN * strutN = strutN ∧ strutN.IsHermitian := by
+  refine ⟨?_, ?_⟩
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [strutN, Matrix.mul_apply, Fin.sum_univ_two]
+  · unfold Matrix.IsHermitian
+    ext i j; fin_cases i <;> fin_cases j <;> simp [strutN, Matrix.conjTranspose_apply]
+
+/-- X̂ swaps present and absent: X̂ N̂ X̂ = 1 − N̂. -/
+theorem strut_flip : strutX * strutN * strutX = 1 - strutN := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [strutX, strutN, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- The strut Hamiltonian ε N̂ + g X̂ is Hermitian for real ε, g. -/
+theorem strut_hamiltonian_hermitian (ε g : ℝ) :
+    ((ε : ℂ) • strutN + (g : ℂ) • strutX).IsHermitian := by
+  unfold Matrix.IsHermitian
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [strutN, strutX, Matrix.conjTranspose_apply]
+
+/-- Planck relics. If no horizon can be smaller than one Planck triangle,
+    A = 4π r_s² ≥ ℓ_p², then M² ≥ c⁴ℓ_p²/(16πG²). Evaporation (T = ħc³/8πGM) must stop at a
+    Planck-mass remnant: a dark-matter candidate. Assumption: the triangle area gap (§22)
+    also bounds a whole horizon's area. That extrapolation is a hypothesis, not proved. -/
+theorem planck_relic (M : ℝ) :
+    lp2 K ≤ 4 * π * (2 * K.G * M / K.c ^ 2) ^ 2 ↔
+      K.c ^ 4 * lp2 K / (16 * π * K.G ^ 2) ≤ M ^ 2 := by
+  have := K.c_pos; have := K.G_pos; have := Real.pi_pos
+  have e : 4 * π * (2 * K.G * M / K.c ^ 2) ^ 2 = 16 * π * K.G ^ 2 * M ^ 2 / K.c ^ 4 := by
+    field_simp; ring
+  rw [e, le_div_iff₀ (by positivity), div_le_iff₀ (by positivity)]
+  constructor <;> intro h <;> nlinarith [h]
+
+/-- The plaquette energy vanishes exactly on flat panels (cos Φ = 1). -/
+theorem ks_energy_zero_iff (Φ : ℝ) : ksEnergy Φ = 0 ↔ Real.cos Φ = 1 := by
+  unfold ksEnergy; constructor <;> intro h <;> linarith
+
+/-! ## §24 Stars: hydrostatic equilibrium
+
+A star is a compaction held up by pressure against its own gravity:
+dP/dr = −G M(r) ρ / r². For uniform density ρ and radius R, M(r) = (4/3)πρr³ and the exact
+solution is P(r) = (2π/3)Gρ²(R² − r²). It vanishes at the surface and peaks at the centre
+at P_c = 3GM²/(8πR⁴). A compaction whose radius falls to 2GM/c² becomes a black hole (§12). -/
+
+theorem uniform_star (G ρ R r : ℝ) (hr : r ≠ 0) :
+    HasDerivAt (fun x => 2 * π / 3 * G * ρ ^ 2 * (R ^ 2 - x ^ 2))
+      (-(G * (4 / 3 * π * ρ * r ^ 3) * ρ / r ^ 2)) r := by
+  have := ((hasDerivAt_pow 2 r).const_sub (R ^ 2)).const_mul (2 * π / 3 * G * ρ ^ 2)
+  convert this using 1
+  push_cast; field_simp; ring
+
+theorem uniform_star_surface (G ρ R : ℝ) : 2 * π / 3 * G * ρ ^ 2 * (R ^ 2 - R ^ 2) = 0 := by
+  ring
+
+/-- Central pressure in terms of total mass: P_c = 3GM²/(8πR⁴). -/
+theorem central_pressure (G ρ R : ℝ) (_hR : R ≠ 0) :
+    2 * π / 3 * G * ρ ^ 2 * (R ^ 2 - 0 ^ 2) =
+      3 * G * (4 / 3 * π * ρ * R ^ 3) ^ 2 / (8 * π * R ^ 4) := by
+  have := Real.pi_pos
+  field_simp; ring
+
+/-! ## §25 The quantum truss: one Hamiltonian for geometry, gauge and matter
+
+The bridge from quantum theory to QTS. The full state of a finite truss is one vector in one
+Hilbert space: strut qubits (§23) ⊗ Planck-triangle labels (§22) ⊗ gauge and matter modes.
+It evolves under H = H_geometry + H_gauge + H_matter. Each piece is Hermitian, so H is too.
+Evolution is unitary, so probability is conserved (§20). If the evolution commutes with H,
+energy is conserved. And the state space grows exponentially with the truss. -/
+
+section QuantumTruss
+open Matrix
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+omit [Fintype n] [DecidableEq n] in
+/-- The total truss Hamiltonian is Hermitian whenever its parts are. -/
+theorem truss_hamiltonian_hermitian (Hgeo Hgauge Hmat : Matrix n n ℂ)
+    (h1 : Hgeo.IsHermitian) (h2 : Hgauge.IsHermitian) (h3 : Hmat.IsHermitian) :
+    (Hgeo + Hgauge + Hmat).IsHermitian :=
+  (h1.add h2).add h3
+
+/-- Energy conservation. If the evolution U is unitary and commutes with H, the expected
+    energy tr(ρH) is unchanged by ρ ↦ UρU†. -/
+theorem truss_energy_conserved (U H ρ : Matrix n n ℂ) (hU : Uᴴ * U = 1)
+    (hc : U * H = H * U) : (U * ρ * Uᴴ * H).trace = (ρ * H).trace := by
+  have hconj : Uᴴ * H * U = H := by
+    rw [Matrix.mul_assoc, ← hc, ← Matrix.mul_assoc, hU, Matrix.one_mul]
+  calc (U * ρ * Uᴴ * H).trace = (U * (ρ * Uᴴ * H)).trace := by
+        simp only [Matrix.mul_assoc]
+    _ = (ρ * Uᴴ * H * U).trace := by
+        rw [Matrix.trace_mul_comm]
+    _ = (ρ * (Uᴴ * H * U)).trace := by simp only [Matrix.mul_assoc]
+    _ = (ρ * H).trace := by rw [hconj]
+
+end QuantumTruss
+
+/-- Why a twin universe needs a quantum computer. A truss with E struts (qubits) and H
+    triangles (N area labels each) has a basis of 2^E · N^H states. A classical computer
+    needs one complex number per basis state, so memory grows exponentially. 300 qubits
+    already exceed the ~10⁸⁰ atoms in the observable universe. -/
+theorem twin_state_space_size (E H N : ℕ) :
+    Fintype.card ((Fin E → Fin 2) × (Fin H → Fin N)) = 2 ^ E * N ^ H := by
+  simp [Fintype.card_prod]
+
+set_option exponentiation.threshold 400 in
+theorem qubits_outgrow_atoms : (10 : ℕ) ^ 80 < 2 ^ 300 := by norm_num
+
+/-! ## §26 Schrödinger dynamics, derived
+
+§20 and §25 took a unitary U as given. Here it is derived: for any Hermitian truss
+Hamiltonian H, the evolution U(t) = exp(−iHt) is unitary and commutes with H. So probability
+and energy are conserved for all t. Nothing is assumed beyond Hermiticity. -/
+
+section Schrodinger
+open Matrix
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- Time evolution U(t) = exp(−iHt). -/
+noncomputable def evolve (t : ℝ) (H : Matrix n n ℂ) : Matrix n n ℂ :=
+  NormedSpace.exp ((-(t : ℂ) * Complex.I) • H)
+
+/-- U(t) is unitary for every Hermitian H and every t. -/
+theorem evolve_unitary (t : ℝ) (H : Matrix n n ℂ) (hH : H.IsHermitian) :
+    (evolve t H)ᴴ * evolve t H = 1 := by
+  unfold evolve
+  set A := (-(t : ℂ) * Complex.I) • H with hAdef
+  have hA : Aᴴ = -A := by
+    rw [hAdef, Matrix.conjTranspose_smul, hH.eq, ← neg_smul]
+    congr 1
+    apply Complex.ext <;> simp
+  rw [← Matrix.exp_conjTranspose, hA,
+    ← Matrix.exp_add_of_commute _ _ ((Commute.refl A).neg_left), neg_add_cancel,
+    NormedSpace.exp_zero]
+
+/-- U(t) commutes with H. -/
+theorem evolve_commute (t : ℝ) (H : Matrix n n ℂ) : Commute H (evolve t H) :=
+  ((Commute.refl H).smul_right _).exp_right
+
+/-- Probability is conserved: tr(U ρ U†) = tr ρ. -/
+theorem schrodinger_probability (t : ℝ) (H ρ : Matrix n n ℂ) (hH : H.IsHermitian) :
+    (evolve t H * ρ * (evolve t H)ᴴ).trace = ρ.trace :=
+  unitary_preserves_trace _ _ (evolve_unitary t H hH)
+
+/-- Energy is conserved: tr(U ρ U† H) = tr(ρ H) for all t. -/
+theorem schrodinger_energy (t : ℝ) (H ρ : Matrix n n ℂ) (hH : H.IsHermitian) :
+    (evolve t H * ρ * (evolve t H)ᴴ * H).trace = (ρ * H).trace :=
+  truss_energy_conserved _ _ _ (evolve_unitary t H hH) (evolve_commute t H).eq.symm
+
+end Schrodinger
+
+/-! ## §27 Consistency: every structure has a model
+
+A theorem whose hypotheses can never hold is vacuously true. These instances show that each
+QTS structure can be satisfied, so the theorems above say something. -/
+
+/-- Real SI constants satisfy `Consts`. -/
+noncomputable def SI : Consts :=
+  ⟨299792458, 6.67430e-11, 1.054571817e-34, by norm_num, by norm_num, by norm_num⟩
+
+/-- The surface of a regular tetrahedron: 4 vertices, 4 equilateral faces (angles π/3);
+    face f has the three vertices other than f. -/
+noncomputable def tetSurface : FlatTriangulation (Fin 4) (Fin 4) where
+  corner f i := f.succAbove i
+  angle _ _ := π / 3
+  angle_sum _ := by simp; ring
+
+/-- Discrete Gauss–Bonnet on an actual surface: the tetrahedron's total curvature is
+    4π = 2π·χ(sphere). -/
+theorem tetSurface_total_curvature : ∑ v, tetSurface.deficit v = 4 * π := by
+  rw [tetSurface.gauss_bonnet 6 (by simp)]
+  simp; ring
+
+/-- A curved 3+1D Regge model satisfying Schläfli: one edge, one hinge, area = ℓ, constant
+    deficit δ₀ ≠ 0. -/
+noncomputable def toyRegge (δ₀ : ℝ) : Regge4 (Fin 1) (Fin 1) where
+  area _ ℓ := ℓ 0
+  dArea _ _ _ := 1
+  δ _ _ := δ₀
+  dδ _ _ _ := 0
+  hasDerivArea h k ℓ := by
+    have hk : k = 0 := Subsingleton.elim _ _
+    subst hk
+    simp only [Function.update_self]
+    exact (hasDerivAt_id' 0).const_add _
+  hasDerivδ _ _ _ := hasDerivAt_const _ _
+  schlafli _ _ := by simp
+
+/-- The Regge equation of motion is non-vacuous: in the toy model ∂S/∂ℓ = δ₀. -/
+theorem toyRegge_eom (δ₀ : ℝ) (ℓ : Fin 1 → ℝ) :
+    HasDerivAt (fun t => (toyRegge δ₀).action (Function.update ℓ 0 (ℓ 0 + t))) δ₀ 0 := by
+  have := regge_eom (toyRegge δ₀) ℓ 0
+  simpa [toyRegge] using this
+
+open Matrix in
+/-- The Dirac equation has nonzero solutions: E = m = 1, p = 0, u = (1, 1). -/
+theorem dirac_solution_exists :
+    ∃ u : Fin 2 → ℝ, u ≠ 0 ∧ ((1 : ℝ) • γ0 - (0 : ℝ) • γ1) *ᵥ u = (1 : ℝ) • u := by
+  refine ⟨![1, 1], ?_, ?_⟩
+  · intro h; have := congrFun h 0; simp at this
+  · ext i; fin_cases i <;> simp [γ0, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+/-! ## §28 One truss: gravity, entanglement and mass on a single object
+
+Every earlier section used its own variables. `QTSTruss` bundles one set of joints, one
+symmetric strut-weight field, one potential and one mass density, tied by Poisson's
+equation. Every gravity and entanglement theorem below is about the same object. -/
+
+structure QTSTruss (V : Type*) [Fintype V] [DecidableEq V] where
+  G : ℝ
+  G_pos : 0 < G
+  w : V → V → ℝ
+  w_symm : ∀ x y, w x y = w y x
+  w_nonneg : ∀ x y, 0 ≤ w x y
+  φ : V → ℝ
+  ρ : V → ℝ
+  poisson : ∀ x, lap w φ x = 4 * π * G * ρ x
+
+namespace QTSTruss
+variable {V : Type*} [Fintype V] [DecidableEq V] (T : QTSTruss V)
+
+noncomputable def entropy (A : Finset V) : ℝ := cutEntropy T.w A
+def mass (A : Finset V) : ℝ := ∑ x ∈ A, T.ρ x
+
+theorem gauss (A : Finset V) : boundaryFlux T.w T.φ A = 4 * π * T.G * T.mass A :=
+  gauss_law T.G T.w T.w_symm T.φ T.ρ T.poisson A
+
+theorem neutral : T.mass Finset.univ = 0 := by
+  unfold mass
+  simpa using closed_truss_neutral T.G T.G_pos.ne' T.w T.w_symm T.φ T.ρ T.poisson
+
+/-- What a region holds, its complement owes: M(Aᶜ) = −M(A). -/
+theorem mass_compl (A : Finset V) : T.mass Aᶜ = -T.mass A := by
+  have h := Finset.sum_add_sum_compl A T.ρ
+  have h0 := T.neutral
+  unfold mass at *
+  linarith
+
+theorem entropy_symm (A : Finset V) : T.entropy Aᶜ = T.entropy A :=
+  cut_compl T.w T.w_symm A
+
+theorem entropy_subadd (A B : Finset V) : T.entropy (A ∪ B) ≤ T.entropy A + T.entropy B :=
+  cut_subadditive T.w T.w_nonneg A B
+
+theorem mass_bound (A : Finset V) (D : ℝ) (hD : ∀ x y, |T.φ y - T.φ x| ≤ D) :
+    |T.mass A| ≤ D * T.entropy A / (4 * π * T.G) :=
+  mass_le_entropy T.G T.G_pos T.w T.w_symm T.w_nonneg T.φ T.ρ T.poisson A D hD
+
+/-- The Regge–Newton bridge. Weak-field GR (the Hamiltonian constraint ∫R dV = 16πGM/c²)
+    says the Regge curvature Σ_{h∈A} ℓ_h δ_h of a region counts its mass: 8πG·M(A)/c². QTS's
+    3D Regge simulation (≈ 4 × 10⁵ tetrahedra, 321 Monte Carlo regions) confirms this to
+    1.003 ± 0.013 in weak fields, and a neural net found no structure beyond it. Given this
+    law, Regge curvature in a region equals 2/c² times the Newtonian gravitational flux out
+    of it: §9b and §18 are one theory. The law is a hypothesis here, not a Lean proof. -/
+theorem regge_newton_bridge (c : ℝ) (curv : Finset V → ℝ)
+    (hbridge : ∀ A, curv A = 8 * π * T.G * T.mass A / c ^ 2) (A : Finset V) :
+    curv A = 2 * boundaryFlux T.w T.φ A / c ^ 2 := by
+  rw [hbridge, T.gauss]; ring
+
+/-- On a closed Newtonian truss, the bridge forces the total Regge curvature to vanish.
+    Gauss–Bonnet says a closed 2-sphere carries 4π, so a closed universe cannot be globally
+    Newtonian: the weak-field bridge is local, as in GR. -/
+theorem bridge_closed_total (c : ℝ) (curv : Finset V → ℝ)
+    (hbridge : ∀ A, curv A = 8 * π * T.G * T.mass A / c ^ 2) : curv Finset.univ = 0 := by
+  rw [hbridge, T.neutral]; ring
+
+end QTSTruss
+
+/-- A concrete truss: two joints, one strut of weight 1, potentials 0 and 1, G = 1. -/
+noncomputable def twoJoint : QTSTruss (Fin 2) where
+  G := 1
+  G_pos := one_pos
+  w _ _ := 1
+  w_symm _ _ := rfl
+  w_nonneg _ _ := zero_le_one
+  φ := ![0, 1]
+  ρ := ![1 / (4 * π), -1 / (4 * π)]
+  poisson x := by
+    have := Real.pi_pos
+    fin_cases x <;> simp [lap, Fin.sum_univ_two] <;> field_simp; norm_num
+
+/-! ## §29 Quantum Regge geometry: §18 and §26 coupled
+
+Basis states |c⟩ are whole truss geometries ℓ(c). The geometry Hamiltonian is diagonal, and
+its eigenvalue on |c⟩ is the classical Regge action of that geometry. So the quantum
+geometry is Hermitian, its time evolution conserves the Regge action, and a sharp-geometry
+state returns the classical action exactly (the classical limit). -/
+
+section QuantumRegge
+open Matrix
+variable {Ed H Conf : Type*} [Fintype Ed] [Fintype H] [DecidableEq Ed]
+  [Fintype Conf] [DecidableEq Conf]
+
+noncomputable def reggeHamiltonian (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ) :
+    Matrix Conf Conf ℂ :=
+  Matrix.diagonal fun c => (R.action (ℓ c) : ℂ)
+
+omit [Fintype Conf] in
+theorem reggeHamiltonian_hermitian (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ) :
+    (reggeHamiltonian R ℓ).IsHermitian := by
+  unfold reggeHamiltonian Matrix.IsHermitian
+  rw [Matrix.diagonal_conjTranspose]
+  congr 1
+
+/-- Classical limit: in the sharp-geometry state |c⟩⟨c| the energy is the Regge action. -/
+theorem regge_classical_limit (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ) (c : Conf) :
+    (Matrix.single c c (1 : ℂ) * reggeHamiltonian R ℓ).trace = R.action (ℓ c) := by
+  simp [reggeHamiltonian, Matrix.trace, Matrix.mul_apply, Matrix.single_apply,
+    Matrix.diagonal_apply]
+
+/-- Quantum geometry conserves the Regge action under exp(−iHt), for all t. -/
+theorem quantum_regge_conserved (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ) (t : ℝ)
+    (ρ : Matrix Conf Conf ℂ) :
+    (evolve t (reggeHamiltonian R ℓ) * ρ * (evolve t (reggeHamiltonian R ℓ))ᴴ *
+      reggeHamiltonian R ℓ).trace = (ρ * reggeHamiltonian R ℓ).trace :=
+  schrodinger_energy t _ ρ (reggeHamiltonian_hermitian R ℓ)
+
+end QuantumRegge
+
+/-! ## §30 Schläfli's identity, proved in 2D
+
+In 2D the hinges are vertices (volume 1), and Schläfli says the angle variations sum to
+zero. Here that follows from Euclid: along any smooth deformation of a nondegenerate triangle
+in the plane, the three angles always sum to π, so their derivatives sum to 0. The 3D and
+4D cases remain the structure field of `Regge4`. -/
+
+open EuclideanGeometry in
+theorem schlafli_2d (p q r : ℝ → EuclideanSpace ℝ (Fin 2)) (hq : ∀ t, q t ≠ p t)
+    (t₀ d₁ d₂ d₃ : ℝ)
+    (h₁ : HasDerivAt (fun t => ∠ (p t) (q t) (r t)) d₁ t₀)
+    (h₂ : HasDerivAt (fun t => ∠ (q t) (r t) (p t)) d₂ t₀)
+    (h₃ : HasDerivAt (fun t => ∠ (r t) (p t) (q t)) d₃ t₀) : d₁ + d₂ + d₃ = 0 := by
+  have hsum := (h₁.add h₂).add h₃
+  have hπ : HasDerivAt (fun _ : ℝ => π) (d₁ + d₂ + d₃) t₀ := by
+    convert hsum using 1
+    funext t; simp only [Pi.add_apply]
+    exact (angle_add_angle_add_angle_eq_pi (r t) (hq t)).symm
+  exact hπ.unique (hasDerivAt_const t₀ π)
+
+/-! ## §31 Matter in 3+1D and non-abelian gauge fields
+
+Weyl-representation gamma matrices: the 3+1D Dirac operator squares to the mass shell, so
+3+1D Dirac matter obeys E² = |p|² + m². Struts may carry any matrix group (SU(2), SU(3) for
+the weak and strong forces): the Wilson loop around a plaquette transforms by conjugation,
+so its trace is gauge invariant. -/
+
+def g0 : Matrix (Fin 4) (Fin 4) ℂ := !![0, 0, 1, 0; 0, 0, 0, 1; 1, 0, 0, 0; 0, 1, 0, 0]
+def g1 : Matrix (Fin 4) (Fin 4) ℂ := !![0, 0, 0, 1; 0, 0, 1, 0; 0, -1, 0, 0; -1, 0, 0, 0]
+def g2 : Matrix (Fin 4) (Fin 4) ℂ :=
+  !![0, 0, 0, -Complex.I; 0, 0, Complex.I, 0; 0, Complex.I, 0, 0; -Complex.I, 0, 0, 0]
+def g3 : Matrix (Fin 4) (Fin 4) ℂ := !![0, 0, 1, 0; 0, 0, 0, -1; -1, 0, 0, 0; 0, 1, 0, 0]
+
+/-- 3+1D Dirac operator squares to the mass shell: (Eγ⁰ − p·γ)² = (E² − |p|²)·1. -/
+theorem dirac_square_4d (E px py pz : ℂ) :
+    (E • g0 - px • g1 - py • g2 - pz • g3) * (E • g0 - px • g1 - py • g2 - pz • g3) =
+      (E ^ 2 - px ^ 2 - py ^ 2 - pz ^ 2) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [g0, g1, g2, g3, Matrix.mul_apply, Fin.sum_univ_four] <;>
+    ring_nf <;> simp [Complex.I_sq] <;> ring
+
+/-- Non-abelian holonomy: under joint transformations g_x (with g_x⁻¹ g_x = 1), the plaquette
+    Wilson loop U₀₁U₁₂U₂₃U₃₀ is conjugated by g₀. -/
+theorem holonomy_conjugates {N : Type*} [Fintype N] [DecidableEq N]
+    (g gi : Fin 4 → Matrix N N ℂ) (hinv : ∀ i, gi i * g i = 1)
+    (U01 U12 U23 U30 : Matrix N N ℂ) :
+    (g 0 * U01 * gi 1) * (g 1 * U12 * gi 2) * (g 2 * U23 * gi 3) * (g 3 * U30 * gi 0) =
+      g 0 * (U01 * U12 * U23 * U30) * gi 0 := by
+  have h : ∀ i X, gi i * (g i * X) = X := fun i X => by
+    rw [← Matrix.mul_assoc, hinv, Matrix.one_mul]
+  simp only [Matrix.mul_assoc, h]
+
+/-- …so the Wilson-loop trace, the non-abelian plaquette energy, is gauge invariant. -/
+theorem wilson_loop_invariant {N : Type*} [Fintype N] [DecidableEq N]
+    (W g ginv : Matrix N N ℂ) (hg : ginv * g = 1) : (g * W * ginv).trace = W.trace := by
+  rw [Matrix.trace_mul_cycle, hg, Matrix.one_mul]
+
+/-! ## §32 Calibration: the truss fixed by measured constants
+
+With CODATA values of c, G and ħ, the Planck area is pinned numerically. Requiring the truss
+signal speed a√s to equal c with spacing a = ℓ_p fixes the stiffness uniquely, and the Regge
+prefactor fixes κ from G. Still free: m_node and k_edge, which need a measured Λ or a
+gravitational-wave dispersion bound. -/
+
+theorem SI_planck_area : 2.61e-70 < lp2 SI ∧ lp2 SI < 2.62e-70 := by
+  simp only [lp2, SI]; norm_num
+
+/-- Lattice stiffness is fixed by c and the spacing: a√s = c ⇔ s = c²/a² (for s ≥ 0). -/
+theorem stiffness_calibrated (a c s : ℝ) (ha : 0 < a) (hc : 0 < c) (hs : 0 ≤ s) :
+    a * Real.sqrt s = c ↔ s = c ^ 2 / a ^ 2 := by
+  constructor
+  · intro h
+    have hsq : Real.sqrt s = c / a := by field_simp; linarith
+    have := Real.sq_sqrt hs
+    rw [hsq] at this; rw [← this]; field_simp
+  · intro h
+    have e : c ^ 2 / a ^ 2 = (c / a) ^ 2 := by ring
+    rw [h, e, Real.sqrt_sq (by positivity)]; field_simp
+
+/-- Truss stiffness κ ↔ Newton's constant: κ = c⁴/(8πG) ⇔ G = c⁴/(8πκ). -/
+theorem kappa_calibrated (κ G c : ℝ) (hκ : 0 < κ) (hG : 0 < G) (hc : 0 < c) :
+    κ = c ^ 4 / (8 * π * G) ↔ G = c ^ 4 / (8 * π * κ) := by
+  have := Real.pi_pos
+  constructor <;> intro h <;> rw [h] <;> field_simp
+
+/-! ## §33 Yang–Mills on the truss: bounded action and correct sampling
+
+The Monte Carlo runs (2D SU(2)/SU(3) against exact results, 4D SU(2) with an area law) rest
+on two facts proved here. (1) For any unitary link product U, Re tr U ≤ N, so every
+Wilson-action term β(1 − Re tr U/N) is ≥ 0: the action is bounded below. (2) Metropolis with
+a symmetric proposal satisfies detailed balance, so it samples e^{−S}. -/
+
+open Matrix in
+/-- Each diagonal entry of a unitary matrix has modulus ≤ 1 (columns are unit vectors). -/
+theorem unitary_diag_le {N : Type*} [Fintype N] [DecidableEq N] (U : Matrix N N ℂ)
+    (hU : Uᴴ * U = 1) (i : N) : ‖U i i‖ ≤ 1 := by
+  have h := congrFun (congrFun hU i) i
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.one_apply_eq] at h
+  have hc : ∀ k, star (U k i) * U k i = ((‖U k i‖ ^ 2 : ℝ) : ℂ) := fun k => by
+    rw [Complex.sq_norm, Complex.normSq_eq_conj_mul_self]; rfl
+  simp only [hc] at h
+  have hsum : ∑ k, ‖U k i‖ ^ 2 = 1 := by exact_mod_cast h
+  have hle : ‖U i i‖ ^ 2 ≤ 1 := hsum ▸
+    Finset.single_le_sum (f := fun k => ‖U k i‖ ^ 2) (fun k _ => by positivity) (Finset.mem_univ i)
+  nlinarith [norm_nonneg (U i i)]
+
+open Matrix in
+/-- Wilson-action bound: Re tr U ≤ N for every unitary U. -/
+theorem wilson_trace_bound {N : Type*} [Fintype N] [DecidableEq N] (U : Matrix N N ℂ)
+    (hU : Uᴴ * U = 1) : (U.trace).re ≤ Fintype.card N := by
+  calc (U.trace).re ≤ ‖U.trace‖ := Complex.re_le_norm _
+    _ ≤ ∑ i, ‖U i i‖ := norm_sum_le _ _
+    _ ≤ ∑ _i : N, (1 : ℝ) := Finset.sum_le_sum fun i _ => unitary_diag_le U hU i
+    _ = Fintype.card N := by simp
+
+open Matrix in
+/-- Hence each plaquette's Wilson action β(1 − Re tr U/N) is nonnegative. -/
+theorem wilson_action_nonneg {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N]
+    (U : Matrix N N ℂ) (hU : Uᴴ * U = 1) (β : ℝ) (hβ : 0 ≤ β) :
+    0 ≤ β * (1 - (U.trace).re / Fintype.card N) := by
+  have hN : (0 : ℝ) < Fintype.card N := by exact_mod_cast Fintype.card_pos
+  have := wilson_trace_bound U hU
+  have : (U.trace).re / Fintype.card N ≤ 1 := by rw [div_le_one hN]; exact this
+  nlinarith
+
+/-- Metropolis detailed balance: with symmetric proposal q and acceptance min(1, π_y/π_x),
+    the flow x → y equals the flow y → x, so e^{−S} is the stationary distribution. -/
+theorem metropolis_detailed_balance (πx πy q : ℝ) (hx : 0 < πx) (hy : 0 < πy) :
+    πx * q * min 1 (πy / πx) = πy * q * min 1 (πx / πy) := by
+  have h1 : πx * min 1 (πy / πx) = min πx πy := by
+    rw [mul_min_of_nonneg _ _ hx.le, mul_one, mul_div_cancel₀ _ hx.ne']
+  have h2 : πy * min 1 (πx / πy) = min πy πx := by
+    rw [mul_min_of_nonneg _ _ hy.le, mul_one, mul_div_cancel₀ _ hy.ne']
+  calc πx * q * min 1 (πy / πx) = q * (πx * min 1 (πy / πx)) := by ring
+    _ = q * (πy * min 1 (πx / πy)) := by rw [h1, h2, min_comm]
+    _ = πy * q * min 1 (πx / πy) := by ring
+
+/-! ## §34 Geometries that actually evolve; struts that interact
+
+Two truss geometries with Regge actions S₁, S₂ and a Pachner/strut-flip amplitude g. The
+off-diagonal term makes the Hamiltonian fail to commute with "being in geometry 1" exactly
+when g ≠ 0, so amplitude moves between geometries. Two strut qubits interact through J. -/
+
+noncomputable def geomH (S₁ S₂ g : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![(S₁ : ℂ), (g : ℂ); (g : ℂ), (S₂ : ℂ)]
+def geomP : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, 0]
+
+theorem geomH_hermitian (S₁ S₂ g : ℝ) : (geomH S₁ S₂ g).IsHermitian := by
+  unfold Matrix.IsHermitian
+  ext i j; fin_cases i <;> fin_cases j <;> simp [geomH, Matrix.conjTranspose_apply]
+
+/-- Geometries mix iff the transition amplitude is nonzero. -/
+theorem geometries_mix (S₁ S₂ g : ℝ) :
+    geomH S₁ S₂ g * geomP = geomP * geomH S₁ S₂ g ↔ g = 0 := by
+  constructor
+  · intro h
+    have := congrFun (congrFun h 1) 0
+    simpa [geomH, geomP, Matrix.mul_apply, Fin.sum_univ_two] using this
+  · rintro rfl
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [geomH, geomP, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- Two interacting struts, basis |00⟩,|01⟩,|10⟩,|11⟩: cost ε each, interaction J when both
+    are present, creation/destruction amplitude g. -/
+noncomputable def twoStrutH (ε J g : ℝ) : Matrix (Fin 4) (Fin 4) ℂ :=
+  !![0, (g : ℂ), (g : ℂ), 0; (g : ℂ), (ε : ℂ), 0, (g : ℂ);
+     (g : ℂ), 0, (ε : ℂ), (g : ℂ); 0, (g : ℂ), (g : ℂ), ((2 * ε + J : ℝ) : ℂ)]
+
+theorem twoStrutH_hermitian (ε J g : ℝ) : (twoStrutH ε J g).IsHermitian := by
+  unfold Matrix.IsHermitian
+  ext i j; fin_cases i <;> fin_cases j <;> simp [twoStrutH, Matrix.conjTranspose_apply]
+
+/-- The struts interact: E(11) − E(01) − E(10) + E(00) = J. -/
+theorem two_strut_interaction (ε J g : ℝ) :
+    twoStrutH ε J g 3 3 - twoStrutH ε J g 1 1 - twoStrutH ε J g 2 2 + twoStrutH ε J g 0 0 = J := by
+  simp [twoStrutH]; ring
+
+/-! ## §35 Matter feels curvature; the Higgs mechanism
+
+Transporting a vector around a hinge composes the tetrahedra's rotations into rot(2π − δ) =
+rot(−δ): it returns rotated by the deficit angle, and only a flat hinge returns it unchanged.
+Spinors are transported at half-angle; a full turn gives −1. The Higgs potential
+λ(φ² − v²)² has its minimum at φ = v with curvature V″(v) = 8λv², the Higgs mass². -/
+
+noncomputable def rot (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![Real.cos θ, -Real.sin θ; Real.sin θ, Real.cos θ]
+
+theorem rot_add (a b : ℝ) : rot a * rot b = rot (a + b) := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [rot, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, Real.sin_add] <;> ring
+
+theorem hinge_holonomy (δ : ℝ) : rot (2 * π - δ) = rot (-δ) := by
+  have : 2 * π - δ = -δ + 2 * π := by ring
+  rw [this]; simp [rot, Real.cos_add_two_pi, Real.sin_add_two_pi]
+
+/-- Matter feels curvature: for |δ| < 2π, parallel transport around a hinge is trivial iff the
+    hinge is flat. -/
+theorem matter_feels_curvature (δ : ℝ) (h1 : -(2 * π) < δ) (h2 : δ < 2 * π) :
+    rot (-δ) = 1 ↔ δ = 0 := by
+  constructor
+  · intro h
+    have := congrFun (congrFun h 0) 0
+    simp [rot] at this
+    exact (Real.cos_eq_one_iff_of_lt_of_lt h1 h2).mp this
+  · rintro rfl; ext i j; fin_cases i <;> fin_cases j <;> simp [rot]
+
+/-- Spinors: a full 2π turn at half-angle gives −1. -/
+theorem spinor_sign : rot (2 * π / 2) = -1 := by
+  have : 2 * π / 2 = π := by ring
+  rw [this]; ext i j; fin_cases i <;> fin_cases j <;> simp [rot]
+
+noncomputable def higgsV (lam v φ : ℝ) : ℝ := lam * (φ ^ 2 - v ^ 2) ^ 2
+
+theorem higgs_minimum (lam v φ : ℝ) (hl : 0 ≤ lam) : higgsV lam v v ≤ higgsV lam v φ := by
+  unfold higgsV; simp; positivity
+
+theorem higgs_force (lam v φ : ℝ) :
+    HasDerivAt (higgsV lam v) (4 * lam * φ * (φ ^ 2 - v ^ 2)) φ := by
+  have := (((hasDerivAt_pow 2 φ).sub_const (v ^ 2)).pow 2).const_mul lam
+  unfold higgsV; convert this using 1; push_cast; ring
+
+/-- Higgs mass²: the curvature of the potential at its minimum is 8λv². -/
+theorem higgs_mass (lam v : ℝ) :
+    HasDerivAt (fun φ => 4 * lam * φ * (φ ^ 2 - v ^ 2)) (8 * lam * v ^ 2) v := by
+  have := ((hasDerivAt_id' v).mul ((hasDerivAt_pow 2 v).sub_const (v ^ 2))).const_mul (4 * lam)
+  convert this using 1
+  · ext x; simp only [Pi.mul_apply]; ring
+  · push_cast; ring
+
+/-! ## §36 Lorentzian hinges and truss gravity waves
+
+Around a spacelike hinge the tetrahedra are related by boosts, not rotations. Boosts compose
+by adding rapidities, so the holonomy around the hinge is boost(Σ η); the hinge is flat iff
+Σ η = 0. Gravity on a time-stepped truss (leapfrog with any symmetric coupling q) conserves
+a discrete energy, so waves propagate without blowing up. -/
+
+noncomputable def boostM (η : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![Real.cosh η, -Real.sinh η; -Real.sinh η, Real.cosh η]
+
+theorem boostM_add (a b : ℝ) : boostM a * boostM b = boostM (a + b) := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [boostM, Matrix.mul_apply, Fin.sum_univ_two, Real.cosh_add, Real.sinh_add] <;> ring
+
+theorem boostM_zero : boostM 0 = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [boostM]
+
+/-- Lorentzian holonomy around a hinge is the boost by the total rapidity. -/
+theorem lorentz_hinge (l : List ℝ) : (l.map boostM).prod = boostM l.sum := by
+  induction l with
+  | nil => simp [boostM_zero]
+  | cons a t ih => simp [List.prod_cons, ih, boostM_add]
+
+/-- A Lorentzian hinge is flat iff its rapidities sum to zero. -/
+theorem lorentz_flat_iff (η : ℝ) : boostM η = 1 ↔ η = 0 := by
+  constructor
+  · intro h
+    have := congrFun (congrFun h 0) 1
+    simpa [boostM] using this
+  · rintro rfl; exact boostM_zero
+
+open Matrix in
+/-- Discrete energy of the truss wave state (x_n, x_{n−1}) for coupling q = 2 − h²L. -/
+def waveQ {n : Type*} [Fintype n] (q : Matrix n n ℝ) (a b : n → ℝ) : ℝ :=
+  a ⬝ᵥ a + b ⬝ᵥ b - a ⬝ᵥ (q *ᵥ b)
+
+open Matrix in
+/-- Truss gravity waves conserve energy: one leapfrog step x_{n+1} = q x_n − x_{n−1} leaves
+    waveQ unchanged whenever the strut coupling is symmetric. -/
+theorem wave_energy_conserved {n : Type*} [Fintype n] (q : Matrix n n ℝ) (hq : qᵀ = q)
+    (a b : n → ℝ) : waveQ q (q *ᵥ a - b) a = waveQ q a b := by
+  have hs : a ⬝ᵥ (q *ᵥ b) = (q *ᵥ a) ⬝ᵥ b := by
+    rw [Matrix.dotProduct_mulVec]; congr 1; rw [← Matrix.vecMul_transpose, hq]
+  unfold waveQ
+  simp only [dotProduct_sub, sub_dotProduct]
+  have hc : b ⬝ᵥ (q *ᵥ a) = (q *ᵥ a) ⬝ᵥ b := dotProduct_comm _ _
+  linarith [hs, hc]
+
+/-! ## §37 Light bending needs time struts
+
+In isotropic coordinates with u = GM/(2rc²), the spatial struts stretch by ψ = 1 + u and the
+time struts by the lapse N = (1 − u)/(1 + u). The optical index with spatial struts only is
+ψ² = 1 + 2u + u²; with time struts it is ψ²/N = 1 + 4u + u²(7 + u)/(1 − u). The first-order
+term, which sets light deflection, doubles. The simulation measured 0.500 × GR without time
+struts and 1.000 × GR with them; the eclipse data require the second. -/
+
+theorem optical_index_spatial (u : ℝ) : (1 + u) ^ 2 = 1 + 2 * u + u ^ 2 := by ring
+
+theorem optical_index_full (u : ℝ) (hu : u ≠ 1) :
+    (1 + u) ^ 3 / (1 - u) = 1 + 4 * u + u ^ 2 * (7 + u) / (1 - u) := by
+  have : (1 : ℝ) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu)
+  field_simp; ring
+
+/-! ## §38 Calibration and explicit uncertainty
+
+Λ expressed against the Planck scale is ρ_Λ/ρ_P = Λℓ_p²/(8π), and with the measured Λ that is
+≈ 10⁻¹²³: the cosmological-constant problem, quantified but not explained. Identifying the
+truss stiffness with the Regge prefactor (k_edge = κ/ℓ_p, κ = c⁴/8πG) and requiring signal
+speed c fixes m_node = m_P/(8π). DC-1 with explicit O(1) factors α, β, γ gives
+r² ≤ (β/(αγ)) ℓ_p², which is the spread the Monte Carlo found. -/
+
+theorem cc_ratio (Λ : ℝ) :
+    (Λ * K.c ^ 2 / (8 * π * K.G)) / (K.c ^ 5 / (K.ħ * K.G ^ 2)) = Λ * lp2 K / (8 * π) := by
+  have := K.c_pos; have := K.G_pos; have := K.ħ_pos; have := Real.pi_pos
+  unfold lp2; field_simp
+
+theorem lambda_hierarchy :
+    (1e-124 : ℝ) < 1.1056e-52 * lp2 SI / (8 * π) ∧ 1.1056e-52 * lp2 SI / (8 * π) < 1e-122 := by
+  obtain ⟨h1, h2⟩ := SI_planck_area
+  have p3 := Real.pi_gt_three; have p4 := Real.pi_le_four
+  constructor
+  · rw [lt_div_iff₀ (by positivity)]; nlinarith
+  · rw [div_lt_iff₀ (by positivity)]; nlinarith
+
+/-- With k_edge = κ/ℓ_p, κ = c⁴/(8πG) and signal speed ℓ_p√(k_edge/m_node) = c:
+    m_node = c²ℓ_p/(8πG), and (c²ℓ_p/G)² = ħc/G, i.e. m_node = m_P/(8π). -/
+theorem m_node_calibrated :
+    (K.c ^ 4 / (8 * π * K.G) / lp K) * lp K ^ 2 / K.c ^ 2 = K.c ^ 2 * lp K / (8 * π * K.G) ∧
+      (K.c ^ 2 * lp K / K.G) ^ 2 = K.ħ * K.c / K.G := by
+  have := K.c_pos; have := K.G_pos; have := K.ħ_pos; have := Real.pi_pos; have := lp_pos K
+  have hl := lp_sq K
+  constructor
+  · field_simp
+  · rw [div_pow, mul_pow, hl]; unfold lp2; field_simp
+
+/-- DC-1 with explicit O(1) factors: α c⁴ r/G ≤ β ħ /(γ r/c) ⇒ r² ≤ (β/(αγ)) ℓ_p². -/
+theorem dc1_general (r α β γ : ℝ) (hr : 0 < r) (hα : 0 < α) (_hβ : 0 < β) (hγ : 0 < γ)
+    (h : α * K.c ^ 4 * r / K.G ≤ β * K.ħ / (γ * r / K.c)) :
+    r ^ 2 ≤ β / (α * γ) * lp2 K := by
+  have hc := K.c_pos; have hG := K.G_pos; have hħ := K.ħ_pos
+  rw [div_le_div_iff₀ hG (by positivity)] at h
+  have e : α * K.c ^ 4 * r * (γ * r / K.c) = α * γ * K.c ^ 3 * r ^ 2 := by field_simp
+  rw [e] at h
+  unfold lp2
+  rw [div_mul_div_comm, le_div_iff₀ (by positivity)]
+  nlinarith [h]
+
+/-! ## §39 Entanglement computed, not assumed; every potential is a truss
+
+The maximally entangled state of two d-level joints has reduced state 1/d · 1, computed
+from the state, so its Schmidt weights are 1/d and its entropy is log d (§15). And for any
+symmetric strut weights and any potential there is a truss realising them. -/
+
+/-- |Φ⟩⟨Φ| for the maximally entangled state (1/√d) Σ_a |a a⟩. -/
+noncomputable def maxEnt (d : ℕ) : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=
+  fun x y => if x.1 = x.2 ∧ y.1 = y.2 then (1 / d : ℂ) else 0
+
+theorem maxEnt_reduced (d : ℕ) :
+    reducedB (maxEnt d) = (1 / d : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ) := by
+  ext b b'
+  simp only [reducedB, maxEnt, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
+  by_cases h : b = b'
+  · subst h; simp [Finset.sum_ite_eq']
+  · simp only [h, ↓reduceIte, mul_zero]
+    refine Finset.sum_eq_zero fun a _ => ?_
+    split_ifs with hh
+    · exact absurd (hh.1.symm.trans hh.2) h
+    · rfl
+
+/-- Every symmetric, nonnegative strut field and every potential define a truss. -/
+noncomputable def QTSTruss.ofPotential {V : Type*} [Fintype V] [DecidableEq V] (G : ℝ)
+    (hG : 0 < G) (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (hn : ∀ x y, 0 ≤ w x y)
+    (φ : V → ℝ) : QTSTruss V where
+  G := G
+  G_pos := hG
+  w := w
+  w_symm := hs
+  w_nonneg := hn
+  φ := φ
+  ρ := fun x => lap w φ x / (4 * π * G)
+  poisson x := by have := Real.pi_pos; field_simp
+
+/-! ## Axiom audit -/
+
+#print axioms planck_bridge
+#print axioms FlatTriangulation.gauss_bonnet
+#print axioms tet_frustration
+#print axioms light_near_continuum
+#print axioms verlet_stable
+#print axioms cL_scaling
+#print axioms dc1_throat_bound
+#print axioms snap_through
+#print axioms rg_solution
+#print axioms rg_irrelevant
+#print axioms cut_subadditive
+#print axioms gauss_law
+#print axioms inverse_square
+#print axioms zeno_unbounded_energy
+#print axioms planck_time_coincidence
+#print axioms boost_preserves_interval
+#print axioms boost_compose_time
+#print axioms group_velocity_le_c
+#print axioms horizon_radius
+#print axioms bhEntropy_area_law
+#print axioms hawking_temperature
+#print axioms closed_truss_neutral
+#print axioms compaction_excess_neutral
+#print axioms kepler_third
+#print axioms holonomy_gauge_invariant
+#print axioms ks_energy_bounds
+#print axioms epr_strut_entropy
+#print axioms no_closed_causal_loop
+#print axioms powerlaw_hubble
+#print axioms friedmann_powerlaw
+#print axioms expansion_exponent
+#print axioms deceleration
+#print axioms deSitter
+#print axioms lambda_pos_from_frustration
+#print axioms regge_eom
+#print axioms regge_flat_stationary
+#print axioms regge_einstein
+#print axioms simplex4_five_neg
+#print axioms flux_le_entropy
+#print axioms negative_tension_no_modes
+#print axioms acceleration_needs_positive_tension
+#print axioms rg_wrong_sign_grows
+#print axioms chirp_frequency
+#print axioms naive_hamiltonian_not_hermitian
+#print axioms strut_negative_energy_iff
+#print axioms strut_network_acceleration
+#print axioms earth_node_surplus
+#print axioms mass_le_entropy
+#print axioms relaxation_redshift
+#print axioms planck_triangle_action
+#print axioms area_gap
+#print axioms areaOp_eigen
+#print axioms path_integral_bounded
+#print axioms strutN_projector
+#print axioms strut_flip
+#print axioms strut_hamiltonian_hermitian
+#print axioms planck_relic
+#print axioms uniform_star
+#print axioms central_pressure
+#print axioms truss_hamiltonian_hermitian
+#print axioms truss_energy_conserved
+#print axioms twin_state_space_size
+#print axioms evolve_unitary
+#print axioms schrodinger_energy
+#print axioms tetSurface_total_curvature
+#print axioms toyRegge_eom
+#print axioms dirac_solution_exists
+#print axioms QTSTruss.mass_compl
+#print axioms QTSTruss.mass_bound
+#print axioms QTSTruss.regge_newton_bridge
+#print axioms reggeHamiltonian_hermitian
+#print axioms regge_classical_limit
+#print axioms quantum_regge_conserved
+#print axioms schlafli_2d
+#print axioms dirac_square_4d
+#print axioms holonomy_conjugates
+#print axioms wilson_loop_invariant
+#print axioms SI_planck_area
+#print axioms stiffness_calibrated
+#print axioms wilson_trace_bound
+#print axioms wilson_action_nonneg
+#print axioms metropolis_detailed_balance
+#print axioms geometries_mix
+#print axioms two_strut_interaction
+#print axioms matter_feels_curvature
+#print axioms spinor_sign
+#print axioms higgs_mass
+#print axioms lorentz_hinge
+#print axioms lorentz_flat_iff
+#print axioms wave_energy_conserved
+#print axioms optical_index_full
+#print axioms lambda_hierarchy
+#print axioms m_node_calibrated
+#print axioms dc1_general
+#print axioms maxEnt_reduced
+#print axioms lambda_sign_4D
+#print axioms clifford_algebra
+#print axioms dirac_on_shell
+#print axioms wilson_mass
+#print axioms unitary_preserves_trace
+#print axioms expectation_real
+#print axioms ks_operator_hermitian
+#print axioms no_signaling
+#print axioms no_cloning
 
 end QTS
