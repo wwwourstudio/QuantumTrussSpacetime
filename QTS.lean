@@ -46,6 +46,23 @@
   §37 Light bending                 — time struts double the optical index: 0.5 → 1.0 × GR
   §38 Calibration                   — ρ_Λ/ρ_P = Λℓ_p²/8π ∈ (10⁻¹²⁴, 10⁻¹²²); m_node = m_P/8π; DC-1 with O(1) factors
   §39 Entanglement & models         — maximally entangled state has reduced state 1/d; every potential is a truss
+  §40 Load paths                    — uncoupled nodes carry no far-field; member coupling does;
+                                      orientation scatter cancels anisotropy; averaging halves roughness;
+                                      more load-sharing channels ⇒ weaker gravity coupling
+
+  Vocabulary. Engineering terms are used throughout; the common physics name is given once:
+    lattice / truss          — the substrate: nodes joined by members (struts)
+    member, strut            — a load-carrying link between two nodes
+    null member              — a 45° spacetime member; it carries light (zero interval)
+    prestress                — built-in member tension (physics: "dark energy", Λ)
+    misfit / deficit angle   — geometric strain where members cannot close flat (curvature)
+    node settlement          — nodes sinking under load; light follows the settled geometry (gravity)
+    shared state across a cut — correlated members spanning a section (entanglement;
+                                 not "spooky action": no signal crosses, §20 no_signaling)
+    long tie                 — a member joining distant nodes (ER=EPR "wormhole")
+    unaccounted mass         — load the visible members do not explain (physics: "dark matter")
+    collapsed zone           — region inside a horizon (black hole)
+    relaxation               — slow release of member strain (QTS redshift model, §17)
 -/
 import Mathlib
 
@@ -1085,7 +1102,7 @@ end QuantumStates
 
 /-! ## §21 Corrected QTS claims
 
-The corrected form of each QTS page claim that failed: throat stability, dark energy,
+The corrected form of each QTS page claim that failed: throat stability, vacuum prestress,
 RG sign, the node Hamiltonian, the Λ sign in 3+1D, the light-speed ceiling, and the
 Earth's node surplus. -/
 
@@ -1141,7 +1158,7 @@ theorem negative_tension_grows (μ τ k : ℝ) (hμ : 0 < μ) (hτ : τ < 0) :
   rw [mul_pow, Real.sq_sqrt (div_nonneg (by linarith) hμ.le)]
   field_simp
 
-/-- Dark energy: strut tension is negative pressure, p = −τ. Acceleration needs
+/-- Vacuum prestress (the observed "dark energy"): strut tension is negative pressure, p = −τ. Acceleration needs
     ρ + 3p < 0, which is τ > ρ/3: positive mean tension, not ⟨τ⟩ < 0. -/
 theorem acceleration_needs_positive_tension (ρ τ : ℝ) :
     ρ + 3 * (-τ) < 0 ↔ ρ / 3 < τ := by
@@ -1202,7 +1219,7 @@ theorem strut_negative_energy_iff (μ T c : ℝ) (hμ : 0 < μ) (hc : 0 < c) :
     · have : (μ * c ^ 2 + T) / (2 * T) * T = (μ * c ^ 2 + T) / 2 := by field_simp
       rw [this]; linarith
 
-/-- Exotic struts and dark energy are the same condition. A network of 1D struts (length n
+/-- Tension-dominated struts and vacuum prestress are the same condition. A network of 1D struts (length n
     per volume, mass per length μ, tension T) has ρ = nμc² and isotropic pressure p = −nT/3.
     It accelerates expansion iff T > μc², exactly when each strut carries negative energy
     (`strut_negative_energy_iff`). The cost: free transverse waves on such a strut would
@@ -1299,7 +1316,7 @@ theorem strut_hamiltonian_hermitian (ε g : ℝ) :
 
 /-- Planck relics. If no horizon can be smaller than one Planck triangle,
     A = 4π r_s² ≥ ℓ_p², then M² ≥ c⁴ℓ_p²/(16πG²). Evaporation (T = ħc³/8πGM) must stop at a
-    Planck-mass remnant: a dark-matter candidate. Assumption: the triangle area gap (§22)
+    Planck-mass remnant: a candidate for the unaccounted mass in galaxy load balances. Assumption: the triangle area gap (§22)
     also bounds a whole horizon's area. That extrapolation is a hypothesis, not proved. -/
 theorem planck_relic (M : ℝ) :
     lp2 K ≤ 4 * π * (2 * K.G * M / K.c ^ 2) ^ 2 ↔
@@ -1524,11 +1541,13 @@ theorem mass_bound (A : Finset V) (D : ℝ) (hD : ∀ x y, |T.φ y - T.φ x| ≤
   mass_le_entropy T.G T.G_pos T.w T.w_symm T.w_nonneg T.φ T.ρ T.poisson A D hD
 
 /-- The Regge–Newton bridge. Weak-field GR (the Hamiltonian constraint ∫R dV = 16πGM/c²)
-    says the Regge curvature Σ_{h∈A} ℓ_h δ_h of a region counts its mass: 8πG·M(A)/c². QTS's
-    3D Regge simulation (≈ 4 × 10⁵ tetrahedra, 321 Monte Carlo regions) confirms this to
-    1.003 ± 0.013 in weak fields, and a neural net found no structure beyond it. Given this
-    law, Regge curvature in a region equals 2/c² times the Newtonian gravitational flux out
-    of it: §9b and §18 are one theory. The law is a hypothesis here, not a Lean proof. -/
+    says the Regge curvature Σ_{h∈A} ℓ_h δ_h of a region counts its mass: 8πG·M(A)/c².
+    Numerical support (not checked by Lean): a 3D Regge truss with the GR weak-field metric
+    as input reproduces it to 1.003 ± 0.013; and imposing it joint by joint, the truss
+    bends into the Newtonian potential (weak field) and the GR solution (strong field).
+    Both experiments impose the GR constraint; neither derives it from strut mechanics.
+    Given the law, Regge curvature in a region equals 2/c² times the Newtonian flux out of
+    it. The law is a hypothesis here, not a Lean proof. -/
 theorem regge_newton_bridge (c : ℝ) (curv : Finset V → ℝ)
     (hbridge : ∀ A, curv A = 8 * π * T.G * T.mass A / c ^ 2) (A : Finset V) :
     curv A = 2 * boundaryFlux T.w T.φ A / c ^ 2 := by
@@ -1828,8 +1847,9 @@ theorem higgs_mass (lam v : ℝ) :
 
 Around a spacelike hinge the tetrahedra are related by boosts, not rotations. Boosts compose
 by adding rapidities, so the holonomy around the hinge is boost(Σ η); the hinge is flat iff
-Σ η = 0. Gravity on a time-stepped truss (leapfrog with any symmetric coupling q) conserves
-a discrete energy, so waves propagate without blowing up. -/
+Σ η = 0. Waves on a time-stepped truss (leapfrog with any symmetric coupling q) conserve a
+discrete energy. That energy bounds the waves only when it is positive definite, which is the
+CFL condition; positivity is proved in 1D (§4) but not here for general q. -/
 
 noncomputable def boostM (η : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![Real.cosh η, -Real.sinh η; -Real.sinh η, Real.cosh η]
@@ -1877,8 +1897,9 @@ theorem wave_energy_conserved {n : Type*} [Fintype n] (q : Matrix n n ℝ) (hq :
 In isotropic coordinates with u = GM/(2rc²), the spatial struts stretch by ψ = 1 + u and the
 time struts by the lapse N = (1 − u)/(1 + u). The optical index with spatial struts only is
 ψ² = 1 + 2u + u²; with time struts it is ψ²/N = 1 + 4u + u²(7 + u)/(1 − u). The first-order
-term, which sets light deflection, doubles. The simulation measured 0.500 × GR without time
-struts and 1.000 × GR with them; the eclipse data require the second. -/
+term, which sets light deflection, doubles. Ray tracing gave 0.500 × GR without time struts
+and 1.000 × GR with them, but the lapse N was taken from GR, not produced by the truss. What
+is established: spatial struts alone cannot match the eclipse data. -/
 
 theorem optical_index_spatial (u : ℝ) : (1 + u) ^ 2 = 1 + 2 * u + u ^ 2 := by ring
 
@@ -1965,6 +1986,75 @@ noncomputable def QTSTruss.ofPotential {V : Type*} [Fintype V] [DecidableEq V] (
   φ := φ
   ρ := fun x => lap w φ x / (4 * π * G)
   poisson x := by have := Real.pi_pos; field_simp
+
+/-! ## §40 Load paths: what reaches far, what averages out
+
+Four results from the truss simulations, stated where Lean can check them.
+
+* An uncoupled rule — each node responds only to its own load — leaves every unloaded node
+  at zero. It cannot produce a far-field. Measured: local equilibrium gave no 1/r (R² 0.84).
+* A member-coupled rule (node response depends on its neighbours) does reach: on a chain,
+  the response to one point load is nonzero at every node. Gravity needs member coupling.
+* A disordered truss scatters member orientations. The cubic (cos 4θ) stiffness pattern of
+  one orientation cancels against the one rotated 45°. Measured: anisotropy 0.3% → 0.01%.
+* Averaging N independent nodes reduces roughness as 1/√N: four times the nodes, half the
+  roughness. Measured exponent −0.502.
+* Induced coupling 1/G = N/(12π ε²): more load-sharing channels N make gravity weaker.
+
+Not formalized: the soup-to-crystal transition. Hard-node packing freezes at fill fraction
+≈ 0.494 (simulated, with hysteresis); QTS crowding near a neutron star is far too small to
+reach it, so crowding alone cannot crystallize space there. -/
+
+/-- A response rule is uncoupled if each node's response depends only on its own load. -/
+def Uncoupled {V : Type*} (φ ρ : V → ℝ) : Prop := ∃ f : ℝ → ℝ, f 0 = 0 ∧ ∀ x, φ x = f (ρ x)
+
+/-- Uncoupled rules have no reach: an unloaded node carries zero response. -/
+theorem uncoupled_no_reach {V : Type*} {φ ρ : V → ℝ} (h : Uncoupled φ ρ) (x : V)
+    (hx : ρ x = 0) : φ x = 0 := by
+  obtain ⟨f, hf0, hf⟩ := h
+  rw [hf x, hx, hf0]
+
+/-- Chain response to a point load at node 0: g i = |i|. -/
+def chainResponse (i : ℤ) : ℤ := |i|
+
+/-- g solves the coupled (discrete Laplace) equation with a single point load at 0. -/
+theorem chain_point_load (i : ℤ) :
+    chainResponse (i + 1) + chainResponse (i - 1) - 2 * chainResponse i
+      = if i = 0 then 2 else 0 := by
+  unfold chainResponse
+  rcases lt_trichotomy i 0 with h | h | h
+  · simp only [h.ne, ↓reduceIte]
+    rw [abs_of_neg h, abs_of_neg (by omega : i - 1 < 0),
+      abs_of_nonpos (by omega : i + 1 ≤ 0)]; ring
+  · subst h; simp
+  · simp only [h.ne', ↓reduceIte]
+    rw [abs_of_pos h, abs_of_pos (by omega : 0 < i + 1),
+      abs_of_nonneg (by omega : 0 ≤ i - 1)]; ring
+
+/-- Member coupling reaches: every node away from the load is unloaded yet responds. -/
+theorem coupled_reaches (i : ℤ) (hi : i ≠ 0) :
+    chainResponse (i + 1) + chainResponse (i - 1) - 2 * chainResponse i = 0 ∧
+      chainResponse i ≠ 0 := by
+  refine ⟨by rw [chain_point_load]; simp [hi], ?_⟩
+  unfold chainResponse; exact abs_ne_zero.mpr hi
+
+/-- Orientation scatter: the cubic stiffness pattern cancels against its 45° rotation. -/
+theorem anisotropy_cancels (θ : ℝ) : Real.cos (4 * θ) + Real.cos (4 * (θ + π / 4)) = 0 := by
+  have : 4 * (θ + π / 4) = 4 * θ + π := by ring
+  rw [this, Real.cos_add_pi]; ring
+
+/-- Averaging: roughness √(s/N) halves when the node count is multiplied by four. -/
+theorem averaging_halves_roughness (s N : ℝ) (hN : 0 < N) :
+    Real.sqrt (s / (4 * N)) = Real.sqrt (s / N) / 2 := by
+  have : s / (4 * N) = (s / N) / 2 ^ 2 := by field_simp; ring
+  rw [this, Real.sqrt_div' _ (by norm_num : (0:ℝ) ≤ 2 ^ 2),
+    Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 2)]
+
+/-- Induced coupling G = 12π ε²/N: more load-sharing channels, weaker gravity. -/
+theorem more_channels_weaker_gravity (ε N₁ N₂ : ℝ) (hε : 0 < ε) (h1 : 0 < N₁)
+    (h12 : N₁ < N₂) : 12 * π * ε ^ 2 / N₂ < 12 * π * ε ^ 2 / N₁ := by
+  have : 0 < 12 * π * ε ^ 2 := by positivity
+  exact div_lt_div_of_pos_left this h1 h12
 
 /-! ## Axiom audit -/
 
@@ -2072,5 +2162,11 @@ noncomputable def QTSTruss.ofPotential {V : Type*} [Fintype V] [DecidableEq V] (
 #print axioms ks_operator_hermitian
 #print axioms no_signaling
 #print axioms no_cloning
+#print axioms uncoupled_no_reach
+#print axioms chain_point_load
+#print axioms coupled_reaches
+#print axioms anisotropy_cancels
+#print axioms averaging_halves_roughness
+#print axioms more_channels_weaker_gravity
 
 end QTS
