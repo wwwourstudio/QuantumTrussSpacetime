@@ -10,25 +10,24 @@
   §2  Regge geometry                — 2D Gauss–Bonnet; 3D N = 5 frustration; 4-simplex: N = 5 overshoots
   §3  Truss waves and light         — lattice dispersion, Planck cutoff, light sees smooth 3D
   §4  Explicit integration          — Verlet energy invariant and CFL stability
-  §5  Constitutive layer (L2)       — c_L scaling with compaction; β = 1 ⇒ uniform light speed
   §6  DC-1 throat bound             — Morris–Thorne + Ford–Roman ⇒ r ≤ ℓ_p
   §7  ULS-2 snap-through            — r_c = 2r₀/3, k_c = 27A/(4r₀³)
   §8  C-4 RG flow                   — Lorentz violation is irrelevant in the IR
   §9  Strut entanglement            — cut entropy: complement symmetry, subadditivity
   §9b Gravity                       — Gauss's law, inverse-square; flux and mass ≤ entanglement bounds
-  §10 Quantum time budget           — Margolus–Levitin kills Zeno supertasks; Penrose–Diósi
+  §10 Quantum time budget           — Margolus–Levitin kills Zeno supertasks
   §11 Special relativity            — boosts preserve the interval, rapidities add, v ≤ c
   §12 Black holes                   — horizon r_s = 2GM/c², S = A/4ℓ_p², T = ħc³/(8πGM)
   §13 Closed truss                  — Poisson forces mass = compaction excess (total zero)
   §14 Orbits                        — Kepler's third law from truss gravity
   §15 Quantum gauge sector          — U(1) Kogut–Susskind: gauge invariance, energy ≤ Φ², EPR log d
   §16 Causality                     — strict time function ⇒ no closed timelike loops
-  §17 Cosmology                     — Friedmann eras, acceleration iff w < −1/3, achromatic relaxation redshift
+  §17 Cosmology                     — Friedmann eras, acceleration iff w < −1/3, de Sitter
   §18 Regge dynamics (3+1D)         — ∂S/∂ℓ_k = Σ_h ∂A_h/∂ℓ_k δ_h; flat solves; = −8πG T_k (Schläfli assumed)
   §19 Matter                        — lattice Dirac: Clifford algebra, on-shell, doublers, Wilson, gauge hopping
   §20 Quantum states                — density matrices, Hermitian observables, no-signaling, no-cloning
-  §21 Corrected QTS claims          — τ < 0 throats, exotic struts (T > μc²), RG +b, Hermitian Ĥ, 4D Λ, Earth η
-  §22 Planck triangles              — A_h = n_h ℓ_p²: S/ħ = Σ nδ/8π, Hermitian area, gap ℓ_p², relics
+  §21 Corrected QTS claims          — τ < 0 throats, exotic struts (T > μc²), RG +b, Hermitian Ĥ
+  §22 Planck triangles              — A_h = n_h ℓ_p²: S/ħ = Σ nδ/8π, Hermitian area, gap ℓ_p²
   §23 Quantum struts                — strut qubits: N̂² = N̂, X̂ flips, Hermitian creation Hamiltonian
   §24 Stars                         — hydrostatic equilibrium, P_c = 3GM²/(8πR⁴)
   §25 Quantum truss                 — one Hermitian H for geometry+gauge+matter; energy conserved; 2^E states
@@ -43,14 +42,23 @@
   §34 Dynamical geometry            — geometries mix iff g ≠ 0; interacting strut pairs
   §35 Matter & Higgs                — transport around a hinge rotates by δ; spinors −1; Higgs mass² = 8λv²
   §36 Lorentzian hinges & waves     — boost holonomy, flat iff Σ η = 0; truss wave energy conserved
-  §37 Light bending                 — time struts double the optical index: 0.5 → 1.0 × GR
-  §38 Calibration                   — ρ_Λ/ρ_P = Λℓ_p²/8π ∈ (10⁻¹²⁴, 10⁻¹²²); m_node = m_P/8π; DC-1 with O(1) factors
+  §37 Light bending                 — GR's isotropic optical index; the lapse term doubles deflection
+  §38 Calibration                   — ρ_Λ/ρ_P = Λℓ_p²/8π ∈ (10⁻¹²⁴, 10⁻¹²²); DC-1 with O(1) factors
   §39 Entanglement & models         — maximally entangled state has reduced state 1/d; every potential is a truss
   §40 Load paths                    — uncoupled nodes carry no far-field; member coupling does;
-                                      orientation scatter cancels anisotropy; averaging halves roughness;
-                                      more load-sharing channels ⇒ weaker gravity coupling
+                                      orientation scatter cancels anisotropy; averaging halves roughness
+  §41 Light as a link               — round trip fixes c, one-way speed is a convention; slow clock
+                                      transport agrees with light sync; twin paradox; straight is longest
+  §42 Collapse and vacuum counting  — saturating members cap density, none ⇒ no bounce; √N/N = 10⁻¹²²
+  §43 Assumptions made explicit     — causal truss, throat bounds, collapse model, Regge–Newton bridge
+  §44 The quantum truss             — one Hermitian model for geometry, gauge and matter; unitary,
+                                      probability- and energy-conserving; Regge gravity is its sharp limit
 
-  Vocabulary. Engineering terms are used throughout; the common physics name is given once:
+  Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
+  hypotheses or structure fields (listed in §43). Numerical and observational results are not
+  claims of this file; they are recorded separately with their provenance.
+
+  Vocabulary. Engineering names for QTS's proposed mechanisms; a name is not a claim:
     lattice / truss          — the substrate: nodes joined by members (struts)
     member, strut            — a load-carrying link between two nodes
     null member              — a 45° spacetime member; it carries light (zero interval)
@@ -62,7 +70,6 @@
     long tie                 — a member joining distant nodes (ER=EPR "wormhole")
     unaccounted mass         — load the visible members do not explain (physics: "dark matter")
     collapsed zone           — region inside a horizon (black hole)
-    relaxation               — slow release of member strain (QTS redshift model, §17)
 -/
 import Mathlib
 
@@ -340,25 +347,6 @@ theorem verlet_stable (q x0 x1 : ℝ) (hq : q ^ 2 < 4) (n : ℕ) :
   simp only [verletQ]
   nlinarith [sq_nonneg (b - q * a / 2)]
 
-/-! ## §5 Constitutive layer (L2, heuristic)
-
-c_L² = K_eff/ρ with K_eff = K₀(n/n̄)^β. For c_L to scale as (n/n̄)^{(β−1)/2}, ρ must be
-the total density m⋆·n. The spec's excess density m⋆(n − n̄) vanishes in vacuum, which would
-make c_L blow up there; it belongs in the source term, not in c_L. -/
-
-noncomputable def cLsq (K₀ mstar nbar β n : ℝ) : ℝ := K₀ * (n / nbar) ^ β / (mstar * n)
-
-theorem cL_scaling (K₀ mstar nbar β n : ℝ) (hn : 0 < n) (hnb : 0 < nbar) :
-    cLsq K₀ mstar nbar β n = cLsq K₀ mstar nbar β nbar * (n / nbar) ^ (β - 1) := by
-  have hx : n / nbar ≠ 0 := (div_pos hn hnb).ne'
-  unfold cLsq
-  rw [div_self hnb.ne', Real.one_rpow, Real.rpow_sub_one hx]
-  field_simp
-
-theorem cL_uniform_of_beta_one (K₀ mstar nbar n : ℝ) (hn : 0 < n) (hnb : 0 < nbar) :
-    cLsq K₀ mstar nbar 1 n = cLsq K₀ mstar nbar 1 nbar := by
-  rw [cL_scaling _ _ _ _ _ hn hnb]; simp
-
 /-! ## §6 DC-1: traversable throats are Planck-sized
 
 Assumptions, stated explicitly:
@@ -593,10 +581,9 @@ theorem inverse_square (G M r g : ℝ) (hr : 0 < r)
 
 /-! ## §10 Quantum time budget: one ħ/E law
 
-Three uses of the same energy–time scale:
+Two uses of the same energy–time scale:
 * Ford–Roman (§6): negative energy over time τ ≤ ħ/τ.
-* Margolus–Levitin: an orthogonal state change takes at least πħ/(2E).
-* Penrose–Diósi: a superposition with gravitational self-energy E_G collapses in ħ/E_G. -/
+* Margolus–Levitin: an orthogonal state change takes at least πħ/(2E). -/
 
 /-- Minimum energy to complete one step in time t (Margolus–Levitin). -/
 noncomputable def mlEnergy (t : ℝ) : ℝ := π * K.ħ / (2 * t)
@@ -615,24 +602,6 @@ theorem zeno_unbounded_energy (t₀ Emax : ℝ) (ht : 0 < t₀) :
   rw [lt_div_iff₀ (by positivity)]
   have : Emax * (2 * (t₀ / 2 ^ k)) * 2 ^ k = Emax * (2 * t₀) := by field_simp
   nlinarith [this, Real.pi_pos]
-
-/-- Penrose–Diósi collapse time. -/
-noncomputable def pdTime (EG : ℝ) : ℝ := K.ħ / EG
-
-theorem pd_faster_with_mass (E₁ E₂ : ℝ) (h₁ : 0 < E₁) (h : E₁ < E₂) :
-    pdTime K E₂ < pdTime K E₁ :=
-  div_lt_div_of_pos_left K.ħ_pos h₁ h
-
-/-- The Planck point is where all three coincide: at E = E_p the quantum time ħ/E_p equals
-    the light-crossing time ℓ_p/c. -/
-theorem planck_time_coincidence : pdTime K (Ep K) = lp K / K.c := by
-  have h := planck_bridge K
-  have hc := K.c_pos.ne'
-  have hE : Ep K ≠ 0 := by
-    have := lp_pos K; have := K.c_pos; have := K.G_pos; unfold Ep; positivity
-  unfold pdTime
-  rw [div_eq_div_iff hE hc]
-  linarith [h]
 
 /-! ## §11 Special relativity: time as a real dimension
 
@@ -880,22 +849,6 @@ theorem deSitter_accelerates (H t : ℝ) (hH : H ≠ 0) : 0 < H ^ 2 * Real.exp (
 theorem vacuum_density_constant (a ρ₀ : ℝ) : ρ₀ * a ^ (-3 * (1 + (-1 : ℝ))) = ρ₀ := by
   norm_num
 
-/-- Redshift from relaxing struts (fixed lattice). A wave keeps its lattice wavenumber k while
-    the substrate's speed changes from c_e at emission to c₀ now, so ω scales by c₀/c_e.
-    This proves the shift is the same for every wavelength (achromatic, as observed). Since
-    every frequency scales by one factor, every period does too, which is the supernova time
-    dilation; that step is immediate but not stated separately here. -/
-theorem relaxation_redshift (c_e c₀ k₁ k₂ : ℝ) (h₀ : c₀ ≠ 0) (hk₁ : k₁ ≠ 0) (hk₂ : k₂ ≠ 0) :
-    (c_e * k₁) / (c₀ * k₁) = (c_e * k₂) / (c₀ * k₂) := by
-  field_simp
-
-/-- QTS link (L2, heuristic, 3D spatial slices only): if Λ is proportional to the N = 5
-    tetrahedral deficit, Λ = κ·δ₅/ℓ² with κ > 0, then Λ > 0. In 3+1D the sign flips; see
-    `lambda_sign_4D`. -/
-theorem lambda_pos_from_frustration (κ ℓ : ℝ) (hκ : 0 < κ) (hℓ : 0 < ℓ) :
-    0 < κ * tetDeficit 5 / ℓ ^ 2 := by
-  have := tetDeficit_five_pos; positivity
-
 /-- Redshift: light emitted at scale factor a arrives with 1 + z = a₀/a. In an expanding
     truss (a < a₀) every distant source is redshifted, z > 0. -/
 theorem redshift_pos (a a₀ : ℝ) (ha : 0 < a) (hexp : a < a₀) : 0 < a₀ / a - 1 := by
@@ -953,10 +906,13 @@ theorem regge_flat_stationary (R : Regge4 Ed H) (ℓ : Ed → ℝ) (hflat : ∀ 
   simpa [hflat] using regge_eom R ℓ k
 
 /-- Einstein equation with matter: S_R/(8πG) + S_m is stationary along edge k iff
-    Σ_h (∂A_h/∂ℓ_k) δ_h = −8πG T_k, where T_k = ∂S_m/∂ℓ_k. Curvature is sourced by energy. -/
+    Σ_h (∂A_h/∂ℓ_k) δ_h = −8πG T_k. The matter action S_m is a function of the whole edge
+    configuration, varied along the same edge as the geometry; T_k = ∂S_m/∂ℓ_k. -/
 theorem regge_einstein (R : Regge4 Ed H) (ℓ : Ed → ℝ) (k : Ed) (G T : ℝ) (hG : 0 < G)
-    (Sm : ℝ → ℝ) (hm : HasDerivAt Sm T 0) :
-    HasDerivAt (fun t => R.action (Function.update ℓ k (ℓ k + t)) / (8 * π * G) + Sm t) 0 0 ↔
+    (Sm : (Ed → ℝ) → ℝ)
+    (hm : HasDerivAt (fun t => Sm (Function.update ℓ k (ℓ k + t))) T 0) :
+    HasDerivAt (fun t => R.action (Function.update ℓ k (ℓ k + t)) / (8 * π * G) +
+      Sm (Function.update ℓ k (ℓ k + t))) 0 0 ↔
       ∑ h, R.dArea h k ℓ * R.δ h ℓ = -(8 * π * G) * T := by
   have hd := ((regge_eom R ℓ k).div_const (8 * π * G)).add hm
   have h8 : 8 * π * G ≠ 0 := by have := Real.pi_pos; positivity
@@ -1103,8 +1059,7 @@ end QuantumStates
 /-! ## §21 Corrected QTS claims
 
 The corrected form of each QTS page claim that failed: throat stability, vacuum prestress,
-RG sign, the node Hamiltonian, the Λ sign in 3+1D, the light-speed ceiling, and the
-Earth's node surplus. -/
+RG sign, the node Hamiltonian and the light-speed ceiling. -/
 
 /-- §05: the strut indicator constraint s² − s = 0 forces s ∈ {0, 1}. -/
 theorem strut_indicator (s : ℝ) : s ^ 2 - s = 0 ↔ s = 0 ∨ s = 1 := by
@@ -1188,16 +1143,6 @@ theorem naive_hamiltonian_not_hermitian :
   simp at this
   norm_num at this
 
-/-- 3+1D cosmological sign: if Λ tracks the near-flat 4-simplex deficit, Λ = κδ₅/ℓ² with
-    κ > 0, then Λ < 0. The 3D argument (`lambda_pos_from_frustration`) does not survive the
-    step to 3+1D, so Λ is a calibrated input, not a prediction of frustration. -/
-theorem lambda_sign_4D (κ ℓ : ℝ) (hκ : 0 < κ) (hℓ : 0 < ℓ) :
-    κ * simplexDeficit 5 / ℓ ^ 2 < 0 := by
-  have := simplex4_five_neg
-  have hℓ2 : 0 < ℓ ^ 2 := by positivity
-  exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hκ this) hℓ2
-
-
 /-- Strut tension is negative energy exactly when T > μc². A strut has energy density μc²
     and axial stress −T. An observer moving along it at speed βc measures energy density
     γ²(μc² − β²T). Some subluminal observer sees it negative iff T > μc². This is the
@@ -1229,11 +1174,6 @@ theorem strut_network_acceleration (n μ T c : ℝ) (hn : 0 < n) (hμ : 0 < μ) 
     n * μ * c ^ 2 + 3 * (-(n * T / 3)) < 0 ↔ c ^ 2 < T / μ := by
   rw [lt_div_iff₀ hμ]
   constructor <;> intro h <;> nlinarith
-
-/-- Earth in node terms: mean density 5514 kg/m³ against the Planck density
-    5.155 × 10⁹⁶ kg/m³ gives a node surplus η < 10⁻⁹². Earth is N = N̄(1 + η), barely
-    above background, not N ≫ N̄. -/
-theorem earth_node_surplus : (5514 : ℝ) / 5.155e96 < 1e-92 := by norm_num
 
 /-! ## §22 Planck triangles: the bridge to quantum gravity
 
@@ -1314,19 +1254,6 @@ theorem strut_hamiltonian_hermitian (ε g : ℝ) :
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [strutN, strutX, Matrix.conjTranspose_apply]
 
-/-- Planck relics. If no horizon can be smaller than one Planck triangle,
-    A = 4π r_s² ≥ ℓ_p², then M² ≥ c⁴ℓ_p²/(16πG²). Evaporation (T = ħc³/8πGM) must stop at a
-    Planck-mass remnant: a candidate for the unaccounted mass in galaxy load balances. Assumption: the triangle area gap (§22)
-    also bounds a whole horizon's area. That extrapolation is a hypothesis, not proved. -/
-theorem planck_relic (M : ℝ) :
-    lp2 K ≤ 4 * π * (2 * K.G * M / K.c ^ 2) ^ 2 ↔
-      K.c ^ 4 * lp2 K / (16 * π * K.G ^ 2) ≤ M ^ 2 := by
-  have := K.c_pos; have := K.G_pos; have := Real.pi_pos
-  have e : 4 * π * (2 * K.G * M / K.c ^ 2) ^ 2 = 16 * π * K.G ^ 2 * M ^ 2 / K.c ^ 4 := by
-    field_simp; ring
-  rw [e, le_div_iff₀ (by positivity), div_le_iff₀ (by positivity)]
-  constructor <;> intro h <;> nlinarith [h]
-
 /-- The plaquette energy vanishes exactly on flat panels (cos Φ = 1). -/
 theorem ks_energy_zero_iff (Φ : ℝ) : ksEnergy Φ = 0 ↔ Real.cos Φ = 1 := by
   unfold ksEnergy; constructor <;> intro h <;> linarith
@@ -1389,10 +1316,8 @@ theorem truss_energy_conserved (U H ρ : Matrix n n ℂ) (hU : Uᴴ * U = 1)
 
 end QuantumTruss
 
-/-- Why a twin universe needs a quantum computer. A truss with E struts (qubits) and H
-    triangles (N area labels each) has a basis of 2^E · N^H states. A classical computer
-    needs one complex number per basis state, so memory grows exponentially. 300 qubits
-    already exceed the ~10⁸⁰ atoms in the observable universe. -/
+/-- State-space size: E strut qubits and H triangles with N area labels each give a basis of
+    2^E · N^H states, so a classical description needs exponentially many amplitudes. -/
 theorem twin_state_space_size (E H N : ℕ) :
     Fintype.card ((Fin E → Fin 2) × (Fin H → Fin N)) = 2 ^ E * N ^ H := by
   simp [Fintype.card_prod]
@@ -1494,6 +1419,70 @@ theorem dirac_solution_exists :
   · intro h; have := congrFun h 0; simp at this
   · ext i; fin_cases i <;> simp [γ0, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
+
+/-- A Regge model with 3 edges and 2 hinges in which Schläfli's identity holds by genuine
+    cancellation between hinges (equal areas, opposite deficit variations), unlike `toyRegge`
+    where it holds for a single term. Non-vacuity only: not a triangulation of anything. -/
+noncomputable def multiRegge (δ₀ δ₁ : ℝ) : Regge4 (Fin 3) (Fin 2) where
+  area _ ℓ := ℓ 0 + ℓ 1
+  dArea _ k _ := if k = 0 ∨ k = 1 then 1 else 0
+  δ h ℓ := if h = 0 then δ₀ + (ℓ 0 - ℓ 1) else δ₁ - (ℓ 0 - ℓ 1)
+  dδ h k _ := if h = 0 then (if k = 0 then 1 else if k = 1 then -1 else 0)
+    else (if k = 0 then -1 else if k = 1 then 1 else 0)
+  hasDerivArea _ k ℓ := by
+    fin_cases k
+    · have h1 : HasDerivAt (fun t : ℝ => (ℓ 0 + t) + ℓ 1) (1 + 0) 0 :=
+        ((hasDerivAt_id' (0:ℝ)).const_add (ℓ 0)).add (hasDerivAt_const (0:ℝ) (ℓ 1))
+      convert h1 using 1
+      · funext t; simp
+      · simp
+    · have h1 : HasDerivAt (fun t : ℝ => ℓ 0 + (ℓ 1 + t)) (0 + 1) 0 :=
+        (hasDerivAt_const (0:ℝ) (ℓ 0)).add ((hasDerivAt_id' (0:ℝ)).const_add (ℓ 1))
+      convert h1 using 1
+      · funext t; simp
+      · simp
+    · convert hasDerivAt_const (0:ℝ) (ℓ 0 + ℓ 1) using 1
+      · funext t; simp
+      · simp
+  hasDerivδ h k ℓ := by
+    fin_cases h <;> fin_cases k
+    · have h1 : HasDerivAt (fun t : ℝ => δ₀ + ((ℓ 0 + t) - ℓ 1)) (0 + (1 - 0)) 0 :=
+        (hasDerivAt_const (0:ℝ) δ₀).add (((hasDerivAt_id' (0:ℝ)).const_add (ℓ 0)).sub (hasDerivAt_const (0:ℝ) (ℓ 1)))
+      convert h1 using 1
+      · funext t; simp
+      · simp
+    · have h1 : HasDerivAt (fun t : ℝ => δ₀ + (ℓ 0 - (ℓ 1 + t))) (0 + (0 - 1)) 0 :=
+        (hasDerivAt_const (0:ℝ) δ₀).add ((hasDerivAt_const (0:ℝ) (ℓ 0)).sub ((hasDerivAt_id' (0:ℝ)).const_add (ℓ 1)))
+      convert h1 using 1
+      · funext t; simp
+      · simp
+    · convert hasDerivAt_const (0:ℝ) (δ₀ + (ℓ 0 - ℓ 1)) using 1
+      · funext t; simp
+      · simp
+    · have h1 : HasDerivAt (fun t : ℝ => δ₁ - ((ℓ 0 + t) - ℓ 1)) (0 - (1 - 0)) 0 :=
+        (hasDerivAt_const (0:ℝ) δ₁).sub (((hasDerivAt_id' (0:ℝ)).const_add (ℓ 0)).sub (hasDerivAt_const (0:ℝ) (ℓ 1)))
+      convert h1 using 1
+      · funext t; simp
+      · simp
+    · have h1 : HasDerivAt (fun t : ℝ => δ₁ - (ℓ 0 - (ℓ 1 + t))) (0 - (0 - 1)) 0 :=
+        (hasDerivAt_const (0:ℝ) δ₁).sub ((hasDerivAt_const (0:ℝ) (ℓ 0)).sub ((hasDerivAt_id' (0:ℝ)).const_add (ℓ 1)))
+      convert h1 using 1
+      · funext t; simp
+      · simp
+    · convert hasDerivAt_const (0:ℝ) (δ₁ - (ℓ 0 - ℓ 1)) using 1
+      · funext t; simp
+      · simp
+  schlafli k ℓ := by
+    fin_cases k <;> simp [Fin.sum_univ_two]
+
+/-- Edge 2 touches no hinge, so the action does not change when it is varied. (Varying edge 0
+    instead picks up both hinges' deficits, which sum to δ₀ + δ₁.) -/
+theorem multiRegge_edge2_decouples (δ₀ δ₁ : ℝ) (ℓ : Fin 3 → ℝ) :
+    HasDerivAt (fun t => (multiRegge δ₀ δ₁).action (Function.update ℓ 2 (ℓ 2 + t))) 0 0 := by
+  have := regge_eom (multiRegge δ₀ δ₁) ℓ 2
+  convert this using 1
+  simp [multiRegge]
+
 /-! ## §28 One truss: gravity, entanglement and mass on a single object
 
 Every earlier section used its own variables. `QTSTruss` bundles one set of joints, one
@@ -1542,11 +1531,7 @@ theorem mass_bound (A : Finset V) (D : ℝ) (hD : ∀ x y, |T.φ y - T.φ x| ≤
 
 /-- The Regge–Newton bridge. Weak-field GR (the Hamiltonian constraint ∫R dV = 16πGM/c²)
     says the Regge curvature Σ_{h∈A} ℓ_h δ_h of a region counts its mass: 8πG·M(A)/c².
-    Numerical support (not checked by Lean): a 3D Regge truss with the GR weak-field metric
-    as input reproduces it to 1.003 ± 0.013; and imposing it joint by joint, the truss
-    bends into the Newtonian potential (weak field) and the GR solution (strong field).
-    Both experiments impose the GR constraint; neither derives it from strut mechanics.
-    Given the law, Regge curvature in a region equals 2/c² times the Newtonian flux out of
+    It is taken from GR, not derived from strut mechanics. Given the law, Regge curvature in a region equals 2/c² times the Newtonian flux out of
     it. The law is a hypothesis here, not a Lean proof. -/
 theorem regge_newton_bridge (c : ℝ) (curv : Finset V → ℝ)
     (hbridge : ∀ A, curv A = 8 * π * T.G * T.mass A / c ^ 2) (A : Finset V) :
@@ -1675,8 +1660,7 @@ theorem wilson_loop_invariant {N : Type*} [Fintype N] [DecidableEq N]
 
 With CODATA values of c, G and ħ, the Planck area is pinned numerically. Requiring the truss
 signal speed a√s to equal c with spacing a = ℓ_p fixes the stiffness uniquely, and the Regge
-prefactor fixes κ from G. Still free: m_node and k_edge, which need a measured Λ or a
-gravitational-wave dispersion bound. -/
+prefactor fixes κ from G. The node mass is not fixed by these. -/
 
 theorem SI_planck_area : 2.61e-70 < lp2 SI ∧ lp2 SI < 2.62e-70 := by
   simp only [lp2, SI]; norm_num
@@ -1701,8 +1685,7 @@ theorem kappa_calibrated (κ G c : ℝ) (hκ : 0 < κ) (hG : 0 < G) (hc : 0 < c)
 
 /-! ## §33 Yang–Mills on the truss: bounded action and correct sampling
 
-The Monte Carlo runs (2D SU(2)/SU(3) against exact results, 4D SU(2) with an area law) rest
-on two facts proved here. (1) For any unitary link product U, Re tr U ≤ N, so every
+Two facts that lattice Monte Carlo sampling rests on. (1) For any unitary link product U, Re tr U ≤ N, so every
 Wilson-action term β(1 − Re tr U/N) is ≥ 0: the action is bounded below. (2) Metropolis with
 a symmetric proposal satisfies detailed balance, so it samples e^{−S}. -/
 
@@ -1892,14 +1875,12 @@ theorem wave_energy_conserved {n : Type*} [Fintype n] (q : Matrix n n ℝ) (hq :
   have hc : b ⬝ᵥ (q *ᵥ a) = (q *ᵥ a) ⬝ᵥ b := dotProduct_comm _ _
   linarith [hs, hc]
 
-/-! ## §37 Light bending needs time struts
+/-! ## §37 Light bending: GR's isotropic optical index
 
-In isotropic coordinates with u = GM/(2rc²), the spatial struts stretch by ψ = 1 + u and the
-time struts by the lapse N = (1 − u)/(1 + u). The optical index with spatial struts only is
-ψ² = 1 + 2u + u²; with time struts it is ψ²/N = 1 + 4u + u²(7 + u)/(1 − u). The first-order
-term, which sets light deflection, doubles. Ray tracing gave 0.500 × GR without time struts
-and 1.000 × GR with them, but the lapse N was taken from GR, not produced by the truss. What
-is established: spatial struts alone cannot match the eclipse data. -/
+In isotropic coordinates with u = GM/(2rc²) the Schwarzschild metric has spatial factor
+ψ = 1 + u and lapse N = (1 − u)/(1 + u) (both taken from GR). The optical index from the
+spatial factor alone is ψ² = 1 + 2u + u²; with the lapse it is ψ²/N = 1 + 4u + u²(7 + u)/(1 − u).
+The first-order term, which sets light deflection, doubles. -/
 
 theorem optical_index_spatial (u : ℝ) : (1 + u) ^ 2 = 1 + 2 * u + u ^ 2 := by ring
 
@@ -1910,11 +1891,9 @@ theorem optical_index_full (u : ℝ) (hu : u ≠ 1) :
 
 /-! ## §38 Calibration and explicit uncertainty
 
-Λ expressed against the Planck scale is ρ_Λ/ρ_P = Λℓ_p²/(8π), and with the measured Λ that is
-≈ 10⁻¹²³: the cosmological-constant problem, quantified but not explained. Identifying the
-truss stiffness with the Regge prefactor (k_edge = κ/ℓ_p, κ = c⁴/8πG) and requiring signal
-speed c fixes m_node = m_P/(8π). DC-1 with explicit O(1) factors α, β, γ gives
-r² ≤ (β/(αγ)) ℓ_p², which is the spread the Monte Carlo found. -/
+Λ expressed against the Planck scale is ρ_Λ/ρ_P = Λℓ_p²/(8π); with Λ = 1.1056e-52 m⁻² (Planck
+2018) it lies between 10⁻¹²⁴ and 10⁻¹²²: the cosmological-constant problem, quantified, not
+explained. DC-1 with explicit O(1) factors α, β, γ gives r² ≤ (β/(αγ)) ℓ_p². -/
 
 theorem cc_ratio (Λ : ℝ) :
     (Λ * K.c ^ 2 / (8 * π * K.G)) / (K.c ^ 5 / (K.ħ * K.G ^ 2)) = Λ * lp2 K / (8 * π) := by
@@ -1928,17 +1907,6 @@ theorem lambda_hierarchy :
   constructor
   · rw [lt_div_iff₀ (by positivity)]; nlinarith
   · rw [div_lt_iff₀ (by positivity)]; nlinarith
-
-/-- With k_edge = κ/ℓ_p, κ = c⁴/(8πG) and signal speed ℓ_p√(k_edge/m_node) = c:
-    m_node = c²ℓ_p/(8πG), and (c²ℓ_p/G)² = ħc/G, i.e. m_node = m_P/(8π). -/
-theorem m_node_calibrated :
-    (K.c ^ 4 / (8 * π * K.G) / lp K) * lp K ^ 2 / K.c ^ 2 = K.c ^ 2 * lp K / (8 * π * K.G) ∧
-      (K.c ^ 2 * lp K / K.G) ^ 2 = K.ħ * K.c / K.G := by
-  have := K.c_pos; have := K.G_pos; have := K.ħ_pos; have := Real.pi_pos; have := lp_pos K
-  have hl := lp_sq K
-  constructor
-  · field_simp
-  · rw [div_pow, mul_pow, hl]; unfold lp2; field_simp
 
 /-- DC-1 with explicit O(1) factors: α c⁴ r/G ≤ β ħ /(γ r/c) ⇒ r² ≤ (β/(αγ)) ℓ_p². -/
 theorem dc1_general (r α β γ : ℝ) (hr : 0 < r) (hα : 0 < α) (_hβ : 0 < β) (hγ : 0 < γ)
@@ -1989,21 +1957,12 @@ noncomputable def QTSTruss.ofPotential {V : Type*} [Fintype V] [DecidableEq V] (
 
 /-! ## §40 Load paths: what reaches far, what averages out
 
-Four results from the truss simulations, stated where Lean can check them.
-
 * An uncoupled rule — each node responds only to its own load — leaves every unloaded node
-  at zero. It cannot produce a far-field. Measured: local equilibrium gave no 1/r (R² 0.84).
-* A member-coupled rule (node response depends on its neighbours) does reach: on a chain,
-  the response to one point load is nonzero at every node. Gravity needs member coupling.
-* A disordered truss scatters member orientations. The cubic (cos 4θ) stiffness pattern of
-  one orientation cancels against the one rotated 45°. Measured: anisotropy 0.3% → 0.01%.
-* Averaging N independent nodes reduces roughness as 1/√N: four times the nodes, half the
-  roughness. Measured exponent −0.502.
-* Induced coupling 1/G = N/(12π ε²): more load-sharing channels N make gravity weaker.
-
-Not formalized: the soup-to-crystal transition. Hard-node packing freezes at fill fraction
-≈ 0.494 (simulated, with hysteresis); QTS crowding near a neutron star is far too small to
-reach it, so crowding alone cannot crystallize space there. -/
+  at zero: it has no far field.
+* A member-coupled rule reaches: on a chain, the response to one point load is nonzero at
+  every node.
+* The cubic (cos 4θ) stiffness pattern of one orientation cancels against the one rotated 45°.
+* Roughness √(s/N) halves when the node count is multiplied by four. -/
 
 /-- A response rule is uncoupled if each node's response depends only on its own load. -/
 def Uncoupled {V : Type*} (φ ρ : V → ℝ) : Prop := ∃ f : ℝ → ℝ, f 0 = 0 ∧ ∀ x, φ x = f (ρ x)
@@ -2050,11 +2009,257 @@ theorem averaging_halves_roughness (s N : ℝ) (hN : 0 < N) :
   rw [this, Real.sqrt_div' _ (by norm_num : (0:ℝ) ≤ 2 ^ 2),
     Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 2)]
 
-/-- Induced coupling G = 12π ε²/N: more load-sharing channels, weaker gravity. -/
-theorem more_channels_weaker_gravity (ε N₁ N₂ : ℝ) (hε : 0 < ε) (h1 : 0 < N₁)
-    (h12 : N₁ < N₂) : 12 * π * ε ^ 2 / N₂ < 12 * π * ε ^ 2 / N₁ := by
-  have : 0 < 12 * π * ε ^ 2 := by positivity
-  exact div_lt_div_of_pos_left this h1 h12
+/-! ## §41 Light as a link: the one-way convention and the twin paradox
+
+Only round trips of light are measured. Write the outbound leg as ε·(2d/c) and the return as
+(1 − ε)·(2d/c). Every ε in (0, 1) gives the same round trip, so no experiment fixes ε
+(Reichenbach). In coordinates t′ = t + κx/c (κ = 2ε − 1) light goes out at c/(1 + κ) and back at
+c/(1 − κ); their harmonic mean is c. Carrying a clock slowly does not escape the convention:
+in the limit of slow transport the carried clock lags coordinate time by exactly κ·d/c, which
+undoes the convention, so slow transport agrees with light synchronisation for every ε.
+
+A null member has zero interval (§11 `light_cone_invariant`), so light accumulates no proper
+time between emission and absorption.
+
+Twin paradox: a straight worldline between two events has more proper time than any path of
+straight pieces between them. The travelling twin is younger; the trip is not symmetric because
+only one path bends. -/
+
+theorem round_trip_convention_free (ε d c : ℝ) :
+    ε * (2 * d / c) + (1 - ε) * (2 * d / c) = 2 * d / c := by ring
+
+/-- The interval in Reichenbach coordinates t′ = t + κx/c. -/
+theorem reichenbach_interval (c κ dt dx : ℝ) (hc : c ≠ 0) :
+    c ^ 2 * (dt - κ * dx / c) ^ 2 - dx ^ 2
+      = c ^ 2 * dt ^ 2 - 2 * κ * c * dt * dx + (κ ^ 2 - 1) * dx ^ 2 := by
+  field_simp; ring
+
+/-- Outbound light x = ct reaches coordinate time t′ with c·t′ = (1 + κ)x. -/
+theorem reichenbach_light_out (c κ t : ℝ) (hc : c ≠ 0) :
+    c * (t + κ * (c * t) / c) = (1 + κ) * (c * t) := by field_simp
+
+/-- Returning light x = −ct: c·t′ = (1 − κ)·(ct). -/
+theorem reichenbach_light_back (c κ t : ℝ) (hc : c ≠ 0) :
+    c * (t + κ * (-(c * t)) / c) = (1 - κ) * (c * t) := by field_simp; ring
+
+/-- The two one-way speeds c/(1 + κ) and c/(1 − κ) have harmonic mean c. -/
+theorem one_way_speeds_harmonic (c κ : ℝ) (hc : 0 < c) :
+    2 / ((1 + κ) / c + (1 - κ) / c) = c := by
+  field_simp; ring
+
+/-- Slow clock transport (c = d = 1): the carried clock's lag (1 − √(g u))/u tends to κ as the
+    coordinate speed u → 0, with g the Reichenbach interval per unit time². -/
+theorem slow_transport_sync (κ : ℝ) :
+    Tendsto (fun u : ℝ => (1 - Real.sqrt (1 - 2 * κ * u + (κ ^ 2 - 1) * u ^ 2)) / u)
+      (𝓝[≠] 0) (𝓝 κ) := by
+  have hg : HasDerivAt (fun u : ℝ => 1 - 2 * κ * u + (κ ^ 2 - 1) * u ^ 2) (-(2 * κ)) 0 := by
+    have h := (((hasDerivAt_id (0:ℝ)).const_mul (2 * κ)).const_sub 1).add
+      (((hasDerivAt_id (0:ℝ)).pow 2).const_mul (κ ^ 2 - 1))
+    convert h using 1
+    · funext u; simp
+    · simp
+  have hs := hg.sqrt (by norm_num)
+  have ht := hs.tendsto_slope_zero
+  have : (-(2 * κ)) / (2 * Real.sqrt (1 - 2 * κ * 0 + (κ ^ 2 - 1) * 0 ^ 2)) = -κ := by
+    simp; ring
+  rw [this] at ht
+  have hn := ht.neg
+  rw [neg_neg] at hn
+  refine hn.congr' (Eventually.of_forall fun u => ?_)
+  simp only [zero_add, smul_eq_mul]
+  simp
+  ring
+
+/-- Twin paradox: an out-and-back trip at speed v ≠ 0 (units c = 1) ages the traveller T√(1 − v²) < T. -/
+theorem twin_paradox (T v : ℝ) (hT : 0 < T) (hv0 : 0 < v ^ 2) :
+    T * Real.sqrt (1 - v ^ 2) < T := by
+  have h : Real.sqrt (1 - v ^ 2) < 1 := (Real.sqrt_lt' one_pos).mpr (by nlinarith)
+  exact mul_lt_of_lt_one_right hT h
+
+/-- Straight is longest: any path of straight timelike pieces (dt_i ≥ 0) has proper time
+    Σ √(dt_i² − dx_i²) at most the coordinate time Σ dt_i of the unaccelerated twin. -/
+theorem straight_path_longest {n : ℕ} (dt dx : Fin n → ℝ) (h : ∀ i, 0 ≤ dt i) :
+    ∑ i, Real.sqrt (dt i ^ 2 - dx i ^ 2) ≤ ∑ i, dt i := by
+  refine Finset.sum_le_sum fun i _ => ?_
+  calc Real.sqrt (dt i ^ 2 - dx i ^ 2) ≤ Real.sqrt (dt i ^ 2) :=
+        Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (dx i)])
+    _ = dt i := Real.sqrt_sq (h i)
+
+/-! ## §42 Collapse, vacuum counting
+
+Collapse (Oppenheimer–Snyder interior with an effective density). If the expansion rate obeys
+H² = κ·ρ_eff with ρ_eff = ρ(1 − α x), x ≥ 0 the density in units of the member scale, then:
+a saturating law (α > 0) can stop collapse, because H² ≥ 0 forces α·x ≤ 1; a non-saturating law
+(α ≤ 0) never lets H² reach zero, so there is no turning point and the collapse runs on.
+The member law is a hypothesis; QTS has not derived it.
+
+Vacuum counting (Sorkin): Poisson fluctuation √N in N elements gives δN/N = 1/√N; for the past
+4-volume of the observable universe, N ≈ 10²⁴⁴, this is 10⁻¹²². That the fluctuation sets Λ is
+an assumption (unimodular conjugacy), not proved here. -/
+
+/-- A saturating member law caps density: H² = κρ(1 − αx) ≥ 0 with κ, ρ > 0 forces αx ≤ 1. -/
+theorem saturating_caps_density (κ ρ α x : ℝ) (hκ : 0 < κ) (hρ : 0 < ρ)
+    (hH : 0 ≤ κ * (ρ * (1 - α * x))) : α * x ≤ 1 := by
+  have h1 : 0 ≤ ρ * (1 - α * x) := by
+    by_contra h; push Not at h; nlinarith
+  by_contra h; push Not at h; nlinarith
+
+/-- Without saturation there is no bounce: for α ≤ 0, x ≥ 0, ρ > 0 the effective density stays
+    at least ρ > 0, so H² = κρ_eff never reaches zero. -/
+theorem no_saturation_no_bounce (κ ρ α x : ℝ) (hκ : 0 < κ) (hρ : 0 < ρ) (hα : α ≤ 0)
+    (hx : 0 ≤ x) : 0 < κ * (ρ * (1 - α * x)) := by
+  have : 0 ≤ -α * x := mul_nonneg (by linarith) hx
+  have : 0 < ρ * (1 - α * x) := by nlinarith
+  positivity
+
+/-- Poisson counting: √N / N = 1/√N. -/
+theorem poisson_relative_fluctuation (N : ℝ) (hN : 0 < N) :
+    Real.sqrt N / N = 1 / Real.sqrt N := by
+  have hs : 0 < Real.sqrt N := Real.sqrt_pos.mpr hN
+  rw [div_eq_div_iff hN.ne' hs.ne', one_mul, Real.mul_self_sqrt hN.le]
+
+/-- At N = 10²⁴⁴ elements the relative fluctuation is 10⁻¹²². -/
+theorem sorkin_number : 1 / Real.sqrt ((10 : ℝ) ^ 244) = 1 / (10 : ℝ) ^ 122 := by
+  have : (10 : ℝ) ^ 244 = ((10 : ℝ) ^ 122) ^ 2 := by rw [← pow_mul]
+  rw [this, Real.sqrt_sq (by positivity)]
+
+/-! ## §43 Assumptions made explicit
+
+Each physical assumption that a theorem uses as a hypothesis is bundled here as a named
+structure, so that a theorem's type shows which assumption it rests on. The proofs reuse the
+theorems above; nothing new is assumed.
+
+Hypotheses this file does not prove:
+* Schläfli's identity in 3D/4D (`Regge4.schlafli`) — a classical theorem, not yet in Mathlib.
+* The truss Poisson law (`QTSTruss.poisson`).
+* The Regge–Newton bridge (`ReggeNewtonBridge`) — taken from weak-field GR.
+* Morris–Thorne / Ford–Roman scaling (`ThroatBounds`), with O(1) factors explicit.
+* The collapse member law (`EffectiveDensityModel`).
+* A global time function (`CausalTruss`).
+* The value of Λ (`lambda_hierarchy`, Planck 2018).
+* The lapse in §37 — taken from GR. -/
+
+/-- A discrete causal structure with a strictly increasing global time function. -/
+structure CausalTruss (V : Type*) where
+  step : V → V → Prop
+  time : V → ℝ
+  time_strict_mono : ∀ x y, step x y → time x < time y
+
+theorem CausalTruss.no_loop {V : Type*} (C : CausalTruss V) (x : V) :
+    ¬ Relation.TransGen C.step x x :=
+  no_closed_causal_loop C.step C.time C.time_strict_mono x
+
+/-- Morris–Thorne throat energy bounded by a Ford–Roman sampling bound, O(1) factors explicit. -/
+structure ThroatBounds where
+  r : ℝ
+  α : ℝ
+  β : ℝ
+  γ : ℝ
+  r_pos : 0 < r
+  α_pos : 0 < α
+  β_pos : 0 < β
+  γ_pos : 0 < γ
+  energy_bound : α * K.c ^ 4 * r / K.G ≤ β * K.ħ / (γ * r / K.c)
+
+theorem ThroatBounds.radius_sq_le (B : ThroatBounds K) : B.r ^ 2 ≤ B.β / (B.α * B.γ) * lp2 K :=
+  dc1_general K B.r B.α B.β B.γ B.r_pos B.α_pos B.β_pos B.γ_pos B.energy_bound
+
+/-- The collapse model of §42: H² = κ·ρ(1 − αx). -/
+structure EffectiveDensityModel where
+  κ : ℝ
+  ρ : ℝ
+  α : ℝ
+  x : ℝ
+  κ_pos : 0 < κ
+  ρ_pos : 0 < ρ
+  x_nonneg : 0 ≤ x
+
+def EffectiveDensityModel.H2 (M : EffectiveDensityModel) : ℝ := M.κ * (M.ρ * (1 - M.α * M.x))
+
+theorem EffectiveDensityModel.caps (M : EffectiveDensityModel) (h : 0 ≤ M.H2) : M.α * M.x ≤ 1 :=
+  saturating_caps_density M.κ M.ρ M.α M.x M.κ_pos M.ρ_pos h
+
+theorem EffectiveDensityModel.no_bounce (M : EffectiveDensityModel) (hα : M.α ≤ 0) : 0 < M.H2 :=
+  no_saturation_no_bounce M.κ M.ρ M.α M.x M.κ_pos M.ρ_pos hα M.x_nonneg
+
+/-- The Regge–Newton bridge as a named hypothesis on a truss. -/
+structure ReggeNewtonBridge {V : Type*} [Fintype V] [DecidableEq V] (T : QTSTruss V) (c : ℝ) where
+  curv : Finset V → ℝ
+  bridge_law : ∀ A, curv A = 8 * π * T.G * T.mass A / c ^ 2
+
+theorem ReggeNewtonBridge.flux_relation {V : Type*} [Fintype V] [DecidableEq V] {T : QTSTruss V}
+    {c : ℝ} (B : ReggeNewtonBridge T c) (A : Finset V) :
+    B.curv A = 2 * boundaryFlux T.w T.φ A / c ^ 2 :=
+  T.regge_newton_bridge c B.curv B.bridge_law A
+
+theorem ReggeNewtonBridge.closed_total_zero {V : Type*} [Fintype V] [DecidableEq V]
+    {T : QTSTruss V} {c : ℝ} (B : ReggeNewtonBridge T c) : B.curv Finset.univ = 0 :=
+  T.bridge_closed_total c B.curv B.bridge_law
+
+/-! ## §44 The quantum truss: one model for geometry, gauge and matter
+
+A single finite-dimensional quantum model. Its Hilbert space carries the truss's geometry,
+gauge and matter degrees of freedom; its Hamiltonian is the sum of a geometry, a gauge and a
+matter part, each Hermitian. From that alone: the total Hamiltonian is Hermitian, evolution
+exp(−iHt) is unitary, probability and energy are conserved for every t. The geometry-only
+instance built from a Regge model has the Regge action as the energy of every sharp geometry,
+so classical Regge gravity (§18, with its discrete Einstein equations) is the sharp-geometry
+limit of the quantum truss. What is not shown: which Hamiltonian nature uses. -/
+
+section QuantumTrussModelSec
+open Matrix
+
+structure QuantumTrussModel (n : Type*) [Fintype n] [DecidableEq n] where
+  Hgeo : Matrix n n ℂ
+  Hgauge : Matrix n n ℂ
+  Hmat : Matrix n n ℂ
+  geo_herm : Hgeo.IsHermitian
+  gauge_herm : Hgauge.IsHermitian
+  mat_herm : Hmat.IsHermitian
+
+namespace QuantumTrussModel
+variable {n : Type*} [Fintype n] [DecidableEq n] (Q : QuantumTrussModel n)
+
+/-- The total Hamiltonian. -/
+def H : Matrix n n ℂ := Q.Hgeo + Q.Hgauge + Q.Hmat
+
+theorem H_hermitian : Q.H.IsHermitian :=
+  truss_hamiltonian_hermitian _ _ _ Q.geo_herm Q.gauge_herm Q.mat_herm
+
+theorem evolution_unitary (t : ℝ) : (evolve t Q.H)ᴴ * evolve t Q.H = 1 :=
+  evolve_unitary t Q.H Q.H_hermitian
+
+theorem probability_conserved (t : ℝ) (ρ : Matrix n n ℂ) :
+    (evolve t Q.H * ρ * (evolve t Q.H)ᴴ).trace = ρ.trace :=
+  schrodinger_probability t Q.H ρ Q.H_hermitian
+
+theorem energy_conserved (t : ℝ) (ρ : Matrix n n ℂ) :
+    (evolve t Q.H * ρ * (evolve t Q.H)ᴴ * Q.H).trace = (ρ * Q.H).trace :=
+  schrodinger_energy t Q.H ρ Q.H_hermitian
+
+end QuantumTrussModel
+
+variable {Ed Hh Conf : Type*} [Fintype Ed] [Fintype Hh] [DecidableEq Ed]
+  [Fintype Conf] [DecidableEq Conf]
+
+/-- The geometry-only quantum truss of a Regge model: basis states are whole geometries ℓ(c). -/
+noncomputable def QuantumTrussModel.ofRegge (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ) :
+    QuantumTrussModel Conf where
+  Hgeo := reggeHamiltonian R ℓ
+  Hgauge := 0
+  Hmat := 0
+  geo_herm := reggeHamiltonian_hermitian R ℓ
+  gauge_herm := Matrix.isHermitian_zero
+  mat_herm := Matrix.isHermitian_zero
+
+/-- Classical limit: the energy of a sharp geometry |c⟩⟨c| is its Regge action. -/
+theorem QuantumTrussModel.ofRegge_sharp (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ) (c : Conf) :
+    (Matrix.single c c (1 : ℂ) * (QuantumTrussModel.ofRegge R ℓ).H).trace = R.action (ℓ c) := by
+  have : (QuantumTrussModel.ofRegge R ℓ).H = reggeHamiltonian R ℓ := by
+    simp [QuantumTrussModel.H, QuantumTrussModel.ofRegge]
+  rw [this]; exact regge_classical_limit R ℓ c
+
+end QuantumTrussModelSec
 
 /-! ## Axiom audit -/
 
@@ -2063,7 +2268,6 @@ theorem more_channels_weaker_gravity (ε N₁ N₂ : ℝ) (hε : 0 < ε) (h1 : 0
 #print axioms tet_frustration
 #print axioms light_near_continuum
 #print axioms verlet_stable
-#print axioms cL_scaling
 #print axioms dc1_throat_bound
 #print axioms snap_through
 #print axioms rg_solution
@@ -2072,7 +2276,6 @@ theorem more_channels_weaker_gravity (ε N₁ N₂ : ℝ) (hε : 0 < ε) (h1 : 0
 #print axioms gauss_law
 #print axioms inverse_square
 #print axioms zeno_unbounded_energy
-#print axioms planck_time_coincidence
 #print axioms boost_preserves_interval
 #print axioms boost_compose_time
 #print axioms group_velocity_le_c
@@ -2091,7 +2294,6 @@ theorem more_channels_weaker_gravity (ε N₁ N₂ : ℝ) (hε : 0 < ε) (h1 : 0
 #print axioms expansion_exponent
 #print axioms deceleration
 #print axioms deSitter
-#print axioms lambda_pos_from_frustration
 #print axioms regge_eom
 #print axioms regge_flat_stationary
 #print axioms regge_einstein
@@ -2104,9 +2306,7 @@ theorem more_channels_weaker_gravity (ε N₁ N₂ : ℝ) (hε : 0 < ε) (h1 : 0
 #print axioms naive_hamiltonian_not_hermitian
 #print axioms strut_negative_energy_iff
 #print axioms strut_network_acceleration
-#print axioms earth_node_surplus
 #print axioms mass_le_entropy
-#print axioms relaxation_redshift
 #print axioms planck_triangle_action
 #print axioms area_gap
 #print axioms areaOp_eigen
@@ -2114,7 +2314,6 @@ theorem more_channels_weaker_gravity (ε N₁ N₂ : ℝ) (hε : 0 < ε) (h1 : 0
 #print axioms strutN_projector
 #print axioms strut_flip
 #print axioms strut_hamiltonian_hermitian
-#print axioms planck_relic
 #print axioms uniform_star
 #print axioms central_pressure
 #print axioms truss_hamiltonian_hermitian
@@ -2150,10 +2349,8 @@ theorem more_channels_weaker_gravity (ε N₁ N₂ : ℝ) (hε : 0 < ε) (h1 : 0
 #print axioms wave_energy_conserved
 #print axioms optical_index_full
 #print axioms lambda_hierarchy
-#print axioms m_node_calibrated
 #print axioms dc1_general
 #print axioms maxEnt_reduced
-#print axioms lambda_sign_4D
 #print axioms clifford_algebra
 #print axioms dirac_on_shell
 #print axioms wilson_mass
@@ -2167,6 +2364,29 @@ theorem more_channels_weaker_gravity (ε N₁ N₂ : ℝ) (hε : 0 < ε) (h1 : 0
 #print axioms coupled_reaches
 #print axioms anisotropy_cancels
 #print axioms averaging_halves_roughness
-#print axioms more_channels_weaker_gravity
+#print axioms round_trip_convention_free
+#print axioms reichenbach_interval
+#print axioms reichenbach_light_out
+#print axioms reichenbach_light_back
+#print axioms one_way_speeds_harmonic
+#print axioms slow_transport_sync
+#print axioms twin_paradox
+#print axioms straight_path_longest
+#print axioms saturating_caps_density
+#print axioms no_saturation_no_bounce
+#print axioms poisson_relative_fluctuation
+#print axioms sorkin_number
+#print axioms multiRegge_edge2_decouples
+#print axioms CausalTruss.no_loop
+#print axioms ThroatBounds.radius_sq_le
+#print axioms EffectiveDensityModel.caps
+#print axioms EffectiveDensityModel.no_bounce
+#print axioms ReggeNewtonBridge.flux_relation
+#print axioms ReggeNewtonBridge.closed_total_zero
+#print axioms QuantumTrussModel.H_hermitian
+#print axioms QuantumTrussModel.evolution_unitary
+#print axioms QuantumTrussModel.probability_conserved
+#print axioms QuantumTrussModel.energy_conserved
+#print axioms QuantumTrussModel.ofRegge_sharp
 
 end QTS
