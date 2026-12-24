@@ -1,0 +1,48 @@
+cg:
+  type: article
+  title: High-energy tests of Lorentz invariance
+  author: ["Coleman, S.", "Glashow, S. L."]
+  date: 1999
+  page-range: "116008"
+  parent: {type: periodical, title: Phys. Rev. D, volume: 59}
+  serial-number: {arxiv: hep-ph/9812418}
+mn:
+  type: article
+  title: Lower bound on the propagation speed of gravity from gravitational Cherenkov radiation
+  author: ["Moore, G. D.", "Nelson, A. E."]
+  date: 2001
+  page-range: "023"
+  parent: {type: periodical, title: J. High Energy Phys., volume: 09}
+  serial-number: {arxiv: hep-ph/0106220}
+maccione:
+  type: article
+  title: Planck-scale Lorentz violation constrained by ultra-high-energy cosmic rays
+  author: ["Maccione, L.", "Taylor, A. M.", "Mattingly, D. M.", "Liberati, S."]
+  date: 2009
+  page-range: "022"
+  parent: {type: periodical, title: J. Cosmol. Astropart. Phys., volume: 04}
+  serial-number: {arxiv: "0902.1756"}
+auger:
+  type: article
+  title: Testing effects of Lorentz invariance violation in the propagation of astroparticles with the Pierre Auger Observatory
+  author: ["Pierre Auger Collaboration"]
+  date: 2022
+  page-range: "023"
+  parent: {type: periodical, title: J. Cosmol. Astropart. Phys., volume: 01}
+  serial-number: {arxiv: "2112.06773"}
+collins:
+  type: article
+  title: "Lorentz invariance and quantum gravity: an additional fine-tuning problem?"
+  author: ["Collins, J.", "Perez, A.", "Sudarsky, D.", "Urrutia, L.", "Vucetich, H."]
+  date: 2004
+  page-range: "191301"
+  parent: {type: periodical, title: Phys. Rev. Lett., volume: 93}
+  serial-number: {arxiv: gr-qc/0403053}
+bj:
+  type: article
+  title: The Dirac-Kähler equation and fermions on the lattice
+  author: ["Becher, P.", "Joos, H."]
+  date: 1982
+  page-range: 343-365
+  parent: {type: periodical, title: Z. Phys. C, volume: 15}
+  serial-number: {doi: 10.1007/BF01614426}

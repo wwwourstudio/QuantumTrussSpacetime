@@ -1,87 +1,70 @@
 # Quantum Truss Spacetime (QTS)
 
-A single-file Lean 4 and Mathlib formalization in the `QTS` namespace connecting discrete Regge-style truss geometry, axiomatic quantum programs with Hoare logic, Aczel's Anti-Foundation Axiom (AFA) hypersets, Zeno timing bounds, an ER=EPR recipe-transfer protocol, and off-chain statechain ownership transfers.
+QTS explores one idea: space as a truss, a network of struts joined at nodes. This repository works out what follows from that idea in [Lean 4](https://lean-lang.org) with [Mathlib](https://github.com/leanprover-community/mathlib4), so every step of the mathematics is checked by computer.
 
-Modeling assumptions are expressed as fields on explicit structures (`LatticeParams`, `Strut`, `Plaquette`, `Backend`, `Bridge`, `SigScheme`) rather than smuggled into theorem hypotheses, and every theorem is proved with no `sorry` and no custom `axiom` declarations.
+**What the proofs show, and what they don't.** Lean checks that each conclusion follows from its stated assumptions. It does not check that the assumptions describe nature. Many sections are known physics, restated and proved; others apply the truss idea and reach conclusions that observation can test. QTS is not an established theory, and this work has not been peer reviewed.
 
----
+## Where to start
 
-## Sections & Key Definitions
+| If you want | Go to |
+|---|---|
+| The testable predictions, in four pages | [`paper/truss-dispersion.pdf`](paper/truss-dispersion.pdf) |
+| Everything in one Lean file | [`QTS.lean`](QTS.lean) |
+| The same material as a library, one module per topic | [`QTSLib/`](QTSLib/README.md) |
+| Every physical assumption in one place | [`Assumptions.lean`](QTSLib/QTS/Assumptions/Assumptions.lean) |
 
-### 1. Lattice (`LatticeParams`, `Strut`, `Plaquette`)
+## Results on the truss
 
-Models a finite truss of `Strut V` edges (`regular` or `wormhole`) and `Plaquette V` cells over `ℝ`, with positive stiffness `κ` (`kappa`), positive entanglement-entropy cost `γ` (`gamma`), and non-negative tension weight `w`.
+Names in code font are theorems in `QTS.lean`. Search for the name to find the exact statement.
 
-* **Discrete Regge Ricci scalar:** `ricci p = 2 * p.deficitAngle / p.area`
-* **Plaquette & total action:** `plaquetteAction` and `action` sum curvature (`κ · A_p · R_p`), strut entropy (`γ · ∑ S(e)`), and filtered edge tension (`w · ∑ T(e)`).
-* **Key theorems:**
-* `curvature_term` — plaquette area cancels in the curvature term (`2 * κ * δ_p`).
-* `action_append` — actions add across concatenated plaquette lists.
-* `action_nonneg` — total action is non-negative when `0 ≤ w`.
-* `curvature_total` — total curvature contribution equals `2 * κ * lsum Plaquette.deficitAngle ps`.
+**Cosmic rays (§59, §60; the subject of the paper)**
+- If all particles, matter included, follow the truss wave rule, no single particle can radiate light or gravitational waves by outrunning them: `no_radiation`.
+- Massless Wilson fermions match that rule along an axis exactly when r² = 1, and miss it off axis: `wilson_matches_iff`, `wilson_mismatch`.
+- A proton modelled as three equal quarks keeps at least a third of its momentum in one piece, however it breaks up: `leading_fragment`, `proton_survives`.
+- In the same model, with Planck-length struts, sharing momentum equally becomes unstable near 8.3 × 10¹⁸ eV: `proton_remodelling`. Above that energy, pion production on the microwave background is shut: `pion_production_shut`.
 
+**Gravity and galaxies (§9b, §49, §56)**
+- If gravity on the truss obeys the lattice form of Poisson's equation, the pull through any closed boundary is set by the mass inside: `gauss_law`. When that pull spreads evenly over a sphere, the inverse-square law follows: `inverse_square`.
+- Struts with a linear response cannot give the observed link between a galaxy's mass and its rotation speed: `linear_truss_not_tully_fisher`.
 
+**Other applications**
+- The Casimir energy of a truss, summed exactly: `casimir_eq` (§57).
+- A cut between two regions carries no entropy exactly when no strut crosses it: `cut_zero_iff` (§53).
+- Quantum evolution of a truss conserves probability and energy: `probability_conserved`, `energy_conserved` (§44).
 
-### 2. Quantum Backend & Hoare Logic (`Backend`, `QProg`, `Hoare`)
+The sections also cover relativity, black holes, cosmology, lattice matter and gauge fields, stars, orbits, space debris, space travel and the search for life. The comment at the top of `QTS.lean` lists all of them.
 
-Defines an abstract quantum backend (`State`, `Unitary`, `Assertion`, `apply`, `measure`, `expect`) paired with a small imperative quantum program language (`skip`, `unitary`, `seq`, `ifEq`, `measure`) over a classical state `ℕ → ℕ`.
+## Open problems
 
-* **Expectation-ordered Hoare triple:** `Hoare P c Q` states that `B.expect P ψ ≤ B.expect Q (run c (ψ, σ)).1` for all `ψ` and `σ`.
-* **Key theorems:** `hoare_skip`, `hoare_consequence`, `hoare_seq`, `hoare_if`, `hoare_unitary`, `loop`, and `hoare_loop`.
+These count against the idea as it stands, or are not yet settled.
 
-### 3. Hypersets (`MemGraph`, `IsBisim`, `SameSet`, `omegaGraph`)
+- **Planck-length struts may already be excluded.** That is so if the drop in cosmic rays near 5 × 10¹⁹ eV comes from protons losing energy to the microwave background. If the particles are mostly heavier nuclei, the question stays open.
+- **Low-energy effects.** A preferred frame at the Planck scale generally causes effects at everyday energies far larger than observed, unless parameters are finely tuned ([Collins et al. 2004](https://arxiv.org/abs/gr-qc/0403053)). QTS has no answer to this yet.
+- **Dark matter.** QTS does not replace it. The extension tried in §56 gives the right galaxy law but adds a pull inside the solar system (`debye_solar_excess`) that conflicts with measurements there.
+- **Matter on the truss.** The fermions that fit the wave rule in every direction (`half_step_dirac`) come with extra species that are not dealt with.
 
-Models non-well-founded sets via directed membership graphs (`children : N → List N`) and bisimulation (`IsBisim`), capturing Aczel's Anti-Foundation Axiom up to bisimilarity.
+## Checking the proofs
 
-* **Key theorems:**
-* `sameSet_refl` and `sameSet_symm` — reflexivity and symmetry of `SameSet`.
-* `omega_unique` — any two nodes `x`, `y` with self-singleton child lists `[x]` and `[y]` satisfy `SameSet G H x y`.
-* `omega_self_member` — witnesses a self-containing node in `omegaGraph`.
+**In a browser.** Paste the whole of `QTS.lean` into the [Lean web editor](https://live.lean-lang.org). If it hangs, delete the `#print axioms` lines at the end. `import QTS` does not work there, because the editor has no copy of this library.
 
-
-
-### 4. Zeno Timing & Hypercomputation Limit (`zenoStep`, `zenoTime`, `oracle`)
-
-Models geometric step durations `zenoStep t₀ k = t₀ / 2 ^ k` and cumulative elapsed time `zenoTime t₀ m`.
-
-* **Key theorems:**
-* `zenoTime_closed` — closed form `zenoTime t₀ m = 2 * t₀ - 2 * zenoStep t₀ m`.
-* `zeno_bounded` — for `0 < t₀`, any finite `m` satisfies `zenoTime t₀ m < 2 * t₀`.
-* `oracle` and `oracle_spec` — defines a classical decision function marked `noncomputable` in Lean so it can be reasoned about logically without being executable.
-
-
-
-### 5. Wormhole Recipe Protocol (`BlackHole`, `Bridge`, `cook`, `tasteSchedule`)
-
-Models sending a recipe `r : ℕ` across a classical channel one-time-padded with a shared `Bridge` key (`^^^`), cooking a `Soup := ℕ → ℕ` via `cook r i = mix r i`, and checking 64 sampled positions (`tasteSchedule seed n`).
-
-* **Key theorems:**
-* `decrypt_encrypt` and `wormhole_delivers` — recovery of `r` across an entangled `Bridge`.
-* `channel_reveals_nothing` — for any `r` and `c`, some key produces `c` from `r`.
-* `honest_soup_passes` and `bad_taste_rejects` — completeness and soundness of `confirm`.
-* `sixty_four_tastes` — if `2 * (n - b) ≤ n`, then `2 ^ 64 * (n - b) ^ 64 ≤ n ^ 64`.
-* `wormhole_recipe_confirmed` — end-to-end delivery and confirmation on an honest soup.
-
-
-
-### 6. Statechain Ownership (`SigScheme`, `Coin`, `transfer`)
-
-Models off-chain ownership handoffs of a `Coin` (`owner`, `nonce`) using an abstract `SigScheme` whose `sign` function is injective in the signing key for any fixed message (`sign_key_inj`).
-
-* **Key theorems:**
-* `transfer_requires_owner` — a successful `transfer` requires a signature matching `c.owner` on `transferMsg c newOwner`.
-* `old_owner_cannot_respend` — once ownership moves from `c.owner` to `b ≠ c.owner`, a signature from `c.owner` is rejected (`none`) on the updated coin.
-
-
-
----
-
-## Verification & Axioms
-
-Section 7 ends with `build_verified`, `#check` commands on core theorems, and `#print axioms` checks. Because the file uses classical decidability (`Classical.propDecidable`) for `oracle` and standard Lean/Mathlib primitives, expect standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorryAx`.
+**On your computer.** Install [elan](https://github.com/leanprover/elan), then:
 
 ```bash
-# Type-check the standalone file (requires a configured Lean 4 + Mathlib environment)
-lean QuantumTrussSpacetime.lean
-
+cd QTSLib
+lake exe cache get
+lake build
 ```
+
+To check the single file against the same Mathlib, run this from `QTSLib` afterwards:
+
+```bash
+lake env lean ../QTS.lean
+```
+
+The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2.
+
+**Axioms.** There is no `sorry` and no added `axiom`. All 414 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 338 of them. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `ReggeModel`; the two-dimensional case is proved (`schlafli_2d`).
+
+## Feedback
+
+Corrections, references and counterexamples are welcome. Please [open an issue](https://github.com/wwwourstudio/QuantumTrussSpacetime/issues) and name the theorem or section.
