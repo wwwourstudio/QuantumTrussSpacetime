@@ -32,8 +32,7 @@ direction (`half_step_dirac`). Its extra species ("doublers") are not dealt with
 
 **Still open.** A proton shares its momentum among quarks, and a shared bundle holds more energy
 than one quantum with the same total (`bundle_excess`): at 10²⁰ eV enough to make over 200 GeV of
-new mass (`bundle_mass`). Whether that energy is released fast enough to stop protons is not
-computed; if it is, Planck-length struts fail. -/
+new mass (`bundle_mass`). §60 takes up whether protons survive that. -/
 
 section OneRule
 

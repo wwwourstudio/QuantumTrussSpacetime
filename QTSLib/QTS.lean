@@ -68,6 +68,7 @@
   §57 Negative energy               — Casimir effect summed exactly on a truss; its limits
   §58 Space travel                  — relativistic rocket; ship time; fuel; drag from the truss
   §59 Cosmic-ray test               — one rule for all forbids radiation; it fixes r² = 1 for matter
+  §60 Proton test                   — protons survive; remodelling energy; GZK effect switched off
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -141,6 +142,7 @@ import QTS.Space.StrutResponse
 import QTS.Space.NegativeEnergy
 import QTS.Space.SpaceTravel
 import QTS.Space.CosmicRayTest
+import QTS.Space.ProtonTest
 
 open Real Filter Topology
 
@@ -478,5 +480,15 @@ namespace QTS
 #print axioms light_stopping
 #print axioms bundle_excess
 #print axioms bundle_mass
+#print axioms sine_ratio
+#print axioms leading_fragment
+#print axioms proton_survives
+#print axioms transfer_cost
+#print axioms equal_split_stable
+#print axioms remodelling_energy
+#print axioms proton_remodelling
+#print axioms splitting_cost
+#print axioms pion_cost
+#print axioms pion_production_shut
 
 end QTS

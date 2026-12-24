@@ -53,7 +53,9 @@ Hypotheses this file does not prove:
   a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
   say which waves could keep pace with a ship, not how strongly it couples to them.
 * Cosmic-ray test (§59): the stopping lengths rest on leading-order emission rates for a point
-  particle, entered as formulas and not derived from the truss. -/
+  particle, entered as formulas and not derived from the truss.
+* Proton test (§60): constituents obey the wave rule along one strut direction; binding energy is
+  neglected; the remodelling energy uses N equal parts of mass M/N, a rough model of a proton. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where
