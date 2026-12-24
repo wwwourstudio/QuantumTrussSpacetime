@@ -100,6 +100,7 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Space.NegativeEnergy` — Casimir energy of a truss in closed form; limits on negative energy (§57)
 - `QTS.Space.SpaceTravel` — Relativistic rockets, ship time, fuel, departure rule, truss drag (§58)
 - `QTS.Space.CosmicRayTest` — What ultra-high-energy cosmic rays require of matter on the truss (§59)
+- `QTS.Space.ProtonTest` — Proton survival, remodelling energy, and the GZK effect on the truss (§60)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
