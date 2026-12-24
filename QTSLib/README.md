@@ -1,0 +1,93 @@
+# QTS — Quantum Truss Spacetime in Lean 4
+
+Every theorem is proved from its stated hypotheses, with no `sorry`. Physical content enters only as
+hypotheses or structure fields, all listed in `QTS.Assumptions.Assumptions`. Numerical and observational
+results are not claims of this library.
+
+## Use
+
+```lean
+import QTS                              -- everything
+import QTS.Relativity.SpecialRelativity -- one module and what it depends on
+```
+
+Build: `lake exe cache get && lake build` (Lean `v4.37.0-rc2`, Mathlib pinned in `lakefile.lean`).
+
+Modules form a chain in the order below; importing a module brings in the modules before it.
+
+## Modules
+
+### Foundations
+- `QTS.Foundations.Units` — Physical constants, Planck length, the Planck bridge E_p·ℓ_p = ħc (§1)
+
+### Geometry
+- `QTS.Geometry.ReggeGeometry` — 2D Gauss–Bonnet, tetrahedral and 4-simplex frustration (§2)
+- `QTS.Geometry.ReggeDynamics` — Regge4 model, equations of motion, discrete Einstein equation (§18)
+- `QTS.Geometry.Schlafli2D` — Schläfli's identity in 2D (§30)
+
+### Waves
+- `QTS.Waves.LatticeWaves` — Lattice dispersion, frequency cutoff, Verlet energy invariant, CFL (§3, §4)
+
+### Throats
+- `QTS.Throats.ThroatsAndStability` — DC-1 throat bound, snap-through, RG irrelevance of Lorentz violation (§6, §7, §8)
+
+### Entanglement
+- `QTS.Entanglement.CutEntropy` — Cut weights: complement symmetry, subadditivity (§9)
+- `QTS.Entanglement.EntanglementModels` — Maximally entangled state; every potential is a truss (§39)
+
+### Gravity
+- `QTS.Gravity.TrussGravity` — Graph Laplacian, divergence theorem, Gauss's law, flux and mass bounds (§9b)
+- `QTS.Gravity.BlackHoles` — Horizon radius, area-law entropy, Hawking temperature (§12)
+- `QTS.Gravity.ClosedTrussAndOrbits` — Closed truss is neutral; Kepler's third law (§13, §14)
+- `QTS.Gravity.Stars` — Uniform star: hydrostatic profile and central pressure (§24)
+- `QTS.Gravity.OneTruss` — QTSTruss: gravity, entanglement and mass on one graph; Regge–Newton bridge (§28)
+- `QTS.Gravity.LoadPaths` — Uncoupled rules have no reach; coupled rules reach; averaging (§40)
+
+### Quantum
+- `QTS.Quantum.QuantumTimeBudget` — Margolus–Levitin: Zeno supertasks need unbounded energy (§10)
+- `QTS.Quantum.QuantumStates` — Density matrices, Hermitian observables, no-signaling, no-cloning (§20)
+- `QTS.Quantum.PlanckTriangles` — Quantized areas, area operator, bounded path integral (§22)
+- `QTS.Quantum.QuantumStruts` — Strut qubits: projector, flip, Hermitian strut Hamiltonian (§23)
+- `QTS.Quantum.QuantumTruss` — Total Hamiltonian Hermitian, energy conservation, state-space size (§25)
+- `QTS.Quantum.Schrodinger` — exp(−iHt) unitary; probability and energy conserved (§26)
+- `QTS.Quantum.QuantumRegge` — Quantum Regge Hamiltonian; classical limit (§29)
+- `QTS.Quantum.DynamicalGeometry` — Geometries that mix; interacting struts (§34)
+- `QTS.Quantum.QuantumTrussModel` — One quantum model for geometry, gauge and matter; Regge limit (§44)
+
+### Relativity
+- `QTS.Relativity.SpecialRelativity` — Boosts, rapidity addition, light cone, v ≤ c (§11)
+- `QTS.Relativity.Causality` — Time function ⇔ no loops on a finite truss (§16)
+- `QTS.Relativity.LorentzianHingesAndWaves` — Boost holonomy; wave energy conserved and positive under spectral CFL (§36)
+- `QTS.Relativity.LightBending` — GR's isotropic optical index (§37)
+- `QTS.Relativity.LightAsLink` — One-way light convention, slow clock transport, twin paradox (§41)
+
+### Gauge
+- `QTS.Gauge.U1Gauge` — Kogut–Susskind U(1): gauge invariance, energy bounds, EPR entropy (§15)
+- `QTS.Gauge.YangMills` — Wilson action bounded; Metropolis detailed balance (§33)
+
+### Cosmology
+- `QTS.Cosmology.Friedmann` — Friedmann power laws, acceleration criterion, de Sitter (§17)
+- `QTS.Cosmology.CollapseAndVacuum` — Saturating collapse caps density; Poisson counting (§42)
+
+### Matter
+- `QTS.Matter.Dirac2D` — 1+1D lattice Dirac: Clifford algebra, doublers, Wilson mass (§19)
+- `QTS.Matter.Dirac4DAndSUN` — 3+1D Dirac; non-abelian Wilson loops (§31)
+- `QTS.Matter.CurvatureAndHiggs` — Holonomy around hinges, spinor sign, Higgs mass (§35)
+
+### Corrections
+- `QTS.Corrections.CorrectedClaims` — Strut tension, throat stability, RG sign, Hermitian node Hamiltonian (§21)
+
+### Models
+- `QTS.Models.Consistency` — Witness models: SI constants, tetrahedron, Regge models, Dirac solution (§27)
+
+### Calibration
+- `QTS.Calibration.PlanckCalibration` — CODATA Planck area; stiffness and κ calibration (§32)
+- `QTS.Calibration.LambdaAndThroats` — Λ against the Planck scale; DC-1 with O(1) factors (§38)
+
+### Assumptions
+- `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
+
+## Main file
+
+`QTS.lean` imports every module and runs `#print axioms` on each theorem; every one
+reports only `propext`, `Classical.choice`, `Quot.sound`.

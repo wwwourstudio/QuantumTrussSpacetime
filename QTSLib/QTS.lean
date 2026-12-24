@@ -1,0 +1,251 @@
+/-
+  Quantum Truss Spacetime (QTS) — single-file Lean 4 / Mathlib formalization.
+
+  Physics enters only as explicit hypotheses or structure fields. Every theorem is proved;
+  no `sorry`, no project axioms. One classical theorem not yet in Mathlib (Schläfli's identity)
+  is a structure field of `ReggeModel` (see `#print axioms` at the end). Lean checks that each
+  conclusion follows from its stated assumptions, not that the assumptions describe nature.
+
+  §1  Units and the Planck bridge   — ℓ_p² = ħG/c³, where geometry (G) meets quantum (ħ)
+  §2  Regge geometry                — 2D Gauss–Bonnet; 3D N = 5 frustration; 4-simplex: N = 5 overshoots
+  §3  Truss waves and light         — lattice dispersion, Planck cutoff, light sees smooth 3D
+  §4  Explicit integration          — Verlet energy invariant and CFL stability
+  §6  DC-1 throat bound             — Morris–Thorne + Ford–Roman ⇒ r ≤ ℓ_p
+  §7  ULS-2 snap-through            — r_c = 2r₀/3, k_c = 27A/(4r₀³)
+  §8  C-4 RG flow                   — Lorentz violation is irrelevant in the IR
+  §9  Strut entanglement            — cut entropy: complement symmetry, subadditivity
+  §9b Gravity                       — Gauss's law, inverse-square; flux and mass ≤ entanglement bounds
+  §10 Quantum time budget           — Margolus–Levitin kills Zeno supertasks
+  §11 Special relativity            — boosts preserve the interval, rapidities add, v ≤ c
+  §12 Black holes                   — horizon r_s = 2GM/c², S = A/4ℓ_p², T = ħc³/(8πGM)
+  §13 Closed truss                  — Poisson forces mass = compaction excess (total zero)
+  §14 Orbits                        — Kepler's third law from truss gravity
+  §15 Quantum gauge sector          — U(1) Kogut–Susskind: gauge invariance, energy ≤ Φ², EPR log d
+  §16 Causality                     — strict time function ⇔ no closed loops (finite truss)
+  §17 Cosmology                     — Friedmann eras, acceleration iff w < −1/3, de Sitter
+  §18 Regge dynamics (3+1D)         — ∂S/∂ℓ_k = Σ_h ∂A_h/∂ℓ_k δ_h; flat solves; = −8πG T_k (Schläfli assumed)
+  §19 Matter                        — lattice Dirac: Clifford algebra, on-shell, doublers, Wilson, gauge hopping
+  §20 Quantum states                — density matrices, Hermitian observables, no-signaling, no-cloning
+  §21 Corrected QTS claims          — τ < 0 throats, exotic struts (T > μc²), RG +b, Hermitian Ĥ
+  §22 Planck triangles              — A_h = n_h ℓ_p²: S/ħ = Σ nδ/8π, Hermitian area, gap ℓ_p²
+  §23 Quantum struts                — strut qubits: N̂² = N̂, X̂ flips, Hermitian creation Hamiltonian
+  §24 Stars                         — hydrostatic equilibrium, P_c = 3GM²/(8πR⁴)
+  §25 Quantum truss                 — one Hermitian H for geometry+gauge+matter; energy conserved; 2^E states
+  §26 Schrödinger dynamics          — U(t) = exp(−iHt) unitary, commutes with H: probability and energy conserved
+  §27 Consistency                   — models: SI constants, tetrahedron (total curvature 4π), curved Regge, Dirac solution
+  §28 One truss                     — QTSTruss: gravity+entanglement+mass on one object; Regge–Newton bridge
+  §29 Quantum Regge                 — Hermitian geometry Hamiltonian; eigenvalue = Regge action; conserved
+  §30 Schläfli in 2D                — proved from Euclid's angle sum
+  §31 3+1D matter, SU(N)            — 4D Dirac on shell; non-abelian Wilson loops gauge invariant
+  §32 Calibration                   — ℓ_p² ∈ (2.61, 2.62)·10⁻⁷⁰ m² from CODATA; s and κ fixed
+  §33 Yang–Mills                    — Re tr U ≤ N (action bounded), Metropolis detailed balance
+  §34 Dynamical geometry            — geometries mix iff g ≠ 0; interacting strut pairs
+  §35 Matter & Higgs                — transport around a hinge rotates by δ; spinors −1; Higgs mass² = 8λv²
+  §36 Lorentzian hinges & waves     — boost holonomy, flat iff Σ η = 0; wave energy conserved and positive under spectral CFL
+  §37 Light bending                 — GR's isotropic optical index; the lapse term doubles deflection
+  §38 Calibration                   — ρ_Λ/ρ_P = Λℓ_p²/8π ∈ (10⁻¹²⁴, 10⁻¹²²); DC-1 with O(1) factors
+  §39 Entanglement & models         — maximally entangled state has reduced state 1/d; every potential is a truss
+  §40 Load paths                    — uncoupled nodes carry no far-field; member coupling does;
+                                      orientation scatter cancels anisotropy; averaging halves roughness
+  §41 Light as a link               — round trip fixes c, one-way speed is a convention; slow clock
+                                      transport agrees with light sync; twin paradox; straight is longest
+  §42 Collapse and vacuum counting  — saturating members cap density, none ⇒ no bounce; √N/N = 10⁻¹²²
+  §43 Assumptions made explicit     — causal truss, throat bounds, collapse model, Regge–Newton bridge
+  §44 The quantum truss             — one Hermitian model for geometry, gauge and matter; unitary,
+                                      probability- and energy-conserving; Regge gravity is its sharp limit
+
+  Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
+  hypotheses or structure fields (listed in §43). Numerical and observational results are not
+  claims of this file; they are recorded separately with their provenance.
+
+  Vocabulary. Engineering names for QTS's proposed mechanisms; a name is not a claim:
+    lattice / truss          — the substrate: nodes joined by members (struts)
+    member, strut            — a load-carrying link between two nodes
+    null member              — a 45° spacetime member; it carries light (zero interval)
+    prestress                — built-in member tension (physics: "dark energy", Λ)
+    misfit / deficit angle   — geometric strain where members cannot close flat (curvature)
+    node settlement          — nodes sinking under load; light follows the settled geometry (gravity)
+    shared state across a cut — correlated members spanning a section (entanglement;
+                                 not "spooky action": no signal crosses, §20 no_signaling)
+    long tie                 — a member joining distant nodes (ER=EPR "wormhole")
+    unaccounted mass         — load the visible members do not explain (physics: "dark matter")
+    collapsed zone           — region inside a horizon (black hole)
+-/
+import QTS.Foundations.Units
+import QTS.Geometry.ReggeGeometry
+import QTS.Waves.LatticeWaves
+import QTS.Throats.ThroatsAndStability
+import QTS.Entanglement.CutEntropy
+import QTS.Gravity.TrussGravity
+import QTS.Quantum.QuantumTimeBudget
+import QTS.Relativity.SpecialRelativity
+import QTS.Gravity.BlackHoles
+import QTS.Gravity.ClosedTrussAndOrbits
+import QTS.Gauge.U1Gauge
+import QTS.Relativity.Causality
+import QTS.Cosmology.Friedmann
+import QTS.Geometry.ReggeDynamics
+import QTS.Matter.Dirac2D
+import QTS.Quantum.QuantumStates
+import QTS.Corrections.CorrectedClaims
+import QTS.Quantum.PlanckTriangles
+import QTS.Quantum.QuantumStruts
+import QTS.Gravity.Stars
+import QTS.Quantum.QuantumTruss
+import QTS.Quantum.Schrodinger
+import QTS.Models.Consistency
+import QTS.Gravity.OneTruss
+import QTS.Quantum.QuantumRegge
+import QTS.Geometry.Schlafli2D
+import QTS.Matter.Dirac4DAndSUN
+import QTS.Calibration.PlanckCalibration
+import QTS.Gauge.YangMills
+import QTS.Quantum.DynamicalGeometry
+import QTS.Matter.CurvatureAndHiggs
+import QTS.Relativity.LorentzianHingesAndWaves
+import QTS.Relativity.LightBending
+import QTS.Calibration.LambdaAndThroats
+import QTS.Entanglement.EntanglementModels
+import QTS.Gravity.LoadPaths
+import QTS.Relativity.LightAsLink
+import QTS.Cosmology.CollapseAndVacuum
+import QTS.Assumptions.Assumptions
+import QTS.Quantum.QuantumTrussModel
+
+open Real Filter Topology
+
+namespace QTS
+
+/-! ## Axiom audit -/
+
+#print axioms planck_bridge
+#print axioms FlatTriangulation.gauss_bonnet
+#print axioms tet_frustration
+#print axioms light_near_continuum
+#print axioms verlet_stable
+#print axioms dc1_throat_bound
+#print axioms snap_through
+#print axioms rg_solution
+#print axioms rg_irrelevant
+#print axioms cut_subadditive
+#print axioms gauss_law
+#print axioms inverse_square
+#print axioms zeno_unbounded_energy
+#print axioms boost_preserves_interval
+#print axioms boost_compose_time
+#print axioms group_velocity_le_c
+#print axioms horizon_radius
+#print axioms bhEntropy_area_law
+#print axioms hawking_temperature
+#print axioms closed_truss_neutral
+#print axioms compaction_excess_neutral
+#print axioms kepler_third
+#print axioms holonomy_gauge_invariant
+#print axioms ks_energy_bounds
+#print axioms epr_strut_entropy
+#print axioms no_closed_causal_loop
+#print axioms powerlaw_hubble
+#print axioms friedmann_powerlaw
+#print axioms expansion_exponent
+#print axioms deceleration
+#print axioms deSitter
+#print axioms regge_eom
+#print axioms regge_flat_stationary
+#print axioms regge_einstein
+#print axioms simplex4_five_neg
+#print axioms flux_le_entropy
+#print axioms negative_tension_no_modes
+#print axioms acceleration_needs_positive_tension
+#print axioms rg_wrong_sign_grows
+#print axioms chirp_frequency
+#print axioms naive_hamiltonian_not_hermitian
+#print axioms strut_negative_energy_iff
+#print axioms strut_network_acceleration
+#print axioms mass_le_entropy
+#print axioms planck_triangle_action
+#print axioms area_gap
+#print axioms areaOp_eigen
+#print axioms path_integral_bounded
+#print axioms strutN_projector
+#print axioms strut_flip
+#print axioms strut_hamiltonian_hermitian
+#print axioms uniform_star
+#print axioms central_pressure
+#print axioms truss_hamiltonian_hermitian
+#print axioms truss_energy_conserved
+#print axioms twin_state_space_size
+#print axioms evolve_unitary
+#print axioms schrodinger_energy
+#print axioms tetSurface_total_curvature
+#print axioms toyRegge_eom
+#print axioms dirac_solution_exists
+#print axioms QTSTruss.mass_compl
+#print axioms QTSTruss.mass_bound
+#print axioms QTSTruss.regge_newton_bridge
+#print axioms reggeHamiltonian_hermitian
+#print axioms regge_classical_limit
+#print axioms quantum_regge_conserved
+#print axioms schlafli_2d
+#print axioms dirac_square_4d
+#print axioms holonomy_conjugates
+#print axioms wilson_loop_invariant
+#print axioms SI_planck_area
+#print axioms stiffness_calibrated
+#print axioms wilson_trace_bound
+#print axioms wilson_action_nonneg
+#print axioms metropolis_detailed_balance
+#print axioms geometries_mix
+#print axioms two_strut_interaction
+#print axioms matter_feels_curvature
+#print axioms spinor_sign
+#print axioms higgs_mass
+#print axioms lorentz_hinge
+#print axioms lorentz_flat_iff
+#print axioms wave_energy_conserved
+#print axioms optical_index_full
+#print axioms lambda_hierarchy
+#print axioms dc1_general
+#print axioms maxEnt_reduced
+#print axioms clifford_algebra
+#print axioms dirac_on_shell
+#print axioms wilson_mass
+#print axioms unitary_preserves_trace
+#print axioms expectation_real
+#print axioms ks_operator_hermitian
+#print axioms no_signaling
+#print axioms no_cloning
+#print axioms uncoupled_no_reach
+#print axioms chain_point_load
+#print axioms coupled_reaches
+#print axioms anisotropy_cancels
+#print axioms averaging_halves_roughness
+#print axioms round_trip_convention_free
+#print axioms reichenbach_interval
+#print axioms reichenbach_light_out
+#print axioms reichenbach_light_back
+#print axioms one_way_speeds_harmonic
+#print axioms slow_transport_sync
+#print axioms twin_paradox
+#print axioms straight_path_longest
+#print axioms saturating_caps_density
+#print axioms no_saturation_no_bounce
+#print axioms poisson_relative_fluctuation
+#print axioms sorkin_number
+#print axioms multiRegge_edge2_decouples
+#print axioms CausalTruss.no_loop
+#print axioms ThroatBounds.radius_sq_le
+#print axioms EffectiveDensityModel.caps
+#print axioms EffectiveDensityModel.no_bounce
+#print axioms ReggeNewtonBridge.flux_relation
+#print axioms ReggeNewtonBridge.closed_total_zero
+#print axioms QuantumTrussModel.H_hermitian
+#print axioms QuantumTrussModel.evolution_unitary
+#print axioms QuantumTrussModel.probability_conserved
+#print axioms QuantumTrussModel.energy_conserved
+#print axioms QuantumTrussModel.ofRegge_sharp
+#print axioms time_of_acyclic
+#print axioms time_iff_acyclic
+#print axioms waveQ_lower
+#print axioms waveQ_pos
+
+end QTS
