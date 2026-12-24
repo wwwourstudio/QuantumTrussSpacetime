@@ -56,6 +56,10 @@
   §45 Field energy                  — gravity binds; no vacuum traps; M(A)² ≤ S(A)|W|/(2πG), sharp
   §46 Shells                        — inverse-square from struts; flat rotation curves iff w ∝ r
   §47 Orbits and holes              — escape, tides, Roche, photon sphere 3m, ISCO 6m
+  §48 Nested cuts and escape        — Σ M²/S ≤ |W|/(2πG); escape iff Σ 1/w converges
+  §49 Galaxies as a test            — linear struts fail Tully–Fisher; slope = 2 × entropy exponent
+  §50 Limits set by the spacing     — density above which every mode collapses; light timing
+  §51 Lensing, evaporation, inspiral — Einstein ring; M³ and r⁴ laws
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -2550,7 +2554,11 @@ Hypotheses this file does not prove:
 * The value of Λ (`lambda_hierarchy`, Planck 2018).
 * The lapse in §37 — taken from GR.
 * The Schwarzschild effective potentials (`photonV`, `orbitV`, §47) — taken from GR.
-* How strut conductance grows with radius (`ShellTruss.w`, §46) — an input, not derived. -/
+* How strut conductance grows with radius (`ShellTruss.w`, §46) — an input, not derived.
+* Power-law and soft strut responses (`powerField`, `softField`, §49) — inputs, equivalent to
+  MOND in the slope-4 case.
+* Uniform background and linear gravity in the Jeans analysis (`jeansSq`, §50).
+* Light deflection, Hawking evaporation and gravitational-wave loss rates (§51) — taken from GR. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where
@@ -3121,6 +3129,396 @@ theorem earth_escape : (11180 : ℝ) ^ 2 < 2 * SI.G * 5.972e24 / 6371000 ∧
     2 * SI.G * 5.972e24 / 6371000 < (11190 : ℝ) ^ 2 := by
   constructor <;> norm_num [SI]
 
+/-! ## §48 Nested cuts and escape
+
+Surround a mass by surfaces that share no strut. Each one costs energy M²/S, and the costs add:
+|W| ≥ 2πG Σ_i M(A_i)²/S(A_i). In electrical networks this is the Nash–Williams inequality; here
+flux is gravity and conductance is cut weight.
+
+For shells the same sum decides escape. The climb out of an isolated mass costs 4πGM Σ 1/w n, so
+finite energy reaches every shell iff Σ 1/w n converges (`escape_iff`). Area-law cuts, w ∝ r²,
+allow escape. If rotation curves stayed flat for ever through w ∝ r (§46), nothing could escape. -/
+
+section NestedCuts
+variable {V ι : Type*} [Fintype V] [DecidableEq V] [Fintype ι]
+
+/-- Cauchy–Schwarz on one cut, keeping only the energy of the crossing struts. -/
+theorem flux_sq_le_crossing (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (φ : V → ℝ)
+    (A : Finset V) : boundaryFlux w φ A ^ 2 ≤
+      cutEntropy w A * cutEntropy (fun x y => w x y * (φ y - φ x) ^ 2) A := by
+  rw [cut_eq, cut_eq]; unfold boundaryFlux
+  rw [← Finset.sum_product', ← Finset.sum_product', ← Finset.sum_product']
+  exact Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul _ (fun p _ => hw _ _)
+    (fun p _ => mul_nonneg (hw _ _) (sq_nonneg _)) (fun p _ => le_of_eq (by ring))
+
+/-- Cuts that share no strut hold at most the whole strut energy between them. -/
+theorem disjoint_cuts_energy_le (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x)
+    (hw : ∀ x y, 0 ≤ w x y) (φ : V → ℝ) (A : ι → Finset V)
+    (hdis : ∀ i j, i ≠ j → ∀ x y, ¬(x ∈ A i ↔ y ∈ A i) → ¬(x ∈ A j ↔ y ∈ A j) → w x y = 0) :
+    ∑ i, cutEntropy (fun x y => w x y * (φ y - φ x) ^ 2) (A i) ≤ strutEnergy w φ := by
+  classical
+  set f : V → V → ℝ := fun x y => w x y * (φ y - φ x) ^ 2 with hf
+  have hfs : ∀ x y, f x y = f y x := fun x y => by simp only [hf]; rw [hs x y]; ring
+  have hf0 : ∀ x y, 0 ≤ f x y := fun x y => mul_nonneg (hw x y) (sq_nonneg _)
+  have hpt : ∀ x y, ∑ i, (if ¬(x ∈ A i ↔ y ∈ A i) then f x y else 0) ≤ f x y := by
+    intro x y
+    by_cases hex : ∃ i, ¬(x ∈ A i ↔ y ∈ A i)
+    · obtain ⟨i, hi⟩ := hex
+      by_cases hwz : w x y = 0
+      · have : f x y = 0 := by simp only [hf]; rw [hwz, zero_mul]
+        simp [this]
+      · rw [Finset.sum_eq_single i]
+        · rw [ite_eq_left hi]
+        · intro j _ hji
+          exact ite_eq_right fun hj => hwz (hdis i j hji.symm x y hi hj)
+        · intro h; exact absurd (Finset.mem_univ i) h
+    · push Not at hex
+      rw [Finset.sum_eq_zero fun i _ => ite_eq_right (not_not.mpr (hex i))]
+      exact hf0 x y
+  have h2 : ∀ i, 2 * cutEntropy f (A i) =
+      ∑ x, ∑ y, (if ¬(x ∈ A i ↔ y ∈ A i) then f x y else 0) := by
+    intro i
+    have h := cut_compl f hfs (A i)
+    have : 2 * cutEntropy f (A i) = cutEntropy f (A i) + cutEntropy f (A i)ᶜ := by
+      rw [h]; ring
+    rw [this]; unfold cutEntropy
+    simp only [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
+    by_cases hx : x ∈ A i <;> by_cases hy : y ∈ A i <;> simp [hx, hy]
+  have h3 : 2 * ∑ i, cutEntropy f (A i) ≤ ∑ x, ∑ y, f x y := by
+    rw [Finset.mul_sum]; simp only [h2]
+    rw [Finset.sum_comm]
+    refine Finset.sum_le_sum fun x _ => ?_
+    rw [Finset.sum_comm]
+    exact Finset.sum_le_sum fun y _ => hpt x y
+  unfold strutEnergy; linarith
+
+/-- Nested-surface bound: for regions whose boundaries share no strut,
+    Σ_i M(A_i)²/S(A_i) ≤ |W|/(2πG). One region gives `mass_sq_le_entropy_binding`. -/
+theorem QTSTruss.nested_binding (T : QTSTruss V) (A : ι → Finset V)
+    (hdis : ∀ i j, i ≠ j → ∀ x y, ¬(x ∈ A i ↔ y ∈ A i) → ¬(x ∈ A j ↔ y ∈ A j) → T.w x y = 0) :
+    ∑ i, T.mass (A i) ^ 2 / T.entropy (A i) ≤ -T.selfEnergy / (2 * π * T.G) := by
+  have hG := T.G_pos; have hπ := Real.pi_pos
+  have h1 : ∀ i, (4 * π * T.G) ^ 2 * (T.mass (A i) ^ 2 / T.entropy (A i)) ≤
+      cutEntropy (fun x y => T.w x y * (T.φ y - T.φ x) ^ 2) (A i) := by
+    intro i
+    have h := flux_sq_le_crossing T.w T.w_nonneg T.φ (A i)
+    rw [T.gauss, mul_pow] at h
+    rw [← mul_div_assoc]
+    refine div_le_of_le_mul₀ (cut_nonneg _ T.w_nonneg _)
+      (cut_nonneg _ (fun x y => mul_nonneg (T.w_nonneg x y) (sq_nonneg _)) _) ?_
+    unfold QTSTruss.entropy; linarith
+  have h2 := (Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => h1 i).trans
+    (disjoint_cuts_energy_le T.w T.w_symm T.w_nonneg T.φ A hdis)
+  rw [← Finset.mul_sum] at h2
+  have e : strutEnergy T.w T.φ = 8 * π * T.G * (-T.selfEnergy) := by
+    rw [T.selfEnergy_eq]; field_simp
+  rw [e] at h2
+  rw [le_div_iff₀ (by positivity)]
+  have h8 : 0 < 8 * π * T.G := by positivity
+  refine le_of_mul_le_mul_left ?_ h8
+  linarith
+
+end NestedCuts
+
+namespace ShellTruss
+variable (T : ShellTruss)
+
+/-- Outside the mass, climbing m shells from shell N costs 4πGM Σ 1/w. -/
+theorem climb (N : ℕ) (hvac : ∀ i, N < i → T.m i = 0) (m : ℕ) :
+    T.φ (N + m) - T.φ N =
+      4 * π * T.G * T.enclosed N * ∑ k ∈ Finset.range m, 1 / T.w (k + N) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    have hg := T.shell_gauss (N + m)
+    rw [T.enclosed_const N hvac (N + m) (by omega)] at hg
+    have hw := (T.w_pos (m + N)).ne'
+    rw [Finset.sum_range_succ, mul_add, ← ih, ← hg, add_comm m N, ← add_assoc]
+    rw [add_comm m N] at hw
+    field_simp; ring
+
+/-- Escape is possible if a finite potential energy per unit mass reaches every outer shell. -/
+def Escapable (N : ℕ) : Prop := ∃ E, ∀ m, T.φ (N + m) - T.φ N ≤ E
+
+/-- Escape criterion: an isolated mass can be escaped iff Σ 1/w n converges. -/
+theorem escape_iff (N : ℕ) (hM : 0 < T.enclosed N) (hvac : ∀ i, N < i → T.m i = 0) :
+    T.Escapable N ↔ Summable fun n => 1 / T.w n := by
+  have hG := T.G_pos; have hπ := Real.pi_pos
+  have hc : 0 < 4 * π * T.G * T.enclosed N := by positivity
+  have h0 : ∀ k, 0 ≤ 1 / T.w (k + N) := fun k => (one_div_pos.mpr (T.w_pos _)).le
+  rw [← summable_nat_add_iff N]
+  constructor
+  · rintro ⟨E, hE⟩
+    refine summable_of_sum_range_le (c := E / (4 * π * T.G * T.enclosed N)) h0 fun m => ?_
+    rw [le_div_iff₀ hc, mul_comm, ← T.climb N hvac m]; exact hE m
+  · intro hs
+    refine ⟨4 * π * T.G * T.enclosed N * ∑' k, 1 / T.w (k + N), fun m => ?_⟩
+    rw [T.climb N hvac m]
+    exact mul_le_mul_of_nonneg_left (hs.sum_le_tsum _ fun k _ => h0 k) hc.le
+
+/-- If orbital speeds outside a mass stayed constant for ever on equally spaced shells, nothing
+    could escape it. So a truss with flat rotation curves from w ∝ r must stop being flat, or
+    end, before escape is possible. -/
+theorem flat_rotation_no_escape (N : ℕ) (hM : 0 < T.enclosed N)
+    (hvac : ∀ i, N < i → T.m i = 0) (hr : ∀ n, T.r n = (n + 1) * T.a)
+    (hflat : ∀ n ≥ N, T.orbitalSpeedSq n = T.orbitalSpeedSq N) : ¬ T.Escapable N := by
+  rw [T.escape_iff N hM hvac]
+  intro hs
+  have hκ := (T.flat_rotation_iff N hM hvac).mp hflat
+  have hq : 0 < T.w N / T.r N := div_pos (T.w_pos N) (T.r_pos N)
+  have ha := T.a_pos
+  have hs1 := ((summable_nat_add_iff N).mpr hs).mul_left (T.w N / T.r N * T.a)
+  have e : (fun k : ℕ => T.w N / T.r N * T.a * (1 / T.w (k + N))) =
+      fun k : ℕ => 1 / ((k + (N + 1) : ℕ) : ℝ) := by
+    funext k
+    have h1 := hκ (k + N) (by omega)
+    have hrk := T.r_pos (k + N); have hwk := T.w_pos (k + N)
+    rw [← h1, hr (k + N)]
+    push_cast
+    have : (0 : ℝ) < k + N + 1 := by positivity
+    field_simp; ring
+  rw [e] at hs1
+  exact Real.not_summable_one_div_natCast
+    ((summable_nat_add_iff (f := fun n : ℕ => 1 / (n : ℝ)) (N + 1)).mp hs1)
+
+/-- With area-law cuts, w = κ(n+1)², escape is possible. -/
+theorem area_law_escape (N : ℕ) (hM : 0 < T.enclosed N) (hvac : ∀ i, N < i → T.m i = 0)
+    (κ : ℝ) (hw : ∀ n, T.w n = κ * (n + 1) ^ 2) : T.Escapable N := by
+  rw [T.escape_iff N hM hvac]
+  have h := (summable_nat_add_iff (f := fun n : ℕ => 1 / (n : ℝ) ^ 2) 1).mpr
+    (Real.summable_one_div_nat_pow.mpr one_lt_two)
+  refine (h.mul_left κ⁻¹).congr fun n => ?_
+  rw [hw n]; push_cast; rw [one_div, one_div, mul_inv]
+
+end ShellTruss
+
+/-! ## §49 Galaxies as a test of the truss
+
+Two facts are measured in galaxies: outer rotation curves are flat, and M ∝ v^β with β close to 4
+(the baryonic Tully–Fisher relation; Lelli et al. 2019 find β = 3.85 ± 0.09). Without unseen
+mass, a truss would have to produce both from its struts.
+
+**No-go.** If each strut's pull is proportional to its potential difference and the struts are
+the same for every galaxy, then v² ∝ M at a given radius, i.e. β = 2
+(`linear_truss_not_tully_fisher`). Making curves flat through w ∝ r (§46) does not help.
+
+**Slope–entropy relation.** Let cut weight grow as S = C·r^d and let struts respond as a power,
+flux = S·g^p. Then curves are flat iff p = d (`flat_iff_response_eq_dimension`), and then
+M = C·v^(2d) (`tully_fisher_slope`): the Tully–Fisher slope is twice the exponent with which
+entanglement grows, β = 2d. The measured slope gives d = 1.93 ± 0.05, near the area law d = 2 and
+far from d = 1. So if QTS is to explain galaxies without unseen mass, cuts must keep the area law
+and it is the strut response that must change, to flux ∝ g² at weak field.
+
+With d = p = 2 this is the deep limit of Milgrom's MOND (1983), and `softField` is MOND's "simple"
+interpolating function. MOND has its own known problems (galaxy clusters, cosmology), the law is
+an input here, and ordinary struts plus unseen mass remain possible. Generalized deep-MOND laws
+with an adjustable slope are already in the literature: a 2026 paper (doi
+10.3389/fspas.2026.1890948, seen only in a search summary) gives slope 2(1 + p) for its own
+parameter p. What is specific here is reading d as the growth exponent of the cut weight. -/
+
+/-- With linear struts, v² at a given shell is a constant of the truss times the mass inside. -/
+theorem ShellTruss.speedSq_linear (T : ShellTruss) (n : ℕ) :
+    T.orbitalSpeedSq n = 4 * π * T.G * T.r n / (T.w n * T.a) * T.enclosed n := by
+  unfold ShellTruss.orbitalSpeedSq; rw [T.field_eq]; ring
+
+/-- No-go: two different masses in the same linear truss cannot both obey v⁴ = K·M. -/
+theorem linear_truss_not_tully_fisher (T₁ T₂ : ShellTruss) (n : ℕ) (K : ℝ) (hK : 0 < K)
+    (hG : T₁.G = T₂.G) (ha : T₁.a = T₂.a) (hr : T₁.r n = T₂.r n) (hw : T₁.w n = T₂.w n)
+    (h₁ : 0 < T₁.enclosed n) (h₂ : 0 < T₂.enclosed n) (hne : T₁.enclosed n ≠ T₂.enclosed n) :
+    ¬ (T₁.orbitalSpeedSq n ^ 2 = K * T₁.enclosed n ∧
+       T₂.orbitalSpeedSq n ^ 2 = K * T₂.enclosed n) := by
+  rintro ⟨e1, e2⟩
+  rw [T₁.speedSq_linear, hG, ha, hr, hw] at e1
+  rw [T₂.speedSq_linear] at e2
+  set c := 4 * π * T₂.G * T₂.r n / (T₂.w n * T₂.a)
+  have k1 : c ^ 2 * T₁.enclosed n = K := by
+    apply mul_right_cancel₀ h₁.ne'; linarith
+  have k2 : c ^ 2 * T₂.enclosed n = K := by
+    apply mul_right_cancel₀ h₂.ne'; linarith
+  have hc : c ^ 2 ≠ 0 := by
+    intro h; rw [h, zero_mul] at k1; exact hK.ne k1
+  exact hne (mul_left_cancel₀ hc (k1.trans k2.symm))
+
+/-- Field at radius r when cut weight is C·r^d and flux = (cut weight)·g^p carries mass M
+    (units absorbed in C). -/
+noncomputable def powerField (C d p M r : ℝ) : ℝ := (M / (C * r ^ d)) ^ (1 / p)
+
+/-- `powerField` solves the strut law C·r^d·g^p = M. -/
+theorem powerField_law (C d p M r : ℝ) (hC : 0 < C) (hM : 0 < M) (hr : 0 < r) (hp : p ≠ 0) :
+    C * r ^ d * powerField C d p M r ^ p = M := by
+  have hrd := Real.rpow_pos_of_pos hr d
+  unfold powerField
+  rw [← Real.rpow_mul (by positivity), one_div_mul_cancel hp, Real.rpow_one]
+  field_simp
+
+theorem powerSpeedSq_eq (C d p M r : ℝ) (hC : 0 < C) (hM : 0 < M) (hr : 0 < r) :
+    r * powerField C d p M r = (M / C) ^ (1 / p) * r ^ (1 - d / p) := by
+  have e : M / (C * r ^ d) = M / C * r ^ (-d) := by
+    rw [Real.rpow_neg hr.le, div_mul_eq_div_div, div_eq_mul_inv (M / C)]
+  unfold powerField
+  rw [e, Real.mul_rpow (by positivity) (Real.rpow_nonneg hr.le _), ← Real.rpow_mul hr.le]
+  have e2 : 1 - d / p = 1 + -d * (1 / p) := by ring
+  rw [e2, Real.rpow_add hr, Real.rpow_one]; ring
+
+/-- Rotation curves are flat iff the response exponent equals the entropy exponent. -/
+theorem flat_iff_response_eq_dimension (C d p M : ℝ) (hC : 0 < C) (hM : 0 < M) (hp : p ≠ 0) :
+    (∀ r > 0, r * powerField C d p M r = 1 * powerField C d p M 1) ↔ p = d := by
+  have hk : 0 < (M / C) ^ (1 / p) := Real.rpow_pos_of_pos (by positivity) _
+  constructor
+  · intro h
+    have h2 := h 2 two_pos
+    rw [powerSpeedSq_eq C d p M 2 hC hM two_pos, powerSpeedSq_eq C d p M 1 hC hM one_pos,
+      Real.one_rpow] at h2
+    have h3 : (2 : ℝ) ^ (1 - d / p) = 1 := mul_left_cancel₀ hk.ne' h2
+    have h4 : (1 - d / p) * Real.log 2 = 0 := by
+      rw [← Real.log_rpow two_pos, h3, Real.log_one]
+    have h5 : 1 - d / p = 0 :=
+      (mul_eq_zero.mp h4).resolve_right (Real.log_pos one_lt_two).ne'
+    have h6 : d / p = 1 := by linarith
+    exact ((div_eq_one_iff_eq hp).mp h6).symm
+  · rintro rfl r hr
+    rw [powerSpeedSq_eq C p p M r hC hM hr, powerSpeedSq_eq C p p M 1 hC hM one_pos,
+      div_self hp, sub_self, Real.rpow_zero, Real.rpow_zero]
+
+/-- Slope–entropy relation: when curves are flat (p = d), M = C·(v²)^d = C·v^(2d). -/
+theorem tully_fisher_slope (C d M r : ℝ) (hC : 0 < C) (hM : 0 < M) (hr : 0 < r) (hd : d ≠ 0) :
+    M = C * (r * powerField C d d M r) ^ d := by
+  rw [powerSpeedSq_eq C d d M r hC hM hr, div_self hd, sub_self, Real.rpow_zero, mul_one,
+    ← Real.rpow_mul (by positivity), one_div_mul_cancel hd, Real.rpow_one]
+  field_simp
+
+/-- The measured slope 3.85 ± 0.09 puts the entropy exponent d = β/2 between 1.88 and 1.97. -/
+theorem entropy_exponent_from_slope (β d : ℝ) (hβ : β = 2 * d) (h1 : 3.85 - 0.09 ≤ β)
+    (h2 : β ≤ 3.85 + 0.09) : 1.88 ≤ d ∧ d ≤ 1.97 := by
+  constructor <;> norm_num at * <;> linarith
+
+/-- Struts that are ordinary at strong field and soft below a₀: flux ∝ g²/(g + a₀). Given the
+    Newtonian field gN, this is the resulting field. -/
+noncomputable def softField (gN a₀ : ℝ) : ℝ := (gN + Real.sqrt (gN ^ 2 + 4 * gN * a₀)) / 2
+
+/-- `softField` is the only positive solution of g²/(g + a₀) = gN. -/
+theorem softField_iff (gN a₀ g : ℝ) (hN : 0 < gN) (ha : 0 < a₀) (hg : 0 < g) :
+    g ^ 2 / (g + a₀) = gN ↔ g = softField gN a₀ := by
+  have hD : 0 ≤ gN ^ 2 + 4 * gN * a₀ := by positivity
+  rw [div_eq_iff (by positivity)]
+  unfold softField
+  constructor
+  · intro h
+    have h1 : (2 * g - gN) ^ 2 = gN ^ 2 + 4 * gN * a₀ := by nlinarith
+    have h2 : 0 ≤ 2 * g - gN := by
+      by_contra hn
+      push Not at hn
+      nlinarith [mul_pos hN ha, mul_pos hg hg]
+    rw [← h1, Real.sqrt_sq h2]; ring
+  · intro h
+    have hs := Real.sq_sqrt hD
+    have : Real.sqrt (gN ^ 2 + 4 * gN * a₀) = 2 * g - gN := by rw [h]; ring
+    rw [this] at hs; linarith
+
+/-- Exact rotation law for soft struts: v⁴ = GM(a₀ + v²/r). The slope-4 law v⁴ = GMa₀ holds far
+    out; once this response is chosen, the correction at finite radius is fixed. -/
+theorem soft_rotation_law (G M a₀ r g : ℝ) (hr : 0 < r) (ha : 0 < a₀) (hg : 0 < g)
+    (law : g ^ 2 / (g + a₀) = G * M / r ^ 2) :
+    (g * r) ^ 2 = G * M * (a₀ + g * r / r) := by
+  rw [div_eq_div_iff (by positivity) (by positivity)] at law
+  rw [mul_div_assoc, div_self hr.ne', mul_one, mul_pow, law]; ring
+
+/-! ## §50 Limits set by the spacing
+
+**Jeans collapse on a truss.** Pressure resists collapse with ω² = 4s sin²(ka/2) (§3), gravity
+drives it with −4πGρ. In the continuum short waves always win. On a truss the pressure term is at
+most 4s, so above ρ = s/(πG) every wavelength collapses (`all_modes_collapse_iff`). With c = a√s
+and a = ℓ_p that density is c⁵/(πħG²), the Planck density over π (`critical_density_planck`).
+This uses the usual Jeans assumption of a uniform background and linear, Newtonian gravity, which
+cannot be trusted at that density; it says where the model's own pressure support ends.
+
+**Light timing.** Truss light has group speed c·cos(ka/2), so high-energy light lags by a
+fraction at most (ka)²/8. Quadratic-dispersion limits quote v = c(1 − (3/2)(E/E₂)²), which makes
+the truss value E₂ = √12·ħc/a. LHAASO's GRB 221009A limit, E₂ > 6 × 10⁻⁸ E_P, then requires
+a < 6 × 10⁷ ℓ_p along a truss axis (`spacing_bound`). A Planck-scale truss passes easily. -/
+
+/-- Squared frequency of a density wave on a self-gravitating truss. -/
+noncomputable def jeansSq (s a G ρ k : ℝ) : ℝ :=
+  4 * s * Real.sin (k * a / 2) ^ 2 - 4 * π * G * ρ
+
+/-- Every wavelength collapses iff the density exceeds s/(πG). -/
+theorem all_modes_collapse_iff (s a G ρ : ℝ) (hs : 0 ≤ s) (ha : a ≠ 0) :
+    (∀ k, jeansSq s a G ρ k < 0) ↔ s < π * G * ρ := by
+  unfold jeansSq
+  constructor
+  · intro h
+    have h1 := h (π / a)
+    have e : π / a * a / 2 = π / 2 := by field_simp
+    rw [e, Real.sin_pi_div_two] at h1
+    linarith
+  · intro h k
+    have := mul_le_mul_of_nonneg_left (Real.sin_sq_le_one (k * a / 2)) hs
+    linarith
+
+/-- With truss signal speed c = a√s and a = ℓ_p, the critical density s/(πG) is c⁵/(πħG²). -/
+theorem critical_density_planck (K : Consts) (s : ℝ) (hs : s = K.c ^ 2 / lp K ^ 2) :
+    s / (π * K.G) = K.c ^ 5 / (K.ħ * K.G ^ 2) / π := by
+  have := K.c_pos; have := K.G_pos; have := K.ħ_pos; have := Real.pi_pos
+  rw [hs, lp_sq]; unfold lp2; field_simp
+
+/-- Group speed of truss light: dω/dk = c·cos(ka/2) for ω = (2c/a) sin(ka/2). -/
+theorem truss_group_speed (c a k : ℝ) (ha : a ≠ 0) :
+    HasDerivAt (fun k => 2 * c / a * Real.sin (k * a / 2)) (c * Real.cos (k * a / 2)) k := by
+  have h := ((((hasDerivAt_id' k).mul_const a).div_const 2).sin).const_mul (2 * c / a)
+  refine h.congr_deriv ?_
+  field_simp
+
+/-- The fractional lag 1 − v/c of truss light lies between 0 and (ka)²/8. -/
+theorem truss_light_lag (a k : ℝ) :
+    0 ≤ 1 - Real.cos (k * a / 2) ∧ 1 - Real.cos (k * a / 2) ≤ (k * a) ^ 2 / 8 := by
+  refine ⟨by linarith [Real.cos_le_one (k * a / 2)], ?_⟩
+  have := Real.one_sub_sq_div_two_le_cos (x := k * a / 2)
+  nlinarith
+
+/-- Matching (E·a/ħc)²/8 to (3/2)(E/E₂)² gives E₂² = 12(ħc/a)²; a limit E₂ > 6 × 10⁻⁸ ħc/ℓ_p
+    then gives a < 6 × 10⁷ ℓ_p. -/
+theorem spacing_bound (hc a l E₂ : ℝ) (h0 : 0 < hc) (ha : 0 < a) (hl : 0 < l)
+    (hmatch : E₂ ^ 2 = 12 * (hc / a) ^ 2) (hlim : 6e-8 * (hc / l) < E₂) : a < 6e7 * l := by
+  have h1 : (6e-8 * (hc / l)) ^ 2 < 12 * (hc / a) ^ 2 := by
+    rw [← hmatch]; exact pow_lt_pow_left₀ hlim (by positivity) two_ne_zero
+  have h2 : (6e-8 * (hc / l)) ^ 2 = hc ^ 2 * (36e-16 / l ^ 2) := by ring
+  have h3 : 12 * (hc / a) ^ 2 = hc ^ 2 * (12 / a ^ 2) := by ring
+  rw [h2, h3] at h1
+  have h4 := lt_of_mul_lt_mul_left h1 (by positivity)
+  rw [div_lt_div_iff₀ (by positivity) (by positivity)] at h4
+  by_contra hn
+  push Not at hn
+  have h5 : (6e7 * l) ^ 2 ≤ a ^ 2 := pow_le_pow_left₀ (by positivity) hn 2
+  have : 0 < l ^ 2 := by positivity
+  norm_num at h4 h5
+  nlinarith
+
+/-! ## §51 Lensing, evaporation, inspiral
+
+Standard results whose input laws are taken from GR and Hawking (1974), not from the truss. -/
+
+/-- Einstein ring: deflection 4GM/(c²b) with impact parameter b = θ·D_L, on a source straight
+    behind the lens, gives θ² = 4GM·D_LS/(c²·D_L·D_S). -/
+theorem einstein_ring (G M c θ DL DS DLS : ℝ) (hc : c ≠ 0) (hθ : θ ≠ 0) (hL : DL ≠ 0)
+    (hS : DS ≠ 0) (lens : θ = 4 * G * M / (c ^ 2 * (θ * DL)) * DLS / DS) :
+    θ ^ 2 = 4 * G * M * DLS / (c ^ 2 * DL * DS) := by
+  have h : θ * θ = θ * (4 * G * M / (c ^ 2 * (θ * DL)) * DLS / DS) := by rw [← lens]
+  rw [sq, h]; field_simp
+
+/-- Hawking evaporation Ṁ = −k/M² burns M³ at the constant rate 3k, so lifetime ∝ M³. -/
+theorem evaporation_rate (M : ℝ → ℝ) (k t : ℝ) (hM : M t ≠ 0)
+    (law : HasDerivAt M (-k / M t ^ 2) t) : HasDerivAt (fun s => M s ^ 3) (-3 * k) t := by
+  refine (law.fun_pow 3).congr_deriv ?_
+  push_cast; field_simp
+
+/-- Gravitational-wave inspiral ṙ = −β/r³ (Peters 1964) shrinks r⁴ at the constant rate 4β, so
+    the time to merge is r⁴/(4β). -/
+theorem inspiral_rate (r : ℝ → ℝ) (β t : ℝ) (hr : r t ≠ 0)
+    (law : HasDerivAt r (-β / r t ^ 3) t) : HasDerivAt (fun s => r s ^ 4) (-4 * β) t := by
+  refine (law.fun_pow 4).congr_deriv ?_
+  push_cast; field_simp
+
 /-! ## Axiom audit -/
 
 #print axioms planck_bridge
@@ -3299,5 +3697,29 @@ theorem earth_escape : (11180 : ℝ) ^ 2 < 2 * SI.G * 5.972e24 / 6371000 ∧
 #print axioms isco
 #print axioms sun_horizon
 #print axioms earth_escape
+#print axioms flux_sq_le_crossing
+#print axioms disjoint_cuts_energy_le
+#print axioms QTSTruss.nested_binding
+#print axioms ShellTruss.climb
+#print axioms ShellTruss.escape_iff
+#print axioms ShellTruss.flat_rotation_no_escape
+#print axioms ShellTruss.area_law_escape
+#print axioms ShellTruss.speedSq_linear
+#print axioms linear_truss_not_tully_fisher
+#print axioms powerField_law
+#print axioms powerSpeedSq_eq
+#print axioms flat_iff_response_eq_dimension
+#print axioms tully_fisher_slope
+#print axioms entropy_exponent_from_slope
+#print axioms softField_iff
+#print axioms soft_rotation_law
+#print axioms all_modes_collapse_iff
+#print axioms critical_density_planck
+#print axioms truss_group_speed
+#print axioms truss_light_lag
+#print axioms spacing_bound
+#print axioms einstein_ring
+#print axioms evaporation_rate
+#print axioms inspiral_rate
 
 end QTS

@@ -88,6 +88,10 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Space.FieldEnergy` — Gravity binds; field fixed by mass; no vacuum traps; mass–entropy–binding bound (§45)
 - `QTS.Space.ShellTruss` — Inverse-square law from shells of struts; when rotation curves are flat (§46)
 - `QTS.Space.OrbitsAndHoles` — Escape speed, tides, Roche limit, photon sphere, innermost stable orbit (§47)
+- `QTS.Space.Escape` — Nested-surface binding bound; when a mass can be escaped (§48)
+- `QTS.Space.GalaxyTest` — Linear struts fail Tully–Fisher; slope = 2 × entropy exponent (§49)
+- `QTS.Space.LatticeLimits` — Density above which every mode collapses; light-timing bound (§50)
+- `QTS.Space.RadiationAndLensing` — Einstein ring, evaporation, inspiral (§51)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)

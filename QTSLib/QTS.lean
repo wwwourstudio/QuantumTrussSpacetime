@@ -56,6 +56,10 @@
   §45 Field energy                  — gravity binds; no vacuum traps; M(A)² ≤ S(A)|W|/(2πG), sharp
   §46 Shells                        — inverse-square from struts; flat rotation curves iff w ∝ r
   §47 Orbits and holes              — escape, tides, Roche, photon sphere 3m, ISCO 6m
+  §48 Nested cuts and escape        — Σ M²/S ≤ |W|/(2πG); escape iff Σ 1/w converges
+  §49 Galaxies as a test            — linear struts fail Tully–Fisher; slope = 2 × entropy exponent
+  §50 Limits set by the spacing     — density above which every mode collapses; light timing
+  §51 Lensing, evaporation, inspiral — Einstein ring; M³ and r⁴ laws
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -117,6 +121,10 @@ import QTS.Quantum.QuantumTrussModel
 import QTS.Space.FieldEnergy
 import QTS.Space.ShellTruss
 import QTS.Space.OrbitsAndHoles
+import QTS.Space.Escape
+import QTS.Space.GalaxyTest
+import QTS.Space.LatticeLimits
+import QTS.Space.RadiationAndLensing
 
 open Real Filter Topology
 
@@ -302,5 +310,29 @@ namespace QTS
 #print axioms isco
 #print axioms sun_horizon
 #print axioms earth_escape
+#print axioms flux_sq_le_crossing
+#print axioms disjoint_cuts_energy_le
+#print axioms QTSTruss.nested_binding
+#print axioms ShellTruss.climb
+#print axioms ShellTruss.escape_iff
+#print axioms ShellTruss.flat_rotation_no_escape
+#print axioms ShellTruss.area_law_escape
+#print axioms ShellTruss.speedSq_linear
+#print axioms linear_truss_not_tully_fisher
+#print axioms powerField_law
+#print axioms powerSpeedSq_eq
+#print axioms flat_iff_response_eq_dimension
+#print axioms tully_fisher_slope
+#print axioms entropy_exponent_from_slope
+#print axioms softField_iff
+#print axioms soft_rotation_law
+#print axioms all_modes_collapse_iff
+#print axioms critical_density_planck
+#print axioms truss_group_speed
+#print axioms truss_light_lag
+#print axioms spacing_bound
+#print axioms einstein_ring
+#print axioms evaporation_rate
+#print axioms inspiral_rate
 
 end QTS
