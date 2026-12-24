@@ -61,6 +61,8 @@
   §50 Limits set by the spacing     — density above which every mode collapses; light timing
   §51 Lensing, evaporation, inspiral — Einstein ring; M³ and r⁴ laws
   §52 Clearing space junk           — removal ≥ 2√(βL) − 1/τ; target choice; Δv; drag
+  §53 ER = EPR                      — connected iff entangled; bridge = log d; throat; Bell 2√2
+  §54 Stars                         — P_c ≥ GM²/(8πR⁴); Eddington; L ∝ M³; Chandrasekhar
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -127,6 +129,8 @@ import QTS.Space.GalaxyTest
 import QTS.Space.LatticeLimits
 import QTS.Space.RadiationAndLensing
 import QTS.Space.DebrisRemoval
+import QTS.Space.EREPR
+import QTS.Space.Stars
 
 open Real Filter Topology
 
@@ -350,5 +354,38 @@ namespace QTS
 #print axioms drag_decay
 #print axioms capture_energy
 #print axioms shatter_mass
+#print axioms throat_mirror
+#print axioms arealRadius_sub
+#print axioms throat_narrowest
+#print axioms tfd_reduced
+#print axioms tfd_entropy
+#print axioms pairCorr_from_state
+#print axioms pairCorr_eq
+#print axioms chsh_quantum
+#print axioms chsh_classical
+#print axioms cut_zero_iff
+#print axioms connected_iff_entangled
+#print axioms bridge_entropy
+#print axioms epr_pair_connects
+#print axioms mutualInfo_eq
+#print axioms bridge_monogamy
+#print axioms QTSTruss.bridge_mass
+#print axioms throat_from_pairs
+#print axioms solar_wormhole_pairs
+#print axioms shell_weight_sum
+#print axioms central_pressure_floor
+#print axioms sun_pressure_floor
+#print axioms star_heats_as_it_radiates
+#print axioms sun_luminosity
+#print axioms eddington_limit
+#print axioms mass_luminosity
+#print axioms lifetime_ratio
+#print axioms sun_lifetime
+#print axioms dwarf_radius
+#print axioms dwarf_mass_radius
+#print axioms chandrasekhar
+#print axioms chandraScale_sq
+#print axioms chandraScale_solar
+#print axioms uniform_star_compactness
 
 end QTS

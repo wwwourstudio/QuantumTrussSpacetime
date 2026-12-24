@@ -61,6 +61,8 @@
   §50 Limits set by the spacing     — density above which every mode collapses; light timing
   §51 Lensing, evaporation, inspiral — Einstein ring; M³ and r⁴ laws
   §52 Clearing space junk           — removal ≥ 2√(βL) − 1/τ; target choice; Δv; drag
+  §53 ER = EPR                      — connected iff entangled; bridge = log d; throat; Bell 2√2
+  §54 Stars                         — P_c ≥ GM²/(8πR⁴); Eddington; L ∝ M³; Chandrasekhar
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -2560,7 +2562,11 @@ Hypotheses this file does not prove:
   MOND in the slope-4 case.
 * Uniform background and linear gravity in the Jeans analysis (`jeansSq`, §50).
 * Light deflection, Hawking evaporation and gravitational-wave loss rates (§51) — taken from GR.
-* The debris growth law, pair risks, constant-density drag and the 40 J/g threshold (§52). -/
+* The debris growth law, pair risks, constant-density drag and the 40 J/g threshold (§52).
+* ER = EPR itself (§53): a strut's weight is its entanglement, and horizon area counts entangled
+  pairs. The first is how QTS is built, the second is the Bekenstein–Hawking area law.
+* Stellar inputs (§54): the virial relation, black-body emission, constant opacity, degenerate
+  electron pressure, and Schwarzschild's interior solution. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where
@@ -3716,6 +3722,507 @@ theorem shatter_mass (m M : ℝ) (hM : 0 < M) :
     40000 ≤ m * 10000 ^ 2 / 2 / M ↔ M / 1250 ≤ m := by
   rw [le_div_iff₀ hM]; constructor <;> intro h <;> linarith
 
+/-! ## §53 ER = EPR: wormholes as entangled struts
+
+Maldacena and Susskind (2013) conjectured that an Einstein–Rosen bridge (ER) and an entangled
+pair (EPR) are the same thing. What is proved here, and what is not:
+
+* **ER.** The Schwarzschild slice has two mirror-image outside regions joined at a throat of
+  radius 2m, the narrowest place there is (`throat_mirror`, `throat_narrowest`).
+* **EPR.** The thermofield-double state is pure, but each side alone is exactly thermal
+  (`tfd_reduced`), with entropy β⟨E⟩ + log Z. Its strongest correlations exceed every shared
+  classical plan: 2√2 against 2 (`chsh_quantum`, `chsh_classical`).
+* **The equality on a truss.** Two joints are connected by a chain of struts iff every cut
+  between them carries entanglement (`connected_iff_entangled`). An EPR pair of dimension d adds
+  exactly log d to every cut it crosses (`bridge_entropy`), and the pull of gravity through a
+  lone bridge is set by that bridge's entanglement (`bridge_mass`).
+* **Size.** A throat of horizon area is N entangled qubit pairs with N log 2 = A/(4ℓ_p²)
+  (`throat_from_pairs`).
+
+In QTS a strut's weight *is* its entanglement, so the truss equality follows from that modelling
+choice together with graph theory. It does not prove the conjecture about nature. That no message
+crosses the bridge is `no_signaling` (§20). -/
+
+section ThroatGeometry
+
+/-- Areal radius of the Schwarzschild slice in isotropic coordinate s; m = GM/c². -/
+noncomputable def arealRadius (m s : ℝ) : ℝ := s * (1 + m / (2 * s)) ^ 2
+
+/-- The two sides are mirror images: s and m²/(4s) have the same areal radius. -/
+theorem throat_mirror (m s : ℝ) (hm : 0 < m) (hs : 0 < s) :
+    arealRadius m (m ^ 2 / (4 * s)) = arealRadius m s := by
+  unfold arealRadius; field_simp; ring
+
+theorem arealRadius_sub (m s : ℝ) (hs : 0 < s) :
+    arealRadius m s - 2 * m = s * (1 - m / (2 * s)) ^ 2 := by
+  unfold arealRadius; field_simp; ring
+
+/-- The throat is the horizon: the radius is never below 2m, and equals 2m only at s = m/2. -/
+theorem throat_narrowest (m s : ℝ) (hs : 0 < s) :
+    2 * m ≤ arealRadius m s ∧ (arealRadius m s = 2 * m ↔ s = m / 2) := by
+  have h := arealRadius_sub m s hs
+  constructor
+  · have : 0 ≤ s * (1 - m / (2 * s)) ^ 2 := by positivity
+    linarith
+  · rw [← sub_eq_zero, h, mul_eq_zero, or_iff_right hs.ne', sq_eq_zero_iff, sub_eq_zero,
+      eq_div_iff (by positivity)]
+    constructor <;> intro h <;> linarith
+
+end ThroatGeometry
+
+section Thermofield
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- |TFD⟩⟨TFD| for |TFD⟩ = Σ_a √p_a |a a⟩. With p_a = 1/d this is `maxEnt`. -/
+noncomputable def tfd (p : n → ℝ) : Matrix (n × n) (n × n) ℂ :=
+  fun x y => if x.1 = x.2 ∧ y.1 = y.2 then ((Real.sqrt (p x.1) * Real.sqrt (p y.1) : ℝ) : ℂ) else 0
+
+/-- One side of the thermofield double is the mixed state with probabilities p. -/
+theorem tfd_reduced (p : n → ℝ) (hp : ∀ a, 0 ≤ p a) :
+    reducedB (tfd p) = Matrix.diagonal fun a => (p a : ℂ) := by
+  ext b b'
+  simp only [reducedB, tfd, Matrix.diagonal_apply]
+  by_cases h : b = b'
+  · subst h
+    simp [Finset.sum_ite_eq', -Complex.ofReal_mul, Real.mul_self_sqrt (hp b)]
+  · rw [ite_eq_right h]
+    refine Finset.sum_eq_zero fun a _ => ite_eq_right fun hh => h (hh.1.symm.trans hh.2)
+
+omit [DecidableEq n] in
+/-- For thermal probabilities e^(−βE)/Z the entanglement entropy is β⟨E⟩ + log Z. -/
+theorem tfd_entropy [Nonempty n] (β : ℝ) (E : n → ℝ) (Z : ℝ)
+    (hZ : Z = ∑ a, Real.exp (-β * E a)) :
+    ∑ a, Real.negMulLog (Real.exp (-β * E a) / Z)
+      = β * ∑ a, Real.exp (-β * E a) / Z * E a + Real.log Z := by
+  have hZ0 : 0 < Z := by
+    rw [hZ]; exact Finset.sum_pos (fun a _ => Real.exp_pos _) Finset.univ_nonempty
+  have h1 : ∑ a, Real.exp (-β * E a) / Z = 1 := by
+    rw [← Finset.sum_div, ← hZ, div_self hZ0.ne']
+  have h2 : ∀ a, Real.negMulLog (Real.exp (-β * E a) / Z)
+      = β * (Real.exp (-β * E a) / Z * E a) + Real.exp (-β * E a) / Z * Real.log Z := by
+    intro a
+    rw [Real.negMulLog, Real.log_div (Real.exp_pos _).ne' hZ0.ne', Real.log_exp]; ring
+  simp only [h2]
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul, h1, one_mul]
+
+end Thermofield
+
+section Bell
+
+/-- Two-valued measurement along direction θ. -/
+noncomputable def spinObs (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![Real.cos θ, Real.sin θ; Real.sin θ, -Real.cos θ]
+
+/-- ⟨Φ| O(a) ⊗ O(b) |Φ⟩ in the qubit pair |Φ⟩ = (|00⟩ + |11⟩)/√2. -/
+noncomputable def pairCorr (a b : ℝ) : ℝ :=
+  (∑ i, ∑ j, spinObs a i j * spinObs b i j) / 2
+
+/-- `pairCorr` is the expectation value in the state with amplitudes δᵢⱼ/√2. -/
+theorem pairCorr_from_state (a b : ℝ) :
+    ∑ i : Fin 2, ∑ i' : Fin 2, ∑ j : Fin 2, ∑ j' : Fin 2,
+      (if i = i' then 1 / Real.sqrt 2 else 0) * (spinObs a i j * spinObs b i' j') *
+        (if j = j' then 1 / Real.sqrt 2 else 0) = pairCorr a b := by
+  have h : (1 / Real.sqrt 2) * (1 / Real.sqrt 2) = 1 / 2 := by
+    rw [div_mul_div_comm, Real.mul_self_sqrt zero_le_two, one_mul]
+  unfold pairCorr
+  simp only [Fin.sum_univ_two, Fin.isValue, zero_ne_one, one_ne_zero, ↓reduceIte, zero_mul,
+    mul_zero, add_zero, zero_add]
+  linear_combination (spinObs a 0 0 * spinObs b 0 0 + spinObs a 0 1 * spinObs b 0 1 +
+    spinObs a 1 0 * spinObs b 1 0 + spinObs a 1 1 * spinObs b 1 1) * h
+
+theorem pairCorr_eq (a b : ℝ) : pairCorr a b = Real.cos (a - b) := by
+  unfold pairCorr spinObs
+  simp [Fin.sum_univ_two, Real.cos_sub]; ring
+
+/-- The entangled pair reaches 2√2. -/
+theorem chsh_quantum :
+    pairCorr 0 (π / 4) + pairCorr 0 (-(π / 4)) + pairCorr (π / 2) (π / 4)
+      - pairCorr (π / 2) (-(π / 4)) = 2 * Real.sqrt 2 := by
+  simp only [pairCorr_eq]
+  have e1 : (0 : ℝ) - π / 4 = -(π / 4) := by ring
+  have e2 : (0 : ℝ) - -(π / 4) = π / 4 := by ring
+  have e3 : π / 2 - π / 4 = π / 4 := by ring
+  have e4 : π / 2 - -(π / 4) = π / 4 + π / 2 := by ring
+  rw [e1, e2, e3, e4, Real.cos_neg, Real.cos_add_pi_div_two, Real.cos_pi_div_four,
+    Real.sin_pi_div_four]; ring
+
+/-- Bell–CHSH: answers ±1 fixed by any shared classical plan l, drawn with probability p l, never
+    exceed 2. So an EPR strut is not a classical member with hidden settings. -/
+theorem chsh_classical {Λ : Type*} [Fintype Λ] (p A A' B B' : Λ → ℝ) (hp : ∀ l, 0 ≤ p l)
+    (h1 : ∑ l, p l = 1) (hA : ∀ l, A l = 1 ∨ A l = -1) (hA' : ∀ l, A' l = 1 ∨ A' l = -1)
+    (hB : ∀ l, B l = 1 ∨ B l = -1) (hB' : ∀ l, B' l = 1 ∨ B' l = -1) :
+    |∑ l, p l * (A l * B l + A l * B' l + A' l * B l - A' l * B' l)| ≤ 2 := by
+  have hpt : ∀ l, |A l * B l + A l * B' l + A' l * B l - A' l * B' l| ≤ 2 := by
+    intro l
+    rcases hA l with a | a <;> rcases hA' l with a' | a' <;> rcases hB l with b | b <;>
+      rcases hB' l with b' | b' <;> rw [a, a', b, b'] <;> norm_num
+  calc |∑ l, p l * (A l * B l + A l * B' l + A' l * B l - A' l * B' l)|
+      ≤ ∑ l, |p l * (A l * B l + A l * B' l + A' l * B l - A' l * B' l)| :=
+        Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ l, p l * 2 := Finset.sum_le_sum fun l _ => by
+        rw [abs_mul, abs_of_nonneg (hp l)]; exact mul_le_mul_of_nonneg_left (hpt l) (hp l)
+    _ = 2 := by rw [← Finset.sum_mul, h1, one_mul]
+
+end Bell
+
+section Bridges
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- Zero entropy across ∂A means no strut leaves A. -/
+theorem cut_zero_iff (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (A : Finset V) :
+    cutEntropy w A = 0 ↔ ∀ x ∈ A, ∀ y, y ∉ A → w x y = 0 := by
+  rw [cut_eq, Finset.sum_eq_zero_iff_of_nonneg
+    (fun x _ => Finset.sum_nonneg fun y _ => hw x y)]
+  refine forall₂_congr fun x _ => ?_
+  rw [Finset.sum_eq_zero_iff_of_nonneg (fun y _ => hw x y)]
+  simp only [Finset.mem_compl]
+
+/-- ER = EPR on a truss: a chain of struts joins a to b iff every region holding a but not b is
+    entangled with its outside. Cut all the entanglement and space comes apart. -/
+theorem connected_iff_entangled (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (a b : V) :
+    Relation.ReflTransGen (fun x y => 0 < w x y) a b ↔
+      ∀ A : Finset V, a ∈ A → b ∉ A → 0 < cutEntropy w A := by
+  classical
+  constructor
+  · intro h A ha hb
+    refine (cut_nonneg w hw A).lt_of_ne fun h0 => hb ?_
+    have hz := (cut_zero_iff w hw A).mp h0.symm
+    clear hb
+    induction h with
+    | refl => exact ha
+    | @tail y z _ hstep ih =>
+      by_contra hc
+      exact hstep.ne' (hz _ ih _ hc)
+  · intro h
+    by_contra hnot
+    have hpos := h (Finset.univ.filter fun y => Relation.ReflTransGen (fun x y => 0 < w x y) a y)
+      (by simp [Relation.ReflTransGen.refl]) (by simpa using hnot)
+    refine hpos.ne' ((cut_zero_iff w hw _).mpr fun x hx y hy => ?_)
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx hy
+    by_contra hne
+    exact hy (hx.tail ((hw x y).lt_of_ne (Ne.symm hne)))
+
+/-- Join joints a and b by a bridge of entanglement e. -/
+def addBridge (w : V → V → ℝ) (a b : V) (e : ℝ) : V → V → ℝ :=
+  fun x y => w x y + if (x = a ∧ y = b) ∨ (x = b ∧ y = a) then e else 0
+
+/-- A bridge adds exactly its own entanglement to any cut that separates its mouths. -/
+theorem bridge_entropy (w : V → V → ℝ) (a b : V) (e : ℝ) (A : Finset V) (ha : a ∈ A)
+    (hb : b ∉ A) : cutEntropy (addBridge w a b e) A = cutEntropy w A + e := by
+  unfold cutEntropy
+  have h : ∀ x y, (if x ∈ A ∧ y ∉ A then addBridge w a b e x y else 0)
+      = (if x ∈ A ∧ y ∉ A then w x y else 0) + if x = a then (if y = b then e else 0) else 0 := by
+    intro x y
+    unfold addBridge
+    by_cases hx : x = a <;> by_cases hy : y = b
+    · subst hx; subst hy; simp [ha, hb]
+    · subst hx
+      have : ¬ (x = b ∧ y = x) := fun h => hb (h.1 ▸ ha)
+      simp [hy, this]
+    · subst hy
+      by_cases hxA : x ∈ A
+      · have : x ≠ y := fun h => hb (h ▸ hxA)
+        simp [hx, this]
+      · simp [hx, hxA]
+    · by_cases hc : x = b ∧ y = a
+      · obtain ⟨rfl, rfl⟩ := hc; simp [hb, hx]
+      · simp [hx, hc]
+  simp only [h, Finset.sum_add_distrib]
+  congr 1
+  simp
+
+omit [Fintype V] in
+/-- An EPR pair of dimension d ≥ 2 connects its two ends, however far apart they were. -/
+theorem epr_pair_connects (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (a b : V) (d : ℕ)
+    (hd : 2 ≤ d) : Relation.ReflTransGen (fun x y => 0 < addBridge w a b (Real.log d) x y) a b := by
+  refine Relation.ReflTransGen.single ?_
+  have : 0 < Real.log d := Real.log_pos (by exact_mod_cast hd)
+  have := hw a b
+  simp only [addBridge, true_or, and_self, ↓reduceIte]
+  linarith
+
+/-- Mutual information of two regions, I = S(A) + S(B) − S(A ∪ B). -/
+noncomputable def mutualInfo (w : V → V → ℝ) (A B : Finset V) : ℝ :=
+  cutEntropy w A + cutEntropy w B - cutEntropy w (A ∪ B)
+
+/-- For separate regions it is twice the entanglement of the struts running directly between. -/
+theorem mutualInfo_eq (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (A B : Finset V)
+    (hd : Disjoint A B) : mutualInfo w A B = 2 * ∑ x ∈ A, ∑ y ∈ B, w x y := by
+  have hc : ∀ C : Finset V, cutEntropy w C =
+      ∑ x ∈ C, objectRisk w x - ∑ x ∈ C, ∑ y ∈ C, w x y := by
+    intro C; rw [sum_objectRisk]; unfold pairRisk; ring
+  have hsw : ∑ x ∈ B, ∑ y ∈ A, w x y = ∑ x ∈ A, ∑ y ∈ B, w x y := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => hs y x
+  unfold mutualInfo
+  simp only [hc, Finset.sum_union hd, Finset.sum_add_distrib]
+  rw [hsw]; ring
+
+/-- Monogamy: a region sharing all of its entanglement with B (I = 2S) shares none with C, so a
+    fully used bridge has no third mouth. -/
+theorem bridge_monogamy (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (hw : ∀ x y, 0 ≤ w x y)
+    (A B C : Finset V) (hAB : Disjoint A B) (hAC : Disjoint A C) (hBC : Disjoint B C)
+    (hmax : mutualInfo w A B = 2 * cutEntropy w A) : mutualInfo w A C = 0 := by
+  rw [mutualInfo_eq w hs A B hAB, cut_eq] at hmax
+  rw [mutualInfo_eq w hs A C hAC]
+  have hsub : B ∪ C ⊆ Aᶜ := by
+    intro x hx
+    rw [Finset.mem_compl]
+    rcases Finset.mem_union.mp hx with h | h
+    · exact fun ha => Finset.disjoint_left.mp hAB ha h
+    · exact fun ha => Finset.disjoint_left.mp hAC ha h
+  have h1 : ∑ x ∈ A, ∑ y ∈ B, w x y + ∑ x ∈ A, ∑ y ∈ C, w x y ≤ ∑ x ∈ A, ∑ y ∈ Aᶜ, w x y := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun x _ => ?_
+    rw [← Finset.sum_union hBC]
+    exact Finset.sum_le_sum_of_subset_of_nonneg hsub fun y _ _ => hw x y
+  have h2 : 0 ≤ ∑ x ∈ A, ∑ y ∈ C, w x y :=
+    Finset.sum_nonneg fun x _ => Finset.sum_nonneg fun y _ => hw x y
+  linarith
+
+/-- Gravity through a lone bridge: if a–b is the only strut between A and the rest, the net mass
+    of A is (bridge entanglement) × (potential difference)/(4πG). No entanglement, no pull. -/
+theorem QTSTruss.bridge_mass (T : QTSTruss V) (A : Finset V) (a b : V) (ha : a ∈ A) (hb : b ∉ A)
+    (hlone : ∀ x ∈ A, ∀ y, y ∉ A → ¬(x = a ∧ y = b) → T.w x y = 0) :
+    T.mass A = T.w a b * (T.φ b - T.φ a) / (4 * π * T.G) ∧ T.entropy A = T.w a b := by
+  have hG := T.G_pos; have hπ := Real.pi_pos
+  have key : ∀ f : V → V → ℝ, (∀ x ∈ A, ∀ y, y ∉ A → ¬(x = a ∧ y = b) → f x y = 0) →
+      ∑ x ∈ A, ∑ y ∈ Aᶜ, f x y = f a b := by
+    intro f hf
+    rw [Finset.sum_eq_single_of_mem a ha, Finset.sum_eq_single_of_mem b (Finset.mem_compl.mpr hb)]
+    · exact fun y hy hne => hf a ha y (Finset.mem_compl.mp hy) fun h => hne h.2
+    · exact fun x hx hne => Finset.sum_eq_zero fun y hy =>
+        hf x hx y (Finset.mem_compl.mp hy) fun h => hne h.1
+  constructor
+  · have h := T.gauss A
+    unfold boundaryFlux at h
+    rw [key (fun x y => T.w x y * (T.φ y - T.φ x)) fun x hx y hy hn => by
+      rw [hlone x hx y hy hn, zero_mul]] at h
+    rw [eq_div_iff (by positivity)]; linarith
+  · unfold QTSTruss.entropy; rw [cut_eq]; exact key T.w hlone
+
+end Bridges
+
+/-- N entangled qubit pairs, each worth log 2, carry a black hole's entropy iff its throat has
+    area 4 log 2·ℓ_p² per pair. The area law is an input (§12). -/
+theorem throat_from_pairs (K : Consts) (M N : ℝ) :
+    N * Real.log 2 = bhEntropy K M ↔
+      4 * π * (2 * K.G * M / K.c ^ 2) ^ 2 = 4 * Real.log 2 * lp2 K * N := by
+  have := lp2_pos K
+  rw [bhEntropy_area_law, eq_div_iff (by positivity)]
+  constructor <;> intro h <;> linarith
+
+/-- A black hole of one solar mass corresponds to about 1.5 × 10⁷⁷ entangled qubit pairs. -/
+theorem solar_wormhole_pairs :
+    1.4e77 < bhEntropy SI 1.989e30 / Real.log 2 ∧ bhEntropy SI 1.989e30 / Real.log 2 < 1.6e77 := by
+  have hl := Real.log_pos (one_lt_two : (1 : ℝ) < 2)
+  have a := Real.log_two_gt_d9; have b := Real.log_two_lt_d9
+  have p1 := Real.pi_gt_d2; have p2 := Real.pi_lt_d2
+  have e : bhEntropy SI 1.989e30 = π * (4 * SI.G * 1.989e30 ^ 2 / (SI.ħ * SI.c)) := by
+    unfold bhEntropy; ring
+  have c1 : 3.33e76 < 4 * SI.G * 1.989e30 ^ 2 / (SI.ħ * SI.c) := by norm_num [SI]
+  have c2 : 4 * SI.G * 1.989e30 ^ 2 / (SI.ħ * SI.c) < 3.35e76 := by norm_num [SI]
+  rw [e, lt_div_iff₀ hl, div_lt_iff₀ hl]
+  constructor <;> nlinarith
+
+/-! ## §54 Stars
+
+Build a star from shells, as in §46: shell i has mass m i and radius r i, and pressure must hold
+up its weight. That alone fixes a floor under the central pressure of *every* star of mass M and
+radius R, whatever it is made of: P_c ≥ GM²/(8πR⁴) (`central_pressure_floor`, Milne's bound).
+
+The rest is textbook stellar physics with its inputs as hypotheses: the virial theorem, black-body
+light, the Eddington limit, the mass–luminosity law, white dwarfs and the Chandrasekhar limit, and
+the compactness limit for a uniform star in GR. Order-one factors that need a numerical solution of
+the structure equations are not derived. -/
+
+section ShellStar
+
+/-- Mass of shells 0, …, i. -/
+def massWithin (m : ℕ → ℝ) (i : ℕ) : ℝ := ∑ j ∈ Finset.range (i + 1), m j
+
+/-- Lifting the shells one by one: Σ M(≤i)·m i ≥ M²/2. -/
+theorem shell_weight_sum (m : ℕ → ℝ) (N : ℕ) :
+    (∑ i ∈ Finset.range N, m i) ^ 2 / 2 ≤ ∑ i ∈ Finset.range N, massWithin m i * m i := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [Finset.sum_range_succ (fun i => massWithin m i * m i)]
+    unfold massWithin at ih ⊢
+    rw [Finset.sum_range_succ m N]
+    nlinarith [sq_nonneg (m N)]
+
+/-- Floor under the central pressure: if each shell's weight G·M(≤i)·m i/r i² is carried by the
+    pressure step across it, all shells lie within R and the surface pressure is 0, then
+    P_c ≥ GM²/(8πR⁴). -/
+theorem central_pressure_floor (G R : ℝ) (hG : 0 < G) (N : ℕ) (m r P : ℕ → ℝ)
+    (hm : ∀ i, 0 ≤ m i) (hr : ∀ i, 0 < r i) (hR : ∀ i, r i ≤ R) (surface : P N = 0)
+    (balance : ∀ i, 4 * π * r i ^ 2 * (P i - P (i + 1)) = G * massWithin m i * m i / r i ^ 2) :
+    G * (∑ i ∈ Finset.range N, m i) ^ 2 / (8 * π * R ^ 4) ≤ P 0 := by
+  have hπ := Real.pi_pos
+  have hR0 : 0 < R := (hr 0).trans_le (hR 0)
+  have hstep : ∀ i, G / (4 * π * R ^ 4) * (massWithin m i * m i) ≤ P i - P (i + 1) := by
+    intro i
+    have hri := hr i
+    have hw : 0 ≤ massWithin m i * m i :=
+      mul_nonneg (Finset.sum_nonneg fun j _ => hm j) (hm i)
+    have e : P i - P (i + 1) = G / (4 * π * r i ^ 4) * (massWithin m i * m i) := by
+      have hb := balance i
+      rw [eq_div_iff (by positivity)] at hb
+      field_simp; linarith
+    rw [e]
+    refine mul_le_mul_of_nonneg_right ?_ hw
+    exact div_le_div_of_nonneg_left hG.le (by positivity)
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hri.le (hR i) 4) (by positivity))
+  have hsum := Finset.sum_le_sum fun i (_ : i ∈ Finset.range N) => hstep i
+  rw [← Finset.mul_sum, Finset.sum_range_sub', surface, sub_zero] at hsum
+  refine le_trans ?_ hsum
+  have h := mul_le_mul_of_nonneg_left (shell_weight_sum m N)
+    (show 0 ≤ G / (4 * π * R ^ 4) by positivity)
+  refine le_trans (le_of_eq ?_) h
+  field_simp; ring
+
+/-- For the Sun the floor is over 4.4 × 10¹³ Pa, some 440 million atmospheres. (Detailed models
+    give a few hundred times more.) -/
+theorem sun_pressure_floor : 4.4e13 < SI.G * 1.989e30 ^ 2 / (8 * π * 6.957e8 ^ 4) := by
+  have p := Real.pi_lt_d2
+  have := Real.pi_pos
+  rw [lt_div_iff₀ (by positivity)]
+  have h : (4.4e13 : ℝ) * (8 * 3.15 * 6.957e8 ^ 4) < SI.G * 1.989e30 ^ 2 := by norm_num [SI]
+  nlinarith
+
+end ShellStar
+
+/-- Stars have negative heat capacity: with the virial relation 2K + U = 0, thermal energy K rises
+    by exactly the energy lost to space. -/
+theorem star_heats_as_it_radiates (K₁ U₁ K₂ U₂ lost : ℝ) (v₁ : 2 * K₁ + U₁ = 0)
+    (v₂ : 2 * K₂ + U₂ = 0) (h : K₂ + U₂ = K₁ + U₁ - lost) : K₂ = K₁ + lost := by linarith
+
+/-- Black-body luminosity L = 4πR²σT⁴. -/
+noncomputable def starLuminosity (σ R T : ℝ) : ℝ := 4 * π * R ^ 2 * σ * T ^ 4
+
+/-- The Sun's radius and 5772 K surface give 3.81–3.84 × 10²⁶ W. -/
+theorem sun_luminosity : 3.81e26 < starLuminosity 5.670374e-8 6.957e8 5772 ∧
+    starLuminosity 5.670374e-8 6.957e8 5772 < 3.84e26 := by
+  have a := Real.pi_gt_d4; have b := Real.pi_lt_d4
+  unfold starLuminosity
+  constructor <;> norm_num <;> linarith
+
+/-- Eddington limit: light of luminosity L does not blow off gas of opacity κ iff L ≤ 4πGMc/κ, at
+    any distance. -/
+theorem eddington_limit (G M c κ L r : ℝ) (hc : 0 < c) (hκ : 0 < κ) (hr : 0 < r) :
+    κ * L / (4 * π * r ^ 2 * c) ≤ G * M / r ^ 2 ↔ L ≤ 4 * π * G * M * c / κ := by
+  have := Real.pi_pos
+  rw [div_le_div_iff₀ (by positivity) (by positivity), le_div_iff₀ hκ]
+  have hr2 : 0 < r ^ 2 := by positivity
+  constructor
+  · intro h; refine le_of_mul_le_mul_right ?_ hr2; linarith
+  · intro h; have := mul_le_mul_of_nonneg_right h hr2.le; linarith
+
+/-- Mass–luminosity law: core temperature T = bM/R (virial) and radiative leakage
+    L = C·R⁴T⁴/M (constant opacity) give L = Cb⁴M³. The radius drops out. -/
+theorem mass_luminosity (C b M R T L : ℝ) (hM : M ≠ 0) (hR : R ≠ 0) (virial : T = b * M / R)
+    (leak : L = C * R ^ 4 * T ^ 4 / M) : L = C * b ^ 4 * M ^ 3 := by
+  rw [leak, virial]; field_simp
+
+/-- Heavy stars die young: with fuel ∝ M and L ∝ M³, lifetime goes as 1/M². -/
+theorem lifetime_ratio (ε k M x : ℝ) (hM : M ≠ 0) (hk : k ≠ 0) (hx : x ≠ 0) :
+    ε * (x * M) / (k * (x * M) ^ 3) = ε * M / (k * M ^ 3) / x ^ 2 := by field_simp
+
+/-- The Sun burning a tenth of its hydrogen at 0.7% efficiency shines for 10 to 11 billion
+    years (3.156 × 10⁷ s each). -/
+theorem sun_lifetime : 1.0e10 < 0.1 * 0.007 * 1.989e30 * SI.c ^ 2 / 3.828e26 / 3.156e7 ∧
+    0.1 * 0.007 * 1.989e30 * SI.c ^ 2 / 3.828e26 / 3.156e7 < 1.1e10 := by
+  constructor <;> norm_num [SI]
+
+/-- A cold star's energy A/R² − B/R (degenerate electrons against gravity) is least exactly at
+    R = 2A/B: a white dwarf needs no heat to stand up. -/
+theorem dwarf_radius (A B R : ℝ) (hA : 0 < A) (hB : 0 < B) (hR : 0 < R) :
+    -(B ^ 2 / (4 * A)) ≤ A / R ^ 2 - B / R ∧
+      (A / R ^ 2 - B / R = -(B ^ 2 / (4 * A)) ↔ R = 2 * A / B) := by
+  have e : A / R ^ 2 - B / R = -(B ^ 2 / (4 * A)) + (2 * A - B * R) ^ 2 / (4 * A * R ^ 2) := by
+    field_simp; ring
+  constructor
+  · rw [e]; have : 0 ≤ (2 * A - B * R) ^ 2 / (4 * A * R ^ 2) := by positivity
+    linarith
+  · rw [e, add_eq_left, div_eq_zero_iff, or_iff_left (by positivity), sq_eq_zero_iff,
+      eq_div_iff hB.ne']
+    constructor <;> intro h <;> linarith
+
+/-- With A = aM^(5/3) and B = bM², the radius is (2a/b)M^(−1/3): heavier white dwarfs are
+    smaller. -/
+theorem dwarf_mass_radius (a b M : ℝ) (hM : 0 < M) (hb : b ≠ 0) :
+    2 * (a * M ^ (5 / 3 : ℝ)) / (b * M ^ (2 : ℝ)) = 2 * a / b * M ^ (-(1 / 3) : ℝ) := by
+  have h : M ^ (5 / 3 : ℝ) = M ^ (2 : ℝ) * M ^ (-(1 / 3) : ℝ) := by
+    rw [← Real.rpow_add hM]; norm_num
+  have := (Real.rpow_pos_of_pos hM 2).ne'
+  rw [h]; field_simp
+
+/-- Chandrasekhar limit: once electrons are relativistic the energy is (aM^(4/3) − bM²)/R. It has
+    a floor, so the star does not collapse without end, iff M^(2/3) ≤ a/b. -/
+theorem chandrasekhar (a b M : ℝ) (hb : 0 < b) (hM : 0 < M) :
+    (∃ E, ∀ R > 0, E ≤ (a * M ^ (4 / 3 : ℝ) - b * M ^ (2 : ℝ)) / R) ↔
+      M ^ (2 / 3 : ℝ) ≤ a / b := by
+  have h : M ^ (2 : ℝ) = M ^ (4 / 3 : ℝ) * M ^ (2 / 3 : ℝ) := by
+    rw [← Real.rpow_add hM]; norm_num
+  have h43 := Real.rpow_pos_of_pos hM (4 / 3)
+  have e : a * M ^ (4 / 3 : ℝ) - b * M ^ (2 : ℝ) = M ^ (4 / 3 : ℝ) * (a - b * M ^ (2 / 3 : ℝ)) := by
+    rw [h]; ring
+  rw [e, le_div_iff₀ hb]
+  constructor
+  · rintro ⟨E, hE⟩
+    by_contra hn
+    push Not at hn
+    set q := M ^ (4 / 3 : ℝ) * (a - b * M ^ (2 / 3 : ℝ)) with hq
+    have hq0 : q < 0 := mul_neg_of_pos_of_neg h43 (by linarith)
+    have hd : 0 < |E| + 1 := by positivity
+    have h1 := hE (-q / (|E| + 1)) (div_pos (neg_pos.mpr hq0) hd)
+    have h2 : q / (-q / (|E| + 1)) = -(|E| + 1) := by
+      have := hq0.ne; field_simp
+    rw [h2] at h1
+    linarith [neg_abs_le E]
+  · intro hle
+    refine ⟨0, fun R hR => div_nonneg (mul_nonneg h43.le ?_) hR.le⟩
+    linarith
+
+/-- The scale of that limit is (Planck mass)³/(proton mass)². -/
+noncomputable def chandraScale (K : Consts) (mp : ℝ) : ℝ := (Ep K / K.c ^ 2) ^ 3 / mp ^ 2
+
+theorem chandraScale_sq (K : Consts) (mp : ℝ) :
+    chandraScale K mp ^ 2 = (K.ħ * K.c / K.G) ^ 3 / mp ^ 4 := by
+  have hc := K.c_pos; have hG := K.G_pos
+  have h : (Ep K / K.c ^ 2) ^ 2 = K.ħ * K.c / K.G := by
+    have e : Ep K = K.c ^ 4 * lp K / K.G := rfl
+    rw [e, div_pow, div_pow, mul_pow, lp_sq]; unfold lp2; field_simp
+  unfold chandraScale
+  rw [div_pow, ← pow_mul, ← pow_mul, mul_comm 3 2, pow_mul, h]
+
+/-- Numerically that is 1.8 to 1.9 solar masses. (The full calculation multiplies it by about
+    0.77 for carbon–oxygen stars, giving the observed 1.4.) -/
+theorem chandraScale_solar : 1.8 * 1.989e30 < chandraScale SI 1.67262e-27 ∧
+    chandraScale SI 1.67262e-27 < 1.9 * 1.989e30 := by
+  have hs := chandraScale_sq SI 1.67262e-27
+  have h0 : 0 ≤ chandraScale SI 1.67262e-27 := by
+    have := Real.sqrt_nonneg (lp2 SI)
+    have hc := SI.c_pos; have hG := SI.G_pos
+    have e : Ep SI = SI.c ^ 4 * lp SI / SI.G := rfl
+    unfold chandraScale; rw [e]; unfold lp; positivity
+  constructor
+  · refine lt_of_pow_lt_pow_left₀ 2 h0 ?_
+    rw [hs]; norm_num [SI]
+  · refine lt_of_pow_lt_pow_left₀ 2 (by norm_num) ?_
+    rw [hs]; norm_num [SI]
+
+/-- Compactness limit: in GR a uniform star with x = GM/(Rc²) has central pressure
+    ρc²(1 − √(1−2x))/(3√(1−2x) − 1), taken from Schwarzschild's 1916 interior solution. Its
+    denominator is positive iff x < 4/9, i.e. R > (9/8)·2GM/c². -/
+theorem uniform_star_compactness (x : ℝ) (_hx : x < 1 / 2) :
+    0 < 3 * Real.sqrt (1 - 2 * x) - 1 ↔ x < 4 / 9 := by
+  have h : 0 < 3 * Real.sqrt (1 - 2 * x) - 1 ↔ 1 / 3 < Real.sqrt (1 - 2 * x) := by
+    constructor <;> intro h <;> linarith
+  rw [h, Real.lt_sqrt (by norm_num)]
+  constructor <;> intro h <;> linarith
+
 /-! ## Axiom audit -/
 
 #print axioms planck_bridge
@@ -3932,5 +4439,38 @@ theorem shatter_mass (m M : ℝ) (hM : 0 < M) :
 #print axioms drag_decay
 #print axioms capture_energy
 #print axioms shatter_mass
+#print axioms throat_mirror
+#print axioms arealRadius_sub
+#print axioms throat_narrowest
+#print axioms tfd_reduced
+#print axioms tfd_entropy
+#print axioms pairCorr_from_state
+#print axioms pairCorr_eq
+#print axioms chsh_quantum
+#print axioms chsh_classical
+#print axioms cut_zero_iff
+#print axioms connected_iff_entangled
+#print axioms bridge_entropy
+#print axioms epr_pair_connects
+#print axioms mutualInfo_eq
+#print axioms bridge_monogamy
+#print axioms QTSTruss.bridge_mass
+#print axioms throat_from_pairs
+#print axioms solar_wormhole_pairs
+#print axioms shell_weight_sum
+#print axioms central_pressure_floor
+#print axioms sun_pressure_floor
+#print axioms star_heats_as_it_radiates
+#print axioms sun_luminosity
+#print axioms eddington_limit
+#print axioms mass_luminosity
+#print axioms lifetime_ratio
+#print axioms sun_lifetime
+#print axioms dwarf_radius
+#print axioms dwarf_mass_radius
+#print axioms chandrasekhar
+#print axioms chandraScale_sq
+#print axioms chandraScale_solar
+#print axioms uniform_star_compactness
 
 end QTS
