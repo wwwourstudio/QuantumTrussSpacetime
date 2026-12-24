@@ -92,6 +92,7 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Space.GalaxyTest` — Linear struts fail Tully–Fisher; slope = 2 × entropy exponent (§49)
 - `QTS.Space.LatticeLimits` — Density above which every mode collapses; light-timing bound (§50)
 - `QTS.Space.RadiationAndLensing` — Einstein ring, evaporation, inspiral (§51)
+- `QTS.Space.DebrisRemoval` — Space junk: how much to remove, which first, Δv, drag (§52)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
