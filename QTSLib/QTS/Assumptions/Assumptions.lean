@@ -44,7 +44,11 @@ Hypotheses this file does not prove:
 * Stellar inputs (§54): the virial relation, black-body emission, constant opacity, degenerate
   electron pressure, and Schwarzschild's interior solution.
 * Life elsewhere (§55): planets are independent with equal chance p, a search misses nothing, and
-  civilisations are spread evenly over a disc. -/
+  civilisations are spread evenly over a disc.
+* Thermal struts (§56): Unruh temperature, equipartition and Debye freezing. A candidate only; it
+  is not part of QTS and fails the tests given there.
+* Negative energy (§57): ½ħω per mode, fixed ends, the Ford–Roman inequality, and the parallel-plate
+  Casimir density — standard quantum theory, not derived from the truss. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where

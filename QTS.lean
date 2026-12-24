@@ -64,6 +64,8 @@
   §53 ER = EPR                      — connected iff entangled; bridge = log d; throat; Bell 2√2
   §54 Stars                         — P_c ≥ GM²/(8πR⁴); Eddington; L ∝ M³; Chandrasekhar
   §55 Are we alone?                 — (1 − p)^n; uncertainty favours alone; silence; contact
+  §56 Strut response                — rules give flux ∝ g; frozen 1D struts give g², but fail tests
+  §57 Negative energy               — Casimir effect summed exactly on a truss; its limits
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -2569,7 +2571,11 @@ Hypotheses this file does not prove:
 * Stellar inputs (§54): the virial relation, black-body emission, constant opacity, degenerate
   electron pressure, and Schwarzschild's interior solution.
 * Life elsewhere (§55): planets are independent with equal chance p, a search misses nothing, and
-  civilisations are spread evenly over a disc. -/
+  civilisations are spread evenly over a disc.
+* Thermal struts (§56): Unruh temperature, equipartition and Debye freezing. A candidate only; it
+  is not part of QTS and fails the tests given there.
+* Negative energy (§57): ½ħω per mode, fixed ends, the Ford–Roman inequality, and the parallel-plate
+  Casimir density — standard quantum theory, not derived from the truss. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where
@@ -3323,7 +3329,8 @@ and it is the strut response that must change, to flux ∝ g² at weak field.
 
 With d = p = 2 this is the deep limit of Milgrom's MOND (1983), and `softField` is MOND's "simple"
 interpolating function. MOND has its own known problems (galaxy clusters, cosmology), the law is
-an input here, and ordinary struts plus unseen mass remain possible. Generalized deep-MOND laws
+an input here (§56 tests one origin for it, which fails), `softField` conflicts with solar-system
+tracking (§56), and ordinary struts plus unseen mass remain possible. Generalized deep-MOND laws
 with an adjustable slope are already in the literature: a 2026 paper (doi
 10.3389/fspas.2026.1890948, seen only in a search summary) gives slope 2(1 + p) for its own
 parameter p. What is specific here is reading d as the growth exponent of the cut weight. -/
@@ -4342,6 +4349,498 @@ theorem galaxy_conversation (L : ℝ) (hL : 0 < L) :
     the whole 100 000 light-year galaxy takes 20 million years, a small part of its age. -/
 theorem galaxy_crossing : (100000 / 10 : ℝ) * (10 / 0.01 + 1000) = 20000000 := by norm_num
 
+/-! ## §56 How struts respond to weak gravity
+
+§49 left one question open: does QTS force struts to answer weak gravity with flux ∝ g², as galaxies
+without unseen mass require?
+
+**The rules as they stand say no.** A strut storing energy ½wg² pulls with wg
+(`strut_pull_linear`), and any continuous response that obeys superposition is proportional to g
+(`superposition_linear`). With area-law cuts such curves are not flat
+(`superposed_curves_not_flat`).
+
+**A candidate extra rule.** Suppose a strut pulls through its thermal vibrations, at the temperature
+kT = ħg/(2πc) that goes with acceleration g (Unruh; equipartition as in Verlinde 2010). When g is
+small, vibrations freeze. A body with D-dimensional vibrations keeps the fraction (g/a_D)^D, so the
+flux goes as g^(D+1), and with area-law cuts rotation curves are flat iff D = 1
+(`flat_iff_one_dimensional`). Struts *are* one-dimensional. The full Debye formula confirms it: the
+weak-field response is exactly quadratic in the limit (`debye_weak_field`). That one-dimensional
+Debye vibrations give MOND was found by Li and Chang (2010, arXiv:1005.1169); the truss adds a
+reason for the one dimension, and a strut length to test it with.
+
+**It fails two tests.**
+* *Scale.* Strut length L sets a_D = 4πc²/L. Fitting galaxies needs struts longer than
+  4.4 × 10²⁷ m, ten times the radius of the observable universe (`galaxy_strut_length`). Planck-length
+  struts give a_D > 10⁵² m/s², so ordinary gravity would be frozen too (`planck_struts_frozen`).
+* *Solar system.* At strong field the Debye response leaves an extra pull of at least a_D/6
+  (`debye_solar_excess`). Planet tracking allows only about 10⁻⁴ a₀. The "simple" MOND law of §49
+  leaves at least a₀/2 and fails in the same way (`soft_solar_excess`).
+
+Vibrations of the whole truss avoid the scale problem but are three-dimensional, D = 3, and then
+curves are not flat. So neither the present rules nor this extension replaces unseen mass. -/
+
+section ExistingRules
+
+/-- Existing rule: a strut storing energy ½wg² pulls with wg. -/
+theorem strut_pull_linear (w g : ℝ) : HasDerivAt (fun x => w * x ^ 2 / 2) (w * g) g := by
+  refine (((hasDerivAt_pow 2 g).const_mul w).div_const 2).congr_deriv ?_
+  push_cast; ring
+
+/-- Superposition forces the ordinary response: if fields add and the response is continuous, it is
+    proportional to g. -/
+theorem superposition_linear (f : ℝ → ℝ) (hadd : ∀ x y, f (x + y) = f x + f y)
+    (hc : Continuous f) (g : ℝ) : f g = f 1 * g := by
+  have h := ((AddMonoidHom.mk' f hadd).toRealLinearMap hc).map_smul g 1
+  simp only [smul_eq_mul, mul_one] at h
+  have h' : f g = g * f 1 := h
+  rw [h']; ring
+
+/-- Under the area law that response (p = 1) does not give flat rotation curves. -/
+theorem superposed_curves_not_flat (C M : ℝ) (hC : 0 < C) (hM : 0 < M) :
+    ¬ ∀ r > 0, r * powerField C 2 1 M r = 1 * powerField C 2 1 M 1 := by
+  rw [flat_iff_response_eq_dimension C 2 1 M hC hM one_ne_zero]; norm_num
+
+end ExistingRules
+
+section FreezeOut
+
+/-- A strut of evenly spaced vibration frequencies δ, 2δ, …, Nδ has min(N, ⌊ω/δ⌋) of them at or
+    below ω: in one dimension the number of active modes grows in proportion to ω. -/
+theorem strut_mode_count (N : ℕ) (δ ω : ℝ) (hδ : 0 < δ) (hω : 0 ≤ ω) :
+    ((Finset.Icc 1 N).filter fun j : ℕ => (j : ℝ) * δ ≤ ω).card = min N ⌊ω / δ⌋₊ := by
+  have h : ((Finset.Icc 1 N).filter fun j : ℕ => (j : ℝ) * δ ≤ ω)
+      = Finset.Icc 1 (min N ⌊ω / δ⌋₊) := by
+    ext j
+    simp only [Finset.mem_filter, Finset.mem_Icc, le_min_iff]
+    rw [Nat.le_floor_iff (by positivity), le_div_iff₀ hδ, and_assoc]
+  rw [h, Nat.card_Icc, Nat.add_sub_cancel]
+
+/-- Fraction of D-dimensional vibrations still active at field g, with freezing field a. -/
+noncomputable def activeFraction (D : ℕ) (a g : ℝ) : ℝ := min 1 ((g / a) ^ D)
+
+/-- Above the freezing field the response is the ordinary one. -/
+theorem strong_response (D : ℕ) (S a g : ℝ) (ha : 0 < a) (hg : a ≤ g) :
+    S * g * activeFraction D a g = S * g := by
+  have h : 1 ≤ (g / a) ^ D := one_le_pow₀ ((one_le_div₀ ha).mpr hg)
+  unfold activeFraction; rw [min_eq_left h, mul_one]
+
+/-- Below it the flux is S·g^(D+1)/a^D. -/
+theorem weak_response (D : ℕ) (S a g : ℝ) (ha : 0 < a) (hg0 : 0 ≤ g) (hg : g ≤ a) :
+    S * g * activeFraction D a g = S / a ^ D * g ^ (D + 1) := by
+  have h : (g / a) ^ D ≤ 1 := pow_le_one₀ (by positivity) ((div_le_one₀ ha).mpr hg)
+  unfold activeFraction; rw [min_eq_right h, div_pow, pow_succ]; field_simp
+
+/-- With area-law cuts, frozen-out response gives flat rotation curves iff the vibrations are
+    one-dimensional. -/
+theorem flat_iff_one_dimensional (D : ℕ) (C M : ℝ) (hC : 0 < C) (hM : 0 < M) :
+    (∀ r > 0, r * powerField C 2 ((D : ℝ) + 1) M r = 1 * powerField C 2 ((D : ℝ) + 1) M 1) ↔
+      D = 1 := by
+  rw [flat_iff_response_eq_dimension C 2 _ M hC hM (by positivity)]
+  constructor
+  · intro h
+    have : (D : ℝ) = 1 := by linarith
+    exact_mod_cast this
+  · rintro rfl; norm_num
+
+end FreezeOut
+
+section Debye
+open MeasureTheory
+
+/-- Planck's share of energy in a vibration with ħω = t·kT, relative to equipartition. -/
+noncomputable def planckShare (t : ℝ) : ℝ := t / (Real.exp t - 1)
+
+/-- One-dimensional Debye fraction at x = a_D/g. -/
+noncomputable def debyeOne (x : ℝ) : ℝ := (∫ t in (0 : ℝ)..x, planckShare t) / x
+
+/-- The limiting constant ∫₀^∞ t/(eᵗ − 1) dt. (Its value is π²/6; only 0 < · ≤ 2 is used.) -/
+noncomputable def debyeConst : ℝ := ∫ t in Set.Ioi (0 : ℝ), planckShare t
+
+theorem planckShare_pos (t : ℝ) (ht : 0 < t) : 0 < planckShare t :=
+  div_pos ht (by linarith [Real.add_one_lt_exp ht.ne'])
+
+theorem planckShare_le_exp (t : ℝ) (ht : 0 < t) : planckShare t ≤ Real.exp (-(1 / 2) * t) := by
+  have h := Real.self_le_sinh_iff.mpr (show 0 ≤ t / 2 by positivity)
+  rw [Real.sinh_eq] at h
+  have h1 : 0 < Real.exp t - 1 := by linarith [Real.add_one_lt_exp ht.ne']
+  unfold planckShare
+  rw [div_le_iff₀ h1, mul_sub, mul_one, ← Real.exp_add]
+  have e1 : -(1 / 2) * t + t = t / 2 := by ring
+  have e2 : -(1 / 2) * t = -(t / 2) := by ring
+  rw [e1, e2]; linarith
+
+theorem planckShare_le_quad (t : ℝ) (ht : 0 < t) : planckShare t ≤ 1 - t / 2 + t ^ 2 / 4 := by
+  have h := Real.quadratic_le_exp_of_nonneg ht.le
+  have h1 : 0 < Real.exp t - 1 := by linarith [Real.add_one_lt_exp ht.ne']
+  have h2 : 0 ≤ 1 - t / 2 + t ^ 2 / 4 := by nlinarith [sq_nonneg (t - 1)]
+  unfold planckShare
+  rw [div_le_iff₀ h1]
+  have h3 := mul_le_mul_of_nonneg_left (show t + t ^ 2 / 2 ≤ Real.exp t - 1 by linarith) h2
+  have h4 : 0 < t ^ 4 := by positivity
+  nlinarith
+
+theorem planckShare_integrable : IntegrableOn planckShare (Set.Ioi 0) := by
+  have hg := exp_neg_integrableOn_Ioi 0 (show (0 : ℝ) < 1 / 2 by norm_num)
+  refine Integrable.mono' hg ?_ ?_
+  · refine ContinuousOn.aestronglyMeasurable ?_ measurableSet_Ioi
+    refine continuousOn_id.div (Real.continuous_exp.continuousOn.sub continuousOn_const) ?_
+    intro t ht
+    have ht0 : 0 < t := ht
+    have h1 : 0 < Real.exp t - 1 := by linarith [Real.add_one_lt_exp ht0.ne']
+    exact h1.ne'
+  · refine (ae_restrict_iff' measurableSet_Ioi).mpr (ae_of_all _ fun t ht => ?_)
+    rw [Real.norm_of_nonneg (planckShare_pos t ht).le]
+    exact planckShare_le_exp t ht
+
+theorem debyeConst_bounds : 0 < debyeConst ∧ debyeConst ≤ 2 := by
+  constructor
+  · unfold debyeConst
+    rw [setIntegral_pos_iff_support_of_nonneg_ae _ planckShare_integrable]
+    · have : Set.Ioi (0 : ℝ) ⊆ Function.support planckShare ∩ Set.Ioi 0 :=
+        fun t ht => ⟨(planckShare_pos t ht).ne', ht⟩
+      exact lt_of_lt_of_le (by simp) (measure_mono this)
+    · exact (ae_restrict_iff' measurableSet_Ioi).mpr
+        (ae_of_all _ fun t ht => (planckShare_pos t ht).le)
+  · have h := setIntegral_mono_on planckShare_integrable
+      (exp_neg_integrableOn_Ioi 0 (show (0 : ℝ) < 1 / 2 by norm_num)) measurableSet_Ioi
+      fun t ht => planckShare_le_exp t ht
+    rw [integral_exp_mul_Ioi (by norm_num)] at h
+    refine h.trans (le_of_eq ?_)
+    norm_num
+
+/-- Weak field, exactly: flux per unit strut capacity, g·D₁(a/g), divided by g² tends to
+    debyeConst/a as g → 0. One-dimensional struts answer weak gravity quadratically. -/
+theorem debye_weak_field (a : ℝ) (ha : 0 < a) :
+    Tendsto (fun g => g * debyeOne (a / g) / g ^ 2) (𝓝[>] 0) (𝓝 (debyeConst / a)) := by
+  have hx : Tendsto (fun g : ℝ => a / g) (𝓝[>] 0) atTop := by
+    simpa only [div_eq_mul_inv] using tendsto_inv_nhdsGT_zero.const_mul_atTop ha
+  have h := (intervalIntegral_tendsto_integral_Ioi 0 planckShare_integrable hx).div_const a
+  refine h.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with g hg
+  have hg0 : 0 < g := hg
+  unfold debyeOne; field_simp
+
+theorem debyeOne_le (x : ℝ) (hx : 0 < x) : debyeOne x ≤ 1 - x / 4 + x ^ 2 / 12 := by
+  have hi : IntervalIntegrable planckShare volume 0 x := by
+    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hx.le]
+    exact planckShare_integrable.mono_set Set.Ioc_subset_Ioi_self
+  have hq : IntervalIntegrable (fun t : ℝ => 1 - t / 2 + t ^ 2 / 4) volume 0 x :=
+    (by fun_prop : Continuous fun t : ℝ => 1 - t / 2 + t ^ 2 / 4).intervalIntegrable _ _
+  have h := intervalIntegral.integral_mono_on_of_le_Ioo hx.le hi hq
+    fun t ht => planckShare_le_quad t ht.1
+  have e : ∫ t in (0 : ℝ)..x, (1 - t / 2 + t ^ 2 / 4) = x - x ^ 2 / 4 + x ^ 3 / 12 := by
+    have hd : ∀ t ∈ Set.uIcc 0 x, HasDerivAt (fun s : ℝ => s - s ^ 2 / 4 + s ^ 3 / 12)
+        (1 - t / 2 + t ^ 2 / 4) t := by
+      intro t _
+      refine (((hasDerivAt_id' t).sub ((hasDerivAt_pow 2 t).div_const 4)).add
+        ((hasDerivAt_pow 3 t).div_const 12)).congr_deriv ?_
+      push_cast; ring
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd hq]; ring
+  unfold debyeOne
+  rw [div_le_iff₀ hx]
+  rw [e] at h
+  refine h.trans (le_of_eq ?_); ring
+
+/-- Solar-system test: at any field g ≥ a the Debye response leaves an extra pull, beyond Newton's
+    gN = g·D₁(a/g), of at least a/6. -/
+theorem debye_solar_excess (a g : ℝ) (ha : 0 < a) (hg : a ≤ g) :
+    a / 6 ≤ g - g * debyeOne (a / g) := by
+  have hg0 : 0 < g := ha.trans_le hg
+  have hx : 0 < a / g := by positivity
+  have hx1 : a / g ≤ 1 := (div_le_one₀ hg0).mpr hg
+  have h := debyeOne_le (a / g) hx
+  have h1 : a / g / 6 ≤ 1 - debyeOne (a / g) := by nlinarith
+  have h2 := mul_le_mul_of_nonneg_left h1 hg0.le
+  have e : g * (a / g / 6) = a / 6 := by field_simp
+  rw [e] at h2; linarith
+
+end Debye
+
+/-- The "simple" law of §49 leaves an extra pull of at least a₀/2 at any field g ≥ a₀. -/
+theorem soft_solar_excess (gN a₀ g : ℝ) (ha : 0 < a₀) (hg : a₀ ≤ g)
+    (law : g ^ 2 / (g + a₀) = gN) : a₀ / 2 ≤ g - gN := by
+  have hg0 : 0 < g := ha.trans_le hg
+  have e : g - gN = g * a₀ / (g + a₀) := by rw [← law]; field_simp; ring
+  rw [e, div_le_div_iff₀ two_pos (by positivity)]; nlinarith
+
+/-- A strut of length L has top frequency 2c/L (§3); the field whose Unruh temperature matches it,
+    2πcω, is 4πc²/L. -/
+theorem freezing_field (c L : ℝ) : 2 * π * c * (2 * c / L) = 4 * π * c ^ 2 / L := by ring
+
+/-- Matching the galaxy scale a₀ = 1.2 × 10⁻¹⁰ m/s² requires a_D = debyeConst·a₀, hence struts over
+    4.4 × 10²⁷ m long: ten times the radius of the observable universe. -/
+theorem galaxy_strut_length (L : ℝ) (hL : 0 < L)
+    (hfit : 4 * π * SI.c ^ 2 / L = debyeConst * 1.2e-10) : 4.4e27 < L := by
+  have hC := debyeConst_bounds.2
+  have hπ := Real.pi_gt_d2
+  rw [div_eq_iff hL.ne'] at hfit
+  have hc : (8.98e16 : ℝ) < SI.c ^ 2 := by norm_num [SI]
+  have h1 : 4 * 3.14 * 8.98e16 < 4 * π * SI.c ^ 2 := by nlinarith
+  have h2 : debyeConst * 1.2e-10 * L ≤ 2 * 1.2e-10 * L := by
+    refine mul_le_mul_of_nonneg_right ?_ hL.le
+    linarith
+  have h3 : 4 * 3.14 * 8.98e16 < 2 * 1.2e-10 * L := by linarith
+  norm_num at h3 ⊢
+  linarith
+
+/-- Planck-length struts freeze below 10⁵² m/s², so every field in ordinary astronomy would count
+    as weak and Newton's law would fail on Earth. -/
+theorem planck_struts_frozen : 1e52 < 4 * π * SI.c ^ 2 / lp SI := by
+  have hl : 0 < lp SI := Real.sqrt_pos.mpr (lp2_pos SI)
+  have hu : lp SI < 1e-34 := by
+    unfold lp
+    rw [Real.sqrt_lt' (by norm_num)]
+    unfold lp2; norm_num [SI]
+  have hπ := Real.pi_gt_three
+  have hc : (8.98e16 : ℝ) < SI.c ^ 2 := by norm_num [SI]
+  rw [lt_div_iff₀ hl]
+  have h1 : 1e52 * lp SI < 1e52 * 1e-34 := by linarith
+  have h2 : 4 * 3 * 8.98e16 < 4 * π * SI.c ^ 2 := by nlinarith
+  norm_num at h1 h2 ⊢
+  linarith
+
+/-! ## §57 Negative energy
+
+**The Casimir effect on a truss.** A row of N links between fixed ends vibrates at
+ω_j = 2√s·sin(πj/2N), j = 1, …, N − 1, and each mode holds ½ħω even in its ground state. On a truss
+that sum is finite and can be done exactly (`zero_point_sum`):
+
+  E(N) = ½ħ√s·(cot(π/4N) − 1).
+
+Take away the part proportional to length and the constant cost of the two ends, and what is left
+is negative for every N (`casimir_negative`). For long rows it tends to −πħc/(24ℓ), ℓ the length:
+the standard one-dimensional Casimir energy, with no infinity ever subtracted (`casimir_limit`).
+The result is known; the lattice route is standard too.
+
+**Where else it appears, and its limits.** Quantum superpositions can have negative energy density
+(`negative_expectation`), gravity's binding energy is negative (§45) but cannot outweigh the mass
+outside a horizon (`total_energy_positive`), and a positive–negative mass pair would run away
+(`runaway_pair`). Quantum inequalities keep negative energy small and brief
+(`negative_energy_budget`); a one-metre wormhole would want over 10⁴⁴ J of it
+(`metre_wormhole`). -/
+
+section TrussCasimir
+
+/-- Standing wave: u(n) = sin(nθ) obeys the truss equation of motion with ω² = 4s·sin²(θ/2). -/
+theorem standing_wave (s θ n : ℝ) :
+    s * (Real.sin ((n + 1) * θ) - 2 * Real.sin (n * θ) + Real.sin ((n - 1) * θ))
+      = -(4 * s * Real.sin (θ / 2) ^ 2) * Real.sin (n * θ) := by
+  have h1 : (n + 1) * θ = n * θ + θ := by ring
+  have h2 : (n - 1) * θ = n * θ - θ := by ring
+  have h3 : Real.cos θ = 1 - 2 * Real.sin (θ / 2) ^ 2 := by
+    have := Real.cos_two_mul (θ / 2)
+    have h := Real.sin_sq_add_cos_sq (θ / 2)
+    rw [show 2 * (θ / 2) = θ by ring] at this
+    linarith
+  rw [h1, h2, Real.sin_add, Real.sin_sub, h3]; ring
+
+/-- With θ = πj/N the wave vanishes at both ends, n = 0 and n = N. -/
+theorem standing_wave_ends (N j : ℕ) (hN : N ≠ 0) :
+    Real.sin ((0 : ℝ) * (π * j / N)) = 0 ∧ Real.sin ((N : ℝ) * (π * j / N)) = 0 := by
+  have : (N : ℝ) ≠ 0 := by exact_mod_cast hN
+  refine ⟨by simp, ?_⟩
+  rw [show (N : ℝ) * (π * j / N) = j * π by field_simp]
+  exact Real.sin_nat_mul_pi j
+
+/-- Telescoping sum of sines: 2 sin h · Σ_{j<m} sin(2h(j+1)) = cos h − cos((2m+1)h). -/
+theorem sine_sum (h : ℝ) (m : ℕ) :
+    2 * Real.sin h * ∑ j ∈ Finset.range m, Real.sin (2 * h * (j + 1))
+      = Real.cos h - Real.cos ((2 * m + 1) * h) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [Finset.sum_range_succ, mul_add, ih]
+    have e1 : (2 * (m : ℝ) + 1) * h = 2 * h * (m + 1) - h := by ring
+    have e2 : (2 * ((m + 1 : ℕ) : ℝ) + 1) * h = 2 * h * (m + 1) + h := by push_cast; ring
+    rw [e1, e2, Real.cos_sub, Real.cos_add]; ring
+
+/-- Zero-point energy ½ħΣω_j of a row of N links with fixed ends. -/
+noncomputable def zeroPoint (ħ s : ℝ) (N : ℕ) : ℝ :=
+  ∑ j ∈ Finset.range (N - 1), ħ * (2 * Real.sqrt s * Real.sin (π * (j + 1) / (2 * N))) / 2
+
+/-- The sum, exactly: E(N) = ½ħ√s(cot(π/4N) − 1). -/
+theorem zero_point_sum (ħ s : ℝ) (N : ℕ) (hN : 0 < N) :
+    zeroPoint ħ s N = ħ * Real.sqrt s / 2 *
+      (Real.cos (π / (4 * N)) / Real.sin (π / (4 * N)) - 1) := by
+  have hN' : (0 : ℝ) < N := by exact_mod_cast hN
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  have hπ := Real.pi_pos
+  set h := π / (4 * N) with hh
+  have hsin : 0 < Real.sin h := by
+    refine Real.sin_pos_of_pos_of_lt_pi (by positivity) ?_
+    rw [hh, div_lt_iff₀ (by positivity)]; nlinarith
+  have hs := sine_sum h (N - 1)
+  have ec : (2 * ((N - 1 : ℕ) : ℝ) + 1) * h = π / 2 - h := by
+    rw [Nat.cast_sub hN, Nat.cast_one, hh]; field_simp; ring
+  rw [ec, Real.cos_pi_div_two_sub] at hs
+  have e : zeroPoint ħ s N =
+      ħ * Real.sqrt s * ∑ j ∈ Finset.range (N - 1), Real.sin (2 * h * (j + 1)) := by
+    unfold zeroPoint; rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    have : 2 * h * ((j : ℝ) + 1) = π * (j + 1) / (2 * N) := by rw [hh]; field_simp; ring
+    rw [this]; ring
+  have hS : ∑ j ∈ Finset.range (N - 1), Real.sin (2 * h * (j + 1))
+      = (Real.cos h - Real.sin h) / (2 * Real.sin h) := by
+    rw [eq_div_iff (by positivity)]; linarith
+  rw [e, hS]; field_simp
+
+/-- Casimir energy: the zero-point energy less its bulk part (2ħ√s/π per link) and the cost of the
+    two ends (−½ħ√s). -/
+noncomputable def casimirEnergy (ħ s : ℝ) (N : ℕ) : ℝ :=
+  zeroPoint ħ s N - 2 * ħ * Real.sqrt s / π * N + ħ * Real.sqrt s / 2
+
+theorem casimir_eq (ħ s : ℝ) (N : ℕ) (hN : 0 < N) :
+    casimirEnergy ħ s N = ħ * Real.sqrt s / 2 *
+      (Real.cos (π / (4 * N)) / Real.sin (π / (4 * N)) - 1 / (π / (4 * N))) := by
+  have hN' : (0 : ℝ) < N := by exact_mod_cast hN
+  have := Real.pi_pos
+  unfold casimirEnergy; rw [zero_point_sum ħ s N hN, one_div_div]; ring
+
+/-- Empty space between two walls of a truss has negative energy, whatever their distance. -/
+theorem casimir_negative (ħ s : ℝ) (hħ : 0 < ħ) (hs : 0 < s) (N : ℕ) (hN : 0 < N) :
+    casimirEnergy ħ s N < 0 := by
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  have hπ := Real.pi_pos
+  rw [casimir_eq ħ s N hN]
+  set h := π / (4 * N) with hh
+  have h0 : 0 < h := by positivity
+  have h1 : h < π / 2 := by rw [hh]; rw [div_lt_div_iff₀ (by positivity) two_pos]; nlinarith
+  have hc : 0 < Real.cos h := Real.cos_pos_of_mem_Ioo ⟨by linarith, h1⟩
+  have hsin : 0 < Real.sin h := Real.sin_pos_of_pos_of_lt_pi h0 (by linarith)
+  have ht := Real.lt_tan h0 h1
+  rw [Real.tan_eq_sin_div_cos, lt_div_iff₀ hc] at ht
+  refine mul_neg_of_pos_of_neg (by have := Real.sqrt_pos.mpr hs; positivity) ?_
+  rw [sub_neg, div_lt_div_iff₀ hsin h0]; linarith
+
+/-- (x cos x − sin x)/x³ is within x of −1/3 for 0 < x ≤ 1. -/
+theorem cot_remainder (x : ℝ) (h0 : 0 < x) (h1 : x ≤ 1) :
+    |(x * Real.cos x - Real.sin x) / x ^ 3 + 1 / 3| ≤ x := by
+  have hx : |x| ≤ 1 := by rw [abs_of_pos h0]; exact h1
+  have hs := abs_le.mp (Real.sin_bound hx)
+  have hc := abs_le.mp (Real.cos_bound hx)
+  rw [abs_of_pos h0] at hs hc
+  have e : (x * Real.cos x - Real.sin x) / x ^ 3 + 1 / 3
+      = (x * (Real.cos x - (1 - x ^ 2 / 2)) - (Real.sin x - (x - x ^ 3 / 6))) / x ^ 3 := by
+    field_simp; ring
+  have h4 : 0 < x ^ 4 := by positivity
+  have p1 := mul_le_mul_of_nonneg_left hc.1 h0.le
+  have p2 := mul_le_mul_of_nonneg_left hc.2 h0.le
+  have p3 : x * x ^ 4 ≤ x ^ 4 := by nlinarith
+  rw [e, abs_le, le_div_iff₀ (by positivity), div_le_iff₀ (by positivity)]
+  constructor <;> nlinarith
+
+/-- For long rows N·E tends to −πħ√s/24. With link length a, c = a√s and ℓ = Na this says
+    E ≈ −πħc/(24ℓ), the continuum Casimir energy. -/
+theorem casimir_limit (ħ s : ℝ) :
+    Tendsto (fun N : ℕ => (N : ℝ) * casimirEnergy ħ s N) atTop
+      (𝓝 (-(π * (ħ * Real.sqrt s) / 24))) := by
+  have hπ := Real.pi_pos
+  have hh : Tendsto (fun N : ℕ => π / (4 * (N : ℝ))) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop.const_mul_atTop (by norm_num))
+  have hA : Tendsto (fun N : ℕ => (π / (4 * (N : ℝ)) * Real.cos (π / (4 * N)) -
+      Real.sin (π / (4 * N))) / (π / (4 * N)) ^ 3) atTop (𝓝 (-(1 / 3))) := by
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hh
+    filter_upwards [eventually_ge_atTop 1] with N hN
+    have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
+    have := cot_remainder (π / (4 * N)) (by positivity) (by
+      rw [div_le_one₀ (by positivity)]; linarith [Real.pi_lt_four])
+    rwa [Real.norm_eq_abs, sub_neg_eq_add]
+  have hB : Tendsto (fun N : ℕ => (Real.sinc (π / (4 * (N : ℝ))))⁻¹) atTop (𝓝 1) := by
+    have := (Real.continuous_sinc.tendsto 0).comp hh
+    rw [Real.sinc_zero] at this
+    simpa using this.inv₀ one_ne_zero
+  have h := ((hA.mul hB).const_mul (ħ * Real.sqrt s * π / 8))
+  have e : ħ * Real.sqrt s * π / 8 * (-(1 / 3) * 1) = -(π * (ħ * Real.sqrt s) / 24) := by ring
+  rw [e] at h
+  refine h.congr' ?_
+  filter_upwards [eventually_ge_atTop 1] with N hN
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  have hx : 0 < π / (4 * (N : ℝ)) := by positivity
+  have hsin : 0 < Real.sin (π / (4 * (N : ℝ))) := by
+    refine Real.sin_pos_of_pos_of_lt_pi hx ?_
+    rw [div_lt_iff₀ (by positivity)]; nlinarith
+  rw [casimir_eq ħ s N hN, Real.sinc_of_ne_zero hx.ne']
+  have hNx : (N : ℝ) = π / (4 * (π / (4 * (N : ℝ)))) := by field_simp
+  generalize π / (4 * (N : ℝ)) = x at *
+  rw [hNx]; field_simp; ring
+
+end TrussCasimir
+
+/-- Negative energy from superposition: if an energy density has zero average in the vacuum but
+    mixes it with another state (b ≠ 0), some superposition has negative average. -/
+theorem negative_expectation (b d : ℝ) (hb : b ≠ 0) :
+    ∃ x y : ℝ, x ^ 2 + y ^ 2 = 1 ∧ 2 * b * x * y + d * y ^ 2 < 0 := by
+  have hb2 : 0 < b ^ 2 := by positivity
+  obtain ⟨u, v, huv⟩ : ∃ u v : ℝ, 2 * b * u * v + d * v ^ 2 < 0 := by
+    refine ⟨|d| + 1, -b, ?_⟩
+    have h := le_abs_self d
+    nlinarith [abs_nonneg d]
+  have hpos : 0 < u ^ 2 + v ^ 2 := by
+    by_contra hn
+    have hu : u = 0 := by nlinarith [sq_nonneg u, sq_nonneg v]
+    have hv : v = 0 := by nlinarith [sq_nonneg u, sq_nonneg v]
+    rw [hu, hv] at huv; norm_num at huv
+  have hs := Real.sqrt_pos.mpr hpos
+  have hsq := Real.sq_sqrt hpos.le
+  refine ⟨u / Real.sqrt (u ^ 2 + v ^ 2), v / Real.sqrt (u ^ 2 + v ^ 2), ?_, ?_⟩
+  · rw [div_pow, div_pow, ← add_div, hsq, div_self hpos.ne']
+  · have e : 2 * b * (u / Real.sqrt (u ^ 2 + v ^ 2)) * (v / Real.sqrt (u ^ 2 + v ^ 2))
+        + d * (v / Real.sqrt (u ^ 2 + v ^ 2)) ^ 2
+        = (2 * b * u * v + d * v ^ 2) / Real.sqrt (u ^ 2 + v ^ 2) ^ 2 := by
+      field_simp
+    rw [e]; exact div_neg_of_neg_of_pos huv (by positivity)
+
+/-- Newtonian estimate: a shell of mass M outside its horizon keeps at least ¾ of Mc² after its
+    binding energy GM²/(2R) is paid, so its total energy is positive. -/
+theorem total_energy_positive (G M c R : ℝ) (hG : 0 < G) (hM : 0 < M) (hc : 0 < c)
+    (hR : 2 * G * M / c ^ 2 ≤ R) : 3 / 4 * (M * c ^ 2) ≤ M * c ^ 2 - G * M ^ 2 / (2 * R) := by
+  have hR0 : 0 < R := lt_of_lt_of_le (by positivity) hR
+  rw [div_le_iff₀ (by positivity)] at hR
+  have : G * M ^ 2 / (2 * R) ≤ M * c ^ 2 / 4 := by
+    rw [div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith
+  linarith
+
+/-- Runaway pair (Bondi 1957): masses m₁ and m₂ a distance d apart accelerate together, by the same
+    amount in the same direction, iff m₂ = −m₁. -/
+theorem runaway_pair (G m₁ m₂ d : ℝ) (hG : 0 < G) (hd : 0 < d) :
+    G * m₂ / d ^ 2 = -(G * m₁ / d ^ 2) ↔ m₂ = -m₁ := by
+  rw [← neg_div, div_left_inj₀ (by positivity), ← mul_neg, mul_right_inj' hG.ne']
+
+/-- Budget: the Ford–Roman inequality ρ ≥ −3ħ/(32π²c³τ⁴) lets a region of size cτ hold negative
+    energy E for a time τ only with E·τ ≥ −(3/32π²)ħ, less than 1% of ħ. This sharpens the scaling
+    used in §6 by a factor of about 100. -/
+theorem negative_energy_budget (K : Consts) (u τ : ℝ) (hτ : 0 < τ)
+    (ford_roman : -(3 * K.ħ / (32 * π ^ 2 * K.c ^ 3 * τ ^ 4)) ≤ u) :
+    -(K.ħ / 100) ≤ u * (K.c * τ) ^ 3 * τ := by
+  have hc := K.c_pos; have hħ := K.ħ_pos; have hπ := Real.pi_gt_d2
+  have h := mul_le_mul_of_nonneg_right ford_roman (show 0 ≤ (K.c * τ) ^ 3 * τ by positivity)
+  have e : -(3 * K.ħ / (32 * π ^ 2 * K.c ^ 3 * τ ^ 4)) * ((K.c * τ) ^ 3 * τ)
+      = -(3 * K.ħ / (32 * π ^ 2)) := by field_simp
+  rw [e] at h
+  have h2 : 3 * K.ħ / (32 * π ^ 2) ≤ K.ħ / 100 := by
+    rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+    nlinarith [mul_pos hħ (show 0 < π - 3.14 by linarith)]
+  calc -(K.ħ / 100) ≤ -(3 * K.ħ / (32 * π ^ 2)) := by linarith
+    _ ≤ u * ((K.c * τ) ^ 3 * τ) := h
+    _ = u * (K.c * τ) ^ 3 * τ := by ring
+
+/-- Between real plates one micrometre apart the energy density is −π²ħc/(720a⁴): less than half a
+    thousandth of a joule per cubic metre. -/
+theorem casimir_plates : 4.3e-4 < π ^ 2 * SI.ħ * SI.c / (720 * 1e-6 ^ 4) ∧
+    π ^ 2 * SI.ħ * SI.c / (720 * 1e-6 ^ 4) < 4.4e-4 := by
+  have a := Real.pi_gt_d4; have b := Real.pi_lt_d4
+  have h1 : 9.869 < π ^ 2 := by nlinarith
+  have h2 : π ^ 2 < 9.87 := by nlinarith
+  have e : π ^ 2 * SI.ħ * SI.c / (720 * 1e-6 ^ 4) = π ^ 2 * (SI.ħ * SI.c / (720 * 1e-6 ^ 4)) := by
+    ring
+  have c1 : 4.39e-5 < SI.ħ * SI.c / (720 * 1e-6 ^ 4) := by norm_num [SI]
+  have c2 : SI.ħ * SI.c / (720 * 1e-6 ^ 4) < 4.4e-5 := by norm_num [SI]
+  rw [e]; constructor <;> nlinarith
+
+/-- A one-metre wormhole throat needs exotic energy c⁴r/G (§6) of over 1.2 × 10⁴⁴ J. -/
+theorem metre_wormhole : 1.2e44 < SI.c ^ 4 * 1 / SI.G := by norm_num [SI]
+
 /-! ## Axiom audit -/
 
 #print axioms planck_bridge
@@ -4602,5 +5101,38 @@ theorem galaxy_crossing : (100000 / 10 : ℝ) * (10 / 0.01 + 1000) = 20000000 :=
 #print axioms conversation_iff
 #print axioms galaxy_conversation
 #print axioms galaxy_crossing
+#print axioms strut_pull_linear
+#print axioms superposition_linear
+#print axioms superposed_curves_not_flat
+#print axioms strut_mode_count
+#print axioms strong_response
+#print axioms weak_response
+#print axioms flat_iff_one_dimensional
+#print axioms planckShare_pos
+#print axioms planckShare_le_exp
+#print axioms planckShare_le_quad
+#print axioms planckShare_integrable
+#print axioms debyeConst_bounds
+#print axioms debye_weak_field
+#print axioms debyeOne_le
+#print axioms debye_solar_excess
+#print axioms soft_solar_excess
+#print axioms freezing_field
+#print axioms galaxy_strut_length
+#print axioms planck_struts_frozen
+#print axioms standing_wave
+#print axioms standing_wave_ends
+#print axioms sine_sum
+#print axioms zero_point_sum
+#print axioms casimir_eq
+#print axioms casimir_negative
+#print axioms cot_remainder
+#print axioms casimir_limit
+#print axioms negative_expectation
+#print axioms total_energy_positive
+#print axioms runaway_pair
+#print axioms negative_energy_budget
+#print axioms casimir_plates
+#print axioms metre_wormhole
 
 end QTS

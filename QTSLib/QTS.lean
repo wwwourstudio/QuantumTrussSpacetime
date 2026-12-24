@@ -64,6 +64,8 @@
   §53 ER = EPR                      — connected iff entangled; bridge = log d; throat; Bell 2√2
   §54 Stars                         — P_c ≥ GM²/(8πR⁴); Eddington; L ∝ M³; Chandrasekhar
   §55 Are we alone?                 — (1 − p)^n; uncertainty favours alone; silence; contact
+  §56 Strut response                — rules give flux ∝ g; frozen 1D struts give g², but fail tests
+  §57 Negative energy               — Casimir effect summed exactly on a truss; its limits
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -133,6 +135,8 @@ import QTS.Space.DebrisRemoval
 import QTS.Space.EREPR
 import QTS.Space.Stars
 import QTS.Space.AreWeAlone
+import QTS.Space.StrutResponse
+import QTS.Space.NegativeEnergy
 
 open Real Filter Topology
 
@@ -400,5 +404,38 @@ namespace QTS
 #print axioms conversation_iff
 #print axioms galaxy_conversation
 #print axioms galaxy_crossing
+#print axioms strut_pull_linear
+#print axioms superposition_linear
+#print axioms superposed_curves_not_flat
+#print axioms strut_mode_count
+#print axioms strong_response
+#print axioms weak_response
+#print axioms flat_iff_one_dimensional
+#print axioms planckShare_pos
+#print axioms planckShare_le_exp
+#print axioms planckShare_le_quad
+#print axioms planckShare_integrable
+#print axioms debyeConst_bounds
+#print axioms debye_weak_field
+#print axioms debyeOne_le
+#print axioms debye_solar_excess
+#print axioms soft_solar_excess
+#print axioms freezing_field
+#print axioms galaxy_strut_length
+#print axioms planck_struts_frozen
+#print axioms standing_wave
+#print axioms standing_wave_ends
+#print axioms sine_sum
+#print axioms zero_point_sum
+#print axioms casimir_eq
+#print axioms casimir_negative
+#print axioms cot_remainder
+#print axioms casimir_limit
+#print axioms negative_expectation
+#print axioms total_energy_positive
+#print axioms runaway_pair
+#print axioms negative_energy_budget
+#print axioms casimir_plates
+#print axioms metre_wormhole
 
 end QTS

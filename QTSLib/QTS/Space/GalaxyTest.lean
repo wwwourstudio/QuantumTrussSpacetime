@@ -30,7 +30,8 @@ and it is the strut response that must change, to flux ∝ g² at weak field.
 
 With d = p = 2 this is the deep limit of Milgrom's MOND (1983), and `softField` is MOND's "simple"
 interpolating function. MOND has its own known problems (galaxy clusters, cosmology), the law is
-an input here, and ordinary struts plus unseen mass remain possible. Generalized deep-MOND laws
+an input here (§56 tests one origin for it, which fails), `softField` conflicts with solar-system
+tracking (§56), and ordinary struts plus unseen mass remain possible. Generalized deep-MOND laws
 with an adjustable slope are already in the literature: a 2026 paper (doi
 10.3389/fspas.2026.1890948, seen only in a search summary) gives slope 2(1 + p) for its own
 parameter p. What is specific here is reading d as the growth exponent of the cut weight. -/
