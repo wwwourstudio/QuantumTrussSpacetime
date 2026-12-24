@@ -95,6 +95,7 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Space.DebrisRemoval` — Space junk: how much to remove, which first, Δv, drag (§52)
 - `QTS.Space.EREPR` — ER = EPR: throat geometry, thermofield double, Bell, connected iff entangled (§53)
 - `QTS.Space.Stars` — Central pressure floor, Eddington, lifetimes, white dwarfs, Chandrasekhar (§54)
+- `QTS.Space.AreWeAlone` — Chance of being alone, what silence implies, when contact is possible (§55)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)

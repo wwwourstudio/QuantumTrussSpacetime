@@ -42,7 +42,9 @@ Hypotheses this file does not prove:
 * ER = EPR itself (§53): a strut's weight is its entanglement, and horizon area counts entangled
   pairs. The first is how QTS is built, the second is the Bekenstein–Hawking area law.
 * Stellar inputs (§54): the virial relation, black-body emission, constant opacity, degenerate
-  electron pressure, and Schwarzschild's interior solution. -/
+  electron pressure, and Schwarzschild's interior solution.
+* Life elsewhere (§55): planets are independent with equal chance p, a search misses nothing, and
+  civilisations are spread evenly over a disc. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where
