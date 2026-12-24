@@ -63,6 +63,7 @@
   §52 Clearing space junk           — removal ≥ 2√(βL) − 1/τ; target choice; Δv; drag
   §53 ER = EPR                      — connected iff entangled; bridge = log d; throat; Bell 2√2
   §54 Stars                         — P_c ≥ GM²/(8πR⁴); Eddington; L ∝ M³; Chandrasekhar
+  §55 Are we alone?                 — (1 − p)^n; uncertainty favours alone; silence; contact
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -131,6 +132,7 @@ import QTS.Space.RadiationAndLensing
 import QTS.Space.DebrisRemoval
 import QTS.Space.EREPR
 import QTS.Space.Stars
+import QTS.Space.AreWeAlone
 
 open Real Filter Topology
 
@@ -387,5 +389,16 @@ namespace QTS
 #print axioms chandraScale_sq
 #print axioms chandraScale_solar
 #print axioms uniform_star_compactness
+#print axioms drake_steady
+#print axioms alone_lower
+#print axioms alone_upper
+#print axioms uncertainty_favours_alone
+#print axioms crowded_average_empty_sky
+#print axioms own_existence_neutral
+#print axioms second_case_unlikely
+#print axioms silence_bound
+#print axioms conversation_iff
+#print axioms galaxy_conversation
+#print axioms galaxy_crossing
 
 end QTS
