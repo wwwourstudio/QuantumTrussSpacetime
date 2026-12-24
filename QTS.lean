@@ -66,6 +66,8 @@
   §55 Are we alone?                 — (1 − p)^n; uncertainty favours alone; silence; contact
   §56 Strut response                — rules give flux ∝ g; frozen 1D struts give g², but fail tests
   §57 Negative energy               — Casimir effect summed exactly on a truss; its limits
+  §58 Space travel                  — relativistic rocket; ship time; fuel; drag from the truss
+  §59 Cosmic-ray test               — one rule for all forbids radiation; it fixes r² = 1 for matter
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -2575,7 +2577,12 @@ Hypotheses this file does not prove:
 * Thermal struts (§56): Unruh temperature, equipartition and Debye freezing. A candidate only; it
   is not part of QTS and fails the tests given there.
 * Negative energy (§57): ½ħω per mode, fixed ends, the Ford–Roman inequality, and the parallel-plate
-  Casimir density — standard quantum theory, not derived from the truss. -/
+  Casimir density — standard quantum theory, not derived from the truss.
+* Space travel (§58): special relativity, momentum conservation in the ship's frame, thrust 2P/c on
+  a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
+  say which waves could keep pace with a ship, not how strongly it couples to them.
+* Cosmic-ray test (§59): the stopping lengths rest on leading-order emission rates for a point
+  particle, entered as formulas and not derived from the truss. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where
@@ -4841,6 +4848,488 @@ theorem casimir_plates : 4.3e-4 < π ^ 2 * SI.ħ * SI.c / (720 * 1e-6 ^ 4) ∧
 /-- A one-metre wormhole throat needs exotic energy c⁴r/G (§6) of over 1.2 × 10⁴⁴ J. -/
 theorem metre_wormhole : 1.2e44 < SI.c ^ 4 * 1 / SI.G := by norm_num [SI]
 
+/-! ## §58 Space travel
+
+**Rockets.** A rocket adds rapidity η, with v = c·tanh η. Momentum conservation fixes
+η = (u/c)·ln(m₀/m₁) (`rocket_rapidity`), so no amount of fuel reaches c (`below_light`). Chemical
+fuel cannot reach even c/10 (`chemical_hopeless`).
+
+**Ship time.** At constant acceleration g, with a flip halfway, thirty years on board covers more
+than 2.5 million light-years, the distance to Andromeda (`andromeda_in_thirty_years`). The catch is
+fuel: even a perfect light-drive needs over 10¹³ kg per kilogram delivered (`andromeda_fuel`), and
+millions of years pass at home.
+
+**Does the truss slow a ship?** Waves on a truss lag c slightly, so a load moving at v < c can keep
+pace with some of them and could lose energy to them, as Cherenkov radiation does in glass. Every
+such wave has (ka/2)² ≥ 6(1 − v/c) (`truss_drag_modes`): on Planck-length struts, at 99.9999% of c,
+wavelengths under 10⁻³¹ m (`drag_wavelength`). A smooth load far larger than that should barely
+couple to them; the coupling itself is not computed here. Below 2c/π no wave of the first zone
+keeps pace at all (`no_drag_below`).
+
+**A test QTS has to face.** A single very fast particle, unlike a ship, could couple to these waves.
+Cosmic rays that reach us therefore limit how far gravity can lag light: by under 2 × 10⁻¹⁵ if they
+come from our galaxy, and far less if they come from beyond it (Moore and Nelson 2001,
+arXiv:hep-ph/0106220). At 10²⁰ eV, Planck-length struts give a lag of 3 × 10⁻¹⁸
+(`cosmic_ray_lag`). That passes the first limit; §59 takes up the second.
+
+**Faster than light** would reverse cause and effect for some observer (`ftl_reverses_time`), and
+the known warp and wormhole designs need the negative energy limited in §57.
+
+Apart from the truss waves this is standard material; the waiting argument is Kennedy's (2006). -/
+
+section Rockets
+
+/-- Rapidities add when speeds combine: Einstein's velocity addition, in units of c. -/
+theorem rapidity_add (x y : ℝ) :
+    Real.tanh (x + y) = (Real.tanh x + Real.tanh y) / (1 + Real.tanh x * Real.tanh y) := by
+  have hx := (Real.cosh_pos x).ne'
+  have hy := (Real.cosh_pos y).ne'
+  rw [Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh,
+    Real.sinh_add, Real.cosh_add]
+  have h : Real.cosh x * Real.cosh y + Real.sinh x * Real.sinh y ≠ 0 := by
+    rw [← Real.cosh_add]; exact (Real.cosh_pos _).ne'
+  have e : 1 + Real.sinh x / Real.cosh x * (Real.sinh y / Real.cosh y)
+      = (Real.cosh x * Real.cosh y + Real.sinh x * Real.sinh y) / (Real.cosh x * Real.cosh y) := by
+    field_simp
+  have e2 : Real.sinh x / Real.cosh x + Real.sinh y / Real.cosh y
+      = (Real.sinh x * Real.cosh y + Real.cosh x * Real.sinh y) / (Real.cosh x * Real.cosh y) := by
+    field_simp
+  rw [e, e2, div_div_div_cancel_right₀ (mul_ne_zero hx hy)]
+
+/-- Relativistic rocket equation. In the ship's own frame exhaust at speed u = wc carries away
+    momentum at the rate M·η′ = −w·M′. Then η gains w·ln(m₀/m₁). -/
+theorem rocket_rapidity (M η M' η' : ℝ → ℝ) (w T : ℝ)
+    (hM : ∀ t, HasDerivAt M (M' t) t) (hη : ∀ t, HasDerivAt η (η' t) t) (hpos : ∀ t, 0 < M t)
+    (momentum : ∀ t, M t * η' t = -w * M' t) :
+    η T - η 0 = w * Real.log (M 0 / M T) := by
+  have hd : ∀ t, HasDerivAt (fun t => η t + w * Real.log (M t)) 0 t := fun t => by
+    refine ((hη t).add (((hM t).log (hpos t).ne').const_mul w)).congr_deriv ?_
+    have h := (hpos t).ne'
+    have : η' t = -w * M' t / M t := by rw [eq_div_iff h, mul_comm]; exact momentum t
+    rw [this]; ring
+  have h := is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt)
+    (fun t => (hd t).deriv) T 0
+  rw [Real.log_div (hpos 0).ne' (hpos T).ne']; linarith
+
+/-- However much fuel is burned, the speed stays below c. -/
+theorem below_light (c w R : ℝ) (hc : 0 < c) : c * Real.tanh (w * Real.log R) < c := by
+  nlinarith [Real.tanh_lt_one (w * Real.log R)]
+
+/-- Best possible exhaust, light itself (w = 1): the mass ratio for a burn from rest to speed βc
+    is √((1 + β)/(1 − β)). -/
+theorem light_drive_ratio (η : ℝ) :
+    Real.exp η ^ 2 = (1 + Real.tanh η) / (1 - Real.tanh η) := by
+  have hc := Real.cosh_pos η
+  have h1 : 1 - Real.tanh η = Real.exp (-η) / Real.cosh η := by
+    rw [Real.tanh_eq_sinh_div_cosh, ← Real.cosh_sub_sinh]; field_simp
+  have h2 : 1 + Real.tanh η = Real.exp η / Real.cosh η := by
+    rw [Real.tanh_eq_sinh_div_cosh, ← Real.cosh_add_sinh]; field_simp
+  rw [h1, h2, div_div_div_cancel_right₀ hc.ne', Real.exp_neg]
+  have := (Real.exp_pos η).ne'
+  field_simp
+
+/-- A return trip at 0.9c takes four burns (go, stop, start back, stop). Even a perfect light-drive
+    must then start with 361 times the mass it brings home. -/
+theorem return_trip_at_nine_tenths (η : ℝ) (h : Real.tanh η = 0.9) : Real.exp η ^ 4 = 361 := by
+  have e : Real.exp η ^ 4 = (Real.exp η ^ 2) ^ 2 := by ring
+  rw [e, light_drive_ratio, h]; norm_num
+
+/-- Chemical exhaust (4.5 km/s) to reach c/10: the mass ratio exceeds 10¹⁰⁰. The observable
+    universe holds of order 10⁵³ kg of ordinary matter. -/
+theorem chemical_hopeless : (10 : ℝ) ^ 100 < Real.exp (SI.c / 10 / 4500) := by
+  have h : (240 : ℝ) ≤ SI.c / 10 / 4500 := by norm_num [SI]
+  have h2 : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
+  calc (10 : ℝ) ^ 100 < 2.7 ^ 240 := by norm_num
+    _ ≤ Real.exp 1 ^ 240 := pow_le_pow_left₀ (by norm_num) h2 _
+    _ = Real.exp 240 := by rw [← Real.exp_natCast_mul]; norm_num
+    _ ≤ _ := Real.exp_le_exp.mpr h
+
+/-- Moving mass m at speed v costs at least ½mv² (Newton underestimates Einstein). -/
+theorem kinetic_energy_bound (m c β : ℝ) (hm : 0 < m) (h0 : 0 ≤ β) (h1 : β < 1) :
+    m * (β * c) ^ 2 / 2 ≤ (1 / Real.sqrt (1 - β ^ 2) - 1) * (m * c ^ 2) := by
+  have hq : 0 < 1 - β ^ 2 := by nlinarith
+  have hs := Real.sqrt_pos.mpr hq
+  have hsq := Real.sq_sqrt hq.le
+  have hs2 : Real.sqrt (1 - β ^ 2) ≤ 1 - β ^ 2 / 2 := by
+    rw [Real.sqrt_le_left (by nlinarith)]; nlinarith [sq_nonneg (β ^ 2)]
+  have h : 1 + β ^ 2 / 2 ≤ 1 / Real.sqrt (1 - β ^ 2) := by
+    rw [le_div_iff₀ hs]; nlinarith [sq_nonneg (β ^ 2)]
+  have := mul_le_mul_of_nonneg_right h (show 0 ≤ m * c ^ 2 by positivity)
+  nlinarith
+
+/-- A 1000-tonne ship at c/10 carries over 4.4 × 10²⁰ J. -/
+theorem starship_energy : 4.4e20 < 1e6 * (0.1 * SI.c) ^ 2 / 2 := by norm_num [SI]
+
+/-- A perfectly reflecting sail gets thrust F = 2P/c, so each newton costs c/2: almost 150 MW of
+    light. -/
+theorem sail_power (P F : ℝ) (sail : F = 2 * P / SI.c) (hF : F = 1) :
+    1.49e8 < P ∧ P < 1.5e8 := by
+  have hc : (0 : ℝ) < SI.c := SI.c_pos
+  rw [hF, eq_div_iff hc.ne'] at sail
+  constructor <;> norm_num [SI] at sail ⊢ <;> linarith
+
+end Rockets
+
+section ConstantAcceleration
+
+/-- The worldline t = (c/g)sinh(gτ/c), x = (c²/g)(cosh(gτ/c) − 1): its velocities per unit ship
+    time are cosh and c·sinh, so c²t′² − x′² = c² and τ really is ship time. -/
+theorem ship_clock (c g τ : ℝ) (hc : 0 < c) (hg : 0 < g) :
+    HasDerivAt (fun τ => c / g * Real.sinh (g * τ / c)) (Real.cosh (g * τ / c)) τ ∧
+    HasDerivAt (fun τ => c ^ 2 / g * (Real.cosh (g * τ / c) - 1)) (c * Real.sinh (g * τ / c)) τ ∧
+    c ^ 2 * Real.cosh (g * τ / c) ^ 2 - (c * Real.sinh (g * τ / c)) ^ 2 = c ^ 2 := by
+  have hl : HasDerivAt (fun τ => g * τ / c) (g / c) τ := by
+    simpa using ((hasDerivAt_id' τ).const_mul g).div_const c
+  refine ⟨?_, ?_, ?_⟩
+  · refine (hl.sinh.const_mul (c / g)).congr_deriv ?_
+    field_simp
+  · refine ((hl.cosh.sub_const 1).const_mul (c ^ 2 / g)).congr_deriv ?_
+    field_simp
+  · have := Real.cosh_sq (g * τ / c)
+    rw [this]; ring
+
+/-- Distance covered in ship time T, speeding up for T/2 and slowing down for T/2. -/
+noncomputable def flipDistance (c g T : ℝ) : ℝ :=
+  2 * (c ^ 2 / g * (Real.cosh (g * (T / 2) / c) - 1))
+
+theorem thirty_year_rapidity :
+    15 ≤ 9.80665 * (30 * 31557600 / 2) / SI.c := by norm_num [SI]
+
+theorem exp_fifteen : (3.2e6 : ℝ) < Real.exp 15 := by
+  have h2 : (2.718 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
+  calc (3.2e6 : ℝ) < 2.718 ^ 15 := by norm_num
+    _ ≤ Real.exp 1 ^ 15 := pow_le_pow_left₀ (by norm_num) h2 _
+    _ = Real.exp 15 := by rw [← Real.exp_natCast_mul]; norm_num
+
+/-- At a steady one g, thirty years of ship time covers more than 2.5 million light-years,
+    stopping at the far end. -/
+theorem andromeda_in_thirty_years :
+    2.5e6 * (SI.c * 31557600) < flipDistance SI.c 9.80665 (30 * 31557600) := by
+  have h1 := exp_fifteen.trans_le (Real.exp_le_exp.mpr thirty_year_rapidity)
+  have h2 : 1.6e6 < Real.cosh (9.80665 * (30 * 31557600 / 2) / SI.c) := by
+    rw [Real.cosh_eq]
+    linarith [Real.exp_pos (-(9.80665 * (30 * 31557600 / 2) / SI.c))]
+  have h3 : 2.5e6 * (SI.c * 31557600) < 2 * (SI.c ^ 2 / 9.80665 * (1.6e6 - 1)) := by
+    norm_num [SI]
+  have h4 : 0 < SI.c ^ 2 / 9.80665 := by norm_num [SI]
+  unfold flipDistance
+  nlinarith
+
+/-- The fuel for that trip: a perfect light-drive needs mass ratio e^(gT/c) > 10¹³. -/
+theorem andromeda_fuel : 1e13 < Real.exp (9.80665 * (30 * 31557600) / SI.c) := by
+  have h : 9.80665 * (30 * 31557600) / SI.c =
+      9.80665 * (30 * 31557600 / 2) / SI.c + 9.80665 * (30 * 31557600 / 2) / SI.c := by ring
+  have h1 := exp_fifteen.trans_le (Real.exp_le_exp.mpr thirty_year_rapidity)
+  rw [h, Real.exp_add]; nlinarith
+
+/-- A trip over distance D at speed βc lasts D/(βc) at home and √(1 − β²) times that on board. At
+    0.99c the four light-years to the nearest star take under 7½ months of ship time. -/
+theorem nearest_star_on_board : 4.25 / 0.99 * Real.sqrt (1 - 0.99 ^ 2) < 0.61 := by
+  have : Real.sqrt (1 - 0.99 ^ 2) < 0.1411 := by
+    rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  nlinarith
+
+end ConstantAcceleration
+
+/-- When to leave: if attainable speed grows as v₀e^(rt), leaving at time t arrives at
+    t + D/(v₀e^(rt)), and no departure beats (1 + ln(rD/v₀))/r. -/
+theorem no_earlier_arrival (r D v₀ t : ℝ) (hr : 0 < r) (hD : 0 < D) (hv : 0 < v₀) :
+    (1 + Real.log (r * D / v₀)) / r ≤ t + D / (v₀ * Real.exp (r * t)) := by
+  have hy : 0 < r * D / v₀ * Real.exp (-(r * t)) := by positivity
+  have h := Real.log_le_sub_one_of_pos hy
+  rw [Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_exp] at h
+  rw [div_le_iff₀ hr]
+  have e : (t + D / (v₀ * Real.exp (r * t))) * r
+      = r * t + r * D / v₀ * Real.exp (-(r * t)) := by
+    rw [Real.exp_neg]; field_simp
+  rw [e]; linarith
+
+/-- That bound is reached by leaving when the remaining trip would last exactly 1/r. -/
+theorem best_departure (r D v₀ : ℝ) (hr : 0 < r) (hD : 0 < D) (hv : 0 < v₀) :
+    Real.log (r * D / v₀) / r + D / (v₀ * Real.exp (r * (Real.log (r * D / v₀) / r)))
+      = (1 + Real.log (r * D / v₀)) / r := by
+  rw [mul_div_cancel₀ _ hr.ne', Real.exp_log (by positivity)]; field_simp; ring
+
+section TrussDrag
+
+/-- On a truss a wave of wavenumber k has ω = (2c/a)·sin(ka/2). A load moving at v keeps pace with
+    it when ω = vk. Every such wave has (ka/2)² ≥ 6(1 − v/c), so slower ships meet only shorter
+    waves. -/
+theorem truss_drag_modes (c a k v : ℝ) (hc : 0 < c) (ha : 0 < a) (hk : 0 < k)
+    (pace : 2 * c / a * Real.sin (k * a / 2) = v * k) : 6 * (1 - v / c) ≤ (k * a / 2) ^ 2 := by
+  set x := k * a / 2 with hx
+  have hx0 : 0 < x := by positivity
+  have e : Real.sin x = v / c * x := by
+    have : k = 2 * x / a := by rw [hx]; field_simp
+    rw [this] at pace; field_simp at pace ⊢; linarith
+  have hs := Real.sin_gt_sub_cube hx0
+  rw [e] at hs
+  have h3 : x * (1 - v / c) < x * (x ^ 2 / 6) := by nlinarith
+  have := lt_of_mul_lt_mul_left h3 hx0.le
+  linarith
+
+/-- Below 2c/π no wave of the first zone (ka ≤ π) moves slowly enough to keep pace. -/
+theorem no_drag_below (c a k v : ℝ) (hc : 0 < c) (ha : 0 < a) (hk : 0 < k) (hz : k * a ≤ π)
+    (hv : v < 2 / π * c) : v * k < 2 * c / a * Real.sin (k * a / 2) := by
+  have hx0 : 0 ≤ k * a / 2 := by positivity
+  have h := Real.mul_le_sin hx0 (by linarith)
+  have h1 := mul_le_mul_of_nonneg_left h (show 0 ≤ 2 * c / a by positivity)
+  have e : 2 * c / a * (2 / π * (k * a / 2)) = 2 / π * c * k := by field_simp
+  rw [e] at h1
+  exact lt_of_lt_of_le (mul_lt_mul_of_pos_right hv hk) h1
+
+/-- For Planck-length struts and a ship at 99.9999% of c, those waves are shorter than 10⁻³¹ m. -/
+theorem drag_wavelength (k v : ℝ) (hk : 0 < k) (hs : v ≤ 0.999999 * SI.c)
+    (pace : 2 * SI.c / lp SI * Real.sin (k * lp SI / 2) = v * k) : 2 * π / k < 1e-31 := by
+  have hl : 0 < lp SI := Real.sqrt_pos.mpr (lp2_pos SI)
+  have hu : lp SI < 1.62e-35 := by
+    unfold lp
+    rw [Real.sqrt_lt' (by norm_num)]
+    unfold lp2; norm_num [SI]
+  have h := truss_drag_modes SI.c (lp SI) k v SI.c_pos hl hk pace
+  have hvc : v / SI.c ≤ 0.999999 := (div_le_iff₀ SI.c_pos).mpr hs
+  have h2 : (0.001 : ℝ) ^ 2 ≤ (k * lp SI / 2) ^ 2 := by norm_num at hvc ⊢; linarith
+  have h3 : 0.001 ≤ k * lp SI / 2 := le_of_sq_le_sq h2 (by positivity)
+  have h4 : k * lp SI < k * 1.62e-35 := mul_lt_mul_of_pos_left hu hk
+  rw [div_lt_iff₀ hk]
+  have := Real.pi_lt_d2
+  norm_num at h3 h4 ⊢
+  linarith
+
+/-- The truss lag (ka)²/24 (§3) at cosmic-ray energy, 10²⁰ eV = 16.02 J, for Planck-length struts. -/
+theorem cosmic_ray_lag : 2.7e-18 < (16.02 / (SI.ħ * SI.c)) ^ 2 * lp2 SI / 24 ∧
+    (16.02 / (SI.ħ * SI.c)) ^ 2 * lp2 SI / 24 < 2.9e-18 := by
+  unfold lp2; constructor <;> norm_num [SI]
+
+end TrussDrag
+
+/-- A signal faster than light (w > c) arrives before it was sent for every observer moving with
+    c²/w < v < c. -/
+theorem ftl_reverses_time (c v w t : ℝ) (hc : 0 < c) (hv : 0 ≤ v) (hvc : v < c) (hw : 0 < w)
+    (ht : 0 < t) :
+    (t - v * (w * t) / c ^ 2) / Real.sqrt (1 - v ^ 2 / c ^ 2) < 0 ↔ c ^ 2 / w < v := by
+  have hq : 0 < 1 - v ^ 2 / c ^ 2 := by
+    rw [sub_pos, div_lt_one₀ (by positivity)]; nlinarith
+  have hs := Real.sqrt_pos.mpr hq
+  have e : t - v * (w * t) / c ^ 2 = t / c ^ 2 * (c ^ 2 - v * w) := by field_simp
+  have hp : 0 < t / c ^ 2 := by positivity
+  rw [div_lt_iff₀ hs, zero_mul, e, div_lt_iff₀ hw]
+  constructor
+  · intro h; by_contra hn
+    have : 0 ≤ t / c ^ 2 * (c ^ 2 - v * w) := mul_nonneg hp.le (by linarith)
+    linarith
+  · intro h; exact mul_neg_of_pos_of_neg hp (by linarith)
+
+/-! ## §59 The cosmic-ray test
+
+Can Planck-length struts survive the arrival of 10²⁰ eV cosmic rays (§58)? That depends on whether
+matter follows the same wave rule as light and gravity, E² = m² + Σᵢ(2 sin(kᵢa/2)/a)² (ħ = c = 1).
+
+**Same rule: a single particle is safe, exactly.** It can never shed a quantum with energy left
+over, in any number of dimensions and at any energy (`no_radiation`, `no_radiation_strict`).
+
+**Different rules: ruled out by light, not by gravity.** If matter kept to E = pc while waves lag,
+leading-order rates (inputs here, not derived from the truss) give stopping lengths of about
+24192·ℓ_p/x⁷ for gravity and 240·ℓ_p/(αx³) for light, x being the energy in Planck units. At 10²⁰ eV
+these are over 10²⁶ m (`gravity_stopping`) and about a micrometre (`light_stopping`).
+
+**What the matter of §19 does.** Along one strut direction the Wilson rule equals the wave rule iff
+r² = 1 (`wilson_matches_iff`), so this test fixes a number that was free. Off the axes of a cubic
+truss it does not match even then (`wilson_mismatch`), so on such a truss Wilson matter fails.
+A repair exists: Dirac matter built on half-steps, pᵢ = 2 sin(kᵢa/2)/a, obeys the wave rule in every
+direction (`half_step_dirac`). Its extra species ("doublers") are not dealt with here.
+
+**Still open.** A proton shares its momentum among quarks, and a shared bundle holds more energy
+than one quantum with the same total (`bundle_excess`): at 10²⁰ eV enough to make over 200 GeV of
+new mass (`bundle_mass`). Whether that energy is released fast enough to stop protons is not
+computed; if it is, Planck-length struts fail. -/
+
+section OneRule
+
+theorem abs_sin_add_le' (x y : ℝ) : |Real.sin (x + y)| ≤ |Real.sin x| + |Real.sin y| := by
+  rw [Real.sin_add]
+  refine (abs_add_le _ _).trans ?_
+  rw [abs_mul, abs_mul]
+  nlinarith [Real.abs_cos_le_one x, Real.abs_cos_le_one y, abs_nonneg (Real.sin x),
+    abs_nonneg (Real.sin y), abs_nonneg (Real.cos x), abs_nonneg (Real.cos y)]
+
+/-- Energy of a truss quantum of mass m and wavevector k on a truss with orthogonal directions ι,
+    spacing a. -/
+noncomputable def trussEnergy {ι : Type*} [Fintype ι] (a m : ℝ) (k : ι → ℝ) : ℝ :=
+  Real.sqrt (m ^ 2 + ∑ i, (2 / a * Real.sin (k i * a / 2)) ^ 2)
+
+/-- Triangle inequality for root-sum-squares. -/
+theorem root_sum_triangle {ι : Type*} [Fintype ι] (f g : ι → ℝ) :
+    Real.sqrt (∑ i, (f i + g i) ^ 2) ≤ Real.sqrt (∑ i, f i ^ 2) + Real.sqrt (∑ i, g i ^ 2) := by
+  have h := norm_add_le (WithLp.toLp 2 f : EuclideanSpace ℝ ι) (WithLp.toLp 2 g)
+  simpa [EuclideanSpace.norm_eq, sq_abs] using h
+
+/-- One rule for everything means no radiation: a particle with total wavevector p + k never has
+    more energy than the same particle with p plus a massless quantum with k. -/
+theorem no_radiation {ι : Type*} [Fintype ι] (a m : ℝ) (p k : ι → ℝ) :
+    trussEnergy a m (fun i => p i + k i) ≤ trussEnergy a m p + trussEnergy a 0 k := by
+  set P := fun i => 2 / a * Real.sin (p i * a / 2) with hP
+  set Q := fun i => 2 / a * Real.sin (k i * a / 2) with hQ
+  have h1 : ∑ i, (2 / a * Real.sin ((p i + k i) * a / 2)) ^ 2 ≤ ∑ i, (|P i| + |Q i|) ^ 2 := by
+    refine Finset.sum_le_sum fun i _ => ?_
+    rw [← sq_abs]
+    refine pow_le_pow_left₀ (abs_nonneg _) ?_ 2
+    have e : (p i + k i) * a / 2 = p i * a / 2 + k i * a / 2 := by ring
+    rw [e, hP, hQ, abs_mul, abs_mul, abs_mul, ← mul_add]
+    exact mul_le_mul_of_nonneg_left (abs_sin_add_le' _ _) (abs_nonneg _)
+  have h2 := root_sum_triangle (fun i => |P i|) (fun i => |Q i|)
+  simp only [sq_abs] at h2
+  have hA := Real.sqrt_nonneg (∑ i, P i ^ 2)
+  have hB := Real.sqrt_nonneg (∑ i, Q i ^ 2)
+  have sA := Real.sq_sqrt (Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => sq_nonneg (P i))
+  have hAB : ∑ i, (|P i| + |Q i|) ^ 2
+      ≤ (Real.sqrt (∑ i, P i ^ 2) + Real.sqrt (∑ i, Q i ^ 2)) ^ 2 := by
+    have h0 : 0 ≤ ∑ i, (|P i| + |Q i|) ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg _
+    rw [← Real.sq_sqrt h0]
+    exact pow_le_pow_left₀ (Real.sqrt_nonneg _) h2 2
+  have hR := Real.sqrt_nonneg (m ^ 2 + ∑ i, P i ^ 2)
+  have sR := Real.sq_sqrt (show 0 ≤ m ^ 2 + ∑ i, P i ^ 2 by
+    have := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => sq_nonneg (P i); positivity)
+  have hAR : Real.sqrt (∑ i, P i ^ 2) ≤ Real.sqrt (m ^ 2 + ∑ i, P i ^ 2) :=
+    Real.sqrt_le_sqrt (by nlinarith [sq_nonneg m])
+  have e0 : trussEnergy a 0 k = Real.sqrt (∑ i, Q i ^ 2) := by simp [trussEnergy, hQ]
+  rw [e0]
+  change Real.sqrt _ ≤ Real.sqrt (m ^ 2 + ∑ i, P i ^ 2) + _
+  rw [Real.sqrt_le_left (by positivity)]
+  nlinarith [mul_le_mul_of_nonneg_right hAR hB]
+
+/-- Along one direction the shortfall is strict: splitting always costs energy. -/
+theorem no_radiation_strict (x y : ℝ) (hx : 0 < x) (hy : 0 < y) (hxy : x + y ≤ π) :
+    Real.sin (x + y) < Real.sin x + Real.sin y := by
+  have sx := Real.sin_pos_of_pos_of_lt_pi hx (by linarith)
+  have sy := Real.sin_pos_of_pos_of_lt_pi hy (by linarith)
+  have cx : Real.cos x < 1 := by
+    have := Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith) hx
+    rwa [Real.cos_zero] at this
+  have cy : Real.cos y < 1 := by
+    have := Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith) hy
+    rwa [Real.cos_zero] at this
+  rw [Real.sin_add]; nlinarith
+
+end OneRule
+
+section MatterRule
+
+/-- Massless Wilson matter of §19 along one strut direction, x = ka, against the wave rule. -/
+theorem wilson_versus_truss (r x : ℝ) :
+    Real.sin x ^ 2 + (r * (1 - Real.cos x)) ^ 2 - (2 * Real.sin (x / 2)) ^ 2
+      = (r ^ 2 - 1) * (1 - Real.cos x) ^ 2 := by
+  have h1 := Real.sin_sq_add_cos_sq x
+  have h2 : Real.cos x = 1 - 2 * Real.sin (x / 2) ^ 2 := by
+    have h := Real.cos_two_mul (x / 2)
+    have h' := Real.sin_sq_add_cos_sq (x / 2)
+    rw [show 2 * (x / 2) = x by ring] at h
+    linarith
+  have h3 : (2 * Real.sin (x / 2)) ^ 2 = 2 * (1 - Real.cos x) := by rw [h2]; ring
+  rw [h3]; linear_combination h1
+
+/-- Matter and waves follow one rule along a strut iff the Wilson coefficient has r² = 1. -/
+theorem wilson_matches_iff (r : ℝ) :
+    (∀ x, Real.sin x ^ 2 + (r * (1 - Real.cos x)) ^ 2 = (2 * Real.sin (x / 2)) ^ 2) ↔
+      r ^ 2 = 1 := by
+  constructor
+  · intro h
+    have := wilson_versus_truss r π
+    rw [h π, Real.cos_pi] at this
+    linarith
+  · intro h x
+    have := wilson_versus_truss r x
+    rw [h] at this; linarith
+
+/-- With r = 1 on a cubic truss, a wave running along two directions at once (x = k₁a, y = k₂a)
+    still travels slower than the matter: the squared energies differ by 2(1 − cos x)(1 − cos y). -/
+theorem wilson_mismatch (x y : ℝ) :
+    Real.sin x ^ 2 + Real.sin y ^ 2 + ((1 - Real.cos x) + (1 - Real.cos y)) ^ 2
+      - ((2 * Real.sin (x / 2)) ^ 2 + (2 * Real.sin (y / 2)) ^ 2)
+      = 2 * (1 - Real.cos x) * (1 - Real.cos y) := by
+  have hx := wilson_versus_truss 1 x
+  have hy := wilson_versus_truss 1 y
+  linear_combination hx + hy
+
+/-- Dirac matter built on half-steps squares exactly to the wave rule, in all three directions. -/
+theorem half_step_dirac (E a k₁ k₂ k₃ : ℝ) :
+    let q : ℝ → ℂ := fun k => ((2 / a * Real.sin (k * a / 2) : ℝ) : ℂ)
+    ((E : ℂ) • g0 - q k₁ • g1 - q k₂ • g2 - q k₃ • g3) *
+        ((E : ℂ) • g0 - q k₁ • g1 - q k₂ • g2 - q k₃ • g3) =
+      ((E ^ 2 - trussEnergy a 0 ![k₁, k₂, k₃] ^ 2 : ℝ) : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  intro q
+  rw [dirac_square_4d]
+  congr 1
+  unfold trussEnergy
+  rw [Real.sq_sqrt (add_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _))]
+  simp only [q, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+  push_cast; ring
+
+end MatterRule
+
+section StoppingLengths
+
+/-- Energy lost to gravitational waves, summed over the share z carried off: the factor 1/168. -/
+theorem gravity_share : ∫ z in (0 : ℝ)..1, z ^ 5 * (1 - z) ^ 2 = 1 / 168 := by
+  have hd : ∀ z ∈ Set.uIcc (0 : ℝ) 1, HasDerivAt
+      (fun z : ℝ => z ^ 6 / 6 - 2 * (z ^ 7 / 7) + z ^ 8 / 8) (z ^ 5 * (1 - z) ^ 2) z := by
+    intro z _
+    refine ((((hasDerivAt_pow 6 z).div_const 6).sub
+      (((hasDerivAt_pow 7 z).div_const 7).const_mul 2)).add
+      ((hasDerivAt_pow 8 z).div_const 8)).congr_deriv ?_
+    push_cast; ring
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
+    ((by fun_prop : Continuous fun z : ℝ => z ^ 5 * (1 - z) ^ 2).intervalIntegrable _ _)]
+  norm_num
+
+/-- 10²⁰ eV (16.02 J) in Planck units, for struts of length ℓ_p. -/
+theorem cosmic_energy (x : ℝ) (hx : 0 < x) (h : x ^ 2 = (16.02 / (SI.ħ * SI.c)) ^ 2 * lp2 SI) :
+    8.18e-9 < x ∧ x < 8.2e-9 := by
+  have h1 : (8.18e-9 : ℝ) ^ 2 < x ^ 2 := by rw [h]; unfold lp2; norm_num [SI]
+  have h2 : x ^ 2 < (8.2e-9 : ℝ) ^ 2 := by rw [h]; unfold lp2; norm_num [SI]
+  exact ⟨lt_of_pow_lt_pow_left₀ 2 hx.le h1, lt_of_pow_lt_pow_left₀ 2 (by norm_num) h2⟩
+
+theorem planck_length_bounds : 1.61e-35 < lp SI ∧ lp SI < 1.62e-35 := by
+  unfold lp
+  constructor
+  · rw [Real.lt_sqrt (by norm_num)]; unfold lp2; norm_num [SI]
+  · rw [Real.sqrt_lt' (by norm_num)]; unfold lp2; norm_num [SI]
+
+/-- Gravity alone would let such a particle cross over 10²⁶ m, some ten billion light-years. -/
+theorem gravity_stopping (x : ℝ) (hx : 0 < x)
+    (h : x ^ 2 = (16.02 / (SI.ħ * SI.c)) ^ 2 * lp2 SI) : 1e26 < 24192 * lp SI / x ^ 7 := by
+  have hb := (cosmic_energy x hx h).2
+  have h7 : x ^ 7 < (8.2e-9) ^ 7 := pow_lt_pow_left₀ hb hx.le (by norm_num)
+  rw [lt_div_iff₀ (by positivity)]
+  have := planck_length_bounds.1
+  norm_num at h7 this ⊢; linarith
+
+/-- Light would stop a charged particle in under two micrometres (1/α < 138). -/
+theorem light_stopping (x : ℝ) (hx : 0 < x)
+    (h : x ^ 2 = (16.02 / (SI.ħ * SI.c)) ^ 2 * lp2 SI) :
+    240 * 138 * lp SI / x ^ 3 < 2e-6 := by
+  have hb := (cosmic_energy x hx h).1
+  have h3 : (8.18e-9) ^ 3 < x ^ 3 := pow_lt_pow_left₀ hb (by norm_num) (by norm_num)
+  rw [div_lt_iff₀ (by positivity)]
+  have := planck_length_bounds.2
+  norm_num at h3 this ⊢; linarith
+
+end StoppingLengths
+
+/-- Three quanta sharing a wavevector equally hold more energy than one quantum carrying it all, by
+    4 sin³(x/3) in units of 2/a, x = ka/2. -/
+theorem bundle_excess (x : ℝ) : 3 * Real.sin (x / 3) - Real.sin x = 4 * Real.sin (x / 3) ^ 3 := by
+  have h := Real.sin_three_mul (x / 3)
+  rw [show 3 * (x / 3) = x by ring] at h
+  rw [h]; ring
+
+/-- At 10²⁰ eV that excess, a fraction (8/9)(ka)²/24 of the energy, could create a mass
+    M² = 2E·ΔE above (200 GeV)², in joules. -/
+theorem bundle_mass :
+    (200 * 1.602176634e-10) ^ 2 <
+      2 * 16.02 ^ 2 * (8 / 9 * ((16.02 / (SI.ħ * SI.c)) ^ 2 * lp2 SI / 24)) := by
+  unfold lp2; norm_num [SI]
+
 /-! ## Axiom audit -/
 
 #print axioms planck_bridge
@@ -5134,5 +5623,42 @@ theorem metre_wormhole : 1.2e44 < SI.c ^ 4 * 1 / SI.G := by norm_num [SI]
 #print axioms negative_energy_budget
 #print axioms casimir_plates
 #print axioms metre_wormhole
+#print axioms rapidity_add
+#print axioms rocket_rapidity
+#print axioms below_light
+#print axioms light_drive_ratio
+#print axioms return_trip_at_nine_tenths
+#print axioms chemical_hopeless
+#print axioms kinetic_energy_bound
+#print axioms starship_energy
+#print axioms sail_power
+#print axioms ship_clock
+#print axioms thirty_year_rapidity
+#print axioms exp_fifteen
+#print axioms andromeda_in_thirty_years
+#print axioms andromeda_fuel
+#print axioms nearest_star_on_board
+#print axioms no_earlier_arrival
+#print axioms best_departure
+#print axioms truss_drag_modes
+#print axioms no_drag_below
+#print axioms drag_wavelength
+#print axioms cosmic_ray_lag
+#print axioms ftl_reverses_time
+#print axioms abs_sin_add_le'
+#print axioms root_sum_triangle
+#print axioms no_radiation
+#print axioms no_radiation_strict
+#print axioms wilson_versus_truss
+#print axioms wilson_matches_iff
+#print axioms wilson_mismatch
+#print axioms half_step_dirac
+#print axioms gravity_share
+#print axioms cosmic_energy
+#print axioms planck_length_bounds
+#print axioms gravity_stopping
+#print axioms light_stopping
+#print axioms bundle_excess
+#print axioms bundle_mass
 
 end QTS
