@@ -53,6 +53,9 @@
   §43 Assumptions made explicit     — causal truss, throat bounds, collapse model, Regge–Newton bridge
   §44 The quantum truss             — one Hermitian model for geometry, gauge and matter; unitary,
                                       probability- and energy-conserving; geometry evolves under moves T
+  §45 Field energy                  — gravity binds; no vacuum traps; M(A)² ≤ S(A)|W|/(2πG), sharp
+  §46 Shells                        — inverse-square from struts; flat rotation curves iff w ∝ r
+  §47 Orbits and holes              — escape, tides, Roche, photon sphere 3m, ISCO 6m
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -2545,7 +2548,9 @@ Hypotheses this file does not prove:
 * The collapse member law (`EffectiveDensityModel`).
 * A global time function (`CausalTruss`).
 * The value of Λ (`lambda_hierarchy`, Planck 2018).
-* The lapse in §37 — taken from GR. -/
+* The lapse in §37 — taken from GR.
+* The Schwarzschild effective potentials (`photonV`, `orbitV`, §47) — taken from GR.
+* How strut conductance grows with radius (`ShellTruss.w`, §46) — an input, not derived. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where
@@ -2684,6 +2689,437 @@ theorem QuantumTrussModel.ofRegge_moves (R : Regge4 Ed Hh) (ℓ : Conf → Ed �
   rw [QuantumTrussModel.ofRegge_H]; exact regge_geometry_moves R ℓ T hT c d hcd hmove
 
 end QuantumTrussModelSec
+
+/-! ## §45 Field energy: gravity binds
+
+Each strut stores energy w(Δφ)². Summing by parts, the gravitational self-energy ½Σρφ of any
+truss is minus that stored energy, so it is never positive: gravity on a truss binds. The mass
+distribution fixes the field on every strut. Cauchy–Schwarz on the struts crossing ∂A then bounds
+the mass in A by its cut weight and the binding energy, with no potential-difference constant D
+as in `mass_le_entropy`. As there, "entropy" means the cut weight of §9. -/
+
+section FieldEnergy
+variable {V : Type*} [Fintype V]
+
+/-- Energy stored in the struts; the double sum counts each strut twice. -/
+noncomputable def strutEnergy (w : V → V → ℝ) (φ : V → ℝ) : ℝ :=
+  (∑ x, ∑ y, w x y * (φ y - φ x) ^ 2) / 2
+
+theorem strutEnergy_nonneg (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (φ : V → ℝ) :
+    0 ≤ strutEnergy w φ :=
+  div_nonneg (Finset.sum_nonneg fun x _ => Finset.sum_nonneg fun y _ =>
+    mul_nonneg (hw x y) (sq_nonneg _)) zero_le_two
+
+/-- Summation by parts: Σ φ·Lφ = −(strut energy). -/
+theorem sum_mul_lap (w : V → V → ℝ) (hw : ∀ x y, w x y = w y x) (φ : V → ℝ) :
+    ∑ x, φ x * lap w φ x = -strutEnergy w φ := by
+  have h1 : ∑ x, φ x * lap w φ x = ∑ x, ∑ y, φ x * (w x y * (φ y - φ x)) := by
+    simp only [lap, Finset.mul_sum]
+  have h2 : ∑ x, ∑ y, φ x * (w x y * (φ y - φ x)) = ∑ x, ∑ y, φ y * (w x y * (φ x - φ y)) := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by rw [hw y x]
+  have h3 : ∑ x, ∑ y, φ x * (w x y * (φ y - φ x)) + ∑ x, ∑ y, φ y * (w x y * (φ x - φ y))
+      = -∑ x, ∑ y, w x y * (φ y - φ x) ^ 2 := by
+    simp only [← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
+  unfold strutEnergy; rw [h1]; linarith
+
+/-- Superposition: the Laplacian of a difference of potentials is the difference. -/
+theorem lap_sub (w : V → V → ℝ) (φ ψ : V → ℝ) (x : V) :
+    lap w (fun z => φ z - ψ z) x = lap w φ x - lap w ψ x := by
+  unfold lap; rw [← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun y _ => by ring
+
+/-- Mass determines gravity: two potentials with the same source give the same pull on every
+    strut. -/
+theorem field_unique (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (hw : ∀ x y, 0 ≤ w x y)
+    (φ ψ : V → ℝ) (h : ∀ x, lap w φ x = lap w ψ x) (x y : V) :
+    w x y * (φ y - φ x) = w x y * (ψ y - ψ x) := by
+  have h0 := sum_mul_lap w hs (fun z => φ z - ψ z)
+  simp only [lap_sub, h, sub_self, mul_zero, Finset.sum_const_zero] at h0
+  have hE : ∑ x, ∑ y, w x y * ((φ y - ψ y) - (φ x - ψ x)) ^ 2 = 0 := by
+    unfold strutEnergy at h0; linarith
+  have hterm : ∀ a b, 0 ≤ w a b * ((φ b - ψ b) - (φ a - ψ a)) ^ 2 := fun a b =>
+    mul_nonneg (hw a b) (sq_nonneg _)
+  have h1 := (Finset.sum_eq_zero_iff_of_nonneg
+    (fun a _ => Finset.sum_nonneg fun b _ => hterm a b)).mp hE x (Finset.mem_univ x)
+  have h2 := (Finset.sum_eq_zero_iff_of_nonneg (fun b _ => hterm x b)).mp h1 y (Finset.mem_univ y)
+  rcases mul_eq_zero.mp h2 with h3 | h3
+  · rw [h3]; ring
+  · have := pow_eq_zero_iff (two_ne_zero) |>.mp h3
+    have e : φ y - φ x = ψ y - ψ x := by linarith
+    rw [e]
+
+/-- No gravity trap in empty space (discrete Earnshaw): at a massless joint tied to another
+    joint, the potential is never a strict minimum over the joints it is tied to. -/
+theorem no_vacuum_trap (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (φ : V → ℝ) (x : V)
+    (hvac : lap w φ x = 0) (htied : ∃ y, y ≠ x ∧ 0 < w x y) :
+    ¬ ∀ y, y ≠ x → 0 < w x y → φ x < φ y := by
+  intro hmin
+  obtain ⟨y, hy, hwy⟩ := htied
+  have hpos : 0 < lap w φ x := by
+    unfold lap
+    refine Finset.sum_pos' (fun z _ => ?_) ⟨y, Finset.mem_univ y, ?_⟩
+    · by_cases hz : z = x
+      · subst hz; simp
+      · rcases (hw x z).eq_or_lt with h0 | h0
+        · rw [← h0]; simp
+        · exact mul_nonneg h0.le (sub_nonneg.mpr (hmin z hz h0).le)
+    · exact mul_pos hwy (sub_pos.mpr (hmin y hy hwy))
+  linarith
+
+variable [DecidableEq V]
+
+/-- The struts crossing ∂A hold at most the whole strut energy. -/
+theorem crossing_energy_le (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (hw : ∀ x y, 0 ≤ w x y)
+    (φ : V → ℝ) (A : Finset V) :
+    ∑ x ∈ A, ∑ y ∈ Aᶜ, w x y * (φ y - φ x) ^ 2 ≤ strutEnergy w φ := by
+  have hn : ∀ (B C : Finset V), 0 ≤ ∑ x ∈ B, ∑ y ∈ C, w x y * (φ y - φ x) ^ 2 := fun B C =>
+    Finset.sum_nonneg fun x _ => Finset.sum_nonneg fun y _ => mul_nonneg (hw x y) (sq_nonneg _)
+  have hsw : ∑ x ∈ Aᶜ, ∑ y ∈ A, w x y * (φ y - φ x) ^ 2
+      = ∑ x ∈ A, ∑ y ∈ Aᶜ, w x y * (φ y - φ x) ^ 2 := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by rw [hs y x]; ring
+  have htot : ∑ x, ∑ y, w x y * (φ y - φ x) ^ 2
+      = (∑ x ∈ A, ∑ y ∈ A, w x y * (φ y - φ x) ^ 2
+          + ∑ x ∈ A, ∑ y ∈ Aᶜ, w x y * (φ y - φ x) ^ 2)
+        + (∑ x ∈ Aᶜ, ∑ y ∈ A, w x y * (φ y - φ x) ^ 2
+          + ∑ x ∈ Aᶜ, ∑ y ∈ Aᶜ, w x y * (φ y - φ x) ^ 2) := by
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_sum_compl A]
+    congr 1 <;> exact Finset.sum_congr rfl fun x _ => (Finset.sum_add_sum_compl A _).symm
+  unfold strutEnergy
+  rw [htot, hsw]
+  linarith [hn A A, hn Aᶜ Aᶜ]
+
+/-- Cauchy–Schwarz across a cut: flux² ≤ (cut weight) × (strut energy). -/
+theorem flux_sq_le (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (hw : ∀ x y, 0 ≤ w x y)
+    (φ : V → ℝ) (A : Finset V) :
+    boundaryFlux w φ A ^ 2 ≤ cutEntropy w A * strutEnergy w φ := by
+  have hcs : boundaryFlux w φ A ^ 2 ≤
+      cutEntropy w A * ∑ x ∈ A, ∑ y ∈ Aᶜ, w x y * (φ y - φ x) ^ 2 := by
+    rw [cut_eq]; unfold boundaryFlux
+    rw [← Finset.sum_product', ← Finset.sum_product', ← Finset.sum_product']
+    refine Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul _ (fun p _ => hw _ _)
+      (fun p _ => mul_nonneg (hw _ _) (sq_nonneg _)) (fun p _ => le_of_eq (by ring))
+  exact hcs.trans (mul_le_mul_of_nonneg_left (crossing_energy_le w hs hw φ A) (cut_nonneg w hw A))
+
+namespace QTSTruss
+variable (T : QTSTruss V)
+
+/-- Gravitational self-energy ½Σρφ. It does not depend on the zero of φ, as total mass is 0. -/
+noncomputable def selfEnergy : ℝ := (∑ x, T.ρ x * T.φ x) / 2
+
+theorem selfEnergy_eq : T.selfEnergy = -strutEnergy T.w T.φ / (8 * π * T.G) := by
+  have hG := T.G_pos; have hπ := Real.pi_pos
+  have h := sum_mul_lap T.w T.w_symm T.φ
+  simp only [T.poisson] at h
+  have e : ∑ x, T.φ x * (4 * π * T.G * T.ρ x) = 4 * π * T.G * ∑ x, T.ρ x * T.φ x := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun x _ => by ring
+  rw [e] at h
+  unfold selfEnergy
+  rw [← h]; field_simp; ring
+
+/-- Gravity binds: the self-energy of every truss is ≤ 0. -/
+theorem gravity_binds : T.selfEnergy ≤ 0 := by
+  have hG := T.G_pos; have hπ := Real.pi_pos
+  rw [T.selfEnergy_eq]
+  exact div_nonpos_of_nonpos_of_nonneg
+    (neg_nonpos.mpr (strutEnergy_nonneg T.w T.w_nonneg T.φ)) (by positivity)
+
+/-- Mass, entropy and binding energy: M(A)² ≤ S(A)·|W| / (2πG) for every region A, where
+    W ≤ 0 is the self-energy and S the cut weight. -/
+theorem mass_sq_le_entropy_binding (A : Finset V) :
+    T.mass A ^ 2 ≤ T.entropy A * (-T.selfEnergy) / (2 * π * T.G) := by
+  have hG := T.G_pos; have hπ := Real.pi_pos
+  have h := flux_sq_le T.w T.w_symm T.w_nonneg T.φ A
+  rw [T.gauss A] at h
+  have e : strutEnergy T.w T.φ = 8 * π * T.G * (-T.selfEnergy) := by
+    rw [T.selfEnergy_eq]; field_simp
+  rw [e] at h
+  rw [le_div_iff₀ (by positivity)]
+  have h8 : 0 < 8 * π * T.G := by positivity
+  refine le_of_mul_le_mul_left ?_ h8
+  unfold entropy
+  nlinarith [h]
+
+end QTSTruss
+
+/-- The bound is sharp: the two-joint truss of §28 attains equality. -/
+theorem twoJoint_saturates :
+    twoJoint.mass {0} ^ 2 = twoJoint.entropy {0} * (-twoJoint.selfEnergy) / (2 * π * twoJoint.G) := by
+  have := Real.pi_pos
+  have hc : (Finset.univ.filter fun x : Fin 2 => ¬x = 0).card = 1 := by decide
+  simp [hc, QTSTruss.mass, QTSTruss.entropy, QTSTruss.selfEnergy, twoJoint, cutEntropy,
+    Fin.sum_univ_two]
+  field_simp; norm_num
+
+end FieldEnergy
+
+/-! ## §46 Shells: inverse-square gravity and rotation curves
+
+`inverse_square` (§9b) assumed the flux through a sphere. Here it follows from the strut law. Take
+shells n = 0, 1, 2, … a distance a apart, with total conductance w n between shells n and n + 1,
+and mass m n on shell n. Balance at each shell gives w n·(φ(n+1) − φ n) = 4πG·(mass inside).
+
+How gravity falls off is then set by how strut capacity grows with radius:
+* w ∝ r² (struts spread evenly over the sphere): g = GM/r², and orbital speeds fall as 1/√r.
+* w ∝ r: g ∝ 1/r and orbital speeds are constant.
+
+`flat_rotation_iff` makes this exact: outside the mass, rotation curves are flat iff w ∝ r. This
+is a conditional statement. QTS has not derived w ∝ r at any scale, and nothing here says that
+galaxies work this way rather than by unseen mass. -/
+
+/-- A spherically symmetric truss reduced to its shells. -/
+structure ShellTruss where
+  G : ℝ
+  G_pos : 0 < G
+  /-- shell spacing -/
+  a : ℝ
+  a_pos : 0 < a
+  /-- radius of the gap between shells n and n + 1 -/
+  r : ℕ → ℝ
+  r_pos : ∀ n, 0 < r n
+  /-- total strut conductance between shells n and n + 1 -/
+  w : ℕ → ℝ
+  w_pos : ∀ n, 0 < w n
+  φ : ℕ → ℝ
+  m : ℕ → ℝ
+  poisson_zero : w 0 * (φ 1 - φ 0) = 4 * π * G * m 0
+  poisson_succ : ∀ n, w (n + 1) * (φ (n + 2) - φ (n + 1)) - w n * (φ (n + 1) - φ n)
+    = 4 * π * G * m (n + 1)
+
+namespace ShellTruss
+variable (T : ShellTruss)
+
+/-- Mass on shells 0, …, n. -/
+def enclosed (n : ℕ) : ℝ := ∑ i ∈ Finset.range (n + 1), T.m i
+
+/-- Field strength between shells n and n + 1. -/
+noncomputable def g (n : ℕ) : ℝ := (T.φ (n + 1) - T.φ n) / T.a
+
+/-- Squared speed of a circular orbit, v² = g·r. -/
+noncomputable def orbitalSpeedSq (n : ℕ) : ℝ := T.g n * T.r n
+
+/-- Gauss's law for shells, from the strut law alone. -/
+theorem shell_gauss (n : ℕ) :
+    T.w n * (T.φ (n + 1) - T.φ n) = 4 * π * T.G * T.enclosed n := by
+  induction n with
+  | zero => simpa [enclosed] using T.poisson_zero
+  | succ n ih =>
+    have h := T.poisson_succ n
+    have e : T.enclosed (n + 1) = T.enclosed n + T.m (n + 1) := by
+      unfold enclosed; rw [Finset.sum_range_succ]
+    rw [e, mul_add, ← ih, ← h]; ring
+
+theorem field_eq (n : ℕ) : T.g n = 4 * π * T.G * T.enclosed n / (T.w n * T.a) := by
+  have ha := T.a_pos; have hw := T.w_pos n
+  rw [← T.shell_gauss n]; unfold g; field_simp
+
+/-- Newton's shell theorem, inside: a hollow truss has no field in its cavity. -/
+theorem hollow_no_field (n : ℕ) (h : ∀ i ≤ n, T.m i = 0) : T.g n = 0 := by
+  have : T.enclosed n = 0 := Finset.sum_eq_zero fun i hi => h i (by
+    have := Finset.mem_range.mp hi; omega)
+  rw [T.field_eq, this]; simp
+
+/-- Inverse-square law from struts: if they fill the sphere evenly, w = 4πr²/a, then
+    g = G·M(inside)/r². -/
+theorem inverse_square_of_area (n : ℕ) (hw : T.w n = 4 * π * T.r n ^ 2 / T.a) :
+    T.g n = T.G * T.enclosed n / T.r n ^ 2 := by
+  have ha := T.a_pos; have hr := T.r_pos n; have := Real.pi_pos
+  rw [T.field_eq, hw]; field_simp
+
+/-- No mass outside shell N: the enclosed mass stays constant. -/
+theorem enclosed_const (N : ℕ) (hvac : ∀ i, N < i → T.m i = 0) (n : ℕ) (hn : N ≤ n) :
+    T.enclosed n = T.enclosed N := by
+  induction n, hn using Nat.le_induction with
+  | base => rfl
+  | succ n hn ih =>
+    have e : T.enclosed (n + 1) = T.enclosed n + T.m (n + 1) := by
+      unfold enclosed; rw [Finset.sum_range_succ]
+    rw [e, ih, hvac (n + 1) (by omega), add_zero]
+
+/-- Outside the mass, rotation curves are flat iff strut conductance grows in proportion to r. -/
+theorem flat_rotation_iff (N : ℕ) (hM : 0 < T.enclosed N) (hvac : ∀ i, N < i → T.m i = 0) :
+    (∀ n ≥ N, T.orbitalSpeedSq n = T.orbitalSpeedSq N) ↔
+      ∀ n ≥ N, T.w n / T.r n = T.w N / T.r N := by
+  have hG := T.G_pos; have hπ := Real.pi_pos; have ha := T.a_pos
+  refine forall₂_congr fun n hn => ?_
+  have hv : ∀ k, T.enclosed k = T.enclosed N →
+      T.orbitalSpeedSq k = 4 * π * T.G * T.enclosed N / T.a * (T.w k / T.r k)⁻¹ := by
+    intro k hk
+    have := T.w_pos k; have := T.r_pos k
+    unfold orbitalSpeedSq; rw [T.field_eq, hk]; field_simp
+  rw [hv n (T.enclosed_const N hvac n hn), hv N rfl]
+  have hc : 4 * π * T.G * T.enclosed N / T.a ≠ 0 := by positivity
+  rw [mul_right_inj' hc, inv_inj]
+
+/-- With evenly spread struts, speeds outside the mass obey v² = GM/r (Keplerian fall-off). -/
+theorem keplerian_speed (N n : ℕ) (hvac : ∀ i, N < i → T.m i = 0) (hn : N ≤ n)
+    (hw : T.w n = 4 * π * T.r n ^ 2 / T.a) :
+    T.orbitalSpeedSq n = T.G * T.enclosed N / T.r n := by
+  have hr := T.r_pos n
+  unfold orbitalSpeedSq
+  rw [T.inverse_square_of_area n hw, T.enclosed_const N hvac n hn]; field_simp
+
+end ShellTruss
+
+/-- A shell truss with one unit of mass at the centre and any positive conductances, so the
+    theorems above are not vacuous. -/
+noncomputable def pointMassShells (r w : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hw : ∀ n, 0 < w n) :
+    ShellTruss where
+  G := 1
+  G_pos := one_pos
+  a := 1
+  a_pos := one_pos
+  r := r
+  r_pos := hr
+  w := w
+  w_pos := hw
+  φ n := ∑ i ∈ Finset.range n, 4 * π / w i
+  m n := if n = 0 then 1 else 0
+  poisson_zero := by
+    have := (hw 0).ne'
+    simp; field_simp
+  poisson_succ n := by
+    have h1 := (hw n).ne'; have h2 := (hw (n + 1)).ne'
+    simp only [Finset.sum_range_succ, add_sub_cancel_left, Nat.add_eq_zero_iff, one_ne_zero,
+      and_false, ↓reduceIte]
+    field_simp; ring
+
+/-! ## §47 Orbits, tides and black-hole orbits
+
+Textbook space physics in the field g = GM/r² that §46 obtains from struts. The photon sphere and
+the innermost stable orbit use the Schwarzschild effective potentials, taken from GR and not
+derived from the truss; there m = GM/c² is the mass as a length, so the horizon is at 2m. -/
+
+/-- Escape speed is √2 times circular speed at the same radius. -/
+theorem escape_eq_sqrt_two_circular (G M r vc ve : ℝ) (hr : 0 < r) (hvc : 0 ≤ vc) (hve : 0 ≤ ve)
+    (circ : vc ^ 2 / r = G * M / r ^ 2) (esc : ve ^ 2 / 2 = G * M / r) :
+    ve = Real.sqrt 2 * vc := by
+  have h1 : vc ^ 2 = G * M / r := by field_simp at circ ⊢; linarith
+  have h2 : ve ^ 2 = (Real.sqrt 2 * vc) ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt zero_le_two, h1]; linarith
+  exact (sq_eq_sq₀ hve (by positivity)).mp h2
+
+/-- A circular orbit's energy per unit mass is −GM/(2r): half the potential energy (virial). -/
+theorem circular_orbit_energy (G M r v : ℝ) (hr : 0 < r) (circ : v ^ 2 / r = G * M / r ^ 2) :
+    v ^ 2 / 2 - G * M / r = -(G * M / (2 * r)) := by
+  have h1 : v ^ 2 = G * M / r := by field_simp at circ ⊢; linarith
+  rw [h1]; field_simp; ring
+
+/-- Derivative of c/xⁿ⁺¹. -/
+lemma hasDerivAt_div_pow (c r : ℝ) (hr : r ≠ 0) (n : ℕ) :
+    HasDerivAt (fun x => c / x ^ (n + 1)) (-((n + 1) * c / r ^ (n + 2))) r := by
+  have h := ((hasDerivAt_pow (n + 1) r).fun_inv (pow_ne_zero _ hr)).const_mul c
+  refine (h.congr_deriv ?_).congr_of_eventuallyEq (Eventually.of_forall fun x => ?_)
+  · push_cast; field_simp; ring
+  · exact div_eq_mul_inv _ _
+
+/-- Tides: the field GM/r² changes with distance at the rate −2GM/r³. -/
+theorem tidal_gradient (G M r : ℝ) (hr : r ≠ 0) :
+    HasDerivAt (fun x => G * M / x ^ 2) (-(2 * G * M / r ^ 3)) r := by
+  refine (hasDerivAt_div_pow (G * M) r hr 1).congr_deriv ?_
+  norm_num; ring
+
+/-- Roche limit (rigid, tide only): a moon of mass m and radius s at distance R holds itself
+    together against the tide 2GMs/R³ iff R³ > 2(M/m)s³. -/
+theorem roche_limit (G M m s R : ℝ) (hG : 0 < G) (hm : 0 < m) (hs : 0 < s) (hR : 0 < R) :
+    2 * G * M * s / R ^ 3 < G * m / s ^ 2 ↔ 2 * (M / m) * s ^ 3 < R ^ 3 := by
+  rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+  have e : 2 * (M / m) * s ^ 3 = 2 * M * s ^ 3 / m := by ring
+  rw [e, div_lt_iff₀ hm]
+  constructor
+  · intro h
+    refine lt_of_mul_lt_mul_left ?_ hG.le
+    linarith
+  · intro h
+    have := mul_lt_mul_of_pos_left h hG
+    linarith
+
+/-- Effective potential for light around a Schwarzschild black hole. -/
+noncomputable def photonV (m r : ℝ) : ℝ := (1 - 2 * m / r) / r ^ 2
+
+theorem photonV_deriv (m r : ℝ) (hr : r ≠ 0) :
+    HasDerivAt (photonV m) (-2 * (r - 3 * m) / r ^ 4) r := by
+  have h := (hasDerivAt_div_pow 1 r hr 1).sub (hasDerivAt_div_pow (2 * m) r hr 2)
+  refine (h.congr_deriv ?_).congr_of_eventuallyEq (Eventually.of_forall fun x => ?_)
+  · field_simp; norm_num; ring
+  · simp only [photonV, Pi.sub_apply]; ring
+
+/-- Photon sphere: light can circle a black hole only at r = 3GM/c², 1.5 horizon radii. -/
+theorem photon_sphere (m r : ℝ) (hr : r ≠ 0) :
+    HasDerivAt (photonV m) 0 r ↔ r = 3 * m := by
+  constructor
+  · intro h
+    have h0 := (photonV_deriv m r hr).unique h
+    rw [div_eq_zero_iff] at h0
+    rcases h0 with h0 | h0
+    · linarith
+    · exact absurd h0 (pow_ne_zero 4 hr)
+  · intro h
+    have := photonV_deriv m r hr
+    rwa [h, sub_self, mul_zero, zero_div, ← h] at this
+
+/-- Effective potential for a massive particle; J is squared angular momentum per unit mass,
+    in units of length². -/
+noncomputable def orbitV (m J r : ℝ) : ℝ := (1 - 2 * m / r) * (1 + J / r ^ 2)
+noncomputable def dOrbitV (m J r : ℝ) : ℝ := 2 * m / r ^ 2 - 2 * J / r ^ 3 + 6 * m * J / r ^ 4
+noncomputable def d2OrbitV (m J r : ℝ) : ℝ :=
+  -4 * m / r ^ 3 + 6 * J / r ^ 4 - 24 * m * J / r ^ 5
+
+theorem hasDerivAt_orbitV (m J r : ℝ) (hr : r ≠ 0) :
+    HasDerivAt (orbitV m J) (dOrbitV m J r) r := by
+  have h := (((hasDerivAt_div_pow (2 * m) r hr 0).const_sub 1).add
+    (hasDerivAt_div_pow J r hr 1)).sub (hasDerivAt_div_pow (2 * m * J) r hr 2)
+  refine (h.congr_deriv ?_).congr_of_eventuallyEq (Eventually.of_forall fun x => ?_)
+  · unfold dOrbitV; field_simp; norm_num; ring
+  · simp only [orbitV, Pi.sub_apply, Pi.add_apply]; ring
+
+theorem hasDerivAt_dOrbitV (m J r : ℝ) (hr : r ≠ 0) :
+    HasDerivAt (dOrbitV m J) (d2OrbitV m J r) r := by
+  have h := ((hasDerivAt_div_pow (2 * m) r hr 1).sub (hasDerivAt_div_pow (2 * J) r hr 2)).add
+    (hasDerivAt_div_pow (6 * m * J) r hr 3)
+  refine (h.congr_deriv ?_).congr_of_eventuallyEq (Eventually.of_forall fun x => ?_)
+  · unfold d2OrbitV; field_simp; norm_num; ring
+  · simp only [dOrbitV, Pi.sub_apply, Pi.add_apply]
+
+/-- Innermost stable circular orbit: the orbit is circular (V′ = 0) and marginally stable
+    (V″ = 0) iff r = 6GM/c², three horizon radii, with J = 12m². -/
+theorem isco (m J r : ℝ) (hm : 0 < m) (hr : 0 < r) :
+    (dOrbitV m J r = 0 ∧ d2OrbitV m J r = 0) ↔ (r = 6 * m ∧ J = 12 * m ^ 2) := by
+  have hr' := hr.ne'
+  have e1 : dOrbitV m J r = 2 * (m * r ^ 2 - J * r + 3 * m * J) / r ^ 4 := by
+    unfold dOrbitV; field_simp; ring
+  have e2 : d2OrbitV m J r = 2 * (-2 * m * r ^ 2 + 3 * J * r - 12 * m * J) / r ^ 5 := by
+    unfold d2OrbitV; field_simp; ring
+  rw [e1, e2, div_eq_zero_iff, div_eq_zero_iff]
+  simp only [pow_ne_zero _ hr', or_false]
+  constructor
+  · rintro ⟨h1, h2⟩
+    have h3 : J * (r - 6 * m) = 0 := by linarith
+    rcases mul_eq_zero.mp h3 with h | h
+    · subst h
+      have : 0 < m * r ^ 2 := by positivity
+      linarith
+    · have hr6 : r = 6 * m := by linarith
+      subst hr6
+      refine ⟨rfl, ?_⟩
+      have : m * (J - 12 * m ^ 2) = 0 := by linarith
+      rcases mul_eq_zero.mp this with h | h
+      · exact absurd h hm.ne'
+      · linarith
+  · rintro ⟨rfl, rfl⟩
+    constructor <;> ring
+
+/-- The Sun (1.989 × 10³⁰ kg) would be a black hole at about 2.95 km. -/
+theorem sun_horizon : 2953 < 2 * SI.G * 1.989e30 / SI.c ^ 2 ∧
+    2 * SI.G * 1.989e30 / SI.c ^ 2 < 2955 := by
+  constructor <;> norm_num [SI]
+
+/-- Escape speed from Earth (5.972 × 10²⁴ kg, 6371 km) is between 11.18 and 11.19 km/s. -/
+theorem earth_escape : (11180 : ℝ) ^ 2 < 2 * SI.G * 5.972e24 / 6371000 ∧
+    2 * SI.G * 5.972e24 / 6371000 < (11190 : ℝ) ^ 2 := by
+  constructor <;> norm_num [SI]
 
 /-! ## Axiom audit -/
 
@@ -2834,5 +3270,34 @@ end QuantumTrussModelSec
 #print axioms regge_diagonal_frozen
 #print axioms regge_geometry_moves
 #print axioms QuantumTrussModel.ofRegge_moves
+#print axioms strutEnergy_nonneg
+#print axioms sum_mul_lap
+#print axioms lap_sub
+#print axioms field_unique
+#print axioms no_vacuum_trap
+#print axioms crossing_energy_le
+#print axioms flux_sq_le
+#print axioms QTSTruss.selfEnergy_eq
+#print axioms QTSTruss.gravity_binds
+#print axioms QTSTruss.mass_sq_le_entropy_binding
+#print axioms twoJoint_saturates
+#print axioms ShellTruss.shell_gauss
+#print axioms ShellTruss.field_eq
+#print axioms ShellTruss.hollow_no_field
+#print axioms ShellTruss.inverse_square_of_area
+#print axioms ShellTruss.enclosed_const
+#print axioms ShellTruss.flat_rotation_iff
+#print axioms ShellTruss.keplerian_speed
+#print axioms escape_eq_sqrt_two_circular
+#print axioms circular_orbit_energy
+#print axioms tidal_gradient
+#print axioms roche_limit
+#print axioms photonV_deriv
+#print axioms photon_sphere
+#print axioms hasDerivAt_orbitV
+#print axioms hasDerivAt_dOrbitV
+#print axioms isco
+#print axioms sun_horizon
+#print axioms earth_escape
 
 end QTS
