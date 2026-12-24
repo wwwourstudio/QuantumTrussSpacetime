@@ -66,6 +66,7 @@
   §55 Are we alone?                 — (1 − p)^n; uncertainty favours alone; silence; contact
   §56 Strut response                — rules give flux ∝ g; frozen 1D struts give g², but fail tests
   §57 Negative energy               — Casimir effect summed exactly on a truss; its limits
+  §58 Space travel                  — relativistic rocket; ship time; fuel; drag from the truss
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -137,6 +138,7 @@ import QTS.Space.Stars
 import QTS.Space.AreWeAlone
 import QTS.Space.StrutResponse
 import QTS.Space.NegativeEnergy
+import QTS.Space.SpaceTravel
 
 open Real Filter Topology
 
@@ -437,5 +439,27 @@ namespace QTS
 #print axioms negative_energy_budget
 #print axioms casimir_plates
 #print axioms metre_wormhole
+#print axioms rapidity_add
+#print axioms rocket_rapidity
+#print axioms below_light
+#print axioms light_drive_ratio
+#print axioms return_trip_at_nine_tenths
+#print axioms chemical_hopeless
+#print axioms kinetic_energy_bound
+#print axioms starship_energy
+#print axioms sail_power
+#print axioms ship_clock
+#print axioms thirty_year_rapidity
+#print axioms exp_fifteen
+#print axioms andromeda_in_thirty_years
+#print axioms andromeda_fuel
+#print axioms nearest_star_on_board
+#print axioms no_earlier_arrival
+#print axioms best_departure
+#print axioms truss_drag_modes
+#print axioms no_drag_below
+#print axioms drag_wavelength
+#print axioms cosmic_ray_lag
+#print axioms ftl_reverses_time
 
 end QTS

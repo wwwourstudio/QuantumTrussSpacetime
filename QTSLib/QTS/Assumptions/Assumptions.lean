@@ -48,7 +48,10 @@ Hypotheses this file does not prove:
 * Thermal struts (§56): Unruh temperature, equipartition and Debye freezing. A candidate only; it
   is not part of QTS and fails the tests given there.
 * Negative energy (§57): ½ħω per mode, fixed ends, the Ford–Roman inequality, and the parallel-plate
-  Casimir density — standard quantum theory, not derived from the truss. -/
+  Casimir density — standard quantum theory, not derived from the truss.
+* Space travel (§58): special relativity, momentum conservation in the ship's frame, thrust 2P/c on
+  a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
+  say which waves could keep pace with a ship, not how strongly it couples to them. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where
