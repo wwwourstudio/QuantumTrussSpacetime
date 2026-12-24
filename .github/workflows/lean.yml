@@ -1,0 +1,42 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Build and check axioms
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the library
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          lake-package-directory: QTSLib
+          build-args: --wfail
+
+      - name: Check the library's axioms
+        working-directory: QTSLib
+        run: |
+          { echo 'import QTS'; cat ../.github/lean/check_axioms.lean; } > "$RUNNER_TEMP/library.lean"
+          lake env lean "$RUNNER_TEMP/library.lean"
+
+      - name: Check the single file and its axioms
+        working-directory: QTSLib
+        run: |
+          cat ../QTS.lean ../.github/lean/check_axioms.lean > "$RUNNER_TEMP/single.lean"
+          lake env lean -DwarningAsError=true "$RUNNER_TEMP/single.lean"

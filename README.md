@@ -1,5 +1,7 @@
 # Quantum Truss Spacetime (QTS)
 
+[![Lean](https://github.com/wwwourstudio/QuantumTrussSpacetime/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/wwwourstudio/QuantumTrussSpacetime/actions/workflows/lean.yml)
+
 QTS explores one idea: space as a truss, a network of struts joined at nodes. This repository works out what follows from that idea in [Lean 4](https://lean-lang.org) with [Mathlib](https://github.com/leanprover-community/mathlib4), so every step of the mathematics is checked by computer.
 
 **What the proofs show, and what they don't.** Lean checks that each conclusion follows from its stated assumptions. It does not check that the assumptions describe nature. Many sections are known physics, restated and proved; others apply the truss idea and reach conclusions that observation can test. QTS is not an established theory, and this work has not been peer reviewed.
@@ -63,7 +65,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 414 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 338 of them. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `ReggeModel`; the two-dimensional case is proved (`schlafli_2d`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 414 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 338 of them. GitHub rebuilds the library and checks the axioms of every theorem on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `ReggeModel`; the two-dimensional case is proved (`schlafli_2d`).
 
 ## Feedback
 
