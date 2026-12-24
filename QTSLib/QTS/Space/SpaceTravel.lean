@@ -33,8 +33,7 @@ keeps pace at all (`no_drag_below`).
 Cosmic rays that reach us therefore limit how far gravity can lag light: by under 2 × 10⁻¹⁵ if they
 come from our galaxy, and far less if they come from beyond it (Moore and Nelson 2001,
 arXiv:hep-ph/0106220). At 10²⁰ eV, Planck-length struts give a lag of 3 × 10⁻¹⁸
-(`cosmic_ray_lag`). That passes the first limit; the second could rule such struts out, and is not
-settled here.
+(`cosmic_ray_lag`). That passes the first limit; §59 takes up the second.
 
 **Faster than light** would reverse cause and effect for some observer (`ftl_reverses_time`), and
 the known warp and wormhole designs need the negative energy limited in §57.

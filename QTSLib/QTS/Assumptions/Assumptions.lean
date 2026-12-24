@@ -51,7 +51,9 @@ Hypotheses this file does not prove:
   Casimir density — standard quantum theory, not derived from the truss.
 * Space travel (§58): special relativity, momentum conservation in the ship's frame, thrust 2P/c on
   a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
-  say which waves could keep pace with a ship, not how strongly it couples to them. -/
+  say which waves could keep pace with a ship, not how strongly it couples to them.
+* Cosmic-ray test (§59): the stopping lengths rest on leading-order emission rates for a point
+  particle, entered as formulas and not derived from the truss. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where

@@ -67,6 +67,7 @@
   §56 Strut response                — rules give flux ∝ g; frozen 1D struts give g², but fail tests
   §57 Negative energy               — Casimir effect summed exactly on a truss; its limits
   §58 Space travel                  — relativistic rocket; ship time; fuel; drag from the truss
+  §59 Cosmic-ray test               — one rule for all forbids radiation; it fixes r² = 1 for matter
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -139,6 +140,7 @@ import QTS.Space.AreWeAlone
 import QTS.Space.StrutResponse
 import QTS.Space.NegativeEnergy
 import QTS.Space.SpaceTravel
+import QTS.Space.CosmicRayTest
 
 open Real Filter Topology
 
@@ -461,5 +463,20 @@ namespace QTS
 #print axioms drag_wavelength
 #print axioms cosmic_ray_lag
 #print axioms ftl_reverses_time
+#print axioms abs_sin_add_le'
+#print axioms root_sum_triangle
+#print axioms no_radiation
+#print axioms no_radiation_strict
+#print axioms wilson_versus_truss
+#print axioms wilson_matches_iff
+#print axioms wilson_mismatch
+#print axioms half_step_dirac
+#print axioms gravity_share
+#print axioms cosmic_energy
+#print axioms planck_length_bounds
+#print axioms gravity_stopping
+#print axioms light_stopping
+#print axioms bundle_excess
+#print axioms bundle_mass
 
 end QTS

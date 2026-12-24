@@ -99,6 +99,7 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Space.StrutResponse` — Weak-gravity response: linear by the rules; a thermal extension and why it fails (§56)
 - `QTS.Space.NegativeEnergy` — Casimir energy of a truss in closed form; limits on negative energy (§57)
 - `QTS.Space.SpaceTravel` — Relativistic rockets, ship time, fuel, departure rule, truss drag (§58)
+- `QTS.Space.CosmicRayTest` — What ultra-high-energy cosmic rays require of matter on the truss (§59)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
