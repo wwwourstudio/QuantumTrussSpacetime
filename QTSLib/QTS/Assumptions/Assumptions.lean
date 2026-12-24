@@ -37,7 +37,8 @@ Hypotheses this file does not prove:
 * Power-law and soft strut responses (`powerField`, `softField`, §49) — inputs, equivalent to
   MOND in the slope-4 case.
 * Uniform background and linear gravity in the Jeans analysis (`jeansSq`, §50).
-* Light deflection, Hawking evaporation and gravitational-wave loss rates (§51) — taken from GR. -/
+* Light deflection, Hawking evaporation and gravitational-wave loss rates (§51) — taken from GR.
+* The debris growth law, pair risks, constant-density drag and the 40 J/g threshold (§52). -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where

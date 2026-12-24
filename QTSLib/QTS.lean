@@ -60,6 +60,7 @@
   §49 Galaxies as a test            — linear struts fail Tully–Fisher; slope = 2 × entropy exponent
   §50 Limits set by the spacing     — density above which every mode collapses; light timing
   §51 Lensing, evaporation, inspiral — Einstein ring; M³ and r⁴ laws
+  §52 Clearing space junk           — removal ≥ 2√(βL) − 1/τ; target choice; Δv; drag
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -125,6 +126,7 @@ import QTS.Space.Escape
 import QTS.Space.GalaxyTest
 import QTS.Space.LatticeLimits
 import QTS.Space.RadiationAndLensing
+import QTS.Space.DebrisRemoval
 
 open Real Filter Topology
 
@@ -334,5 +336,19 @@ namespace QTS
 #print axioms einstein_ring
 #print axioms evaporation_rate
 #print axioms inspiral_rate
+#print axioms kessler_runaway
+#print axioms steady_iff
+#print axioms removal_needed
+#print axioms tipping_point
+#print axioms removedRisk_eq
+#print axioms sum_objectRisk
+#print axioms top_sum_max
+#print axioms greedy_half
+#print axioms deorbitDv_eq
+#print axioms deorbit_800km
+#print axioms propellant_needed
+#print axioms drag_decay
+#print axioms capture_energy
+#print axioms shatter_mass
 
 end QTS
