@@ -20,7 +20,7 @@
   §12 Black holes                   — horizon r_s = 2GM/c², S = A/4ℓ_p², T = ħc³/(8πGM)
   §13 Closed truss                  — Poisson forces mass = compaction excess (total zero)
   §14 Orbits                        — Kepler's third law from truss gravity
-  §15 Quantum gauge sector          — U(1) Kogut–Susskind: gauge invariance, energy ≤ Φ², EPR log d
+  §15 Quantum gauge sector          — U(1) Kogut–Susskind: gauge invariance, energy ≤ Φ² (quadratic at small Φ), EPR log d
   §16 Causality                     — strict time function ⇔ no closed loops (finite truss)
   §17 Cosmology                     — Friedmann eras, acceleration iff w < −1/3, de Sitter
   §18 Regge dynamics (3+1D)         — ∂S/∂ℓ_k = Σ_h ∂A_h/∂ℓ_k δ_h; flat solves; = −8πG T_k (Schläfli assumed)
@@ -34,14 +34,14 @@
   §26 Schrödinger dynamics          — U(t) = exp(−iHt) unitary, commutes with H: probability and energy conserved
   §27 Consistency                   — models: SI constants, tetrahedron (total curvature 4π), curved Regge, Dirac solution
   §28 One truss                     — QTSTruss: gravity+entanglement+mass on one object; Regge–Newton bridge
-  §29 Quantum Regge                 — Hermitian geometry Hamiltonian; eigenvalue = Regge action; conserved
+  §29 Quantum Regge                 — H = Regge action (diagonal) + moves T; frozen without T, evolves with it
   §30 Schläfli in 2D                — proved from Euclid's angle sum
   §31 3+1D matter, SU(N)            — 4D Dirac on shell; non-abelian Wilson loops gauge invariant
   §32 Calibration                   — ℓ_p² ∈ (2.61, 2.62)·10⁻⁷⁰ m² from CODATA; s and κ fixed
   §33 Yang–Mills                    — Re tr U ≤ N (action bounded), Metropolis detailed balance
   §34 Dynamical geometry            — geometries mix iff g ≠ 0; interacting strut pairs
   §35 Matter & Higgs                — transport around a hinge rotates by δ; spinors −1; Higgs mass² = 8λv²
-  §36 Lorentzian hinges & waves     — boost holonomy, flat iff Σ η = 0; wave energy conserved and positive under spectral CFL
+  §36 Lorentzian hinges & waves     — boost holonomy, flat iff Σ η = 0; wave energy conserved; positive under spectral CFL without drift
   §37 Light bending                 — GR's isotropic optical index; the lapse term doubles deflection
   §38 Calibration                   — ρ_Λ/ρ_P = Λℓ_p²/8π ∈ (10⁻¹²⁴, 10⁻¹²²); DC-1 with O(1) factors
   §39 Entanglement & models         — maximally entangled state has reduced state 1/d; every potential is a truss
@@ -52,7 +52,7 @@
   §42 Collapse and vacuum counting  — saturating members cap density, none ⇒ no bounce; √N/N = 10⁻¹²²
   §43 Assumptions made explicit     — causal truss, throat bounds, collapse model, Regge–Newton bridge
   §44 The quantum truss             — one Hermitian model for geometry, gauge and matter; unitary,
-                                      probability- and energy-conserving; Regge gravity is its sharp limit
+                                      probability- and energy-conserving; geometry evolves under moves T
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -183,7 +183,7 @@ namespace QTS
 #print axioms QTSTruss.mass_bound
 #print axioms QTSTruss.regge_newton_bridge
 #print axioms reggeHamiltonian_hermitian
-#print axioms regge_classical_limit
+#print axioms regge_sharp_energy
 #print axioms quantum_regge_conserved
 #print axioms schlafli_2d
 #print axioms dirac_square_4d
@@ -247,5 +247,25 @@ namespace QTS
 #print axioms time_iff_acyclic
 #print axioms waveQ_lower
 #print axioms waveQ_pos
+#print axioms heronSq_pos
+#print axioms hasDerivAt_heronArea
+#print axioms heron_no_global_derivative
+#print axioms heronRegge_eom
+#print axioms equilateral_admissible
+#print axioms waveQ_lower_on
+#print axioms waveQ_pos_on
+#print axioms waveQ_uniform
+#print axioms free_truss_no_strict_bound
+#print axioms meanZero_invariant
+#print axioms free_truss_stable
+#print axioms twoJointQ_model
+#print axioms ks_energy_small
+#print axioms ks_energy_no_linear_term
+#print axioms reggeMoveHamiltonian_hermitian
+#print axioms hasDerivAt_evolve_zero
+#print axioms commute_of_stationary
+#print axioms regge_diagonal_frozen
+#print axioms regge_geometry_moves
+#print axioms QuantumTrussModel.ofRegge_moves
 
 end QTS

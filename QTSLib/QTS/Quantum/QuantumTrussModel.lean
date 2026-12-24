@@ -1,6 +1,6 @@
 /-
   QTS · QuantumTrussModel
-  One quantum model for geometry, gauge and matter; Regge limit.
+  One quantum model for geometry, gauge and matter; Regge instance.
   Sections §44 of the Quantum Truss Spacetime formalization.
   Every theorem is proved from its stated hypotheses; physical assumptions are listed in
   `QTS.Assumptions.Assumptions`.
@@ -19,9 +19,10 @@ A single finite-dimensional quantum model. Its Hilbert space carries the truss's
 gauge and matter degrees of freedom; its Hamiltonian is the sum of a geometry, a gauge and a
 matter part, each Hermitian. From that alone: the total Hamiltonian is Hermitian, evolution
 exp(−iHt) is unitary, probability and energy are conserved for every t. The geometry-only
-instance built from a Regge model has the Regge action as the energy of every sharp geometry,
-so classical Regge gravity (§18, with its discrete Einstein equations) is the sharp-geometry
-limit of the quantum truss. What is not shown: which Hamiltonian nature uses. -/
+instance is built from a Regge model and a Hermitian matrix T of moves between geometries (§29).
+Its sharp geometries have the Regge action as energy by construction, and they evolve when T
+connects them. What is not shown: which T nature uses, or that classical Regge gravity (§18)
+emerges as a limit of this evolution. -/
 
 section QuantumTrussModelSec
 open Matrix
@@ -59,22 +60,37 @@ end QuantumTrussModel
 variable {Ed Hh Conf : Type*} [Fintype Ed] [Fintype Hh] [DecidableEq Ed]
   [Fintype Conf] [DecidableEq Conf]
 
-/-- The geometry-only quantum truss of a Regge model: basis states are whole geometries ℓ(c). -/
-noncomputable def QuantumTrussModel.ofRegge (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ) :
+/-- The geometry-only quantum truss of a Regge model: basis states are whole geometries ℓ(c),
+    and T holds the amplitudes for moves between them. -/
+noncomputable def QuantumTrussModel.ofRegge (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ)
+    (T : Matrix Conf Conf ℂ) (hT : T.IsHermitian) :
     QuantumTrussModel Conf where
-  Hgeo := reggeHamiltonian R ℓ
+  Hgeo := reggeMoveHamiltonian R ℓ T
   Hgauge := 0
   Hmat := 0
-  geo_herm := reggeHamiltonian_hermitian R ℓ
+  geo_herm := reggeMoveHamiltonian_hermitian R ℓ T hT
   gauge_herm := Matrix.isHermitian_zero
   mat_herm := Matrix.isHermitian_zero
 
-/-- Classical limit: the energy of a sharp geometry |c⟩⟨c| is its Regge action. -/
-theorem QuantumTrussModel.ofRegge_sharp (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ) (c : Conf) :
-    (Matrix.single c c (1 : ℂ) * (QuantumTrussModel.ofRegge R ℓ).H).trace = R.action (ℓ c) := by
-  have : (QuantumTrussModel.ofRegge R ℓ).H = reggeHamiltonian R ℓ := by
-    simp [QuantumTrussModel.H, QuantumTrussModel.ofRegge]
-  rw [this]; exact regge_classical_limit R ℓ c
+theorem QuantumTrussModel.ofRegge_H (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ)
+    (T : Matrix Conf Conf ℂ) (hT : T.IsHermitian) :
+    (QuantumTrussModel.ofRegge R ℓ T hT).H = reggeMoveHamiltonian R ℓ T := by
+  simp [QuantumTrussModel.H, QuantumTrussModel.ofRegge]
+
+/-- The energy of a sharp geometry |c⟩⟨c| is its Regge action (by construction, §29). -/
+theorem QuantumTrussModel.ofRegge_sharp (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ)
+    (T : Matrix Conf Conf ℂ) (hT : T.IsHermitian) (c : Conf) (hc : T c c = 0) :
+    (Matrix.single c c (1 : ℂ) * (QuantumTrussModel.ofRegge R ℓ T hT).H).trace =
+      R.action (ℓ c) := by
+  rw [QuantumTrussModel.ofRegge_H]; exact regge_sharp_energy R ℓ T c hc
+
+/-- Geometry evolves in the quantum truss whenever T connects c to another geometry. -/
+theorem QuantumTrussModel.ofRegge_moves (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ)
+    (T : Matrix Conf Conf ℂ) (hT : T.IsHermitian) (c d : Conf) (hcd : d ≠ c)
+    (hmove : T d c ≠ 0) :
+    ∃ t : ℝ, evolve t (QuantumTrussModel.ofRegge R ℓ T hT).H * Matrix.single c c (1 : ℂ) *
+      (evolve t (QuantumTrussModel.ofRegge R ℓ T hT).H)ᴴ ≠ Matrix.single c c 1 := by
+  rw [QuantumTrussModel.ofRegge_H]; exact regge_geometry_moves R ℓ T hT c d hcd hmove
 
 end QuantumTrussModelSec
 

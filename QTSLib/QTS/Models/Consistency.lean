@@ -38,22 +38,24 @@ theorem tetSurface_total_curvature : ∑ v, tetSurface.deficit v = 4 * π := by
 /-- A curved 3+1D Regge model satisfying Schläfli: one edge, one hinge, area = ℓ, constant
     deficit δ₀ ≠ 0. -/
 noncomputable def toyRegge (δ₀ : ℝ) : Regge4 (Fin 1) (Fin 1) where
+  admissible := Set.univ
+  admissible_open := isOpen_univ
   area _ ℓ := ℓ 0
   dArea _ _ _ := 1
   δ _ _ := δ₀
   dδ _ _ _ := 0
-  hasDerivArea h k ℓ := by
+  hasDerivArea h k ℓ _ := by
     have hk : k = 0 := Subsingleton.elim _ _
     subst hk
     simp only [Function.update_self]
     exact (hasDerivAt_id' 0).const_add _
-  hasDerivδ _ _ _ := hasDerivAt_const _ _
-  schlafli _ _ := by simp
+  hasDerivδ _ _ _ _ := hasDerivAt_const _ _
+  schlafli _ _ _ := by simp
 
 /-- The Regge equation of motion is non-vacuous: in the toy model ∂S/∂ℓ = δ₀. -/
 theorem toyRegge_eom (δ₀ : ℝ) (ℓ : Fin 1 → ℝ) :
     HasDerivAt (fun t => (toyRegge δ₀).action (Function.update ℓ 0 (ℓ 0 + t))) δ₀ 0 := by
-  have := regge_eom (toyRegge δ₀) ℓ 0
+  have := regge_eom (toyRegge δ₀) ℓ (Set.mem_univ _) 0
   simpa [toyRegge] using this
 
 open Matrix in
@@ -69,12 +71,14 @@ theorem dirac_solution_exists :
     cancellation between hinges (equal areas, opposite deficit variations), unlike `toyRegge`
     where it holds for a single term. Non-vacuity only: not a triangulation of anything. -/
 noncomputable def multiRegge (δ₀ δ₁ : ℝ) : Regge4 (Fin 3) (Fin 2) where
+  admissible := Set.univ
+  admissible_open := isOpen_univ
   area _ ℓ := ℓ 0 + ℓ 1
   dArea _ k _ := if k = 0 ∨ k = 1 then 1 else 0
   δ h ℓ := if h = 0 then δ₀ + (ℓ 0 - ℓ 1) else δ₁ - (ℓ 0 - ℓ 1)
   dδ h k _ := if h = 0 then (if k = 0 then 1 else if k = 1 then -1 else 0)
     else (if k = 0 then -1 else if k = 1 then 1 else 0)
-  hasDerivArea _ k ℓ := by
+  hasDerivArea _ k ℓ _ := by
     fin_cases k
     · have h1 : HasDerivAt (fun t : ℝ => (ℓ 0 + t) + ℓ 1) (1 + 0) 0 :=
         ((hasDerivAt_id' (0:ℝ)).const_add (ℓ 0)).add (hasDerivAt_const (0:ℝ) (ℓ 1))
@@ -89,7 +93,7 @@ noncomputable def multiRegge (δ₀ δ₁ : ℝ) : Regge4 (Fin 3) (Fin 2) where
     · convert hasDerivAt_const (0:ℝ) (ℓ 0 + ℓ 1) using 1
       · funext t; simp
       · simp
-  hasDerivδ h k ℓ := by
+  hasDerivδ h k ℓ _ := by
     fin_cases h <;> fin_cases k
     · have h1 : HasDerivAt (fun t : ℝ => δ₀ + ((ℓ 0 + t) - ℓ 1)) (0 + (1 - 0)) 0 :=
         (hasDerivAt_const (0:ℝ) δ₀).add (((hasDerivAt_id' (0:ℝ)).const_add (ℓ 0)).sub (hasDerivAt_const (0:ℝ) (ℓ 1)))
@@ -117,15 +121,40 @@ noncomputable def multiRegge (δ₀ δ₁ : ℝ) : Regge4 (Fin 3) (Fin 2) where
     · convert hasDerivAt_const (0:ℝ) (δ₁ - (ℓ 0 - ℓ 1)) using 1
       · funext t; simp
       · simp
-  schlafli k ℓ := by
+  schlafli k ℓ _ := by
     fin_cases k <;> simp [Fin.sum_univ_two]
 
 /-- Edge 2 touches no hinge, so the action does not change when it is varied. (Varying edge 0
     instead picks up both hinges' deficits, which sum to δ₀ + δ₁.) -/
 theorem multiRegge_edge2_decouples (δ₀ δ₁ : ℝ) (ℓ : Fin 3 → ℝ) :
     HasDerivAt (fun t => (multiRegge δ₀ δ₁).action (Function.update ℓ 2 (ℓ 2 + t))) 0 0 := by
-  have := regge_eom (multiRegge δ₀ δ₁) ℓ 2
+  have := regge_eom (multiRegge δ₀ δ₁) ℓ (Set.mem_univ _) 2
   convert this using 1
   simp [multiRegge]
+
+/-- A Regge model whose hinge is a real triangle: three edges, area by Heron's formula, defined
+    on exactly the nondegenerate triangles. The deficit is a constant δ₀, so Schläfli is
+    immediate; a full triangulation with varying deficits still needs the 3D/4D identity. -/
+noncomputable def heronRegge (δ₀ : ℝ) : Regge4 (Fin 3) (Fin 1) where
+  admissible := triangleLengths
+  admissible_open := triangleLengths_open
+  area _ ℓ := heronArea ℓ
+  dArea _ k ℓ := dHeronArea k ℓ
+  δ _ _ := δ₀
+  dδ _ _ _ := 0
+  hasDerivArea _ k ℓ hℓ := hasDerivAt_heronArea k ℓ hℓ
+  hasDerivδ _ _ _ _ := hasDerivAt_const _ _
+  schlafli _ _ _ := by simp
+
+/-- The equation of motion on a real triangle: ∂S/∂ℓ_k = (∂A/∂ℓ_k) δ₀. -/
+theorem heronRegge_eom (δ₀ : ℝ) (ℓ : Fin 3 → ℝ) (hℓ : ℓ ∈ triangleLengths) (k : Fin 3) :
+    HasDerivAt (fun t => (heronRegge δ₀).action (Function.update ℓ k (ℓ k + t)))
+      (dHeronArea k ℓ * δ₀) 0 := by
+  have := regge_eom (heronRegge δ₀) ℓ hℓ k
+  simpa [heronRegge] using this
+
+/-- The domain is not empty: the equilateral triangle is admissible. -/
+theorem equilateral_admissible : (fun _ => 1 : Fin 3 → ℝ) ∈ triangleLengths := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
 
 end QTS
