@@ -38,7 +38,11 @@ Hypotheses this file does not prove:
   MOND in the slope-4 case.
 * Uniform background and linear gravity in the Jeans analysis (`jeansSq`, §50).
 * Light deflection, Hawking evaporation and gravitational-wave loss rates (§51) — taken from GR.
-* The debris growth law, pair risks, constant-density drag and the 40 J/g threshold (§52). -/
+* The debris growth law, pair risks, constant-density drag and the 40 J/g threshold (§52).
+* ER = EPR itself (§53): a strut's weight is its entanglement, and horizon area counts entangled
+  pairs. The first is how QTS is built, the second is the Bekenstein–Hawking area law.
+* Stellar inputs (§54): the virial relation, black-body emission, constant opacity, degenerate
+  electron pressure, and Schwarzschild's interior solution. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where
