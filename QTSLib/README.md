@@ -84,6 +84,11 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Calibration.PlanckCalibration` — CODATA Planck area; stiffness and κ calibration (§32)
 - `QTS.Calibration.LambdaAndThroats` — Λ against the Planck scale; DC-1 with O(1) factors (§38)
 
+### Space
+- `QTS.Space.FieldEnergy` — Gravity binds; field fixed by mass; no vacuum traps; mass–entropy–binding bound (§45)
+- `QTS.Space.ShellTruss` — Inverse-square law from shells of struts; when rotation curves are flat (§46)
+- `QTS.Space.OrbitsAndHoles` — Escape speed, tides, Roche limit, photon sphere, innermost stable orbit (§47)
+
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 

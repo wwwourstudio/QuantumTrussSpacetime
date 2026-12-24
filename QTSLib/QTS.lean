@@ -53,6 +53,9 @@
   §43 Assumptions made explicit     — causal truss, throat bounds, collapse model, Regge–Newton bridge
   §44 The quantum truss             — one Hermitian model for geometry, gauge and matter; unitary,
                                       probability- and energy-conserving; geometry evolves under moves T
+  §45 Field energy                  — gravity binds; no vacuum traps; M(A)² ≤ S(A)|W|/(2πG), sharp
+  §46 Shells                        — inverse-square from struts; flat rotation curves iff w ∝ r
+  §47 Orbits and holes              — escape, tides, Roche, photon sphere 3m, ISCO 6m
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -111,6 +114,9 @@ import QTS.Relativity.LightAsLink
 import QTS.Cosmology.CollapseAndVacuum
 import QTS.Assumptions.Assumptions
 import QTS.Quantum.QuantumTrussModel
+import QTS.Space.FieldEnergy
+import QTS.Space.ShellTruss
+import QTS.Space.OrbitsAndHoles
 
 open Real Filter Topology
 
@@ -267,5 +273,34 @@ namespace QTS
 #print axioms regge_diagonal_frozen
 #print axioms regge_geometry_moves
 #print axioms QuantumTrussModel.ofRegge_moves
+#print axioms strutEnergy_nonneg
+#print axioms sum_mul_lap
+#print axioms lap_sub
+#print axioms field_unique
+#print axioms no_vacuum_trap
+#print axioms crossing_energy_le
+#print axioms flux_sq_le
+#print axioms QTSTruss.selfEnergy_eq
+#print axioms QTSTruss.gravity_binds
+#print axioms QTSTruss.mass_sq_le_entropy_binding
+#print axioms twoJoint_saturates
+#print axioms ShellTruss.shell_gauss
+#print axioms ShellTruss.field_eq
+#print axioms ShellTruss.hollow_no_field
+#print axioms ShellTruss.inverse_square_of_area
+#print axioms ShellTruss.enclosed_const
+#print axioms ShellTruss.flat_rotation_iff
+#print axioms ShellTruss.keplerian_speed
+#print axioms escape_eq_sqrt_two_circular
+#print axioms circular_orbit_energy
+#print axioms tidal_gradient
+#print axioms roche_limit
+#print axioms photonV_deriv
+#print axioms photon_sphere
+#print axioms hasDerivAt_orbitV
+#print axioms hasDerivAt_dOrbitV
+#print axioms isco
+#print axioms sun_horizon
+#print axioms earth_escape
 
 end QTS
