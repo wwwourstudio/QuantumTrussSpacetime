@@ -20,7 +20,7 @@
   §12 Black holes                   — horizon r_s = 2GM/c², S = A/4ℓ_p², T = ħc³/(8πGM)
   §13 Closed truss                  — Poisson forces mass = compaction excess (total zero)
   §14 Orbits                        — Kepler's third law from truss gravity
-  §15 Quantum gauge sector          — U(1) Kogut–Susskind: gauge invariance, energy ≤ Φ², EPR log d
+  §15 Quantum gauge sector          — U(1) Kogut–Susskind: gauge invariance, energy ≤ Φ² (quadratic at small Φ), EPR log d
   §16 Causality                     — strict time function ⇒ no closed timelike loops
   §17 Cosmology                     — Friedmann eras, acceleration iff w < −1/3, de Sitter
   §18 Regge dynamics (3+1D)         — ∂S/∂ℓ_k = Σ_h ∂A_h/∂ℓ_k δ_h; flat solves; = −8πG T_k (Schläfli assumed)
@@ -34,14 +34,14 @@
   §26 Schrödinger dynamics          — U(t) = exp(−iHt) unitary, commutes with H: probability and energy conserved
   §27 Consistency                   — models: SI constants, tetrahedron (total curvature 4π), curved Regge, Dirac solution
   §28 One truss                     — QTSTruss: gravity+entanglement+mass on one object; Regge–Newton bridge
-  §29 Quantum Regge                 — Hermitian geometry Hamiltonian; eigenvalue = Regge action; conserved
+  §29 Quantum Regge                 — H = Regge action (diagonal) + moves T; frozen without T, evolves with it
   §30 Schläfli in 2D                — proved from Euclid's angle sum
   §31 3+1D matter, SU(N)            — 4D Dirac on shell; non-abelian Wilson loops gauge invariant
   §32 Calibration                   — ℓ_p² ∈ (2.61, 2.62)·10⁻⁷⁰ m² from CODATA; s and κ fixed
   §33 Yang–Mills                    — Re tr U ≤ N (action bounded), Metropolis detailed balance
   §34 Dynamical geometry            — geometries mix iff g ≠ 0; interacting strut pairs
   §35 Matter & Higgs                — transport around a hinge rotates by δ; spinors −1; Higgs mass² = 8λv²
-  §36 Lorentzian hinges & waves     — boost holonomy, flat iff Σ η = 0; truss wave energy conserved
+  §36 Lorentzian hinges & waves     — boost holonomy, flat iff Σ η = 0; wave energy conserved; positive under spectral CFL without drift
   §37 Light bending                 — GR's isotropic optical index; the lapse term doubles deflection
   §38 Calibration                   — ρ_Λ/ρ_P = Λℓ_p²/8π ∈ (10⁻¹²⁴, 10⁻¹²²); DC-1 with O(1) factors
   §39 Entanglement & models         — maximally entangled state has reduced state 1/d; every potential is a truss
@@ -52,7 +52,7 @@
   §42 Collapse and vacuum counting  — saturating members cap density, none ⇒ no bounce; √N/N = 10⁻¹²²
   §43 Assumptions made explicit     — causal truss, throat bounds, collapse model, Regge–Newton bridge
   §44 The quantum truss             — one Hermitian model for geometry, gauge and matter; unitary,
-                                      probability- and energy-conserving; Regge gravity is its sharp limit
+                                      probability- and energy-conserving; geometry evolves under moves T
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -736,8 +736,10 @@ theorem kepler_third (G M r v : ℝ) (hG : 0 < G) (hM : 0 < M) (hr : 0 < r) (_hv
 
 Each strut carries a phase a_xy. A gauge transformation at joints is a ↦ a + θ_x − θ_y. The
 plaquette holonomy Φ is the sum of phases around a panel, and the magnetic energy is
-−(W + W† − 2) = 2 − 2cos Φ. Read Φ as the panel's deficit angle and the quantum curvature
-energy reduces to the Regge term at small curvature. -/
+−(W + W† − 2) = 2 − 2cos Φ. At small Φ this is Φ², *quadratic* in the holonomy
+(`ks_energy_small`): the lattice Maxwell energy. It is not the Regge term, which is linear in the
+deficit angle; even with Φ read as a deficit angle, the plaquette energy has zero slope at Φ = 0
+(`ks_energy_no_linear_term`). In gravity language it would be a curvature-squared term. -/
 
 /-- Holonomy around a 4-joint panel x₁→x₂→x₃→x₄→x₁. -/
 def holonomy (a : Fin 4 → Fin 4 → ℝ) : ℝ := a 0 1 + a 1 2 + a 2 3 + a 3 0
@@ -751,13 +753,34 @@ theorem holonomy_gauge_invariant (a : Fin 4 → Fin 4 → ℝ) (θ : Fin 4 → �
 noncomputable def ksEnergy (Φ : ℝ) : ℝ := 2 - 2 * Real.cos Φ
 
 /-- The plaquette energy is nonnegative, vanishes for flat panels, and is at most Φ². The
-    small-curvature limit is the Regge/Einstein–Hilbert form. -/
+    small-Φ limit is the quadratic, Maxwell form (`ks_energy_small`), not the Regge form. -/
 theorem ks_energy_bounds (Φ : ℝ) : 0 ≤ ksEnergy Φ ∧ ksEnergy Φ ≤ Φ ^ 2 := by
   unfold ksEnergy
   refine ⟨by linarith [Real.cos_le_one Φ], ?_⟩
   linarith [Real.one_sub_sq_div_two_le_cos (x := Φ)]
 
 theorem ks_energy_flat : ksEnergy 0 = 0 := by simp [ksEnergy]
+
+/-- Small-holonomy limit: ksEnergy Φ / Φ² → 1. -/
+theorem ks_energy_small : Tendsto (fun Φ => ksEnergy Φ / Φ ^ 2) (𝓝[≠] 0) (𝓝 1) := by
+  have h : HasDerivAt (fun Φ : ℝ => Real.sin (Φ / 2)) (1 / 2) 0 := by
+    have := ((hasDerivAt_id' (0 : ℝ)).div_const 2).sin
+    convert this using 1; simp
+  have ht := (h.tendsto_slope_zero.pow 2).const_mul 4
+  have e : (4 : ℝ) * (1 / 2) ^ 2 = 1 := by norm_num
+  rw [e] at ht
+  refine ht.congr fun Φ => ?_
+  have hc : Real.cos Φ = 1 - 2 * Real.sin (Φ / 2) ^ 2 := by
+    have h2 : Φ = 2 * (Φ / 2) := by ring
+    conv_lhs => rw [h2]
+    rw [Real.cos_two_mul]; linarith [Real.sin_sq_add_cos_sq (Φ / 2)]
+  simp only [zero_add, zero_div, Real.sin_zero, sub_zero, smul_eq_mul]
+  unfold ksEnergy; rw [hc, mul_pow, inv_pow]; ring
+
+/-- The plaquette energy has no term linear in Φ, so it cannot reduce to the Regge term A·δ. -/
+theorem ks_energy_no_linear_term : HasDerivAt ksEnergy 0 0 := by
+  have := ((Real.hasDerivAt_cos 0).const_mul 2).const_sub 2
+  unfold ksEnergy; convert this using 1; simp
 
 /-- An EPR strut of local dimension d (Schmidt weights 1/d) has entanglement entropy log d.
     This is the strut strength S_e in γ_S Σ S_e. It is a number computed from the state, not a
@@ -863,18 +886,26 @@ edges and A_h = ℓ_h.
 
 **Assumed, not proved here:** Schläfli's identity Σ_h A_h ∂δ_h/∂ℓ_k = 0 (Schläfli 1858;
 Regge 1961). It is a classical theorem of polyhedral geometry that Mathlib does not yet
-have, so it enters as a structure field, not an axiom. -/
+have, so it enters as a structure field, not an axiom.
+
+**Domain.** Edge lengths must satisfy the (generalised) triangle inequalities. At the edge of
+that region areas are not differentiable (`heron_no_global_derivative`), so derivatives and
+Schläfli's identity are required only on an open set `admissible` of edge lengths, and every
+equation of motion is stated at an admissible point. -/
 
 structure Regge4 (Ed H : Type*) [Fintype Ed] [Fintype H] [DecidableEq Ed] where
+  /-- Edge lengths of nondegenerate geometries. -/
+  admissible : Set (Ed → ℝ)
+  admissible_open : IsOpen admissible
   area : H → (Ed → ℝ) → ℝ
   dArea : H → Ed → (Ed → ℝ) → ℝ
   δ : H → (Ed → ℝ) → ℝ
   dδ : H → Ed → (Ed → ℝ) → ℝ
-  hasDerivArea : ∀ h k ℓ,
+  hasDerivArea : ∀ h k, ∀ ℓ ∈ admissible,
     HasDerivAt (fun t => area h (Function.update ℓ k (ℓ k + t))) (dArea h k ℓ) 0
-  hasDerivδ : ∀ h k ℓ,
+  hasDerivδ : ∀ h k, ∀ ℓ ∈ admissible,
     HasDerivAt (fun t => δ h (Function.update ℓ k (ℓ k + t))) (dδ h k ℓ) 0
-  schlafli : ∀ k ℓ, ∑ h, area h ℓ * dδ h k ℓ = 0
+  schlafli : ∀ k, ∀ ℓ ∈ admissible, ∑ h, area h ℓ * dδ h k ℓ = 0
 
 section ReggeDyn
 variable {Ed H : Type*} [Fintype Ed] [Fintype H] [DecidableEq Ed]
@@ -884,7 +915,7 @@ noncomputable def Regge4.action (R : Regge4 Ed H) (ℓ : Ed → ℝ) : ℝ :=
 
 /-- Regge equation of motion: ∂S/∂ℓ_k = Σ_h (∂A_h/∂ℓ_k) δ_h. Only the area derivatives survive;
     Schläfli cancels every deficit-angle derivative. -/
-theorem regge_eom (R : Regge4 Ed H) (ℓ : Ed → ℝ) (k : Ed) :
+theorem regge_eom (R : Regge4 Ed H) (ℓ : Ed → ℝ) (hℓ : ℓ ∈ R.admissible) (k : Ed) :
     HasDerivAt (fun t => R.action (Function.update ℓ k (ℓ k + t)))
       (∑ h, R.dArea h k ℓ * R.δ h ℓ) 0 := by
   unfold Regge4.action
@@ -893,28 +924,29 @@ theorem regge_eom (R : Regge4 Ed H) (ℓ : Ed → ℝ) (k : Ed) :
         R.δ h (Function.update ℓ k (ℓ k + t)))
       (R.dArea h k ℓ * R.δ h ℓ + R.area h ℓ * R.dδ h k ℓ) 0 := by
     intro h _
-    have := (R.hasDerivArea h k ℓ).mul (R.hasDerivδ h k ℓ)
+    have := (R.hasDerivArea h k ℓ hℓ).mul (R.hasDerivδ h k ℓ hℓ)
     simp only [add_zero, Function.update_eq_self] at this
     convert this using 1
   have := HasDerivAt.sum hterm
-  rw [Finset.sum_add_distrib, R.schlafli k ℓ, add_zero] at this
+  rw [Finset.sum_add_distrib, R.schlafli k ℓ hℓ, add_zero] at this
   convert this using 1; funext t; simp [Finset.sum_apply]
 
 /-- Vacuum: a flat truss (all deficits zero) is a solution, the discrete R_μν = 0. -/
-theorem regge_flat_stationary (R : Regge4 Ed H) (ℓ : Ed → ℝ) (hflat : ∀ h, R.δ h ℓ = 0)
+theorem regge_flat_stationary (R : Regge4 Ed H) (ℓ : Ed → ℝ) (hℓ : ℓ ∈ R.admissible)
+    (hflat : ∀ h, R.δ h ℓ = 0)
     (k : Ed) : HasDerivAt (fun t => R.action (Function.update ℓ k (ℓ k + t))) 0 0 := by
-  simpa [hflat] using regge_eom R ℓ k
+  simpa [hflat] using regge_eom R ℓ hℓ k
 
 /-- Einstein equation with matter: S_R/(8πG) + S_m is stationary along edge k iff
     Σ_h (∂A_h/∂ℓ_k) δ_h = −8πG T_k. The matter action S_m is a function of the whole edge
     configuration, varied along the same edge as the geometry; T_k = ∂S_m/∂ℓ_k. -/
-theorem regge_einstein (R : Regge4 Ed H) (ℓ : Ed → ℝ) (k : Ed) (G T : ℝ) (hG : 0 < G)
+theorem regge_einstein (R : Regge4 Ed H) (ℓ : Ed → ℝ) (hℓ : ℓ ∈ R.admissible) (k : Ed) (G T : ℝ) (hG : 0 < G)
     (Sm : (Ed → ℝ) → ℝ)
     (hm : HasDerivAt (fun t => Sm (Function.update ℓ k (ℓ k + t))) T 0) :
     HasDerivAt (fun t => R.action (Function.update ℓ k (ℓ k + t)) / (8 * π * G) +
       Sm (Function.update ℓ k (ℓ k + t))) 0 0 ↔
       ∑ h, R.dArea h k ℓ * R.δ h ℓ = -(8 * π * G) * T := by
-  have hd := ((regge_eom R ℓ k).div_const (8 * π * G)).add hm
+  have hd := ((regge_eom R ℓ hℓ k).div_const (8 * π * G)).add hm
   have h8 : 8 * π * G ≠ 0 := by have := Real.pi_pos; positivity
   set X := ∑ h, R.dArea h k ℓ * R.δ h ℓ
   constructor
@@ -928,6 +960,122 @@ theorem regge_einstein (R : Regge4 Ed H) (ℓ : Ed → ℝ) (k : Ed) (G T : ℝ)
     rwa [this] at hd
 
 end ReggeDyn
+
+/-! ### Areas of real triangles
+
+Heron's formula is differentiable exactly where `Regge4` now asks for it, and cannot be where
+the earlier, unrestricted definition asked for it. -/
+
+/-- 16·(area)² of a triangle with side lengths ℓ. -/
+def heronSq (ℓ : Fin 3 → ℝ) : ℝ :=
+  2 * (ℓ 0 ^ 2 * ℓ 1 ^ 2 + ℓ 1 ^ 2 * ℓ 2 ^ 2 + ℓ 2 ^ 2 * ℓ 0 ^ 2)
+    - (ℓ 0 ^ 4 + ℓ 1 ^ 4 + ℓ 2 ^ 4)
+
+/-- Heron's formula. -/
+noncomputable def heronArea (ℓ : Fin 3 → ℝ) : ℝ := Real.sqrt (heronSq ℓ) / 4
+
+/-- Side lengths of nondegenerate triangles: the three strict triangle inequalities. -/
+def triangleLengths : Set (Fin 3 → ℝ) :=
+  {ℓ | ℓ 0 < ℓ 1 + ℓ 2 ∧ ℓ 1 < ℓ 2 + ℓ 0 ∧ ℓ 2 < ℓ 0 + ℓ 1}
+
+theorem triangleLengths_open : IsOpen triangleLengths := by
+  have h : ∀ i j k : Fin 3, IsOpen {ℓ : Fin 3 → ℝ | ℓ i < ℓ j + ℓ k} := fun i j k =>
+    isOpen_lt (continuous_apply i) ((continuous_apply j).add (continuous_apply k))
+  exact (h 0 1 2).inter ((h 1 2 0).inter (h 2 0 1))
+
+theorem heronSq_pos {ℓ : Fin 3 → ℝ} (h : ℓ ∈ triangleLengths) : 0 < heronSq ℓ := by
+  obtain ⟨h0, h1, h2⟩ := h
+  have e : heronSq ℓ = (ℓ 0 + ℓ 1 + ℓ 2) * (ℓ 1 + ℓ 2 - ℓ 0) * (ℓ 2 + ℓ 0 - ℓ 1)
+      * (ℓ 0 + ℓ 1 - ℓ 2) := by unfold heronSq; ring
+  rw [e]
+  have a0 : 0 < ℓ 1 + ℓ 2 - ℓ 0 := by linarith
+  have a1 : 0 < ℓ 2 + ℓ 0 - ℓ 1 := by linarith
+  have a2 : 0 < ℓ 0 + ℓ 1 - ℓ 2 := by linarith
+  have a3 : 0 < ℓ 0 + ℓ 1 + ℓ 2 := by linarith
+  positivity
+
+/-- ∂A/∂ℓ_k = ℓ_k (|ℓ|² − 2ℓ_k²) / (2√(16A²)). -/
+noncomputable def dHeronArea (k : Fin 3) (ℓ : Fin 3 → ℝ) : ℝ :=
+  ℓ k * (ℓ 0 ^ 2 + ℓ 1 ^ 2 + ℓ 2 ^ 2 - 2 * ℓ k ^ 2) / (2 * Real.sqrt (heronSq ℓ))
+
+/-- On nondegenerate triangles the area is differentiable in every edge length. -/
+theorem hasDerivAt_heronArea (k : Fin 3) (ℓ : Fin 3 → ℝ) (h : ℓ ∈ triangleLengths) :
+    HasDerivAt (fun t => heronArea (Function.update ℓ k (ℓ k + t))) (dHeronArea k ℓ) 0 := by
+  have hpos := heronSq_pos h
+  have hsq : HasDerivAt (fun t => heronSq (Function.update ℓ k (ℓ k + t)))
+      (4 * ℓ k * (ℓ 0 ^ 2 + ℓ 1 ^ 2 + ℓ 2 ^ 2 - 2 * ℓ k ^ 2)) 0 := by
+    have key : ∀ x S P : ℝ, HasDerivAt
+        (fun t : ℝ => 2 * ((x + t) ^ 2 * S + P) - ((x + t) ^ 4 + (S ^ 2 - 2 * P)))
+        (4 * x * (S - x ^ 2)) 0 := by
+      intro x S P
+      have hx : HasDerivAt (fun t : ℝ => x + t) 1 0 := (hasDerivAt_id' (0 : ℝ)).const_add x
+      have := ((((hx.pow 2).mul_const S).add_const P).const_mul 2).sub
+        ((hx.pow 4).add_const (S ^ 2 - 2 * P))
+      convert this using 1
+      norm_num; ring
+    fin_cases k
+    · convert key (ℓ 0) (ℓ 1 ^ 2 + ℓ 2 ^ 2) (ℓ 1 ^ 2 * ℓ 2 ^ 2) using 1
+      · funext t; simp [heronSq]; ring
+      · simp only [Fin.zero_eta]; ring
+    · convert key (ℓ 1) (ℓ 2 ^ 2 + ℓ 0 ^ 2) (ℓ 2 ^ 2 * ℓ 0 ^ 2) using 1
+      · funext t; simp [heronSq]; ring
+      · simp only [Fin.mk_one]; ring
+    · convert key (ℓ 2) (ℓ 0 ^ 2 + ℓ 1 ^ 2) (ℓ 0 ^ 2 * ℓ 1 ^ 2) using 1
+      · funext t; simp [heronSq]; ring
+      · simp only [Fin.reduceFinMk]; ring
+  have h0 : heronSq (Function.update ℓ k (ℓ k + 0)) = heronSq ℓ := by simp
+  have := (hsq.sqrt (by rw [h0]; exact hpos.ne')).div_const 4
+  unfold heronArea
+  convert this using 1
+  rw [h0]; unfold dHeronArea
+  have hs : Real.sqrt (heronSq ℓ) ≠ 0 := (Real.sqrt_pos.mpr hpos).ne'
+  field_simp
+
+/-- Why `Regge4` needs `admissible`: no function that gives the correct area on nondegenerate
+    triangles is differentiable at every edge-length assignment. It already fails for sides
+    1, 1, c as c → 2, where the slope of the area is infinite. -/
+theorem heron_no_global_derivative :
+    ¬ ∃ A : (Fin 3 → ℝ) → ℝ, (∀ ℓ ∈ triangleLengths, A ℓ = heronArea ℓ) ∧
+      ∀ k ℓ, DifferentiableAt ℝ (fun t => A (Function.update ℓ k (ℓ k + t))) 0 := by
+  rintro ⟨A, hA, hd⟩
+  set f : ℝ → ℝ := fun t => A (Function.update ![1, 1, 2] 2 ((![1, 1, 2] : Fin 3 → ℝ) 2 + t))
+    with hf
+  have hfd : DifferentiableAt ℝ f 0 := hd 2 ![1, 1, 2]
+  set g : ℝ → ℝ := fun t => -(t * ((2 + t) ^ 2 * (4 + t))) / 16 with hg
+  have hev : (fun t => f t ^ 2) =ᶠ[𝓝[<] 0] g := by
+    have : Set.Ioo (-1 : ℝ) 0 ∈ 𝓝[<] (0 : ℝ) := Ioo_mem_nhdsLT (by norm_num)
+    filter_upwards [this] with t ht
+    obtain ⟨h1, h2⟩ := ht
+    have hmem : Function.update ![1, 1, 2] 2 ((![1, 1, 2] : Fin 3 → ℝ) 2 + t)
+        ∈ triangleLengths := by
+      refine ⟨?_, ?_, ?_⟩ <;> simp <;> linarith
+    have hp := heronSq_pos hmem
+    simp only [hf, hg]
+    rw [hA _ hmem, heronArea, div_pow, Real.sq_sqrt hp.le]
+    simp [heronSq]; ring
+  have hgd : HasDerivAt g (-1) 0 := by
+    have hx : HasDerivAt (fun t : ℝ => 2 + t) 1 0 := (hasDerivAt_id' (0 : ℝ)).const_add 2
+    have hy : HasDerivAt (fun t : ℝ => 4 + t) 1 0 := (hasDerivAt_id' (0 : ℝ)).const_add 4
+    have := (((hasDerivAt_id' (0 : ℝ)).mul ((hx.pow 2).mul hy)).neg).div_const 16
+    convert this using 1
+    norm_num
+  have hf0 : f 0 ^ 2 = g 0 := by
+    have l1 : Tendsto (fun t => f t ^ 2) (𝓝[<] 0) (𝓝 (f 0 ^ 2)) :=
+      (hfd.continuousAt.pow 2).tendsto.mono_left nhdsWithin_le_nhds
+    have l2 : Tendsto g (𝓝[<] 0) (𝓝 (g 0)) :=
+      hgd.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+    exact tendsto_nhds_unique (l1.congr' hev) l2
+  have hf00 : f 0 = 0 := by
+    have : f 0 ^ 2 = 0 := by rw [hf0]; simp [hg]
+    exact pow_eq_zero_iff (two_ne_zero) |>.mp this
+  have h1 : HasDerivWithinAt (fun t => f t ^ 2) 0 (Set.Iio 0) 0 := by
+    have := (hfd.hasDerivAt.pow 2).hasDerivWithinAt (s := Set.Iio 0)
+    convert this using 1
+    simp [hf00]
+  have h2 : HasDerivWithinAt (fun t => f t ^ 2) (-1) (Set.Iio 0) 0 :=
+    hgd.hasDerivWithinAt.congr_of_eventuallyEq hev hf0
+  have := (uniqueDiffWithinAt_Iio (0 : ℝ)).eq_deriv _ h1 h2
+  norm_num at this
 
 /-! ## §19 Matter: lattice Dirac fermions on the truss (1+1D)
 
@@ -1393,22 +1541,24 @@ theorem tetSurface_total_curvature : ∑ v, tetSurface.deficit v = 4 * π := by
 /-- A curved 3+1D Regge model satisfying Schläfli: one edge, one hinge, area = ℓ, constant
     deficit δ₀ ≠ 0. -/
 noncomputable def toyRegge (δ₀ : ℝ) : Regge4 (Fin 1) (Fin 1) where
+  admissible := Set.univ
+  admissible_open := isOpen_univ
   area _ ℓ := ℓ 0
   dArea _ _ _ := 1
   δ _ _ := δ₀
   dδ _ _ _ := 0
-  hasDerivArea h k ℓ := by
+  hasDerivArea h k ℓ _ := by
     have hk : k = 0 := Subsingleton.elim _ _
     subst hk
     simp only [Function.update_self]
     exact (hasDerivAt_id' 0).const_add _
-  hasDerivδ _ _ _ := hasDerivAt_const _ _
-  schlafli _ _ := by simp
+  hasDerivδ _ _ _ _ := hasDerivAt_const _ _
+  schlafli _ _ _ := by simp
 
 /-- The Regge equation of motion is non-vacuous: in the toy model ∂S/∂ℓ = δ₀. -/
 theorem toyRegge_eom (δ₀ : ℝ) (ℓ : Fin 1 → ℝ) :
     HasDerivAt (fun t => (toyRegge δ₀).action (Function.update ℓ 0 (ℓ 0 + t))) δ₀ 0 := by
-  have := regge_eom (toyRegge δ₀) ℓ 0
+  have := regge_eom (toyRegge δ₀) ℓ (Set.mem_univ _) 0
   simpa [toyRegge] using this
 
 open Matrix in
@@ -1424,12 +1574,14 @@ theorem dirac_solution_exists :
     cancellation between hinges (equal areas, opposite deficit variations), unlike `toyRegge`
     where it holds for a single term. Non-vacuity only: not a triangulation of anything. -/
 noncomputable def multiRegge (δ₀ δ₁ : ℝ) : Regge4 (Fin 3) (Fin 2) where
+  admissible := Set.univ
+  admissible_open := isOpen_univ
   area _ ℓ := ℓ 0 + ℓ 1
   dArea _ k _ := if k = 0 ∨ k = 1 then 1 else 0
   δ h ℓ := if h = 0 then δ₀ + (ℓ 0 - ℓ 1) else δ₁ - (ℓ 0 - ℓ 1)
   dδ h k _ := if h = 0 then (if k = 0 then 1 else if k = 1 then -1 else 0)
     else (if k = 0 then -1 else if k = 1 then 1 else 0)
-  hasDerivArea _ k ℓ := by
+  hasDerivArea _ k ℓ _ := by
     fin_cases k
     · have h1 : HasDerivAt (fun t : ℝ => (ℓ 0 + t) + ℓ 1) (1 + 0) 0 :=
         ((hasDerivAt_id' (0:ℝ)).const_add (ℓ 0)).add (hasDerivAt_const (0:ℝ) (ℓ 1))
@@ -1444,7 +1596,7 @@ noncomputable def multiRegge (δ₀ δ₁ : ℝ) : Regge4 (Fin 3) (Fin 2) where
     · convert hasDerivAt_const (0:ℝ) (ℓ 0 + ℓ 1) using 1
       · funext t; simp
       · simp
-  hasDerivδ h k ℓ := by
+  hasDerivδ h k ℓ _ := by
     fin_cases h <;> fin_cases k
     · have h1 : HasDerivAt (fun t : ℝ => δ₀ + ((ℓ 0 + t) - ℓ 1)) (0 + (1 - 0)) 0 :=
         (hasDerivAt_const (0:ℝ) δ₀).add (((hasDerivAt_id' (0:ℝ)).const_add (ℓ 0)).sub (hasDerivAt_const (0:ℝ) (ℓ 1)))
@@ -1472,16 +1624,41 @@ noncomputable def multiRegge (δ₀ δ₁ : ℝ) : Regge4 (Fin 3) (Fin 2) where
     · convert hasDerivAt_const (0:ℝ) (δ₁ - (ℓ 0 - ℓ 1)) using 1
       · funext t; simp
       · simp
-  schlafli k ℓ := by
+  schlafli k ℓ _ := by
     fin_cases k <;> simp [Fin.sum_univ_two]
 
 /-- Edge 2 touches no hinge, so the action does not change when it is varied. (Varying edge 0
     instead picks up both hinges' deficits, which sum to δ₀ + δ₁.) -/
 theorem multiRegge_edge2_decouples (δ₀ δ₁ : ℝ) (ℓ : Fin 3 → ℝ) :
     HasDerivAt (fun t => (multiRegge δ₀ δ₁).action (Function.update ℓ 2 (ℓ 2 + t))) 0 0 := by
-  have := regge_eom (multiRegge δ₀ δ₁) ℓ 2
+  have := regge_eom (multiRegge δ₀ δ₁) ℓ (Set.mem_univ _) 2
   convert this using 1
   simp [multiRegge]
+
+/-- A Regge model whose hinge is a real triangle: three edges, area by Heron's formula, defined
+    on exactly the nondegenerate triangles. The deficit is a constant δ₀, so Schläfli is
+    immediate; a full triangulation with varying deficits still needs the 3D/4D identity. -/
+noncomputable def heronRegge (δ₀ : ℝ) : Regge4 (Fin 3) (Fin 1) where
+  admissible := triangleLengths
+  admissible_open := triangleLengths_open
+  area _ ℓ := heronArea ℓ
+  dArea _ k ℓ := dHeronArea k ℓ
+  δ _ _ := δ₀
+  dδ _ _ _ := 0
+  hasDerivArea _ k ℓ hℓ := hasDerivAt_heronArea k ℓ hℓ
+  hasDerivδ _ _ _ _ := hasDerivAt_const _ _
+  schlafli _ _ _ := by simp
+
+/-- The equation of motion on a real triangle: ∂S/∂ℓ_k = (∂A/∂ℓ_k) δ₀. -/
+theorem heronRegge_eom (δ₀ : ℝ) (ℓ : Fin 3 → ℝ) (hℓ : ℓ ∈ triangleLengths) (k : Fin 3) :
+    HasDerivAt (fun t => (heronRegge δ₀).action (Function.update ℓ k (ℓ k + t)))
+      (dHeronArea k ℓ * δ₀) 0 := by
+  have := regge_eom (heronRegge δ₀) ℓ hℓ k
+  simpa [heronRegge] using this
+
+/-- The domain is not empty: the equilateral triangle is admissible. -/
+theorem equilateral_admissible : (fun _ => 1 : Fin 3 → ℝ) ∈ triangleLengths := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
 
 /-! ## §28 One truss: gravity, entanglement and mass on a single object
 
@@ -1560,21 +1737,69 @@ noncomputable def twoJoint : QTSTruss (Fin 2) where
     have := Real.pi_pos
     fin_cases x <;> simp [lap, Fin.sum_univ_two] <;> field_simp; norm_num
 
-/-! ## §29 Quantum Regge geometry: §18 and §26 coupled
+/-! ## §29 Quantum Regge geometry
 
-Basis states |c⟩ are whole truss geometries ℓ(c). The geometry Hamiltonian is diagonal, and
-its eigenvalue on |c⟩ is the classical Regge action of that geometry. So the quantum
-geometry is Hermitian, its time evolution conserves the Regge action, and a sharp-geometry
-state returns the classical action exactly (the classical limit). -/
+Basis states |c⟩ are whole truss geometries ℓ(c). The Hamiltonian is H = V + T:
+* V = `reggeHamiltonian` is diagonal, with the classical Regge action of ℓ(c) as its entry.
+  Using the action as an energy is a modelling choice, not a derivation.
+* T is a Hermitian matrix of amplitudes for moves between geometries (e.g. Pachner moves).
+  It is an input; nothing here says which T nature uses.
+
+V alone has no dynamics: every sharp geometry is frozen (`regge_diagonal_frozen`). A geometry c
+moves as soon as T connects it to some other geometry (`regge_geometry_moves`). That a sharp
+state has energy equal to its Regge action (`regge_sharp_energy`) reads back the diagonal of H;
+it is not a derivation of classical Regge gravity as a limit. -/
+
+section EvolveDeriv
+open Matrix
+open scoped Matrix.Norms.Operator
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- Schrödinger equation at t = 0: d/dt exp(−iHt) = −iH. -/
+theorem hasDerivAt_evolve_zero (H : Matrix n n ℂ) :
+    HasDerivAt (fun t : ℝ => evolve t H) ((-Complex.I) • H) 0 := by
+  have h := hasDerivAt_exp_smul_const (𝕂 := ℝ) ((-Complex.I) • H) (0 : ℝ)
+  have e : (fun t : ℝ => evolve t H) =
+      fun t : ℝ => NormedSpace.exp (t • ((-Complex.I) • H)) := by
+    funext t; unfold evolve; congr 1
+    ext i j; simp only [Matrix.smul_apply, smul_eq_mul, Complex.real_smul]; ring
+  rw [e]
+  rw [zero_smul, NormedSpace.exp_zero, one_mul] at h
+  exact h
+
+/-- A state that never changes under exp(−iHt) commutes with H. -/
+theorem commute_of_stationary (H ρ : Matrix n n ℂ) (hH : H.IsHermitian)
+    (h : ∀ t : ℝ, evolve t H * ρ * (evolve t H)ᴴ = ρ) : H * ρ = ρ * H := by
+  have hc : ∀ t : ℝ, evolve t H * ρ = ρ * evolve t H := fun t => by
+    calc evolve t H * ρ = evolve t H * ρ * ((evolve t H)ᴴ * evolve t H) := by
+          rw [evolve_unitary t H hH, Matrix.mul_one]
+      _ = (evolve t H * ρ * (evolve t H)ᴴ) * evolve t H := by simp only [Matrix.mul_assoc]
+      _ = ρ * evolve t H := by rw [h t]
+  have hd := hasDerivAt_evolve_zero H
+  have h1 := hd.mul_const ρ
+  have h2 := hd.const_mul ρ
+  have e : (fun t : ℝ => evolve t H * ρ) = fun t : ℝ => ρ * evolve t H := funext hc
+  rw [e] at h1
+  have := h1.unique h2
+  rw [Matrix.smul_mul, Matrix.mul_smul] at this
+  exact smul_right_injective _ (neg_ne_zero.mpr Complex.I_ne_zero) this
+
+end EvolveDeriv
 
 section QuantumRegge
 open Matrix
 variable {Ed H Conf : Type*} [Fintype Ed] [Fintype H] [DecidableEq Ed]
   [Fintype Conf] [DecidableEq Conf]
 
+/-- The diagonal part V: the Regge action of each geometry. -/
 noncomputable def reggeHamiltonian (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ) :
     Matrix Conf Conf ℂ :=
   Matrix.diagonal fun c => (R.action (ℓ c) : ℂ)
+
+/-- The full Hamiltonian H = V + T, with T the amplitudes for moves between geometries. -/
+noncomputable def reggeMoveHamiltonian (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ)
+    (T : Matrix Conf Conf ℂ) : Matrix Conf Conf ℂ :=
+  reggeHamiltonian R ℓ + T
 
 omit [Fintype Conf] in
 theorem reggeHamiltonian_hermitian (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ) :
@@ -1583,18 +1808,57 @@ theorem reggeHamiltonian_hermitian (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ)
   rw [Matrix.diagonal_conjTranspose]
   congr 1
 
-/-- Classical limit: in the sharp-geometry state |c⟩⟨c| the energy is the Regge action. -/
-theorem regge_classical_limit (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ) (c : Conf) :
-    (Matrix.single c c (1 : ℂ) * reggeHamiltonian R ℓ).trace = R.action (ℓ c) := by
-  simp [reggeHamiltonian, Matrix.trace, Matrix.mul_apply, Matrix.single_apply,
-    Matrix.diagonal_apply]
+omit [Fintype Conf] in
+theorem reggeMoveHamiltonian_hermitian (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ)
+    (T : Matrix Conf Conf ℂ) (hT : T.IsHermitian) : (reggeMoveHamiltonian R ℓ T).IsHermitian :=
+  (reggeHamiltonian_hermitian R ℓ).add hT
 
-/-- Quantum geometry conserves the Regge action under exp(−iHt), for all t. -/
-theorem quantum_regge_conserved (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ) (t : ℝ)
-    (ρ : Matrix Conf Conf ℂ) :
-    (evolve t (reggeHamiltonian R ℓ) * ρ * (evolve t (reggeHamiltonian R ℓ))ᴴ *
-      reggeHamiltonian R ℓ).trace = (ρ * reggeHamiltonian R ℓ).trace :=
-  schrodinger_energy t _ ρ (reggeHamiltonian_hermitian R ℓ)
+/-- The energy of the sharp geometry |c⟩⟨c| is its Regge action, when moves always change the
+    geometry (T c c = 0). True by construction of V. -/
+theorem regge_sharp_energy (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ) (T : Matrix Conf Conf ℂ)
+    (c : Conf) (hT : T c c = 0) :
+    (Matrix.single c c (1 : ℂ) * reggeMoveHamiltonian R ℓ T).trace = R.action (ℓ c) := by
+  rw [Matrix.trace_single_mul]
+  simp [reggeMoveHamiltonian, reggeHamiltonian, hT]
+
+/-- The expected energy tr(ρH) is conserved under exp(−iHt), for all t. -/
+theorem quantum_regge_conserved (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ)
+    (T : Matrix Conf Conf ℂ) (hT : T.IsHermitian) (t : ℝ) (ρ : Matrix Conf Conf ℂ) :
+    (evolve t (reggeMoveHamiltonian R ℓ T) * ρ * (evolve t (reggeMoveHamiltonian R ℓ T))ᴴ *
+      reggeMoveHamiltonian R ℓ T).trace = (ρ * reggeMoveHamiltonian R ℓ T).trace :=
+  schrodinger_energy t _ ρ (reggeMoveHamiltonian_hermitian R ℓ T hT)
+
+/-- Without moves nothing happens: under V alone every sharp geometry is frozen for all time. -/
+theorem regge_diagonal_frozen (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ) (c : Conf) (t : ℝ) :
+    evolve t (reggeHamiltonian R ℓ) * Matrix.single c c (1 : ℂ) *
+      (evolve t (reggeHamiltonian R ℓ))ᴴ = Matrix.single c c 1 := by
+  have hcomm : Commute (Matrix.single c c (1 : ℂ)) (reggeHamiltonian R ℓ) := by
+    unfold reggeHamiltonian
+    change _ * _ = _ * _
+    ext i j
+    simp only [Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.single_apply]
+    split_ifs with h
+    · obtain ⟨rfl, rfl⟩ := h; ring
+    · simp
+  have hU : Commute (Matrix.single c c (1 : ℂ)) (evolve t (reggeHamiltonian R ℓ)) :=
+    (hcomm.smul_right _).exp_right
+  have hu : evolve t (reggeHamiltonian R ℓ) * (evolve t (reggeHamiltonian R ℓ))ᴴ = 1 :=
+    mul_eq_one_comm.mp (evolve_unitary t _ (reggeHamiltonian_hermitian R ℓ))
+  rw [← hU.eq, Matrix.mul_assoc, hu, Matrix.mul_one]
+
+/-- With moves geometry evolves: if T connects c to a different geometry d, the sharp geometry
+    |c⟩⟨c| does not stay put. -/
+theorem regge_geometry_moves (R : Regge4 Ed H) (ℓ : Conf → Ed → ℝ) (T : Matrix Conf Conf ℂ)
+    (hT : T.IsHermitian) (c d : Conf) (hcd : d ≠ c) (hmove : T d c ≠ 0) :
+    ∃ t : ℝ, evolve t (reggeMoveHamiltonian R ℓ T) * Matrix.single c c (1 : ℂ) *
+      (evolve t (reggeMoveHamiltonian R ℓ T))ᴴ ≠ Matrix.single c c 1 := by
+  by_contra hcon
+  push Not at hcon
+  have h := commute_of_stationary _ _ (reggeMoveHamiltonian_hermitian R ℓ T hT) hcon
+  have hdc := congrFun (congrFun h d) c
+  simp [Matrix.mul_apply, Matrix.single_apply, reggeMoveHamiltonian, reggeHamiltonian,
+    hcd, hcd.symm] at hdc
+  exact hmove hdc
 
 end QuantumRegge
 
@@ -1832,7 +2096,8 @@ Around a spacelike hinge the tetrahedra are related by boosts, not rotations. Bo
 by adding rapidities, so the holonomy around the hinge is boost(Σ η); the hinge is flat iff
 Σ η = 0. Waves on a time-stepped truss (leapfrog with any symmetric coupling q) conserve a
 discrete energy. That energy bounds the waves only when it is positive definite, which is the
-CFL condition; positivity is proved in 1D (§4) but not here for general q. -/
+CFL condition. A free truss has a zero mode (uniform drift), so there positivity holds only for
+zero-mean displacements; see below. -/
 
 noncomputable def boostM (η : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![Real.cosh η, -Real.sinh η; -Real.sinh η, Real.cosh η]
@@ -1874,6 +2139,146 @@ theorem wave_energy_conserved {n : Type*} [Fintype n] (q : Matrix n n ℝ) (hq :
   simp only [dotProduct_sub, sub_dotProduct]
   have hc : b ⬝ᵥ (q *ᵥ a) = (q *ᵥ a) ⬝ᵥ b := dotProduct_comm _ _
   linarith [hs, hc]
+
+/-! ### Positivity of the wave energy
+
+A free truss can drift as a whole. The uniform displacement 1 is then a zero mode (q·1 = 2·1),
+its wave energy is 0 (`waveQ_uniform`), and no bound s < 2 holds on all displacements
+(`free_truss_no_strict_bound`). So the CFL bound is stated on a subspace W:
+* W = ⊤ for a truss with a pinned node (`waveQ_lower`, `waveQ_pos`);
+* W = `meanZero` for a free truss, which the evolution never leaves (`meanZero_invariant`). -/
+
+section WavePositivity
+open Matrix
+variable {n : Type*} [Fintype n]
+
+/-- Spectral CFL on a subspace: if q's coupling on W is bounded by s, the discrete wave energy
+    of displacements in W is at least (1 − s/2)(|a|² + |b|²). -/
+theorem waveQ_lower_on (W : Submodule ℝ (n → ℝ)) (q : Matrix n n ℝ) (s : ℝ) (hs0 : 0 ≤ s)
+    (hbound : ∀ a ∈ W, ∀ b ∈ W, (a ⬝ᵥ (q *ᵥ b)) ^ 2 ≤ s ^ 2 * (a ⬝ᵥ a) * (b ⬝ᵥ b))
+    (a b : n → ℝ) (ha : a ∈ W) (hb : b ∈ W) :
+    (1 - s / 2) * (a ⬝ᵥ a + b ⬝ᵥ b) ≤ waveQ q a b := by
+  unfold waveQ
+  have hA : 0 ≤ a ⬝ᵥ a := by simpa [dotProduct] using Finset.sum_nonneg (fun i _ => mul_self_nonneg (a i))
+  have hB : 0 ≤ b ⬝ᵥ b := by simpa [dotProduct] using Finset.sum_nonneg (fun i _ => mul_self_nonneg (b i))
+  have hx := hbound a ha b hb
+  set x := a ⬝ᵥ (q *ᵥ b); set A := a ⬝ᵥ a; set B := b ⬝ᵥ b
+  have hc : 0 ≤ s * (A + B) / 2 := by positivity
+  have hAB : s ^ 2 * A * B ≤ (s * (A + B) / 2) ^ 2 := by
+    nlinarith [mul_nonneg (sq_nonneg s) (sq_nonneg (A - B))]
+  have : x ≤ s * (A + B) / 2 := abs_le_of_sq_le_sq' (hx.trans hAB) hc |>.2
+  linarith
+
+/-- With s < 2 the wave energy is positive on every nonzero state in W. -/
+theorem waveQ_pos_on (W : Submodule ℝ (n → ℝ)) (q : Matrix n n ℝ) (s : ℝ) (hs0 : 0 ≤ s)
+    (hs2 : s < 2)
+    (hbound : ∀ a ∈ W, ∀ b ∈ W, (a ⬝ᵥ (q *ᵥ b)) ^ 2 ≤ s ^ 2 * (a ⬝ᵥ a) * (b ⬝ᵥ b))
+    (a b : n → ℝ) (ha : a ∈ W) (hb : b ∈ W) (hab : a ⬝ᵥ a + b ⬝ᵥ b ≠ 0) : 0 < waveQ q a b := by
+  have hA : 0 ≤ a ⬝ᵥ a := by simpa [dotProduct] using Finset.sum_nonneg (fun i _ => mul_self_nonneg (a i))
+  have hB : 0 ≤ b ⬝ᵥ b := by simpa [dotProduct] using Finset.sum_nonneg (fun i _ => mul_self_nonneg (b i))
+  have hpos : 0 < a ⬝ᵥ a + b ⬝ᵥ b := lt_of_le_of_ne (by positivity) (Ne.symm hab)
+  have := waveQ_lower_on W q s hs0 hbound a b ha hb
+  have : 0 < (1 - s / 2) * (a ⬝ᵥ a + b ⬝ᵥ b) := mul_pos (by linarith) hpos
+  linarith
+
+/-- Spectral CFL on all displacements. The bound with s < 2 can only hold for a truss with no
+    zero mode, i.e. with a pinned node; for a free truss use `waveQ_lower_on` with `meanZero`. -/
+theorem waveQ_lower (q : Matrix n n ℝ) (s : ℝ) (hs0 : 0 ≤ s)
+    (hbound : ∀ a b : n → ℝ, (a ⬝ᵥ (q *ᵥ b)) ^ 2 ≤ s ^ 2 * (a ⬝ᵥ a) * (b ⬝ᵥ b))
+    (a b : n → ℝ) : (1 - s / 2) * (a ⬝ᵥ a + b ⬝ᵥ b) ≤ waveQ q a b :=
+  waveQ_lower_on ⊤ q s hs0 (fun a _ b _ => hbound a b) a b trivial trivial
+
+/-- Positivity on all displacements, for a truss with a pinned node (see `waveQ_lower`). -/
+theorem waveQ_pos (q : Matrix n n ℝ) (s : ℝ) (hs0 : 0 ≤ s) (hs2 : s < 2)
+    (hbound : ∀ a b : n → ℝ, (a ⬝ᵥ (q *ᵥ b)) ^ 2 ≤ s ^ 2 * (a ⬝ᵥ a) * (b ⬝ᵥ b))
+    (a b : n → ℝ) (hab : a ⬝ᵥ a + b ⬝ᵥ b ≠ 0) : 0 < waveQ q a b :=
+  waveQ_pos_on ⊤ q s hs0 hs2 (fun a _ b _ => hbound a b) a b trivial trivial hab
+
+/-- A free truss: a uniform displacement stretches no strut, so q·1 = 2·1. -/
+def FreeTruss (q : Matrix n n ℝ) : Prop := q *ᵥ (1 : n → ℝ) = (2 : ℝ) • (1 : n → ℝ)
+
+/-- The uniform displacement of a free truss carries no wave energy. -/
+theorem waveQ_uniform (q : Matrix n n ℝ) (hq : FreeTruss q) : waveQ q 1 1 = 0 := by
+  unfold waveQ; rw [hq, dotProduct_smul, smul_eq_mul]; ring
+
+/-- On a free truss the all-displacements bound forces s ≥ 2, so `waveQ_pos` never applies. -/
+theorem free_truss_no_strict_bound [Nonempty n] (q : Matrix n n ℝ) (hq : FreeTruss q) (s : ℝ)
+    (hs0 : 0 ≤ s)
+    (hbound : ∀ a b : n → ℝ, (a ⬝ᵥ (q *ᵥ b)) ^ 2 ≤ s ^ 2 * (a ⬝ᵥ a) * (b ⬝ᵥ b)) : 2 ≤ s := by
+  by_contra hs
+  have hN : (0 : ℝ) < Fintype.card n := by exact_mod_cast Fintype.card_pos
+  have := waveQ_pos q s hs0 (not_le.mp hs) hbound 1 1 (by simp)
+  rw [waveQ_uniform q hq] at this
+  exact lt_irrefl _ this
+
+/-- Displacements with zero mean: the truss vibrates but does not drift. -/
+def meanZero (n : Type*) [Fintype n] : Submodule ℝ (n → ℝ) where
+  carrier := {a | (1 : n → ℝ) ⬝ᵥ a = 0}
+  add_mem' ha hb := by
+    change (1 : n → ℝ) ⬝ᵥ _ = 0 at ha hb ⊢; rw [dotProduct_add, ha, hb, add_zero]
+  zero_mem' := by simp
+  smul_mem' c a ha := by
+    change (1 : n → ℝ) ⬝ᵥ _ = 0 at ha ⊢; rw [dotProduct_smul, ha, smul_zero]
+
+/-- The leapfrog step of a free symmetric truss maps zero-mean states to zero-mean states. -/
+theorem meanZero_invariant (q : Matrix n n ℝ) (hsym : qᵀ = q) (hq : FreeTruss q)
+    (a b : n → ℝ) (ha : a ∈ meanZero n) (hb : b ∈ meanZero n) : q *ᵥ a - b ∈ meanZero n := by
+  change (1 : n → ℝ) ⬝ᵥ a = 0 at ha
+  change (1 : n → ℝ) ⬝ᵥ b = 0 at hb
+  change (1 : n → ℝ) ⬝ᵥ (q *ᵥ a - b) = 0
+  have h1 : (1 : n → ℝ) ᵥ* q = (2 : ℝ) • (1 : n → ℝ) := by
+    rw [← hq, ← Matrix.vecMul_transpose, hsym]
+  rw [dotProduct_sub, Matrix.dotProduct_mulVec, h1, smul_dotProduct, ha, hb]; simp
+
+/-- The leapfrog evolution; the state is (x_n, x_{n−1}). -/
+def leapfrog (q : Matrix n n ℝ) (a b : n → ℝ) : ℕ → (n → ℝ) × (n → ℝ)
+  | 0 => (a, b)
+  | k + 1 => (q *ᵥ (leapfrog q a b k).1 - (leapfrog q a b k).2, (leapfrog q a b k).1)
+
+/-- Stability of a free truss: a zero-mean wave stays bounded by its initial energy forever. -/
+theorem free_truss_stable (q : Matrix n n ℝ) (hsym : qᵀ = q) (hq : FreeTruss q) (s : ℝ)
+    (hs0 : 0 ≤ s)
+    (hbound : ∀ a ∈ meanZero n, ∀ b ∈ meanZero n,
+      (a ⬝ᵥ (q *ᵥ b)) ^ 2 ≤ s ^ 2 * (a ⬝ᵥ a) * (b ⬝ᵥ b))
+    (a b : n → ℝ) (ha : a ∈ meanZero n) (hb : b ∈ meanZero n) (k : ℕ) :
+    (1 - s / 2) * ((leapfrog q a b k).1 ⬝ᵥ (leapfrog q a b k).1 +
+      (leapfrog q a b k).2 ⬝ᵥ (leapfrog q a b k).2) ≤ waveQ q a b := by
+  have key : (leapfrog q a b k).1 ∈ meanZero n ∧ (leapfrog q a b k).2 ∈ meanZero n ∧
+      waveQ q (leapfrog q a b k).1 (leapfrog q a b k).2 = waveQ q a b := by
+    induction k with
+    | zero => exact ⟨ha, hb, rfl⟩
+    | succ k ih =>
+      obtain ⟨h1, h2, h3⟩ := ih
+      exact ⟨meanZero_invariant q hsym hq _ _ h1 h2, h1,
+        (wave_energy_conserved q hsym _ _).trans h3⟩
+  rw [← key.2.2]
+  exact waveQ_lower_on _ q s hs0 hbound _ _ key.1 key.2.1
+
+end WavePositivity
+
+/-- Two joints, one strut, h²w = 1/2: q = 2 − h²L. -/
+noncomputable def twoJointQ : Matrix (Fin 2) (Fin 2) ℝ := !![3 / 2, 1 / 2; 1 / 2, 3 / 2]
+
+open Matrix in
+/-- The free-truss hypotheses can be met: `twoJointQ` is symmetric and free, and satisfies the
+    zero-mean bound with s = 1 < 2. -/
+theorem twoJointQ_model : twoJointQᵀ = twoJointQ ∧ FreeTruss twoJointQ ∧
+    ∀ a ∈ meanZero (Fin 2), ∀ b ∈ meanZero (Fin 2),
+      (a ⬝ᵥ (twoJointQ *ᵥ b)) ^ 2 ≤ 1 ^ 2 * (a ⬝ᵥ a) * (b ⬝ᵥ b) := by
+  refine ⟨?_, ?_, ?_⟩
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [twoJointQ]
+  · unfold FreeTruss
+    ext i; fin_cases i <;> simp [twoJointQ, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;>
+      norm_num
+  · intro a ha b hb
+    change (1 : Fin 2 → ℝ) ⬝ᵥ a = 0 at ha
+    change (1 : Fin 2 → ℝ) ⬝ᵥ b = 0 at hb
+    simp only [dotProduct, Fin.sum_univ_two, Pi.one_apply, one_mul] at ha hb
+    have ha' : a 1 = -a 0 := by linarith
+    have hb' : b 1 = -b 0 := by linarith
+    simp only [twoJointQ, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.of_apply,
+      Matrix.cons_val_zero, Matrix.cons_val_one, ha', hb']
+    apply le_of_eq; ring
 
 /-! ## §37 Light bending: GR's isotropic optical index
 
@@ -2130,7 +2535,10 @@ structure, so that a theorem's type shows which assumption it rests on. The proo
 theorems above; nothing new is assumed.
 
 Hypotheses this file does not prove:
-* Schläfli's identity in 3D/4D (`Regge4.schlafli`) — a classical theorem, not yet in Mathlib.
+* Schläfli's identity in 3D/4D (`Regge4.schlafli`) — a classical theorem, not yet in Mathlib;
+  required only on admissible (nondegenerate) edge lengths.
+* The quantum Regge Hamiltonian (`reggeMoveHamiltonian`, §29): the Regge action used as an
+  energy, and the amplitudes T for moves between geometries. Both are modelling choices.
 * The truss Poisson law (`QTSTruss.poisson`).
 * The Regge–Newton bridge (`ReggeNewtonBridge`) — taken from weak-field GR.
 * Morris–Thorne / Ford–Roman scaling (`ThroatBounds`), with O(1) factors explicit.
@@ -2202,9 +2610,10 @@ A single finite-dimensional quantum model. Its Hilbert space carries the truss's
 gauge and matter degrees of freedom; its Hamiltonian is the sum of a geometry, a gauge and a
 matter part, each Hermitian. From that alone: the total Hamiltonian is Hermitian, evolution
 exp(−iHt) is unitary, probability and energy are conserved for every t. The geometry-only
-instance built from a Regge model has the Regge action as the energy of every sharp geometry,
-so classical Regge gravity (§18, with its discrete Einstein equations) is the sharp-geometry
-limit of the quantum truss. What is not shown: which Hamiltonian nature uses. -/
+instance is built from a Regge model and a Hermitian matrix T of moves between geometries (§29).
+Its sharp geometries have the Regge action as energy by construction, and they evolve when T
+connects them. What is not shown: which T nature uses, or that classical Regge gravity (§18)
+emerges as a limit of this evolution. -/
 
 section QuantumTrussModelSec
 open Matrix
@@ -2242,22 +2651,37 @@ end QuantumTrussModel
 variable {Ed Hh Conf : Type*} [Fintype Ed] [Fintype Hh] [DecidableEq Ed]
   [Fintype Conf] [DecidableEq Conf]
 
-/-- The geometry-only quantum truss of a Regge model: basis states are whole geometries ℓ(c). -/
-noncomputable def QuantumTrussModel.ofRegge (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ) :
+/-- The geometry-only quantum truss of a Regge model: basis states are whole geometries ℓ(c),
+    and T holds the amplitudes for moves between them. -/
+noncomputable def QuantumTrussModel.ofRegge (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ)
+    (T : Matrix Conf Conf ℂ) (hT : T.IsHermitian) :
     QuantumTrussModel Conf where
-  Hgeo := reggeHamiltonian R ℓ
+  Hgeo := reggeMoveHamiltonian R ℓ T
   Hgauge := 0
   Hmat := 0
-  geo_herm := reggeHamiltonian_hermitian R ℓ
+  geo_herm := reggeMoveHamiltonian_hermitian R ℓ T hT
   gauge_herm := Matrix.isHermitian_zero
   mat_herm := Matrix.isHermitian_zero
 
-/-- Classical limit: the energy of a sharp geometry |c⟩⟨c| is its Regge action. -/
-theorem QuantumTrussModel.ofRegge_sharp (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ) (c : Conf) :
-    (Matrix.single c c (1 : ℂ) * (QuantumTrussModel.ofRegge R ℓ).H).trace = R.action (ℓ c) := by
-  have : (QuantumTrussModel.ofRegge R ℓ).H = reggeHamiltonian R ℓ := by
-    simp [QuantumTrussModel.H, QuantumTrussModel.ofRegge]
-  rw [this]; exact regge_classical_limit R ℓ c
+theorem QuantumTrussModel.ofRegge_H (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ)
+    (T : Matrix Conf Conf ℂ) (hT : T.IsHermitian) :
+    (QuantumTrussModel.ofRegge R ℓ T hT).H = reggeMoveHamiltonian R ℓ T := by
+  simp [QuantumTrussModel.H, QuantumTrussModel.ofRegge]
+
+/-- The energy of a sharp geometry |c⟩⟨c| is its Regge action (by construction, §29). -/
+theorem QuantumTrussModel.ofRegge_sharp (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ)
+    (T : Matrix Conf Conf ℂ) (hT : T.IsHermitian) (c : Conf) (hc : T c c = 0) :
+    (Matrix.single c c (1 : ℂ) * (QuantumTrussModel.ofRegge R ℓ T hT).H).trace =
+      R.action (ℓ c) := by
+  rw [QuantumTrussModel.ofRegge_H]; exact regge_sharp_energy R ℓ T c hc
+
+/-- Geometry evolves in the quantum truss whenever T connects c to another geometry. -/
+theorem QuantumTrussModel.ofRegge_moves (R : Regge4 Ed Hh) (ℓ : Conf → Ed → ℝ)
+    (T : Matrix Conf Conf ℂ) (hT : T.IsHermitian) (c d : Conf) (hcd : d ≠ c)
+    (hmove : T d c ≠ 0) :
+    ∃ t : ℝ, evolve t (QuantumTrussModel.ofRegge R ℓ T hT).H * Matrix.single c c (1 : ℂ) *
+      (evolve t (QuantumTrussModel.ofRegge R ℓ T hT).H)ᴴ ≠ Matrix.single c c 1 := by
+  rw [QuantumTrussModel.ofRegge_H]; exact regge_geometry_moves R ℓ T hT c d hcd hmove
 
 end QuantumTrussModelSec
 
@@ -2328,7 +2752,7 @@ end QuantumTrussModelSec
 #print axioms QTSTruss.mass_bound
 #print axioms QTSTruss.regge_newton_bridge
 #print axioms reggeHamiltonian_hermitian
-#print axioms regge_classical_limit
+#print axioms regge_sharp_energy
 #print axioms quantum_regge_conserved
 #print axioms schlafli_2d
 #print axioms dirac_square_4d
@@ -2388,5 +2812,27 @@ end QuantumTrussModelSec
 #print axioms QuantumTrussModel.probability_conserved
 #print axioms QuantumTrussModel.energy_conserved
 #print axioms QuantumTrussModel.ofRegge_sharp
+#print axioms waveQ_lower
+#print axioms waveQ_pos
+#print axioms heronSq_pos
+#print axioms hasDerivAt_heronArea
+#print axioms heron_no_global_derivative
+#print axioms heronRegge_eom
+#print axioms equilateral_admissible
+#print axioms waveQ_lower_on
+#print axioms waveQ_pos_on
+#print axioms waveQ_uniform
+#print axioms free_truss_no_strict_bound
+#print axioms meanZero_invariant
+#print axioms free_truss_stable
+#print axioms twoJointQ_model
+#print axioms ks_energy_small
+#print axioms ks_energy_no_linear_term
+#print axioms reggeMoveHamiltonian_hermitian
+#print axioms hasDerivAt_evolve_zero
+#print axioms commute_of_stationary
+#print axioms regge_diagonal_frozen
+#print axioms regge_geometry_moves
+#print axioms QuantumTrussModel.ofRegge_moves
 
 end QTS
