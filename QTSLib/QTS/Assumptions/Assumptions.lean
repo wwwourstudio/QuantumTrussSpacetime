@@ -20,7 +20,10 @@ structure, so that a theorem's type shows which assumption it rests on. The proo
 theorems above; nothing new is assumed.
 
 Hypotheses this file does not prove:
-* Schläfli's identity in 3D/4D (`Regge4.schlafli`) — a classical theorem, not yet in Mathlib.
+* Schläfli's identity in 3D/4D (`Regge4.schlafli`) — a classical theorem, not yet in Mathlib;
+  required only on admissible (nondegenerate) edge lengths.
+* The quantum Regge Hamiltonian (`reggeMoveHamiltonian`, §29): the Regge action used as an
+  energy, and the amplitudes T for moves between geometries. Both are modelling choices.
 * The truss Poisson law (`QTSTruss.poisson`).
 * The Regge–Newton bridge (`ReggeNewtonBridge`) — taken from weak-field GR.
 * Morris–Thorne / Ford–Roman scaling (`ThroatBounds`), with O(1) factors explicit.

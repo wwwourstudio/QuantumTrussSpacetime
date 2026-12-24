@@ -22,7 +22,7 @@ Modules form a chain in the order below; importing a module brings in the module
 
 ### Geometry
 - `QTS.Geometry.ReggeGeometry` — 2D Gauss–Bonnet, tetrahedral and 4-simplex frustration (§2)
-- `QTS.Geometry.ReggeDynamics` — Regge4 model, equations of motion, discrete Einstein equation (§18)
+- `QTS.Geometry.ReggeDynamics` — Regge4 model, equations of motion on nondegenerate edge lengths, discrete Einstein equation, Heron areas (§18)
 - `QTS.Geometry.Schlafli2D` — Schläfli's identity in 2D (§30)
 
 ### Waves
@@ -50,19 +50,19 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Quantum.QuantumStruts` — Strut qubits: projector, flip, Hermitian strut Hamiltonian (§23)
 - `QTS.Quantum.QuantumTruss` — Total Hamiltonian Hermitian, energy conservation, state-space size (§25)
 - `QTS.Quantum.Schrodinger` — exp(−iHt) unitary; probability and energy conserved (§26)
-- `QTS.Quantum.QuantumRegge` — Quantum Regge Hamiltonian; classical limit (§29)
+- `QTS.Quantum.QuantumRegge` — Quantum Regge Hamiltonian with geometry-changing moves (§29)
 - `QTS.Quantum.DynamicalGeometry` — Geometries that mix; interacting struts (§34)
-- `QTS.Quantum.QuantumTrussModel` — One quantum model for geometry, gauge and matter; Regge limit (§44)
+- `QTS.Quantum.QuantumTrussModel` — One quantum model for geometry, gauge and matter; Regge instance (§44)
 
 ### Relativity
 - `QTS.Relativity.SpecialRelativity` — Boosts, rapidity addition, light cone, v ≤ c (§11)
 - `QTS.Relativity.Causality` — Time function ⇔ no loops on a finite truss (§16)
-- `QTS.Relativity.LorentzianHingesAndWaves` — Boost holonomy; wave energy conserved and positive under spectral CFL (§36)
+- `QTS.Relativity.LorentzianHingesAndWaves` — Boost holonomy; wave energy conserved; positive under spectral CFL away from uniform drift (§36)
 - `QTS.Relativity.LightBending` — GR's isotropic optical index (§37)
 - `QTS.Relativity.LightAsLink` — One-way light convention, slow clock transport, twin paradox (§41)
 
 ### Gauge
-- `QTS.Gauge.U1Gauge` — Kogut–Susskind U(1): gauge invariance, energy bounds, EPR entropy (§15)
+- `QTS.Gauge.U1Gauge` — Kogut–Susskind U(1): gauge invariance, energy bounds and quadratic small-Φ limit, EPR entropy (§15)
 - `QTS.Gauge.YangMills` — Wilson action bounded; Metropolis detailed balance (§33)
 
 ### Cosmology
