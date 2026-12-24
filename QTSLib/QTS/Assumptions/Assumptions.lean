@@ -33,7 +33,11 @@ Hypotheses this file does not prove:
 * The value of Λ (`lambda_hierarchy`, Planck 2018).
 * The lapse in §37 — taken from GR.
 * The Schwarzschild effective potentials (`photonV`, `orbitV`, §47) — taken from GR.
-* How strut conductance grows with radius (`ShellTruss.w`, §46) — an input, not derived. -/
+* How strut conductance grows with radius (`ShellTruss.w`, §46) — an input, not derived.
+* Power-law and soft strut responses (`powerField`, `softField`, §49) — inputs, equivalent to
+  MOND in the slope-4 case.
+* Uniform background and linear gravity in the Jeans analysis (`jeansSq`, §50).
+* Light deflection, Hawking evaporation and gravitational-wave loss rates (§51) — taken from GR. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where
