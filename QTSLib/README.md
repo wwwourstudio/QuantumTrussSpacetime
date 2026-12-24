@@ -107,5 +107,5 @@ Modules form a chain in the order below; importing a module brings in the module
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on each theorem; every one
+`QTS.lean` imports every module and runs `#print axioms` on 340 of the 416 theorems; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.
