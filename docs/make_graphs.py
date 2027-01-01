@@ -181,6 +181,34 @@ four = {
     }, [("any", "b3"), ("b3", "alt"), ("alt", "one"), ("vol", "one"), ("one", "sp"), ("one", "cube"), ("one", "fin"),
         ("null", "fin"), ("diag", "lg", 1), ("lg", "fin", 1), ("fin", "gw", 1), ("far", "obs"), ("gw", "obs", 1)]),
         "**Solved** if gravity and light share the same 45° members. Their equal speed is then a prediction, and it agrees with observation."),
+    "Matter makes gravity (§85)": (overview({
+        "wave": (A, "Matter follows the wave rule"),
+        "couple": (A, "Gravity couples to energy<br/>and momentum, and nothing else"),
+        "stress": (P, "Energy and momentum are<br/>conserved exactly", "matter_conserved"),
+        "plane": (P, "A plane wave has no negative energy,<br/>and momentum along its motion", "matter_plane_wave", "plane_wave_energy"),
+        "relabel": (P, "Moving nodes changes<br/>no curvature", "relabelling_invisible"),
+        "bend": (P, "Gravity's rule is conserved<br/>whatever the lengths do", "bend_conserved"),
+        "only": (P, "Only conserved sources<br/>are possible", "only_conserved_sources"),
+        "newton": (P, "Newton's law on the struts", "newton_on_truss"),
+        "pull": (P, "The energy of matter<br/>at rest is what pulls", "energy_attracts"),
+        "back": (O, "Gravity acting back<br/>on matter"),
+        "self": (O, "Gravity's own energy"),
+    }, [("wave", "stress"), ("stress", "plane", 1), ("bend", "only"), ("stress", "pull", 1), ("only", "pull", 1),
+        ("newton", "pull"), ("couple", "pull"), ("relabel", "bend", 1), ("pull", "back", 1), ("pull", "self", 1)]),
+        "**Proved** on a cubic truss in three dimensions, for weak gravity. Only the time part is compared with Newton's law."),
+    "Electric and magnetic fields (§84)": (overview({
+        "a": (A, "Each strut carries one number"),
+        "eq": (A, "The flow of the field out of a node<br/>is the current there"),
+        "comm": (P, "Differences in two directions<br/>can be taken in either order", "ahead_comm"),
+        "mono": (P, "Faraday's law,<br/>no magnetic charge", "no_monopoles"),
+        "gauge": (P, "Some changes of the strut numbers<br/>change no field", "gauge_invisible"),
+        "charge": (P, "Charge is conserved", "charge_conserved"),
+        "wave": (P, "In empty space each part follows<br/>the wave rule of light", "light_is_maxwell"),
+        "photon": (O, "Photons: the quantum version"),
+        "alpha": (O, "Strength of electric charge"),
+    }, [("a", "mono"), ("comm", "mono"), ("comm", "gauge"), ("a", "gauge"), ("eq", "charge"), ("a", "charge"), ("eq", "wave"),
+        ("gauge", "wave", 1), ("wave", "photon", 1), ("charge", "alpha", 1)]),
+        "**Proved** on a cubic truss in three dimensions. This is standard lattice gauge theory, checked in Lean."),
     "45° members and light (§82)": (overview({
         "d": (A, "Differences are handed on unchanged<br/>along 45° members, on one line"),
         "r": (P, "That is the massless wave rule", "light_from_diagonals"),
@@ -283,11 +311,14 @@ LEGEND = ("Green boxes are proved, with the theorem name in italics. Yellow are 
           "subgraphs show exactly what each proof uses.")
 
 TOPS = {
-    "General relativity": ["einstein_forced", "source_conserved", "newton_from_einstein", "poisson_from_energy"],
+    "General relativity": ["einstein_forced", "source_conserved", "newton_from_einstein", "poisson_from_energy",
+        "matter_conserved", "only_conserved_sources", "energy_attracts"],
     "The four assumptions behind weak gravity": [
         "lengths_fix_tensor", "blind_iff_misfit", "blind_iff_conserved", "einstein_no_free_work", "one_geometry",
-        "energy_exists", "light_fixes_gravity", "gravity_wave_rule"],
+        "energy_exists", "light_fixes_gravity", "gravity_wave_rule",
+        "every_geometry", "geometry_unique"],
     "Light on the 45° members": ["light_from_diagonals", "light_keeps_shape", "light_is_sum_of_sources", "mass_breaks_light"],
+    "Electric and magnetic fields": ["no_monopoles", "gauge_invisible", "charge_conserved", "light_is_maxwell"],
     "Free constants": ["no_formula_for_gravity", "any_mass_ratio", "vacuum_energy_unfelt_motion", "gravity_from_strut"],
     "Is space a truss?": ["lag_bounds_spacing", "short_struts_pass"],
     "Supporting results": ["bell_escape", "energy_lag", "even_lag", "eight_species", "no_exact_match",
@@ -323,11 +354,12 @@ whole = overview({
     "cosmic": (P, "Cosmic-ray predictions", "remodelling_ticks"),
     "gw": (M, "Gravity and light equally fast:<br/>GW170817"),
     "gr": (O, "Full general relativity"),
-    "em": (O, "Electric and magnetic fields,<br/>photons"),
+    "em": (P, "Electric and magnetic fields", "light_is_maxwell"),
+    "photon": (O, "Photons"),
     "const": (O, "Strength of gravity,<br/>masses, dark energy"),
 }, [("strut", "tensor"), ("tensor", "geo"), ("fit", "geo"), ("geo", "ein"), ("same", "ein"), ("energy", "wave"),
     ("tick", "wave"), ("wave", "light"), ("wave", "lag"), ("light", "made"), ("lag", "cosmic"), ("ein", "gw"),
-    ("ein", "newton"), ("newton", "bend"), ("ein", "gr", 1), ("made", "em", 1), ("newton", "const", 1)])
+    ("ein", "newton"), ("newton", "bend"), ("ein", "gr", 1), ("wave", "em", 1), ("em", "photon", 1), ("newton", "const", 1)])
 
 doc = f"""# Dependency graphs
 

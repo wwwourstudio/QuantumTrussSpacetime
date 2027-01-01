@@ -40,7 +40,8 @@ What the theorems rest on, in groups.
   lengths.
 
 **3. Taken from established physics, not derived from the truss.**
-* The Regge–Newton bridge (`ReggeNewtonBridge`) from weak-field GR; the lapse in §37; the
+* The Regge–Newton bridge (`ReggeNewtonBridge`) from weak-field GR. It can always be met by choice of
+  curvature (`bridge_exists`, §83), so its content is the meaning given to curvature. The lapse in §37; the
   Schwarzschild effective potentials (`photonV`, `orbitV`, §47); light deflection, Hawking
   evaporation and gravitational-wave loss rates (§51); Schwarzschild's interior solution (§54).
 * Morris–Thorne / Ford–Roman scaling (`ThroatBounds`), with O(1) factors explicit.
@@ -70,6 +71,10 @@ What the theorems rest on, in groups.
   energy is stored only where members do not fit, slow closed cycles give no net work, and
   gravity and light share the same 45° members, in every direction. The last can be tested: it
   predicts equal speeds, which GW170817 confirms to about 10⁻¹⁵.
+* Electromagnetism (§84): each strut carries one number, and the field equation is the simplest one
+  that gauge changes leave alone. The strength of charge is not predicted.
+* Matter as the source of gravity (§85): gravity couples to the energy and momentum of the wave and to
+  nothing else. The strength is not predicted, and gravity does not act back on matter.
 * Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
   §66).
 * A strut's weight is its entanglement, and horizon area counts entangled pairs (§53). The first is

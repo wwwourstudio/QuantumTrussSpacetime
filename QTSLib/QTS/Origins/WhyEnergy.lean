@@ -24,6 +24,19 @@ So the third assumption of §69 becomes the absence of perpetual motion (`einste
 **What is assumed instead.** The response is proportional to small changes, and a slow closed cycle
 yields no net work. -/
 
+section Values
+variable {M N P : Type*} [AddCommMonoid M] [Module ℝ M] [AddCommMonoid N] [Module ℝ N]
+  [AddCommGroup P] [Module ℝ P]
+
+/-- Value of a sum, difference, multiple and zero of linear maps. Stated here so that the file does
+    not depend on Mathlib's names for them, which differ between versions. -/
+theorem on_add (f g : M →ₗ[ℝ] N) (x : M) : (f + g) x = f x + g x := rfl
+theorem on_sub (f g : M →ₗ[ℝ] P) (x : M) : (f - g) x = f x - g x := rfl
+theorem on_smul (c : ℝ) (f : M →ₗ[ℝ] N) (x : M) : (c • f) x = c • f x := rfl
+theorem on_zero (x : M) : (0 : M →ₗ[ℝ] N) x = 0 := rfl
+
+end Values
+
 section WhyEnergy
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
@@ -41,13 +54,13 @@ theorem work_eq (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (u v : V) :
   rw [e, intervalIntegral.integral_add (by simp) (by
     exact (continuous_id.mul continuous_const).intervalIntegrable _ _),
     intervalIntegral.integral_const, intervalIntegral.integral_mul_const, integral_id]
-  simp only [map_sub, LinearMap.sub_apply, smul_eq_mul]
+  simp only [map_sub, on_sub, smul_eq_mul]
   ring
 
 /-- Work round a triangle from rest: half the failure of reciprocity. -/
 theorem work_triangle (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (f g : V) :
     work B 0 f + work B f g + work B g 0 = (B f g - B g f) / 2 := by
-  simp only [work_eq, map_zero, LinearMap.zero_apply]; ring
+  simp only [work_eq, map_zero, on_zero]; ring
 
 theorem no_free_work_iff (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) :
     (∀ u v w, work B u v + work B v w + work B w u = 0) ↔ ∀ f g, B f g = B g f := by

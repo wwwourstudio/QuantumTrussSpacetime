@@ -49,7 +49,9 @@ These are the equations of weak gravity. The full equations of general relativit
 - Maxwell's equations can emerge from a discrete rule at long wavelengths, with a slight lag in empty space ([Bisio, D'Ariano and Perinotti 2014](https://arxiv.org/abs/1407.6928)).
 - Light can emerge from a lattice of quantum spins ([Levin and Wen 2004](https://arxiv.org/abs/cond-mat/0407140)).
 
-QTS does not yet derive electric and magnetic fields, or photons, from its struts.
+**Matter makes gravity (§85).** Any wave on the truss, with or without mass, carries energy and momentum that are conserved exactly, ticks and struts included: `matter_conserved`. Gravity on the truss can only answer to a source like that: `only_conserved_sources`. For matter at rest, the energy is what pulls, and Newton's law follows: `energy_attracts`. This is weak gravity: the strength is not predicted, gravity does not yet act back on matter, and the stresses inside matter are not solved for.
+
+**Electric and magnetic fields (§84).** If each strut carries one number, the fields on the faces obey Maxwell's equations: `no_monopoles`, `gauge_invisible`, `charge_conserved`. In empty space each part of the field follows the wave rule of light: `light_is_maxwell`. This is standard lattice gauge theory, checked in Lean. Photons are not derived yet.
 
 ## Predictions for cosmic rays
 
@@ -88,6 +90,8 @@ Published measurements so far neither confirm nor exclude QTS with Planck-length
 
 ## What is still open
 
+The [audit](docs/audit.md) lists the missing mathematics, ordered by how much depends on it.
+
 - **Is space a truss?** No proof can say. Observation can rule out any given strut length, `lag_bounds_spacing`, but short enough struts pass any test, `short_struts_pass` (§71).
 - **Gravity's strength, particle masses, dark energy.** The present rules fit other values equally well, so they cannot predict them: `no_formula_for_gravity`, `any_mass_ratio`, `vacuum_energy_unfelt` (§70). That takes a new rule.
 - **Full general relativity.** Only the weak-field equations are proved.
@@ -98,7 +102,7 @@ Published measurements so far neither confirm nor exclude QTS with Planck-length
 
 ## Checking the proofs
 
-**In a browser.** Open [`QTS.lean`](QTS.lean), copy the whole file, and paste it into the [Lean web editor](https://live.lean-lang.org). Allow several minutes. If it hangs, delete the `#print axioms` lines at the end. Files from `QTSLib/` do not work there: the editor has no copy of this library and reports `unknown module prefix 'QTS'`.
+**In a browser.** [Open `QTS.lean` in the Lean web editor](https://live.lean-lang.org/#url=https://raw.githubusercontent.com/wwwourstudio/QuantumTrussSpacetime/main/QTS.lean). Nothing needs copying; allow several minutes. To paste it instead, copy the whole file, starting with its first line, `import Mathlib`. `unknown tactic` means that line is missing or the text was changed by accident. If it hangs, delete the `#print axioms` lines at the end. Files from `QTSLib/` do not work there: the editor has no copy of this library and reports `unknown module prefix 'QTS'`.
 
 **On your computer.** Install [elan](https://github.com/leanprover/elan), then:
 
@@ -114,9 +118,9 @@ To check the single file against the same Mathlib, run this from `QTSLib` afterw
 lake env lean ../QTS.lean
 ```
 
-The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2, the version the web editor uses.
+The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 577 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 501 of them. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 648 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 548 of them. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
 
 ## Feedback
 

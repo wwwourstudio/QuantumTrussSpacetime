@@ -175,6 +175,224 @@ flowchart BT
   classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
 ```
 
+### `matter_conserved`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("Node"):::definition
+  n3("ahead"):::definition
+  n4("back"):::definition
+  n5("step"):::definition
+  n6("aheadL"):::definition
+  n7("backL"):::definition
+  n8("matter"):::definition
+  n9("wave"):::definition
+  n10["wave_eq"]:::proved
+  n11["matter_conserved"]:::proved
+  n0 --> n10
+  n1 --> n0
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+  n3 --> n6
+  n4 --> n7
+  n5 --> n8
+  n6 --> n9
+  n7 --> n9
+  n9 --> n10
+  n8 --> n11
+  n10 --> n11
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `only_conserved_sources`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("Node"):::definition
+  n3("ahead"):::definition
+  n4("back"):::definition
+  n5("step"):::definition
+  n6("aheadL"):::definition
+  n7["ahead_comm"]:::proved
+  n8("backL"):::definition
+  n9["back_comm"]:::proved
+  n10("backward"):::definition
+  n11("onward"):::definition
+  n12["back_ahead"]:::proved
+  n13("netFlow"):::definition
+  n14("total"):::definition
+  n15["aheadL_comm"]:::proved
+  n16["backL_comm"]:::proved
+  n17("wave"):::definition
+  n18["backL_aheadL"]:::proved
+  n19["wave_eq"]:::proved
+  n20["backL_onward"]:::proved
+  n21("knot"):::definition
+  n22["wave_aheadL"]:::proved
+  n23["wave_backL"]:::proved
+  n24("bend"):::definition
+  n25["bend_conserved"]:::proved
+  n26["only_conserved_sources"]:::proved
+  n0 --> n7
+  n0 --> n9
+  n0 --> n12
+  n0 --> n19
+  n0 --> n20
+  n1 --> n0
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+  n3 --> n6
+  n3 --> n7
+  n4 --> n8
+  n4 --> n9
+  n5 --> n10
+  n5 --> n11
+  n3 --> n12
+  n4 --> n12
+  n8 --> n13
+  n10 --> n14
+  n6 --> n15
+  n7 --> n15
+  n8 --> n16
+  n9 --> n16
+  n6 --> n17
+  n8 --> n17
+  n6 --> n18
+  n8 --> n18
+  n12 --> n18
+  n17 --> n19
+  n6 --> n20
+  n8 --> n20
+  n11 --> n20
+  n13 --> n21
+  n14 --> n21
+  n17 --> n21
+  n15 --> n22
+  n18 --> n22
+  n19 --> n22
+  n18 --> n23
+  n16 --> n23
+  n19 --> n23
+  n21 --> n24
+  n11 --> n24
+  n20 --> n25
+  n24 --> n25
+  n22 --> n25
+  n23 --> n25
+  n25 --> n26
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `energy_attracts`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Real.cos_add<br/>Real.sin_add<br/>Real.sin_sq_add_cos_sq")]:::base
+  n2[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n3("Node"):::definition
+  n4("lightWeights"):::definition
+  n5("ahead"):::definition
+  n6("back"):::definition
+  n7("step"):::definition
+  n8("aheadL"):::definition
+  n9["ahead_comm"]:::proved
+  n10("backL"):::definition
+  n11("backward"):::definition
+  n12("matter"):::definition
+  n13("onward"):::definition
+  n14["back_ahead"]:::proved
+  n15["matter_at_rest"]:::proved
+  n16("netFlow"):::definition
+  n17("newtonStruts"):::definition
+  n18("total"):::definition
+  n19["aheadL_comm"]:::proved
+  n20["backward_onward"]:::proved
+  n21("wave"):::definition
+  n22["backL_aheadL"]:::proved
+  n23["wave_eq"]:::proved
+  n24["backL_onward"]:::proved
+  n25("knot"):::definition
+  n26["wave_aheadL"]:::proved
+  n27("bend"):::definition
+  n28["newton_on_truss"]:::proved
+  n29["energy_attracts"]:::proved
+  n0 --> n9
+  n0 --> n14
+  n2 --> n1
+  n1 --> n15
+  n0 --> n20
+  n0 --> n23
+  n0 --> n24
+  n2 --> n0
+  n3 --> n5
+  n3 --> n6
+  n3 --> n7
+  n5 --> n8
+  n5 --> n9
+  n6 --> n10
+  n7 --> n11
+  n7 --> n12
+  n7 --> n13
+  n5 --> n14
+  n6 --> n14
+  n12 --> n15
+  n10 --> n16
+  n13 --> n17
+  n11 --> n18
+  n8 --> n19
+  n9 --> n19
+  n11 --> n20
+  n13 --> n20
+  n8 --> n21
+  n10 --> n21
+  n8 --> n22
+  n10 --> n22
+  n14 --> n22
+  n21 --> n23
+  n8 --> n24
+  n10 --> n24
+  n13 --> n24
+  n16 --> n25
+  n18 --> n25
+  n21 --> n25
+  n19 --> n26
+  n22 --> n26
+  n23 --> n26
+  n25 --> n27
+  n13 --> n27
+  n24 --> n28
+  n20 --> n28
+  n27 --> n28
+  n4 --> n28
+  n17 --> n28
+  n26 --> n28
+  n15 --> n29
+  n28 --> n29
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
 ## The four assumptions behind weak gravity
 
 ### `lengths_fix_tensor`
@@ -527,6 +745,101 @@ flowchart BT
   classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
 ```
 
+### `every_geometry`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("V4"):::definition
+  n3("runArr"):::definition
+  n4("verlet"):::definition
+  n5("TrussRule"):::definition
+  n6("vol"):::definition
+  n7("joined"):::definition
+  n8["vol_add1"]:::proved
+  n9["vol_add2"]:::proved
+  n10["vol_add3"]:::proved
+  n11["vol_same"]:::proved
+  n12["vol_smul1"]:::proved
+  n13["vol_smul2"]:::proved
+  n14["vol_smul3"]:::proved
+  n15["vol_swap"]:::proved
+  n16("evened"):::definition
+  n17("[anonymous]"):::definition
+  n18("layer3"):::definition
+  n19("layer2"):::definition
+  n20("ruleOf"):::definition
+  n21["rule_geometry"]:::proved
+  n22["every_geometry"]:::proved
+  n0 --> n8
+  n0 --> n9
+  n0 --> n10
+  n0 --> n11
+  n0 --> n12
+  n0 --> n13
+  n0 --> n14
+  n0 --> n15
+  n0 --> n21
+  n1 --> n0
+  n2 --> n5
+  n2 --> n6
+  n6 --> n7
+  n6 --> n8
+  n6 --> n9
+  n6 --> n10
+  n6 --> n11
+  n6 --> n12
+  n6 --> n13
+  n6 --> n14
+  n6 --> n15
+  n7 --> n16
+  n16 --> n17
+  n3 --> n17
+  n4 --> n17
+  n8 --> n17
+  n9 --> n17
+  n10 --> n17
+  n12 --> n17
+  n13 --> n17
+  n14 --> n17
+  n17 --> n18
+  n18 --> n19
+  n5 --> n20
+  n19 --> n20
+  n11 --> n20
+  n15 --> n20
+  n20 --> n21
+  n21 --> n22
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `geometry_unique`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("V4"):::definition
+  n3("vol"):::definition
+  n4["geometry_unique"]:::proved
+  n0 --> n4
+  n1 --> n0
+  n2 --> n3
+  n3 --> n4
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
 ## Light on the 45° members
 
 ### `light_from_diagonals`
@@ -601,6 +914,123 @@ flowchart BT
   n0 --> n3
   n1 --> n0
   n2 --> n3
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+## Electric and magnetic fields
+
+### `no_monopoles`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("Node"):::definition
+  n3("ahead"):::definition
+  n4["ahead_comm"]:::proved
+  n5("field"):::definition
+  n6["no_monopoles"]:::proved
+  n0 --> n4
+  n1 --> n0
+  n2 --> n3
+  n3 --> n4
+  n3 --> n5
+  n4 --> n6
+  n5 --> n6
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `gauge_invisible`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("Node"):::definition
+  n3("ahead"):::definition
+  n4["ahead_comm"]:::proved
+  n5("field"):::definition
+  n6["gauge_invisible"]:::proved
+  n0 --> n4
+  n1 --> n0
+  n2 --> n3
+  n3 --> n4
+  n3 --> n5
+  n4 --> n6
+  n5 --> n6
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `charge_conserved`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("Node"):::definition
+  n3("ahead"):::definition
+  n4("back"):::definition
+  n5["back_comm"]:::proved
+  n6("field"):::definition
+  n7("current"):::definition
+  n8["charge_conserved"]:::proved
+  n0 --> n5
+  n1 --> n0
+  n2 --> n3
+  n2 --> n4
+  n4 --> n5
+  n3 --> n6
+  n4 --> n7
+  n6 --> n7
+  n5 --> n8
+  n7 --> n8
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `light_is_maxwell`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("Node"):::definition
+  n3("ahead"):::definition
+  n4("back"):::definition
+  n5("field"):::definition
+  n6["back_ahead"]:::proved
+  n7("current"):::definition
+  n8["light_is_maxwell"]:::proved
+  n0 --> n6
+  n1 --> n0
+  n2 --> n3
+  n2 --> n4
+  n3 --> n5
+  n3 --> n6
+  n4 --> n6
+  n4 --> n7
+  n5 --> n7
+  n6 --> n8
+  n7 --> n8
   classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
   classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
   classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
