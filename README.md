@@ -61,7 +61,6 @@ These are the equations of weak gravity. The full equations of general relativit
 
 - The nodes, one tick per strut length of light travel, look exactly the same to a family of moving observers, at speeds as near to light as you like: `boost_bijective`, `boost_interval`, `no_fastest_boost`.
 - A pattern with finitely many struts at each node cannot, if any strut has an extent in time: `struts_pick_a_frame`. Nor can any rule with finitely many terms: `finite_rule_picks_a_frame`.
-
 - Infinitely many struts do not help if they fade with distance. Whenever the weights can be added up, the struts pick a frame too: `fading_rule_picks_a_frame`, `symmetric_rule_diverges` (§92).
 
 So the preferred frame comes from the struts, not the nodes, and no linear rule with fixed weights that can be added up escapes it. An answer needs a different kind of rule, or a reason why the frame does not show. Whole-number boosts go back to [Schild 1949](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/discrete-spacetime-and-integral-lorentztransformations/27EE727F21012449B8A3B095B900CC72).
@@ -122,7 +121,7 @@ Published measurements so far neither confirm nor exclude QTS with Planck-length
 | [Cosmic-ray spectrum read as all protons, Maccione et al. 2009](https://arxiv.org/abs/0902.1756) | Lag coefficient below about 10⁻³ | Would exclude Planck-length struts, if the particles were protons |
 | [Muons in air showers, Pierre Auger 2026](https://arxiv.org/abs/2602.14720) | No first-order slowing of pions | QTS predicts a second-order effect, which this analysis leaves to future work |
 | [Photon arrival times, LHAASO 2024](https://arxiv.org/abs/2402.06009) | No energy-dependent delay | Compatible; the energy scale reached is about 6 × 10⁷ times too low to see the effect |
-| [Speed of light in different directions, Nagel et al. 2015](https://arxiv.org/abs/1412.6954) | Same to about 10⁻¹⁸ | Compatible; QTS predicts about 10⁻⁵⁷ for visible light |
+| [Speed of light in different directions, Nagel et al. 2015](https://arxiv.org/abs/1412.6954) | Same to about 10⁻¹⁸ | Compatible; QTS predicts about 10⁻⁵⁸ for visible light |
 
 ## What is still open
 
@@ -156,7 +155,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 740 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 640 of them. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 740 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 640 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
 
 ## Feedback
 

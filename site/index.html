@@ -303,7 +303,7 @@
         <div class="qts-hero-stats" style="display:flex; flex-wrap:wrap; gap:clamp(18px,4vw,40px); margin-top:clamp(28px,4vh,48px); padding-top:clamp(22px,3vh,30px); border-top:1px solid rgba(255,255,255,0.08);">
           <div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(21px,2.6vw,27px); color:#f3f7fb;">3+1D</div><div style="font-family: 'IBM Plex Mono',monospace; font-size: 11px; color:#8f9dac; letter-spacing:0.16em; margin-top: 3px; text-transform: uppercase">simplicial lattice</div></div>
           <div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(21px,2.6vw,27px); color:#3ee0e0;">ER = EPR</div><div style="font-family: 'IBM Plex Mono',monospace; font-size: 11px; color:#8f9dac; letter-spacing:0.16em; margin-top: 3px; text-transform: uppercase">struts as entanglement</div></div>
-          <div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(21px,2.6vw,27px); color:#b89dff;">τ &lt; 0</div><div style="font-family: 'IBM Plex Mono',monospace; font-size: 11px; color:#8f9dac; letter-spacing:0.16em; margin-top: 3px; text-transform: uppercase">negative-tension throats</div></div>
+          <div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(21px,2.6vw,27px); color:#b89dff;">τ &gt; μc²</div><div style="font-family: 'IBM Plex Mono',monospace; font-size: 11px; color:#8f9dac; letter-spacing:0.16em; margin-top: 3px; text-transform: uppercase">tension a throat needs</div></div>
         </div>
       </div>
     </div>
@@ -322,7 +322,7 @@
       <h2 style="margin:0; font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:clamp(30px,5vw,60px); line-height:1.12; letter-spacing:-0.026em; color:#eef3f8; text-wrap:balance;">
         If spacetime is a <span style="color:#3ee0e0;">structure</span>, then a wormhole is not a hole — it is a <span style="color:#b89dff;">strut</span>.
       </h2>
-      <p style="margin:clamp(26px,4vh,34px) auto 0; max-width:700px; font-size:clamp(15px,1.35vw,17px); line-height:1.74; color:#9fadbc;">Spacetime is not a smooth, continuous fabric but a structural grid. Wormhole struts are the cross-braces; mass is a node-density gradient; gravity is the tension running through the whole truss. QTS unifies the conceptual framework, the engineering protocol for creating and detecting micro-struts, and the revised mathematical formalism — rigorous geometry cleanly separated from speculative physics.</p>
+      <p style="margin:clamp(26px,4vh,34px) auto 0; max-width:700px; font-size:clamp(15px,1.35vw,17px); line-height:1.74; color:#9fadbc;">Spacetime is not a smooth, continuous fabric but a structural grid. Wormhole struts are the cross-braces; mass is an excess of nodes; gravity is the tension running through the whole truss. QTS unifies the conceptual framework, the engineering protocol for creating and detecting micro-struts, and the revised mathematical formalism — rigorous geometry cleanly separated from speculative physics.</p>
     </div>
   </section>
 
@@ -439,7 +439,7 @@
           </div>
           <div data-card="" style="display:flex; gap:16px; background:#0b0f14; border:1px solid rgba(157,123,255,0.2); border-radius:14px; padding:19px 21px;">
             <span style="flex:none; width:46px; height:46px; border-radius:10px; background:rgba(157,123,255,0.12); display:flex; align-items:center; justify-content:center; color:#b89dff;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8c3-4 13-4 16 0M4 16c3 4 13 4 16 0"></path><circle cx="12" cy="12" r="2.4"></circle></svg></span>
-            <div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8; margin-bottom:5px;">Wormhole struts <span style="color:#b89dff;">E_str</span></div><p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">Non-local, interlayer chords acting as cross-braces in a 3D truss. They connect non-adjacent nodes, carry a tension τ_e that may be negative, and — following ER = EPR (Maldacena &amp; Susskind, 2013) — are conjectured to be the geometric correlates of entanglement.</p></div>
+            <div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8; margin-bottom:5px;">Wormhole struts <span style="color:#b89dff;">E_str</span></div><p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">Non-local, interlayer chords acting as cross-braces in a 3D truss. They connect non-adjacent nodes, carry a tension τ_e (a throat that stays open needs τ_e &gt; μc², more than the strut’s own energy per length), and — following ER = EPR (Maldacena &amp; Susskind, 2013) — are conjectured to be the geometric correlates of entanglement.</p></div>
           </div>
         </div>
       </section>
@@ -448,18 +448,20 @@
       <section data-section="" data-reveal="" id="mass" data-screen-label="02 Mass" style="margin:0 0 84px; scroll-margin-top:24px;">
         <div style="display:flex; align-items:baseline; gap:14px; margin:0 0 22px; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.07);">
           <span style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#3ee0e0; letter-spacing:0.16em;">02</span>
-          <h2 class="qts-h2">Mass as a Node-Density Gradient</h2><span data-conf="" title="See the Math Audit for what this means" style="margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:6px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#6fb6ff; border:1px solid rgba(111,182,255,0.3); background:rgba(111,182,255,0.07); border-radius:100px; padding:4px 10px 4px 8px; white-space:nowrap;">Heuristic</span>
+          <h2 class="qts-h2">Mass as Extra Nodes</h2><span data-conf="" title="See the Math Audit for what this means" style="margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:6px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#6fb6ff; border:1px solid rgba(111,182,255,0.3); background:rgba(111,182,255,0.07); border-radius:100px; padding:4px 10px 4px 8px; white-space:nowrap;">Heuristic</span>
         </div>
         <p class="qts-short"><b>In simple words</b>Mass is crowding. Where there is matter, there are more points packed into the same space. The more crowded the net, the stronger the gravity.</p>
-        <p class="qts-lead">Mass is not a quantity attached to vertices — it is the <span style="color:#dbe5ef;">excess of nodes above the lattice mean</span>. Where there is more matter, the lattice is locally over-populated: more nodes per unit of spatial volume than the cosmological background carries. The mass density is that surplus directly, and the mass in a region is its sum over the contained nodes:</p>
-        <div class="qts-eq">ρ_m(x)  ≡  N(x) − N̄
+        <p class="qts-lead">Mass is not a quantity attached to vertices — it is the <span style="color:#dbe5ef;">excess of nodes above the lattice mean</span>. Where there is more matter, the lattice is locally over-populated: more nodes per unit of spatial volume than the cosmological background carries. Each surplus node adds one unit of mass, and the mass in a region is the sum over its cells:</p>
+        <div class="qts-eq">ΔN(x)   ≡  N(x) − N̄             (surplus nodes in the cell at x)
 
-M(V)  =  Σ_(x ∈ V)  ρ_m(x) · m_node</div>
+ρ_m(x)  =  m_node · ΔN(x) / V_cell
+
+M(V)    =  Σ_(x ∈ V)  m_node · ΔN(x)</div>
         <p class="qts-lead">Here m_node is a single mass scale — the Planck mass times an O(1) geometric factor. Coarse-graining this over-populated region gives a weak-field metric perturbation, with no auxiliary scalar field: the perturbation is sourced by the node surplus itself, threaded along the matter's 4-velocity uₘ:</p>
-        <div class="qts-eq">g_μν(x)  =  η_μν + h_μν(x)
+        <div class="qts-eq">g_μν(x)  =  η_μν + h_μν(x) ,     h̄_μν  =  h_μν − ½ η_μν h
 
-□ h_μν  =  − 16π G_eff · ρ_m(x) · u_μ u_ν / c²</div>
-        <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.75; color:#b4c1d0;">G_eff is the emergent Newton constant, defined in the Regge section. There is no free scalar φ in this picture and none is needed: matter <span style="color:#3ee0e0;">is</span> the lattice, locally over-populated. A high-density cluster — like the Earth — is simply a region where N(x) ≫ N̄.</p>
+□ h̄_μν  =  − 16π G_eff · ρ_m(x) · u_μ u_ν / c²        (u dimensionless, u·u = −1)</div>
+        <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.75; color:#b4c1d0;">G_eff stands for Newton’s constant. The bar matters: it is what makes light bend twice as much as slow matter falls. For matter at rest these equations give Newton’s law. QTS does not predict the value of G_eff. There is no free scalar φ in this picture: matter <span>is</span> the lattice, locally over-populated. A high-density cluster — like the Earth — is simply a region where N(x) is above N̄.</p>
       </section>
 
       <!-- 03 EARTH -->
@@ -468,7 +470,7 @@ M(V)  =  Σ_(x ∈ V)  ρ_m(x) · m_node</div>
           <span style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#3ee0e0; letter-spacing:0.16em;">03</span>
           <h2 class="qts-h2">The Earth Cluster</h2><span data-conf="" title="See the Math Audit for what this means" style="margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:6px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#f6b653; border:1px solid rgba(246,182,83,0.32); background:rgba(246,182,83,0.08); border-radius:100px; padding:4px 10px 4px 8px; white-space:nowrap;">Speculative</span>
         </div>
-        <p class="qts-short"><b>In simple words</b>Earth is a very crowded patch of the net. The idea here is that crowding makes the net stiffer, which might help a tiny wormhole stay open. That part is a guess.</p>
+        <p class="qts-short"><b>In simple words</b>Earth is a very crowded patch of the net. The idea here is that crowding makes the net stiffer. But in this model it also pulls wormholes shut harder, so it is not clear that it helps.</p>
         <p class="qts-lead">Applying QTS to Earth, we treat the planet not as a blob of matter but as a <span style="color:#3ee0e0;">high-node-density cluster</span> — a localized superstructure within the lattice. Three consequences follow.</p>
         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr)); gap:14px; margin-bottom:26px;">
           <div data-card="" style="background:#0b0f14; border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:24px;"><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8; margin-bottom:7px;">Increased density</div><p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">Mass creates a sink in the lattice, raising the number of potential edges between nodes.</p></div>
@@ -480,10 +482,10 @@ M(V)  =  Σ_(x ∈ V)  ρ_m(x) · m_node</div>
         <div class="qts-eq violet">strut metastable   ⇔   ∃ r* &gt; 0 :  V_eff′(r*) = 0  and  V_eff″(r*) &gt; 0
 
 cluster collapses   ⇔   k_mag(x) &lt; k_mag,c( ρ_m(x) )</div>
-        <p class="qts-lead">k_mag,c is the critical magnetic stiffness derived in the <span style="color:#3ee0e0;">Throat Stabilization</span> section. The Earth cluster sits comfortably above k_mag,c, so its throats hold; a black hole forms only when a connected region of throats drops below it. Because the cluster's mass <span style="color:#dbe5ef;">pre-loads</span> the lattice, less artificial negative energy is needed to open a strut there — it is energetically <span style="color:#3ee0e0;">cheaper</span> to seed a wormhole near a massive object, since the surrounding lattice is already stressed and primed for interconnection.</p>
+        <p class="qts-lead">k_mag,c is the critical stiffness derived in the <span>Throat Stabilization</span> section, k_mag,c = 27A / (4r₀³). Because A grows with the local density, so does k_mag,c: in this model a throat near a massive object needs a <span>stiffer</span> hold, not a weaker one. Crowding helps only if it stiffens the lattice faster than it raises A. That has not been shown, so we cannot say that the Earth cluster is above the limit, or that a wormhole would be cheaper to open there.</p>
         <div style="display:flex; gap:16px; background:linear-gradient(135deg,rgba(62,224,224,0.06),rgba(157,123,255,0.06)); border:1px solid rgba(255,255,255,0.09); border-radius:14px; padding:22px 24px;">
           <span style="flex:none; width:44px; height:44px; border-radius:10px; background:rgba(62,224,224,0.12); display:flex; align-items:center; justify-content:center; color:#3ee0e0;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4v8a6 6 0 0 0 12 0V4"></path><path d="M5 4h4M15 4h4"></path><path d="M6 9h4M14 9h4"></path></svg></span>
-          <div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8; margin-bottom:5px;">Coupling with the magnetosphere</div><p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">Earth's magnetosphere is a high-energy field interacting with the lattice where node density changes rapidly (the ionosphere). It provides the natural magnetic-feedback term V_mag — positioning an apparatus here means plugging into a stabilization field that already exists from the density gradient.</p></div>
+          <div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8; margin-bottom:5px;">Coupling with the magnetosphere</div><p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">Earth's magnetosphere is a large magnetic field around a dense cluster. The idea is that it could add to the stiffness k_mag. No calculation shows that it would, and an ordinary magnetic field cannot supply the negative energy that an open throat needs.</p></div>
         </div>
       </section>
 
@@ -501,16 +503,16 @@ h    =  2-dimensional hinge (triangle in 4D)
 A_h  =  area of hinge h
 δ_h  =  2π − Σ_σ θ_σ(h)        (deficit angle around h)
 θ_σ  =  dihedral angle of 4-simplex σ at hinge h</div>
-        <p class="qts-lead"><span style="color:#dbe5ef;">3D reduction.</span> In three dimensions the hinges are edges rather than triangles, and the hinge area A_h is replaced by the edge length ℓ_h, giving S = (1 / 8πG) · Σ_h ℓ_h · δ_h. Equations of motion follow from δS / δ(ℓ_ij²) = 0, reproducing the continuum Einstein equations as ℓ_p → 0; the emergent coupling here is the G_eff used in the Mass section. The deficit angle is computed from real vertex coordinates — never hardcoded — and recovers <span style="color:#3ee0e0;">arccos(1/3) ≈ 70.53°</span> for a regular tetrahedron:</p>
+        <p class="qts-lead"><span style="color:#dbe5ef;">3D reduction.</span> In three dimensions the hinges are edges rather than triangles, and the hinge area A_h is replaced by the edge length ℓ_h, giving S = (1 / 8πG) · Σ_h ℓ_h · δ_h. Equations of motion follow from δS / δ(ℓ_ij²) = 0, the lattice form of Einstein’s equations. Published studies find that they approach the smooth equations as the triangles shrink; that step is not proved here. The coupling G is the G_eff of the Mass section. The angles are computed from real vertex coordinates — never hardcoded. The dihedral angle of a regular tetrahedron comes out as <span style="color:#3ee0e0;">arccos(1/3) ≈ 70.53°</span>. Five of them around an edge leave a deficit angle of about 7.36°:</p>
         <div style="background:#070a0e; border:1px solid rgba(255,255,255,0.07); border-radius:14px; margin:6px 0 0; overflow:hidden;">
-          <div style="display:flex; align-items:center; gap:8px; padding:11px 18px; border-bottom:1px solid rgba(255,255,255,0.06); background:#0a0e13;"><span style="width:8px; height:8px; border-radius:50%; background:#5fd99a;"></span><span style="font-family: 'IBM Plex Mono',monospace; font-size: 11px; letter-spacing:0.16em; color:#8f9dac; text-transform: uppercase">DEFICIT_ANGLE.PY · VERIFIED</span></div>
+          <div style="display:flex; align-items:center; gap:8px; padding:11px 18px; border-bottom:1px solid rgba(255,255,255,0.06); background:#0a0e13;"><span style="width:8px; height:8px; border-radius:50%; background:#5fd99a;"></span><span style="font-family: 'IBM Plex Mono',monospace; font-size: 11px; letter-spacing:0.16em; color:#8f9dac; text-transform: uppercase">DEFICIT_ANGLE.PY · RE-RUN JAN 2027</span></div>
           <pre style="margin:0; padding:18px 20px; font-family:'IBM Plex Mono',monospace; font-size:11px; line-height:1.65; color:#aeb9c7; overflow-x:auto;">import numpy as np
 
 def dihedral_angle(v1, v2, v3, v4):
     # angle between triangles (v1,v2,v3) and (v1,v2,v4) along edge (v1,v2)
     e = v2 - v1
     n1 = np.cross(v3 - v1, e); n1 /= np.linalg.norm(n1)
-    n2 = np.cross(e, v4 - v1); n2 /= np.linalg.norm(n2)
+    n2 = np.cross(v4 - v1, e); n2 /= np.linalg.norm(n2)
     return np.arccos(np.clip(n1 @ n2, -1.0, 1.0))
 
 def regular_tetrahedron():
@@ -519,7 +521,8 @@ def regular_tetrahedron():
 # Sanity check: arccos(1/3) ≈ 70.53° for a regular tetrahedron
 V = regular_tetrahedron()
 theta = dihedral_angle(V[0], V[1], V[2], V[3])
-print(np.degrees(theta))   # -&gt; 70.5288°</pre>
+print(np.degrees(theta))                 # -&gt; 70.5288  (dihedral angle)
+print(np.degrees(2*np.pi - 5*theta))     # -&gt; 7.3561   (deficit, five around an edge)</pre>
         </div>
       </section>
 
@@ -531,17 +534,17 @@ print(np.degrees(theta))   # -&gt; 70.5288°</pre>
         </div>
         <p class="qts-short"><b>In simple words</b>Each wormhole strut has a mouth that can widen or shrink. One force pulls it shut and another holds it open. Where the two balance, the strut can stand. Whether nature has such struts is not known.</p>
         <p class="qts-lead">Each strut e ∈ E_strut connects nodes that are not geodesically adjacent on the regular lattice and carries its own <span style="color:#b89dff;">throat radius ℓ_e</span>. Rather than entering as a bare length constraint, every strut contributes its own effective potential, summed over the strut set:</p>
-        <div class="qts-eq violet">S_strut[ℓ]  =  Σ_(e ∈ E_strut)  V_eff(ℓ_e)
+        <div class="qts-eq violet">E_strut[ℓ]  =  Σ_(e ∈ E_strut)  V_eff(ℓ_e)
 
-V_eff(r)  =  − A / r  +  ½ · k_mag · (r − r₀)²</div>
+V_eff(r)    =  − A / r  +  ½ · k_mag · (r − r₀)²</div>
         <p class="qts-lead">Crucially, the A coefficient is <span style="color:#3ee0e0;">not a free parameter</span> — it is locked to the local excess density, closing the previous free-parameter loophole:</p>
         <div class="qts-eq">A(x)  =  α · ρ_m,local(x)        (α : single global coupling)</div>
-        <p class="qts-lead">The binary <span style="font-family:'IBM Plex Mono',monospace; color:#b89dff;">strut present / absent</span> degree of freedom is a separate graph variable s_e ∈ {0, 1} — the Lagrange multiplier λ enforces that indicator, and does <span style="color:#dbe5ef;">not</span> act on the throat radius. The full action assembles the Regge term, a harmonic edge-length term about the lattice spacing a, the strut potentials gated by s_e, and the binary constraint:</p>
+        <p class="qts-lead">The binary <span style="font-family:'IBM Plex Mono',monospace; color:#b89dff;">strut present / absent</span> degree of freedom is a separate graph variable s_e ∈ {0, 1} — the Lagrange multiplier λ enforces that indicator, and does <span style="color:#dbe5ef;">not</span> act on the throat radius. For slow changes an energy enters an action with a minus sign, multiplied by the length Δt of a tick. So the full action takes the Regge term and subtracts a harmonic edge-length term about the lattice spacing a, the strut potentials gated by s_e, then adds one binary constraint for each strut (a single λ for all of them would not be enough):</p>
         <div class="qts-eq violet">S_total  =  S_Regge
-          +  Σ_e  ½ k_edge (ℓ_e − a)²
-          +  Σ_e  s_e · V_eff(ℓ_e)
-          +  λ · Σ_e ( s_e² − s_e )</div>
-        <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.75; color:#b4c1d0;">For a traversable throat the null energy condition must be violated near the throat — in the discrete model this is what the attractive −A/r term encodes, the QTS analogue of exotic-matter sourcing. Ford–Roman quantum inequalities bound how much violation quantum field theory allows; we adopt them as constraints rather than ignore them.</p>
+          −  Δt · Σ_e  ½ k_edge (ℓ_e − a)²
+          −  Δt · Σ_e  s_e · V_eff(ℓ_e)
+          +  Σ_e  λ_e ( s_e² − s_e )</div>
+        <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.75; color:#b4c1d0;">For a traversable throat the null energy condition must be violated near the throat — in this model the −A/r term pulls the throat shut, and the k_mag term that holds it open stands in for the exotic matter. An ordinary magnetic field cannot play that part, because it never violates the condition. What could is unknown. Ford–Roman quantum inequalities bound how much violation quantum field theory allows; we adopt them as constraints rather than ignore them.</p>
       </section>
 
       <!-- 06 BIFURCATION -->
@@ -552,17 +555,18 @@ V_eff(r)  =  − A / r  +  ½ · k_mag · (r − r₀)²</div>
           
         </div>
         <p class="qts-short"><b>In simple words</b>Hold the mouth firmly enough and it stays open. Loosen your grip past a sharp limit and it snaps shut. Move the slider in the full version to find that limit.</p>
-        <p class="qts-lead">The throat radius r sits in an effective potential: an attractive lattice-tension term pulling it shut, plus the harmonic magnetic-feedback confinement around a target radius r₀.</p>
+        <p class="qts-lead">The throat radius r sits in an effective potential: an attractive lattice-tension term pulling it shut, plus a spring-like hold of stiffness k_mag around a target radius r₀. The mathematics below is exact for this formula. Whether a real throat obeys it is not known.</p>
         <div class="qts-eq">V_eff(r)  =  − A / r  +  ½ · k_mag · (r − r₀)²</div>
         <p class="qts-lead">Equilibria are the stationary points; a throat is stable where the curvature is positive, which sets a lower bound on the magnetic stiffness:</p>
         <div class="qts-eq">equilibrium :  V_eff′(r)  =  A/r² + k_mag (r − r₀)  =  0
 
 stability   :  V_eff″(r)  =  − 2A/r³ + k_mag  &gt; 0   ⇒   k_mag &gt; 2A / r_eq³</div>
         <p class="qts-lead">The stable well and the unstable barrier are born together at a <span style="color:#3ee0e0;">saddle-node bifurcation</span>, where V_eff′ and V_eff″ vanish simultaneously:</p>
-        <div class="qts-eq">r_c  =  ( 2A / k_c )^(1/3)
-A / r_c²  =  k_c · ( r₀ − r_c )
+        <div class="qts-eq">A / r_c²  =  k_c · ( r₀ − r_c )      and      k_c  =  2A / r_c³
 
-A = 0.6, r₀ = 1.0   ⇒   k_mag,c ≈ 4.05 ,   r_c ≈ 0.667 = (2/3) · r₀</div>
+⇒   r_c  =  (2/3) · r₀ ,     k_c  =  27 A / ( 4 r₀³ )
+
+A = 0.6, r₀ = 1.0   ⇒   k_mag,c = 4.05 ,   r_c ≈ 0.667</div>
         <p class="qts-lead">Above <span style="font-family:'IBM Plex Mono',monospace; color:#3ee0e0;">k_mag,c ≈ 4.05</span> a metastable wormhole well exists; below it the strut snaps shut into a black-hole-like collapse. Drag the slider to cross the bifurcation.</p>
 
         <div class="qts-demo">
@@ -583,7 +587,7 @@ A = 0.6, r₀ = 1.0   ⇒   k_mag,c ≈ 4.05 ,   r_c ≈ 0.667 = (2/3) · r₀</
             <span style="display: inline-flex; align-items: center; gap: 7px; font-family: 'IBM Plex Mono',monospace; font-size: 11px; color: #9fadbc; text-transform: uppercase"><span style="width:11px; height:11px; border-radius:50%; background:#f6b653;"></span>energy barrier</span>
           </div>
         </div>
-        <p style="margin:22px 0 0; font-size:clamp(14px,1.3vw,15px); line-height:1.7; color:#9fadbc;">Triggering a controlled collapse means ramping k_mag(t) down through k_c: the well merges with the barrier, the system rolls down the cliff, and the stored energy V_eff(r_max) − V_eff(r_min) is released as the observable burst.</p>
+        <p style="margin:22px 0 0; font-size:clamp(14px,1.3vw,15px); line-height:1.7; color:#9fadbc;">Triggering a controlled collapse means ramping k_mag(t) down through k_c: the well merges with the barrier, the system rolls down the cliff, and the energy V_eff(r_c) − V_eff(r_end) is released as the burst. Here r_end is the smallest radius the truss allows; without one, −A/r would fall for ever. The height of the barrier is not the energy released: it has shrunk to zero by the time the throat snaps.</p>
       </section>
 
       <!-- 07 WAVES -->
@@ -602,16 +606,16 @@ A = 0.6, r₀ = 1.0   ⇒   k_mag,c ≈ 4.05 ,   r_c ≈ 0.667 = (2/3) · r₀</
             <div style="font-family: 'IBM Plex Mono',monospace; font-size: 11px; letter-spacing:0.16em; color:#8f9dac; text-transform: uppercase">Verlet lattice-wave propagation</div>
           </div>
           <div data-wave-3d="" class="qts-mount" style="height:clamp(360px,46vw,500px); background:radial-gradient(70% 80% at 50% 60%, #0a1018, #05070a);"></div>
-          <div style="margin-top:14px; padding-top:13px; border-top:1px solid rgba(255,255,255,0.06); font-size:15px; line-height:1.62; color:#8f9dac; text-wrap:pretty;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#3ee0e0; margin-right:10px;">Fig. 2</span>Verlet integration of the discrete wave equation across a lattice slice after a central strut collapses. The front speed is set by the coupling stiffness k_L, not imposed — which is why the cascade has a predictable arrival time at all.</div>
+          <div style="margin-top:14px; padding-top:13px; border-top:1px solid rgba(255,255,255,0.06); font-size:15px; line-height:1.62; color:#8f9dac; text-wrap:pretty;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#3ee0e0; margin-right:10px;">Fig. 2</span>Verlet integration of the discrete wave equation across a lattice slice after a central strut collapses. The front speed is set by the coupling stiffness k_L, the node mass M and the strut length a, not imposed — which is why the cascade has a predictable arrival time at all.</div>
           <div style="display:flex; gap:20px; margin-top:14px; flex-wrap:wrap; align-items:center;">
             <span style="display: inline-flex; align-items: center; gap: 7px; font-family: 'IBM Plex Mono',monospace; font-size: 11px; color: #9fadbc; text-transform: uppercase"><span style="width:11px; height:11px; border-radius:3px; background:#3ee0e0;"></span>positive displacement</span>
             <span style="display: inline-flex; align-items: center; gap: 7px; font-family: 'IBM Plex Mono',monospace; font-size: 11px; color: #9fadbc; text-transform: uppercase"><span style="width: 11px; height: 11px; border-radius: 3px; background: #b89dff; text-transform: uppercase"></span>negative displacement</span>
-            <span style="font-family: 'IBM Plex Mono',monospace; font-size: 11px; color:#8b98a7; margin-left: auto; text-transform: uppercase">front spreads at c_L = √(k_L/M)</span>
+            <span style="font-family: 'IBM Plex Mono',monospace; font-size: 11px; color:#8b98a7; margin-left: auto; text-transform: uppercase">front spreads at c_L = a·√(k_L/M)</span>
           </div>
         </div>
         <div style="display:flex; gap:14px; background:#0b0f14; border:1px solid rgba(246,182,83,0.22); border-radius:14px; padding:18px 20px; margin-top:20px;">
           <span style="flex:none; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#f6b653; padding-top:2px;">FIX</span>
-          <p style="margin:0; font-size:15px; line-height:1.62; color:#c3cedb;">The original simulator updated u via a ¼-of-neighbours rule — a Jacobi step on the discrete Laplacian, i.e. the <span style="color:#f6b653;">heat equation</span>. The disturbance diffused away instead of propagating. The revision uses the two-time-level <span style="color:#3ee0e0;">velocity-Verlet</span> integrator shown above, stable under the CFL condition c_L·Δt/dx ≤ 1/√d. Because struts connect layer N to N+k, the ripple also appears as a non-local <span style="color:#b89dff;">quantum jump</span> in distant parts of the grid.</p>
+          <p style="margin:0; font-size:15px; line-height:1.62; color:#c3cedb;">The original simulator updated u via a ¼-of-neighbours rule — a Jacobi step on the discrete Laplacian, i.e. the <span style="color:#f6b653;">heat equation</span>. The disturbance diffused away instead of propagating. The revision uses the two-time-level <span style="color:#3ee0e0;">velocity-Verlet</span> integrator shown above, stable under the CFL condition c_L·Δt/dx ≤ 1/√d. Because struts connect layer N to N+k, it also turns up <span style="color:#b89dff;">early in distant parts</span> of the grid, by way of the strut. That is an ordinary shortcut, not a quantum jump.</p>
         </div>
       </section>
 
@@ -623,7 +627,7 @@ A = 0.6, r₀ = 1.0   ⇒   k_mag,c ≈ 4.05 ,   r_c ≈ 0.667 = (2/3) · r₀</
           
         </div>
         <p class="qts-short"><b>In simple words</b>A breaking strut should make a rising whistle and then a flash. The hard part is hearing it: the signal would be buried in noise.</p>
-        <p class="qts-lead">A collapsing strut deposits energy through two channels: a <span style="color:#3ee0e0;">gravitational chirp</span> as the lattice oscillates to fill the void, and a broadband <span style="color:#b89dff;">thermal burst</span> as the negative-energy vacuum re-thermalizes. The corrected linear-chirp phase reaches f₁ exactly at t = T:</p>
+        <p class="qts-lead">A collapsing strut deposits energy through two channels: a <span style="color:#3ee0e0;">gravitational chirp</span> as the lattice oscillates to fill the void, and a broadband <span style="color:#b89dff;">thermal burst</span> as the region around the throat returns to normal. The corrected linear-chirp phase reaches f₁ exactly at t = T:</p>
         <div class="qts-eq">φ(t)       =  2π · ( f₀·t + (f₁ − f₀) · t² / (2T) )
 f_inst(t)  =  f₀ + (f₁ − f₀) · t / T
 
@@ -649,9 +653,9 @@ h(t)       =  h_chirp(t) + h_burst(t) + n(t)</div>
             <span style="display: inline-flex; align-items: center; gap: 7px; font-family: 'IBM Plex Mono',monospace; font-size: 11px; color: #9fadbc; text-transform: uppercase"><span style="width:14px; height:2px; background:#54606e;"></span>combined + noise</span>
           </div>
         </div>
-        <p style="margin:22px 0 18px; font-size:clamp(14px,1.3vw,15px); line-height:1.7; color:#9fadbc;">From an observed chirp frequency and burst peak, one can work backward to the strut length L and tension τ at the moment of collapse. The two channels carry different physics: the <span style="color:#3ee0e0;">chirp</span> is the slow elastic relaxation of the lattice geometry through its normal modes f_n as it settles back toward flatness, while the <span style="color:#b89dff;">burst</span> is the rapid re-thermalization of the previously negative-tension vacuum. Because they occupy different time–frequency footprints, the two can be cross-correlated for noise rejection against the Earth-cluster background thrum.</p>
+        <p style="margin:22px 0 18px; font-size:clamp(14px,1.3vw,15px); line-height:1.7; color:#9fadbc;">The chirp frequency alone does not give the strut length L and tension τ. It fixes only the combination τ / (μL²), so two more measurements are needed. The two channels would carry different physics: the <span>chirp</span> is the slow elastic ringing of the lattice as it settles back toward flatness, while the <span>burst</span> is the quick release of heat where the throat stood. Because they occupy different time–frequency footprints, the two can be cross-correlated to reject noise.</p>
         <div style="background:#070a0e; border:1px solid rgba(255,255,255,0.07); border-radius:14px; margin:6px 0 0; overflow:hidden;">
-          <div style="display:flex; align-items:center; gap:8px; padding:11px 18px; border-bottom:1px solid rgba(255,255,255,0.06); background:#0a0e13;"><span style="width:8px; height:8px; border-radius:50%; background:#5fd99a;"></span><span style="font-family: 'IBM Plex Mono',monospace; font-size: 11px; letter-spacing:0.16em; color:#8f9dac; text-transform: uppercase">CHIRP_BURST.PY · VERIFIED</span></div>
+          <div style="display:flex; align-items:center; gap:8px; padding:11px 18px; border-bottom:1px solid rgba(255,255,255,0.06); background:#0a0e13;"><span style="width:8px; height:8px; border-radius:50%; background:#5fd99a;"></span><span style="font-family: 'IBM Plex Mono',monospace; font-size: 11px; letter-spacing:0.16em; color:#8f9dac; text-transform: uppercase">CHIRP_BURST.PY · RE-RUN JAN 2027</span></div>
           <pre style="margin:0; padding:18px 20px; font-family:'IBM Plex Mono',monospace; font-size:11px; line-height:1.65; color:#aeb9c7; overflow-x:auto;">import numpy as np
 
 def linear_chirp(t, f0, f1, T, tau_decay):
@@ -688,15 +692,15 @@ sig = (linear_chirp(t, f0=10, f1=200, T=1.0, tau_decay=0.2)
           </div>
           <div data-step="" style="position:relative; display:flex; gap:18px; background:#0b0f14; border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:22px 24px;">
             <span style="flex:none; width:48px; height:48px; border-radius:14px; background:#06080c; border:1.5px solid #6fb6ff; display:flex; align-items:center; justify-content:center; color:#6fb6ff; z-index:1;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 1v4M12 19v4M1 12h4M19 12h4"></path></svg></span>
-            <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6fb6ff; letter-spacing:0.16em; margin-bottom:5px;">STEP 03</div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8; margin-bottom:5px;">Throat Stabilization</div><p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">Thread the throat with strong axial magnetic fields plus feedback control loops to prevent immediate pinch-off — the V_mag well from §06.</p></div>
+            <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6fb6ff; letter-spacing:0.16em; margin-bottom:5px;">STEP 03</div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8; margin-bottom:5px;">Throat Stabilization</div><p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">Hold the throat open with stiffness k_mag above k_mag,c (§06), using feedback control. What would supply it is an open question: ordinary magnetic fields cannot, because they carry no negative energy.</p></div>
           </div>
           <div data-step="" style="position:relative; display:flex; gap:18px; background:#0b0f14; border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:22px 24px;">
             <span style="flex:none; width:48px; height:48px; border-radius:14px; background:#06080c; border:1.5px solid #6fb6ff; display:flex; align-items:center; justify-content:center; color:#6fb6ff; z-index:1;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.8 2.8 2.8 15.2 0 18M12 3c-2.8 2.8-2.8 15.2 0 18"></path></svg></span>
-            <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6fb6ff; letter-spacing:0.16em; margin-bottom:5px;">STEP 04</div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8; margin-bottom:5px;">Earth Coupling</div><p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">Position the apparatus near high-vacuum or magnetosphere X-points to leverage the natural lattice resonance of the pre-loaded Earth cluster.</p></div>
+            <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6fb6ff; letter-spacing:0.16em; margin-bottom:5px;">STEP 04</div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8; margin-bottom:5px;">Earth Coupling</div><p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">Position the apparatus in high vacuum, away from noise. Whether Earth’s own mass or magnetic field would help is not known.</p></div>
           </div>
           <div data-step="" style="position:relative; display:flex; gap:18px; background:#0b0f14; border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:22px 24px;">
             <span style="flex:none; width:48px; height:48px; border-radius:14px; background:#06080c; border:1.5px solid #b89dff; display:flex; align-items:center; justify-content:center; color:#b89dff; z-index:1;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h3l2.5-7 4 14 3-9 1.5 2H22"></path></svg></span>
-            <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#b89dff; letter-spacing:0.16em; margin-bottom:5px;">STEP 05</div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8; margin-bottom:5px;">Detection</div><p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">Monitor for spacetime jitter (≈ 10⁻¹⁸ m) using atom interferometers or optical clocks tuned to the chirp's frequency band.</p></div>
+            <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#b89dff; letter-spacing:0.16em; margin-bottom:5px;">STEP 05</div><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8; margin-bottom:5px;">Detection</div><p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">Monitor for spacetime jitter using atom interferometers or optical clocks. The best detectors reach about 10⁻¹⁸ m. The size to expect has not been worked out.</p></div>
           </div>
           <div data-step="" style="position:relative; display:flex; gap:18px; background:#0b0f14; border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:22px 24px;">
             <span style="flex:none; width:48px; height:48px; border-radius:14px; background:#06080c; border:1.5px solid #b89dff; display:flex; align-items:center; justify-content:center; color:#b89dff; z-index:1;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4"></path><circle cx="12" cy="12" r="2.2"></circle></svg></span>
@@ -711,20 +715,20 @@ sig = (linear_chirp(t, f0=10, f1=200, T=1.0, tau_decay=0.2)
           <span style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#3ee0e0; letter-spacing:0.16em;">10</span>
           <h2 class="qts-h2">Key Implications</h2><span data-conf="" title="See the Math Audit for what this means" style="margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:6px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#f6b653; border:1px solid rgba(246,182,83,0.32); background:rgba(246,182,83,0.08); border-radius:100px; padding:4px 10px 4px 8px; white-space:nowrap;">Speculative</span>
         </div>
-        <p class="qts-short"><b>In simple words</b>If QTS is right, gravity is tension in the net, and the speeding-up of the universe is a slight push from the struts. These are possibilities, not results.</p>
+        <p class="qts-short"><b>In simple words</b>If QTS is right, gravity is tension in the net, and the speeding-up of the universe comes from struts pulled very tight. These are possibilities, not results.</p>
         <div class="qts-implications" style="display:grid; grid-template-columns:repeat(2,1fr); gap:14px;">
-          <div data-step="" style="background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#3ee0e0; margin-bottom:10px;">Emergent gravity</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Gravity is lattice tension and compression. Mass-energy stresses the struts, diluting gravitational force across interlayer connections.</p></div>
-          <div data-step="" style="background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#3ee0e0; margin-bottom:10px;">Cosmological expansion</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Accelerated expansion as an average negative tension ⟨τ_strut⟩ &lt; 0 across the cosmic lattice — an effective dark energy.</p></div>
+          <div data-step="" style="background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#3ee0e0; margin-bottom:10px;">Emergent gravity</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Gravity is lattice tension and compression. Mass-energy stresses the struts. In the weak-field limit this gives Newton’s law and Einstein’s linear equations.</p></div>
+          <div data-step="" style="background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#3ee0e0; margin-bottom:10px;">Cosmological expansion</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Tension acts as negative pressure. The expansion speeds up only if the mean tension per area is more than a third of the energy density, ⟨τ⟩ &gt; ρ/3. Negative tension would slow it down.</p></div>
           <div data-step="" style="background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#3ee0e0; margin-bottom:10px;">Stability &amp; collapse</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Struts are load-bearing; their collapse redistributes stress as gravitational-wave echoes or localized lattice "quakes".</p></div>
-          <div data-step="" style="background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#3ee0e0; margin-bottom:10px;">Entanglement tracking</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Entangled strut pairs create non-local correlations — a collapse in one region can induce decoherence or radiation bursts in distant connected nodes.</p></div>
+          <div data-step="" style="background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#3ee0e0; margin-bottom:10px;">Entanglement tracking</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Entangled strut pairs share correlations, but what happens at one end cannot change what is seen at the other. No signal passes by entanglement alone (no_signaling).</p></div>
         </div>
         <h3 style="margin:34px 0 14px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(17px,2vw,19px); color:#dbe5ef;">The Anisotropy Index</h3>
         <p class="qts-lead">A high-density cluster geometrically necessitates higher lattice tension, so the node-density field carries a directional gradient structure. We define the anisotropy tensor from the gradients of N, and reduce it to a scalar invariant measuring the <span style="color:#dbe5ef;">fractional gradient anisotropy</span> of the field:</p>
-        <div class="qts-eq">A_ij(x)  ≡  ∇_i N(x) · ∇_j N(x) / N̄²
+        <div class="qts-eq">A_ij(x)  ≡  a² · ∇_i N(x) · ∇_j N(x) / N̄²        (a : strut length)
 
-A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
-        <p style="margin:0; font-size:clamp(14px,1.3vw,15px); line-height:1.7; color:#9fadbc;">The graviton–photon speed difference measured from GW170817 and its electromagnetic counterpart bounds the cosmological anisotropy directly: |c_grav − c_light| / c &lt; 10⁻¹⁵ ⇒ |A_cosmological| &lt; 10⁻¹⁵. On Earth-scale densities A ~ 10⁻⁹ — far above the cosmological bound, yet far below the reach of current sub-millimetre gravity tests. <span style="color:#8f9dac;">(Abbott et al. 2017, GW170817.)</span></p>
-        <p style="margin:14px 0 0; font-size:clamp(14px,1.3vw,15px); line-height:1.7; color:#9fadbc;">Independently, the strut normal modes give a collapse spectrum f_n = (n / 2L)·√(τ/μ); for a 1 m throat with τ = 10⁶ N and μ = 10⁻² kg/m, the fundamental f₁ = 5.0 kHz — inside the upper LIGO band.</p>
+A(x)     ≡  √( A_ij A^ij )  =  a² |∇N|² / N̄²        (a pure number)</div>
+        <p style="margin:0; font-size:clamp(14px,1.3vw,15px); line-height:1.7; color:#9fadbc;">A measures how fast the node density changes from one strut to the next. It is not the same as a difference between the speeds of light and gravity. GW170817 found those speeds equal to between −3 × 10⁻¹⁵ and 7 × 10⁻¹⁶. QTS expects them to be equal when both use the same struts, whatever A is, so that measurement does not limit A. <span>(Abbott et al. 2017, GW170817.)</span></p>
+        <p style="margin:14px 0 0; font-size:clamp(14px,1.3vw,15px); line-height:1.7; color:#9fadbc;">A strut under ordinary, positive tension rings at f_n = (n / 2L)·√(τ/μ). For L = 1 m, τ = 10⁶ N and μ = 10⁻² kg/m the lowest note is f₁ = 5.0 kHz, at the top edge of the LIGO band. These numbers are an example, not a prediction. A strut under negative tension cannot ring at all: it buckles (negative_tension_no_modes). This example strut is also far too slack to hold a throat open, which takes τ &gt; μc².</p>
       </section>
 
       <!-- 11 AUDIT -->
@@ -739,11 +743,11 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
         <div style="display:flex; flex-direction:column; gap:14px;">
           <div style="background:#0b0f14; border:1px solid rgba(95,217,154,0.25); border-radius:14px; padding:24px;">
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;"><span style="width:10px; height:10px; border-radius:50%; background:#5fd99a; box-shadow:0 0 10px rgba(95,217,154,0.6);"></span><span style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#5fd99a;">Rigorous</span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8f9dac; letter-spacing:0.16em;">STANDARD, VERIFIABLE</span></div>
-            <p style="margin:0; font-size:15px; line-height:1.66; color:#a9b6c4;">Regge action (converges to Einstein–Hilbert in the smooth limit) · deficit-angle computation verified to recover arccos(1/3) · Verlet wave propagation stable under CFL · saddle-node bifurcation of V_eff with analytic k_c · the clamped-string spectrum f_n. Morris–Thorne throat energetics are sound within current wormhole theory.</p>
+            <p style="margin:0; font-size:15px; line-height:1.66; color:#a9b6c4;">Regge action (converges to Einstein–Hilbert in the smooth limit) · dihedral angle of a regular tetrahedron, arccos(1/3) · Verlet wave propagation stable under CFL · saddle-node bifurcation of V_eff with analytic k_c · the clamped-string spectrum f_n, for positive tension. Morris–Thorne throat energetics are sound within current wormhole theory.</p>
           </div>
           <div style="background:#0b0f14; border:1px solid rgba(111,182,255,0.25); border-radius:14px; padding:24px;">
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;"><span style="width:10px; height:10px; border-radius:50%; background:#6fb6ff; box-shadow:0 0 10px rgba(111,182,255,0.6);"></span><span style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#6fb6ff;">Heuristic</span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8f9dac; letter-spacing:0.16em;">MODELLING CHOICES</span></div>
-            <p style="margin:0; font-size:15px; line-height:1.66; color:#a9b6c4;">Identifying mass with ∇N is physically motivated but not derived from a fundamental theory · k_L^eff = k_L·(N/N̄)^β with β ≈ 1 is phenomenological · representing a strut's topology change by a single constraint term is a simplifying assumption · treating ER = EPR as constructive imports a conjecture as a working hypothesis.</p>
+            <p style="margin:0; font-size:15px; line-height:1.66; color:#a9b6c4;">Identifying mass with surplus nodes, N − N̄, is physically motivated but not derived from a fundamental theory · k_L^eff = k_L·(N/N̄)^β with β ≈ 1 is phenomenological · representing a strut's topology change by a single constraint term is a simplifying assumption · treating ER = EPR as constructive imports a conjecture as a working hypothesis.</p>
           </div>
           <div style="background:#0b0f14; border:1px solid rgba(246,182,83,0.25); border-radius:14px; padding:24px;">
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;"><span style="width:10px; height:10px; border-radius:50%; background:#f6b653; box-shadow:0 0 10px rgba(246,182,83,0.6);"></span><span style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#f6b653;">Speculative</span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8f9dac; letter-spacing:0.16em;">REQUIRES EXPERIMENT</span></div>
@@ -752,7 +756,7 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
         </div>
         <div style="margin-top:22px; padding:24px 26px; background:linear-gradient(135deg,rgba(62,224,224,0.07),rgba(157,123,255,0.07)); border:1px solid rgba(255,255,255,0.09); border-radius:14px;">
           <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.16em; color:#8f9dac; margin-bottom:9px;">THE VERDICT</div>
-          <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.7; color:#cdd8e4;">Run the simulations and the math works perfectly to produce the plots. But QTS is a toy model — a <span style="color:#3ee0e0;">computational heuristic for investigating quantum gravity</span>, not a claim to have solved the universe. The geometry is rigorous; the physics is a what-if awaiting experimental input.</p>
+          <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.7; color:#cdd8e4;">The simulations run and make the plots, but that does not test the physics. In January 2027 we checked the formulas on this page, by hand and against the Lean proofs, and corrected more than a dozen of them. QTS is a toy model — a <span>computational heuristic for investigating quantum gravity</span>, not a claim to have solved the universe. The geometry is standard; the physics is a what-if awaiting experimental input.</p>
         </div>
       </section>
 
@@ -762,8 +766,8 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
           <span style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#3ee0e0; letter-spacing:0.16em;">12</span>
           <h2 class="qts-h2">What Would Prove It Wrong</h2>
         </div>
-        <p class="qts-short"><b>In simple words</b>A good idea has to risk being wrong. Here are six things to measure, and the result for each one that would sink it.</p>
-        <p class="qts-lead">A model that cannot fail is not a model. Six observables where QTS commits to something standard General Relativity does not — each with the measurement that would settle it, and the result that would kill it.</p>
+        <p class="qts-short"><b>In simple words</b>A good idea has to risk being wrong. Here are six things to measure. For some of them QTS has no predicted size yet, and we say so.</p>
+        <p class="qts-lead">A model that cannot fail is not a model. Six places where QTS could differ from standard General Relativity, and what each measurement would tell us. Where no size has been worked out, a null result limits the idea but cannot kill it.</p>
         <div class="qts-pred" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
 
           <div data-card="" style="background:#0b0f14; border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:24px; display:flex; flex-direction:column; gap:14px;">
@@ -772,9 +776,9 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
               <span style="font-family:'IBM Plex Mono',monospace; font-size:14px; color:#3ee0e0; white-space:nowrap;">≈ 10⁻¹⁸ m</span>
             </div>
             <div style="display:grid; grid-template-columns:1fr; gap:9px;">
-              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">QTS says</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">The lattice breathes. Coherent light packets acquire a correlated arrival-time jitter tied to high-energy fluctuations.</p></div>
+              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">QTS says</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">The lattice breathes. Light packets might pick up a shared arrival-time jitter. No size has been derived; 10⁻¹⁸ m is what detectors can reach, not a prediction.</p></div>
               <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">Test</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Dual atom interferometers and optical clocks, cross-correlated.</p></div>
-              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#f6b653; margin-bottom:3px;">Falsified if</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Independent instruments show no correlated jitter above their noise floor.</p></div>
+              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#f6b653; margin-bottom:3px;">Falsified if</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">A size is first derived, and independent instruments then see less than that.</p></div>
             </div>
           </div>
 
@@ -785,9 +789,9 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
             </div>
             <div class="qts-eq" style="margin:0; font-size:11px; padding:12px 14px; white-space:nowrap;">f_n  =  ( n / 2L ) · √( τ / μ )</div>
             <div style="display:grid; grid-template-columns:1fr; gap:9px;">
-              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">QTS says</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">A collapsing strut chirps like a resonant bridge, with a hard high-frequency cutoff set by the Planck-scale lattice limit.</p></div>
+              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">QTS says</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">A collapsing strut under positive tension chirps like a resonant bridge. The lattice’s own cutoff, near 10⁴³ Hz for Planck-length struts, is far beyond any detector.</p></div>
               <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">Test</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">High-frequency LIGO/Virgo searches against the stochastic background.</p></div>
-              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#f6b653; margin-bottom:3px;">Falsified if</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Candidate chirps appear with no cutoff, or a cutoff inconsistent with ℓ_p.</p></div>
+              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#f6b653; margin-bottom:3px;">Falsified if</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">A chirp from a known source has overtones that do not fit whole-number multiples of f₁.</p></div>
             </div>
           </div>
 
@@ -797,9 +801,9 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
               <span style="font-family:'IBM Plex Mono',monospace; font-size:14px; color:#b89dff; white-space:nowrap;">post-ringdown</span>
             </div>
             <div style="display:grid; grid-template-columns:1fr; gap:9px;">
-              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">QTS says</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Discreteness imprints a repeating flicker on the waveform after ringdown — the truss ringing at its own spacing.</p></div>
+              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">QTS says</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Discreteness might leave a repeating flicker after ringdown. A truss ringing at its own spacing would do so near 10⁴³ Hz, which LIGO cannot hear. An audible echo needs a mechanism we have not derived.</p></div>
               <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">Test</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Bayesian reanalysis of the existing O3/O4 event catalogue against a null GR hypothesis.</p></div>
-              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#f6b653; margin-bottom:3px;">Falsified if</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">The catalogue returns a null echo at the predicted amplitude.</p></div>
+              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#f6b653; margin-bottom:3px;">Falsified if</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">An amplitude is first derived, and the catalogue then shows nothing that large.</p></div>
             </div>
           </div>
 
@@ -808,9 +812,9 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
               <div style="flex:1 1 150px; min-width:0; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8;">Lorentz anisotropy</div>
               <span style="font-family:'IBM Plex Mono',monospace; font-size:14px; color:#3ee0e0; white-space:nowrap;">Δ → 0</span>
             </div>
-            <div class="qts-eq" style="margin:0; font-size:11px; padding:12px 14px; white-space:nowrap;">μ · dΔ/dμ  ≈  − b Δ</div>
+            <div class="qts-eq" style="margin:0; font-size:11px; padding:12px 14px; white-space:nowrap;">μ · dΔ/dμ  ≈  + b Δ ,   b = 2</div>
             <div style="display:grid; grid-template-columns:1fr; gap:9px;">
-              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">QTS says</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Anisotropy is irrelevant under RG flow — it vanishes at macroscopic scales, so the lattice looks perfectly Lorentz-invariant.</p></div>
+              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">QTS says</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">For free waves the direction effect shrinks as the square of the energy, so it fades away at everyday scales. Interactions between particles may spoil this, and nobody has shown that they don’t.</p></div>
               <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">Test</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Photon time-of-flight dispersion in high-energy GRBs.</p></div>
               <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#f6b653; margin-bottom:3px;">Falsified if</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">A residual anisotropy is found that does <span style="color:#dbe5ef;">not</span> flow to zero with scale.</p></div>
             </div>
@@ -819,12 +823,12 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
           <div data-card="" style="background:#0b0f14; border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:24px; display:flex; flex-direction:column; gap:14px;">
             <div style="display:flex; align-items:baseline; gap:10px 12px; justify-content:space-between; flex-wrap:wrap;">
               <div style="flex:1 1 150px; min-width:0; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8;">Dark energy</div>
-              <span style="font-family:'IBM Plex Mono',monospace; font-size:14px; color:#b89dff; white-space:nowrap;">⟨τ⟩ &lt; 0</span>
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:14px; color:#b89dff; white-space:nowrap;">⟨τ⟩ &gt; ρ/3</span>
             </div>
             <div style="display:grid; grid-template-columns:1fr; gap:9px;">
-              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">QTS says</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Accelerated expansion is an average negative strut tension across the cosmic lattice, acting as an effective Λ.</p></div>
+              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">QTS says</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Struts speed up the expansion only if their mean tension passes a third of the energy density, which takes struts with τ &gt; μc². How large the tension is, QTS does not predict.</p></div>
               <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8b98a7; margin-bottom:3px;">Test</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Fit the equation-of-state w(z) against wide-field survey data.</p></div>
-              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#f6b653; margin-bottom:3px;">Falsified if</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Measured w(z) is incompatible with a negative mean strut tension.</p></div>
+              <div><div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#f6b653; margin-bottom:3px;">Falsified if</div><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;">Ordinary struts, with τ ≤ μc², can reach only w = −1/3. Data near w = −1 already rule those out as dark energy.</p></div>
             </div>
           </div>
 
@@ -843,7 +847,7 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
         </div>
         <div style="margin-top:22px; padding:22px 26px; background:linear-gradient(135deg,rgba(62,224,224,0.07),rgba(157,123,255,0.07)); border:1px solid rgba(255,255,255,0.09); border-radius:14px;">
           <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.16em; color:#8f9dac; margin-bottom:9px;">THE MOCK DATA CHALLENGE</div>
-          <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.7; color:#cdd8e4;">None of this requires new hardware to begin. Apply Bayesian inference to gravitational-wave data already in the archive and the lattice echo either survives the comparison or it does not. That is the whole test — and it can be run this year, on data collected years ago.</p>
+          <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.7; color:#cdd8e4;">Looking needs no new hardware: the gravitational-wave data are already in the archive. But a search can settle the matter only once QTS says how large the echo should be. Working that out comes first.</p>
         </div>
       </section>
 
@@ -872,7 +876,7 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
           </div>
           <div data-card="" style="background:#0b0f14; border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:24px;">
             <div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8; margin-bottom:8px;">Back-reaction</div>
-            <p style="margin:0; font-size:15px; line-height:1.66; color:#a9b6c4;">A collapse in layer N should create a back-reaction in layer N−1 through conservation of lattice tension. Because struts connect N to N+k, the ripple is not a neighbour-to-neighbour wave — it surfaces as a jump in a distant part of the grid, and that bookkeeping is unfinished.</p>
+            <p style="margin:0; font-size:15px; line-height:1.66; color:#a9b6c4;">A collapse in layer N should create a back-reaction in layer N−1 through conservation of momentum. Because struts connect N to N+k, the ripple is not a neighbour-to-neighbour wave — it surfaces as a jump in a distant part of the grid, and that bookkeeping is unfinished.</p>
           </div>
         </div>
 
@@ -884,7 +888,7 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
           </div>
           <div style="background:#0b0f14; border:1px solid rgba(246,182,83,0.18); border-radius:14px; padding:22px 24px;">
             <div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#f6b653; margin-bottom:7px;">"Where does the negative energy actually come from?"</div>
-            <p style="margin:0; font-size:15px; line-height:1.66; color:#a9b6c4;">Unanswered. The Casimir effect gives a real but tiny violation, and Ford–Roman quantum inequalities cap how much any quantum field can supply. By a standard estimate, a throat with a radius of one metre needs around 10⁴⁴ joules. Lean adds that someone always pays, and that fitting an ordinary strut costs energy rather than releasing it (§93). No derivation yet shows that the cap leaves room for a metastable throat. Until one does, the −A/r term is a placeholder for physics we do not have.</p>
+            <p style="margin:0; font-size:15px; line-height:1.66; color:#a9b6c4;">Unanswered. The Casimir effect gives a real but tiny violation, and Ford–Roman quantum inequalities cap how much any quantum field can supply. By a standard estimate, a throat with a radius of one metre needs around 10⁴⁴ joules. Lean adds that someone always pays, and that fitting an ordinary strut costs energy rather than releasing it (§93). No derivation yet shows that the cap leaves room for a metastable throat. Until one does, the k_mag term that holds the throat open is a placeholder for physics we do not have.</p>
           </div>
           <div style="background:#0b0f14; border:1px solid rgba(246,182,83,0.18); border-radius:14px; padding:22px 24px;">
             <div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#f6b653; margin-bottom:7px;">"Any lattice breaks Lorentz invariance."</div>
@@ -960,11 +964,11 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
         </div>
         <div data-step="" style="background:#0b0f14; border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:24px;">
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:11px;"><h4 style="margin:0; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8;">Falsifiability</h4></div>
-          <p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">The lattice's discreteness imprints a "flicker" echo on high-frequency gravitational waves — a quantitative line where QTS can be tested against plain GR in current LIGO/Virgo data.</p>
+          <p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">The lattice’s discreteness should leave its mark on waves. For light and cosmic rays the size is worked out. For gravitational waves in LIGO/Virgo data it is not yet.</p>
         </div>
         <div data-step="" style="background:#0b0f14; border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:24px;">
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:11px;"><h4 style="margin:0; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8;">Causality constraint</h4></div>
-          <p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">A self-regulating circuit breaker: as a manipulation nears a causal paradox, the truss's restorative force rises exponentially, enforcing timeline stability through the geometry itself.</p>
+          <p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;">An idea, not a result: as a manipulation nears a causal paradox, the truss might push back harder and harder. In the Lean model, loops in time are ruled out by assumption.</p>
         </div>
       </div>
 
@@ -981,13 +985,13 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
           
           
           <h3 style="margin:0 0 9px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8;">Geometric storage</h3>
-          <p style="margin:0; font-size:15px; line-height:1.64; color:#9fadbc;">Information encoded in the lattice's entanglement entropy — woven into the structure of geometry itself, and fundamentally immune to local decoherence.</p>
+          <p style="margin:0; font-size:15px; line-height:1.64; color:#9fadbc;">Information spread over many struts at once could survive the loss of a few, as in quantum error-correcting codes. Whether the truss does this has not been shown.</p>
         </div>
         <div data-step="" style="position:relative; background:#0b0f14; border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:26px 24px; overflow:hidden;">
           
           
           <h3 style="margin:0 0 9px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8;">Causality protection</h3>
-          <p style="margin:0; font-size:15px; line-height:1.64; color:#9fadbc;">Approach a paradox and the lattice stiffens toward infinity — a physical "circuit breaker." The truss enforces causality by becoming rigid at the boundary of a violation.</p>
+          <p style="margin:0; font-size:15px; line-height:1.64; color:#9fadbc;">The idea is that the lattice stiffens as a paradox nears — a physical "circuit breaker." No rule that does this has been derived.</p>
         </div>
       </div>
 
@@ -1001,12 +1005,12 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
               <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#3ee0e0; letter-spacing:0.16em;">01</span>
               <h3 style="margin:0; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(19px,2.2vw,23px); color:#f3f7fb;">Truss loading</h3>
             </div>
-            <p style="margin:0 0 16px; font-size:clamp(15px,1.35vw,17px); line-height:1.72; color:#b4c1d0;">A civil truss distributes load through tension and compression. In QTS the load is <span style="color:#dbe5ef;">energy–momentum</span>. Inject high-energy coherent states into a localized region and you exert a force on the lattice nodes; the lattice answers by redistributing entanglement entropy. That redistribution <span style="color:#3ee0e0;">is</span> local curvature — induced without a star or a black hole anywhere in sight.</p>
+            <p style="margin:0 0 16px; font-size:clamp(15px,1.35vw,17px); line-height:1.72; color:#b4c1d0;">A civil truss distributes load through tension and compression. In QTS the load is <span style="color:#dbe5ef;">energy–momentum</span>. Inject high-energy coherent states into a localized region and you exert a force on the lattice nodes; the lattice answers by changing its strut lengths. That change <span style="color:#3ee0e0;">is</span> local curvature — induced without a star or a black hole anywhere in sight.</p>
             <div style="display:flex; gap:14px; align-items:flex-start; background:rgba(246,182,83,0.06); border:1px solid rgba(246,182,83,0.2); border-radius:10px; padding:16px 18px;">
               <span style="flex:none; margin-top:1px; color:#f6b653; display:flex;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4 21 20H3L12 4Z"></path><path d="M12 10v4M12 17h.01"></path></svg></span>
               <div>
                 <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#f6b653; margin-bottom:6px;">The bottleneck</div>
-                <p style="margin:0; font-size:15px; line-height:1.66; color:#a9b6c4;">Energy density. The Raychaudhuri equation says significant geometric deformation demands <span style="color:#dbe5ef;">negative</span> energy density — which we can currently only approximate via the Casimir effect. This is the wall every version of this program runs into.</p>
+                <p style="margin:0; font-size:15px; line-height:1.66; color:#a9b6c4;">Energy, and its sign. Ordinary energy does curve spacetime, but very weakly: gravity is so feeble that any laboratory amount does almost nothing. To hold a wormhole open, the Raychaudhuri equation demands <span>negative</span> energy, which we can make only in tiny amounts, as in the Casimir effect. This is the wall every version of this program runs into.</p>
               </div>
             </div>
           </div>
@@ -1016,11 +1020,11 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
               <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8fe9da; letter-spacing:0.16em;">02</span>
               <h3 style="margin:0; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(19px,2.2vw,23px); color:#f3f7fb;">The refraction of spacetime</h3>
             </div>
-            <p style="margin:0 0 6px; font-size:clamp(15px,1.35vw,17px); line-height:1.72; color:#b4c1d0;">If spacetime is a lattice it has an effective refractive index n. In vacuum n = 1; in a strained region of the truss, n varies with the local stiffness:</p>
-            <div class="qts-eq">n(x)  =  n( κ(x) )        κ = κ₀  ⇒  n = 1
+            <p style="margin:0 0 6px; font-size:clamp(15px,1.35vw,17px); line-height:1.72; color:#b4c1d0;">If spacetime is a lattice it has an effective refractive index n. In vacuum n = 1; in a strained region of the truss, n follows the gravitational potential Φ. The factor 2 is the double pull on light:</p>
+            <div class="qts-eq">n(x)  ≈  1 − 2Φ(x)/c²        (weak field; Φ = −GM/r near a mass)
 
-∇κ ≠ 0   ⇒   gravity gradient   ⇒   ray bending by Fermat's principle</div>
-            <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.72; color:#b4c1d0;">Build a transition zone where κ varies spatially and light or gravitational waves entering it bend along the path of least time — at a scale set by your lattice-tuning equipment rather than by a star. The result is a <span style="color:#5fd99a;">static gravitational lens that can be focused and defocused</span> by adjusting local truss tension.</p>
+∇n ≠ 0   ⇒   ray bending by Fermat's principle</div>
+            <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.72; color:#b4c1d0;">Build a zone where Φ varies and light or gravitational waves entering it bend along the path of least time — as they do around a star. In principle the result is a <span style="color:#5fd99a;">static gravitational lens that can be focused and defocused</span> by moving energy around. In practice the effect of any laboratory energy is far too small to see.</p>
           </div>
 
           <div data-step="" style="background:#0b0f14; border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:clamp(20px,3vw,30px);">
@@ -1028,7 +1032,7 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
               <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#b89dff; letter-spacing:0.16em;">03</span>
               <h3 style="margin:0; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(19px,2.2vw,23px); color:#f3f7fb;">Geometric probing</h3>
             </div>
-            <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.72; color:#b4c1d0;">Passively sifting LIGO data is not enough. Geometric probing uses high-energy particle collisions not only to find new particles but to <span style="color:#b89dff;">jostle the local truss</span> and measure its resistance, its elasticity, and its response to stress. It also reframes the speed of light: not a hard ceiling, but a property of the lattice's current configuration. Altering the local speed of information propagation would not violate relativity — it would re-engineer the medium relativity operates through.</p>
+            <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.72; color:#b4c1d0;">Passively sifting LIGO data is not enough. Geometric probing would use high-energy particles not only to find new particles but to <span>jostle the local truss</span> and measure its resistance, its elasticity, and its response to stress. It does not offer a way past the speed of light. On the truss, news travels at most one link per tick (speed_limit), and light never outruns c (light_at_most_c).</p>
           </div>
 
         </div>
@@ -1039,15 +1043,15 @@ A(x)     ≡  √( A_ij A^ij )        (scalar invariant)</div>
         <div style="display: inline-flex; align-items: center; gap: 9px; font-family: 'IBM Plex Mono',monospace; font-size: 11px; letter-spacing:0.16em; color:#8f9dac; text-transform: uppercase; margin-bottom: 18px">The mathematical formulation</div>
         <h3 style="margin:0 0 16px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(19px,2.2vw,23px); color:#f3f7fb;">The Truss Action</h3>
         <div style="max-width:840px;">
-          <p class="qts-lead">Geometry is <span style="color:#cdd8e4;">derived</span> from lattice dynamics — the "system-administration" layer of the model. The QTS action sums over every plaquette (the smallest closed loop of struts) on the graph G(V, E) of nodes V and entanglement struts E:</p>
-          <div class="qts-eq">S_QTS  =  Σ_(p ∈ plaquettes)  ( κ · A_p · R_p  +  γ · Σ_(e ∈ p) S(e) )
+          <p class="qts-lead">Geometry is <span style="color:#cdd8e4;">derived</span> from lattice dynamics — the "system-administration" layer of the model. The QTS action sums over the triangles h of the braced graph G(V, E), where curvature sits, and over its struts E:</p>
+          <div class="qts-eq">S_QTS  =  2κ · Σ_h  A_h · δ_h   +   γ · Σ_(e ∈ E)  S(e)
 
-R_p  =  2 δ_p / A_p        (discrete Ricci scalar from the deficit angle δ_p)</div>
-          <p class="qts-lead">κ (<span style="color:#3ee0e0;">stiffness</span>) is the coupling for gravity's degrees of freedom — the lattice analogue of 1/G. γ (<span style="color:#b89dff;">strut strength</span>) sets the entanglement-entropy cost of holding the geometry together. To recover General Relativity in the continuum, the coupling flows with scale μ:</p>
-          <div class="qts-eq">dκ / d ln μ  =  β(κ)  =  − α κ²  +  …</div>
-          <p class="qts-lead">As we scale up (μ → 0) the lattice stiffens and smooths, suppressing strut fluctuations until they are indistinguishable from continuous spacetime. For simulation, the node Hamiltonian preserves the lattice gauge symmetry:</p>
-          <div class="qts-eq violet">Ĥ  =  Σ_(e ∋ v)  ( κ ( Û_e − 1 )  +  γ Ŝ_e )</div>
-          <p style="margin:0; font-size:clamp(14px,1.3vw,15px); line-height:1.7; color:#9fadbc;">Û_e is the holonomy (Wilson loop) around strut e; Ŝ_e its entanglement-entropy operator. Tuning (κ, γ) is geometric programming: too little κ and the truss melts into a high-entropy gas; too much and it freezes into a rigid crystal. Gravity lives at the critical point between.</p>
+κ = 1 / (16πG)        (units with c = 1)</div>
+          <p class="qts-lead">κ (<span>stiffness</span>) sets the strength of gravity; with this value the first term is the Regge action of section 04. An earlier version left out the area A_h, which gave an action that ignores the size of the triangles. γ (<span>strut strength</span>) sets the entanglement cost of holding the geometry together, and is a modelling choice. QTS cannot derive κ: the present rules work with any value (no_formula_for_gravity). What does follow from the lattice wave rule is how the direction effect shrinks for waves that are long compared with the strut length a:</p>
+          <div class="qts-eq">( v_diag − v_axis ) / v_axis  ≈  (k a)² / 36        (light, body diagonal against axis)</div>
+          <p class="qts-lead">It falls with the square of the wave number k, so at long wavelengths the truss looks smooth. For simulation, an energy that respects the lattice gauge symmetry is:</p>
+          <div class="qts-eq violet">Ĥ  =  γ · Σ_e  Ê_e²   +   κ′ · Σ_p  ( 2 − Ŵ_p − Ŵ_p† )</div>
+          <p style="margin:0; font-size:clamp(14px,1.3vw,15px); line-height:1.7; color:#9fadbc;">Ŵ_p is the phase picked up around the closed loop p, and Ê_e is the flux on strut e. Both terms are genuine energies (ks_operator_hermitian). This is the standard Kogut–Susskind form, for light and similar fields. The earlier formula, κ(Û − 1), was not a valid energy. A Hamiltonian for the full geometry, with a smooth world emerging from it, is still missing.</p>
         </div>
       </div>
 
@@ -1058,16 +1062,16 @@ R_p  =  2 δ_p / A_p        (discrete Ricci scalar from the deficit angle δ_p)<
           <span style="font-family: 'IBM Plex Mono',monospace; font-size: 11px; letter-spacing:0.16em; color:#8f9dac; text-transform: uppercase">3 GOVERNING LAWS</span>
         </div>
         <div class="qts-master-row" style="border-top:1px solid rgba(255,255,255,0.07);">
-          <div class="qts-eq" style="margin:0;">S_QTS = Σ_p ( κ A_p R_p + γ S_p )</div>
+          <div class="qts-eq" style="margin:0;">S_QTS = 2κ Σ_h A_h δ_h + γ Σ_e S_e</div>
           <p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;"><span style="color:#eef3f8; font-weight:500;">The Lattice Action.</span> Geometry built from strut tension and entanglement entropy.</p>
         </div>
         <div class="qts-master-row" style="border-top:1px solid rgba(255,255,255,0.07);">
-          <div class="qts-eq violet" style="margin:0;">Δ_aniso = ( v_axis − v_diag ) / v_axis</div>
-          <p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;"><span style="color:#eef3f8; font-weight:500;">The Anisotropy Index.</span> Fractional wave-speed gap along a lattice axis vs. its diagonal — the Lorentz-violation handle.</p>
+          <div class="qts-eq violet" style="margin:0;">Δ_aniso = ( v_diag − v_axis ) / v_axis ≈ (k a)² / 36</div>
+          <p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;"><span style="color:#eef3f8; font-weight:500;">The Anisotropy Index.</span> How much faster light runs along a body diagonal than along an axis. For visible light and Planck-length struts it is about 10⁻⁵⁸.</p>
         </div>
         <div class="qts-master-row" style="border-top:1px solid rgba(255,255,255,0.07); border-bottom:1px solid rgba(255,255,255,0.07);">
-          <div class="qts-eq" style="margin:0;">μ · dΔ/dμ  ≈  − b Δ</div>
-          <p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;"><span style="color:#eef3f8; font-weight:500;">The Stability Criterion.</span> Anisotropy is "irrelevant" — it flows to zero at large scales, so the lattice looks perfectly Lorentz-invariant.</p>
+          <div class="qts-eq" style="margin:0;">μ · dΔ/dμ  ≈  + b Δ ,   b = 2</div>
+          <p style="margin:0; font-size:15px; line-height:1.62; color:#9fadbc;"><span style="color:#eef3f8; font-weight:500;">The Stability Criterion.</span> The direction effect shrinks as the energy scale μ goes down. This holds for free waves; interactions may spoil it.</p>
         </div>
       </div>
 
@@ -1091,7 +1095,7 @@ R_p  =  2 δ_p / A_p        (discrete Ricci scalar from the deficit angle δ_p)<
           <div style="position:relative; padding:0 0 0 26px;">
             <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;"><span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:34px; color:#b89dff; line-height:1;">03</span><div style="flex:1; height:1px; background:linear-gradient(90deg,rgba(184,157,255,0.4),transparent);"></div></div>
             <h4 style="margin:0 0 8px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#eef3f8;">Localized curvature induction</h4>
-            <p style="margin:0; font-size:15px; line-height:1.62; color:#9aa7b5;">Measure microscopic gravitational anomalies around high-energy superconducting coils, looking for the lattice response the QTS Hamiltonian predicts.</p>
+            <p style="margin:0; font-size:15px; line-height:1.62; color:#9aa7b5;">Measure microscopic gravitational anomalies around high-energy superconducting coils, looking for any lattice response. Its size has not been predicted.</p>
           </div>
         </div>
       </div>
@@ -1100,8 +1104,8 @@ R_p  =  2 δ_p / A_p        (discrete Ricci scalar from the deficit angle δ_p)<
       <div id="arch-ethics" style="scroll-margin-top:96px; margin-top:clamp(40px,6vh,64px); display:grid; grid-template-columns:1fr; gap:0;">
         <div style="display: inline-flex; align-items: center; gap: 9px; font-family: 'IBM Plex Mono',monospace; font-size: 11px; letter-spacing:0.16em; color:#8f9dac; text-transform: uppercase; margin-bottom: 18px">The ethical horizon</div>
         <div style="display:grid; grid-template-columns:1fr; gap:14px; max-width:860px;">
-          <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.74; color:#b4c1d0;">To tune the truss is to change the fundamental relationship between matter and motion. The <span style="color:#f6b653;">Chronology Protection Conjecture</span> suggests the universe may actively resist these manipulations to prevent paradoxes — and QTS gives that resistance a mechanism rather than a prohibition.</p>
-          <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.74; color:#b4c1d0;">The consolation is the failure mode. Instead of an intervention triggering catastrophic vacuum decay, the lattice offers <span style="color:#5fd99a;">graceful degradation</span>: an unstable warp simply meets rising stiffness, the energy requirement climbs toward the impossible, and the geometry locks into a stable, non-paradoxical state. The truss does not punish the attempt — it prices it out.</p>
+          <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.74; color:#b4c1d0;">To tune the truss is to change the fundamental relationship between matter and motion. The <span style="color:#f6b653;">Chronology Protection Conjecture</span> suggests the universe may actively resist these manipulations to prevent paradoxes — and QTS hopes to give that resistance a mechanism. It has not been worked out.</p>
+          <p style="margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.74; color:#b4c1d0;">If so, the consolation would be the failure mode. Instead of an intervention triggering catastrophic vacuum decay, the lattice would offer <span style="color:#5fd99a;">graceful degradation</span>: an unstable warp simply meets rising stiffness, the energy requirement climbs toward the impossible, and the geometry locks into a stable, non-paradoxical state. The truss would not punish the attempt — it would price it out.</p>
         </div>
       </div>
 
@@ -1120,10 +1124,10 @@ R_p  =  2 δ_p / A_p        (discrete Ricci scalar from the deficit angle δ_p)<
         <p style="margin: 26px auto 0; font-size: clamp(15px,1.35vw,17px); line-height: 1.74; color: #9fadbc">QTS separates cleanly into a rigorous discrete-geometry layer — Regge actions, simplicial deficit angles, Verlet-integrated lattice waves, bifurcation analysis — and a speculative physics layer of strut metastability, ER = EPR as a generative principle, and dynamical-Casimir engineering. The first stands on standard ground; the second is the frontier that experimentation would adjudicate. The next steps, in priority order, are concrete and falsifiable.</p>
       </div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr)); gap:14px;">
-        <div data-step="" style="display:flex; gap:16px; align-items:flex-start; background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><span style="flex:none; width:34px; height:34px; border-radius:10px; background:rgba(62,224,224,0.1); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#3ee0e0;">1</span><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;"><span style="color:#eef3f8; font-weight:500;">Fix the microscopic parameters.</span> Pin (a, k_edge, ρ₀) by matching a single external observable — the cosmological constant Λ, or the speed of gravitational waves at the LIGO band — then <span style="color:#3ee0e0;">predict</span> the other rather than fitting it. Until this is done, G_eff is post-diction, not prediction.</p></div>
-        <div data-step="" style="display:flex; gap:16px; align-items:flex-start; background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><span style="flex:none; width:34px; height:34px; border-radius:10px; background:rgba(62,224,224,0.1); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#3ee0e0;">2</span><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;"><span style="color:#eef3f8; font-weight:500;">Kibble–Zurek defect simulation.</span> Drive k_mag through k_mag,c at quench rate τ_Q on a 10⁵-node lattice and verify the universal scaling n_defects ∝ τ_Q^(−1/4) holds, with the expected logarithmic corrections.</p></div>
-        <div data-step="" style="display:flex; gap:16px; align-items:flex-start; background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><span style="flex:none; width:34px; height:34px; border-radius:10px; background:rgba(184,157,255,0.12); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#b89dff;">3</span><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;"><span style="color:#eef3f8; font-weight:500;">Lattice dispersion at the cutoff.</span> Compute the dispersion modification at q·a ~ 1 and check it against Fermi GBM photon time-of-flight bounds on Planck-scale Lorentz violation.</p></div>
-        <div data-step="" style="display:flex; gap:16px; align-items:flex-start; background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><span style="flex:none; width:34px; height:34px; border-radius:10px; background:rgba(184,157,255,0.12); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#b89dff;">4</span><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;"><span style="color:#eef3f8; font-weight:500;">Single-strut collapse.</span> Drive r toward r_c from above in a Schwarzschild-like collapse, record the chirp + burst signature at lattice infinity, and confirm the chirp upper frequency scales as f_max ~ 1/τ_collapse.</p></div>
+        <div data-step="" style="display:flex; gap:16px; align-items:flex-start; background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><span style="flex:none; width:34px; height:34px; border-radius:10px; background:rgba(62,224,224,0.1); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#3ee0e0;">1</span><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;"><span>Fix the microscopic parameters.</span> There are three, (a, k_edge, ρ₀), so it takes three separate measurements to pin them. Only a fourth would be a prediction. Until this is done, G_eff is an input.</p></div>
+        <div data-step="" style="display:flex; gap:16px; align-items:flex-start; background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><span style="flex:none; width:34px; height:34px; border-radius:10px; background:rgba(62,224,224,0.1); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#3ee0e0;">2</span><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;"><span>Slow-release simulation.</span> Lower k_mag through k_mag,c over a time τ_Q and measure how late the throat snaps. At a merging of this kind, with strong damping, the delay in k_mag should shrink as τ_Q^(−2/3). (An earlier version quoted a Kibble–Zurek law, which is for a different kind of transition.)</p></div>
+        <div data-step="" style="display:flex; gap:16px; align-items:flex-start; background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><span style="flex:none; width:34px; height:34px; border-radius:10px; background:rgba(184,157,255,0.12); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#b89dff;">3</span><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;"><span>Lattice dispersion.</span> Done for light and for simple protons, in the paper on GitHub. Arrival times of gamma rays are far from sensitive enough; the highest-energy cosmic rays are the best test.</p></div>
+        <div data-step="" style="display:flex; gap:16px; align-items:flex-start; background:rgba(12,17,23,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:22px 24px;"><span style="flex:none; width:34px; height:34px; border-radius:10px; background:rgba(184,157,255,0.12); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; color:#b89dff;">4</span><p style="margin:0; font-size:15px; line-height:1.62; color:#a9b6c4;"><span>Single-strut collapse.</span> Lower k_mag just past k_mag,c, record the chirp and burst far away, and check that the highest chirp frequency scales as f_max ~ 1/τ_collapse.</p></div>
       </div>
 
       <div style="margin-top:56px; padding-top:28px; border-top:1px solid rgba(255,255,255,0.08);">
