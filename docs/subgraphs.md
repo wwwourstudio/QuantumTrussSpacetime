@@ -393,6 +393,133 @@ flowchart BT
   classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
 ```
 
+### `gravity_pushes`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Real.cos_add<br/>Real.cos_sub")]:::base
+  n2[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n3("Node"):::definition
+  n4("lightWeights"):::definition
+  n5("ahead"):::definition
+  n6("back"):::definition
+  n7("step"):::definition
+  n8("aheadL"):::definition
+  n9("backL"):::definition
+  n10("backward"):::definition
+  n11("matter"):::definition
+  n12("onward"):::definition
+  n13("newtonStruts"):::definition
+  n14("total"):::definition
+  n15["backward_onward"]:::proved
+  n16("stiffness"):::definition
+  n17("cell"):::definition
+  n18("wave"):::definition
+  n19["wave_eq"]:::proved
+  n20("Feels"):::definition
+  n21["newton_total"]:::proved
+  n22["push_law"]:::proved
+  n23["newton_stretch"]:::proved
+  n24["felt_rule"]:::proved
+  n25["gravity_pushes"]:::proved
+  n0 --> n15
+  n0 --> n19
+  n2 --> n1
+  n1 --> n25
+  n2 --> n0
+  n3 --> n5
+  n3 --> n6
+  n3 --> n7
+  n5 --> n8
+  n6 --> n9
+  n7 --> n10
+  n7 --> n11
+  n7 --> n12
+  n12 --> n13
+  n10 --> n14
+  n10 --> n15
+  n12 --> n15
+  n14 --> n16
+  n16 --> n17
+  n8 --> n18
+  n9 --> n18
+  n18 --> n19
+  n5 --> n20
+  n6 --> n20
+  n17 --> n20
+  n15 --> n21
+  n4 --> n21
+  n13 --> n21
+  n14 --> n21
+  n11 --> n22
+  n19 --> n22
+  n17 --> n23
+  n21 --> n23
+  n20 --> n24
+  n23 --> n24
+  n19 --> n24
+  n24 --> n25
+  n22 --> n25
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `fall_law`
+
+```mermaid
+flowchart BT
+  n0[("HasDerivAt.comp<br/>HasDerivAt.congr_deriv<br/>HasDerivAt.const_mul<br/>HasDerivAt.const_sub<br/>Real.hasDerivAt_arccos<br/>Real.sqrt_mul<br/>and 2 more")]:::base
+  n1[("HasDerivAt.congr_deriv<br/>HasDerivAt.const_add<br/>HasDerivAt.const_mul<br/>HasDerivAt.const_sub<br/>HasDerivAt.fun_div<br/>hasDerivAt_id'")]:::base
+  n2[("HasDerivAt.add_const<br/>HasDerivAt.congr_deriv<br/>HasDerivAt.const_add<br/>HasDerivAt.const_mul<br/>HasDerivAt.const_sub<br/>HasDerivAt.div_const<br/>and 1 more")]:::base
+  n3[("DifferentiableAt.const_add<br/>DifferentiableAt.const_mul<br/>DifferentiableAt.const_sub<br/>DifferentiableAt.continuousAt<br/>DifferentiableAt.cos<br/>DifferentiableAt.fun_add<br/>and 19 more")]:::base
+  n4[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n5("Node"):::definition
+  n6["arccos_share"]:::proved
+  n7("step"):::definition
+  n8("backward"):::definition
+  n9("total"):::definition
+  n10("stiffness"):::definition
+  n11("toneShare"):::definition
+  n12("tone"):::definition
+  n13("Packet"):::definition
+  n14["tone_slope"]:::proved
+  n15["tone_speed"]:::proved
+  n16["fall_law"]:::proved
+  n4 --> n0
+  n0 --> n6
+  n4 --> n1
+  n1 --> n14
+  n4 --> n2
+  n2 --> n15
+  n4 --> n3
+  n3 --> n16
+  n5 --> n7
+  n7 --> n8
+  n8 --> n9
+  n9 --> n10
+  n10 --> n11
+  n11 --> n12
+  n12 --> n13
+  n6 --> n14
+  n12 --> n14
+  n6 --> n15
+  n12 --> n15
+  n13 --> n16
+  n14 --> n16
+  n15 --> n16
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
 ## The four assumptions behind weak gravity
 
 ### `lengths_fix_tensor`

@@ -74,7 +74,9 @@ What the theorems rest on, in groups.
 * Electromagnetism (§84): each strut carries one number, and the field equation is the simplest one
   that gauge changes leave alone. The strength of charge is not predicted.
 * Matter as the source of gravity (§85): gravity couples to the energy and momentum of the wave and to
-  nothing else. The strength is not predicted, and gravity does not act back on matter.
+  nothing else. The strength is not predicted.
+* Gravity acting on matter (§86): matter runs its rule on the stretched struts, to first order, and wide
+  packets follow the ray rule. That both directions come from one energy is not proved.
 * Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
   §66).
 * A strut's weight is its entanglement, and horizon area counts entangled pairs (§53). The first is

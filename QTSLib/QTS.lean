@@ -12,6 +12,7 @@
     It is the geometry of light       when both use the same 45° members (§82)
     Einstein's linear equations       follow, and Newton's law solves them (§69)
     Energy and momentum of matter     are conserved exactly, and are what gravity answers to (§85)
+    Matter on stretched struts        falls, whatever its mass, and light twice as much (§86)
     Electric and magnetic fields      obey Maxwell's equations on the struts (§84)
     One strut energy                  gives Poisson's law and the wave rule (§67)
 
@@ -116,6 +117,7 @@
   §83 Do such rules exist?          — one for every geometry, and examples for earlier structures
   §84 Electromagnetism              — Maxwell's equations, conserved charge, light as a wave of the field
   §85 Matter makes gravity          — energy and momentum conserved on the truss, and what gravity answers to
+  §86 Matter falls                  — the push of gravity, falling, and light falling twice as much
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -215,6 +217,7 @@ import QTS.Origins.LightStruts
 import QTS.Origins.EveryGeometry
 import QTS.Origins.Electromagnetism
 import QTS.Origins.MatterGravity
+import QTS.Origins.Falling
 
 open Real Filter Topology
 
@@ -770,5 +773,20 @@ namespace QTS
 #print axioms only_conserved_sources
 #print axioms newton_on_truss
 #print axioms energy_attracts
+#print axioms feels_nothing
+#print axioms newton_total
+#print axioms newton_stretch
+#print axioms felt_rule
+#print axioms push_law
+#print axioms gravity_pushes
+#print axioms tone_solves
+#print axioms arccos_share
+#print axioms tone_speed
+#print axioms tone_slope
+#print axioms packet_exists
+#print axioms fall_law
+#print axioms rest_matter_falls
+#print axioms light_falls_double
+#print axioms nearly_alike
 
 end QTS

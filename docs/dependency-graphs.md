@@ -246,6 +246,42 @@ flowchart BT
 
 **Drill down:** [`one_geometry`](subgraphs.md#one_geometry) · [`light_fixes_gravity`](subgraphs.md#light_fixes_gravity) · [`gravity_wave_rule`](subgraphs.md#gravity_wave_rule)
 
+### Matter falls (§86)
+
+**Proved** for weak gravity at rest, from the two assumptions at the bottom.
+
+```mermaid
+flowchart BT
+  n0(["Matter runs its wave rule<br/>on stretched struts"]):::assumed
+  n1(["Wide packets follow<br/>the ray rule"]):::assumed
+  n2["Around a mass at rest only the<br/>tick struts and cells change<br/><i>newton_stretch</i>"]:::proved
+  n3["The push is the slope<br/>of the potential, exactly<br/><i>gravity_pushes</i>"]:::proved
+  n4["The tone of a wave<br/>in a potential<br/><i>tone_solves</i>"]:::proved
+  n5["Falling packets exist<br/><i>packet_exists</i>"]:::proved
+  n6["One law of falling<br/><i>fall_law</i>"]:::proved
+  n7["Matter at rest falls,<br/>mass nearly drops out<br/><i>rest_matter_falls</i><br/><i>nearly_alike</i>"]:::proved
+  n8["Light falls twice as much<br/><i>light_falls_double</i>"]:::proved
+  n9{{"One energy for both directions:<br/>action equals reaction"}}:::open
+  n0 --> n2
+  n2 --> n3
+  n2 --> n4
+  n4 -.-> n6
+  n1 --> n6
+  n1 --> n5
+  n5 -.-> n6
+  n6 --> n7
+  n6 --> n8
+  n3 -.-> n9
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+**Drill down:** [`gravity_pushes`](subgraphs.md#gravity_pushes) · [`fall_law`](subgraphs.md#fall_law)
+
 ### Matter makes gravity (§85)
 
 **Proved** on a cubic truss in three dimensions, for weak gravity. Only the time part is compared with Newton's law.
@@ -261,7 +297,7 @@ flowchart BT
   n6["Only conserved sources<br/>are possible<br/><i>only_conserved_sources</i>"]:::proved
   n7["Newton's law on the struts<br/><i>newton_on_truss</i>"]:::proved
   n8["The energy of matter<br/>at rest is what pulls<br/><i>energy_attracts</i>"]:::proved
-  n9{{"Gravity acting back<br/>on matter"}}:::open
+  n9["Gravity acts back:<br/>matter falls (§86)<br/><i>rest_matter_falls</i>"]:::proved
   n10{{"Gravity's own energy"}}:::open
   n0 --> n2
   n2 -.-> n3
