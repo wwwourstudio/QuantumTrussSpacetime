@@ -29,6 +29,17 @@ Names in code font are theorems in `QTS.lean`. Search for the name to find the e
 - If gravity on the truss obeys the lattice form of Poisson's equation, the pull through any closed boundary is set by the mass inside: `gauss_law`. When that pull spreads evenly over a sphere, the inverse-square law follows: `inverse_square`.
 - Struts with a linear response cannot give the observed link between a galaxy's mass and its rotation speed: `linear_truss_not_tully_fisher`.
 
+**Programs that run (§61–§64)**
+
+These definitions can be executed, and each is proved to do what it claims. `#guard` lines run them every time the file is checked.
+- Under any rule where nodes respond only to their neighbours, news travels at most one strut per tick: `speed_limit`. The wave rule can be run backwards to recover its past: `history_recovered`.
+- Heat leaking along struts raises entropy on any truss and never returns to an unequal state: `second_law`, `no_return`. The leak rule is assumed; it does not follow from the wave rule.
+- If nodes leak flux, forces fall off exponentially with distance: `short_range`. The solver for such fields has a proved error bound: `relax_error`.
+- A checker decides whether a network has time loops and dates its events: `loopFree_iff`, `age_lt`.
+
+**Why three dimensions (§65)**
+- If pull spreads evenly through d dimensions, stable orbits and escape are both possible only when d = 3: `only_three`.
+
 **Other applications**
 - The Casimir energy of a truss, summed exactly: `casimir_eq` (§57).
 - A cut between two regions carries no entropy exactly when no strut crosses it: `cut_zero_iff` (§53).
@@ -40,6 +51,7 @@ The sections also cover relativity, black holes, cosmology, lattice matter and g
 
 These count against the idea as it stands, or are not yet settled.
 
+- **Smooth time or ticks.** The cosmic-ray results assume time runs smoothly. If time advances in ticks, the lag of light changes size and depends on direction. In three dimensions it can vanish along the body diagonal (`diagonal_no_lag`) but never along a strut (`axis_lag`). The energies in §59, §60 and the paper have not been reworked for ticks.
 - **Planck-length struts may already be excluded.** That is so if the drop in cosmic rays near 5 × 10¹⁹ eV comes from protons losing energy to the microwave background. If the particles are mostly heavier nuclei, the question stays open.
 - **Low-energy effects.** A preferred frame at the Planck scale generally causes effects at everyday energies far larger than observed, unless parameters are finely tuned ([Collins et al. 2004](https://arxiv.org/abs/gr-qc/0403053)). QTS has no answer to this yet.
 - **Dark matter.** QTS does not replace it. The extension tried in §56 gives the right galaxy law but adds a pull inside the solar system (`debye_solar_excess`) that conflicts with measurements there.
@@ -63,9 +75,9 @@ To check the single file against the same Mathlib, run this from `QTSLib` afterw
 lake env lean ../QTS.lean
 ```
 
-The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2.
+The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. Sections up to §60 of `QTS.lean` have also been checked with Lean 4.38.0-rc2.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 414 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 338 of them. GitHub rebuilds the library and checks the axioms of every theorem on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `ReggeModel`; the two-dimensional case is proved (`schlafli_2d`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 458 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 382 of them. GitHub rebuilds the library and checks the axioms of every theorem on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `ReggeModel`; the two-dimensional case is proved (`schlafli_2d`).
 
 ## Feedback
 

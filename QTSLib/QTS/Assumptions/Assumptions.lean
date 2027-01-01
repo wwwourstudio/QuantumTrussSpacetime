@@ -55,7 +55,12 @@ Hypotheses this file does not prove:
 * Cosmic-ray test (§59): the stopping lengths rest on leading-order emission rates for a point
   particle, entered as formulas and not derived from the truss.
 * Proton test (§60): constituents obey the wave rule along one strut direction; binding energy is
-  neglected; the remodelling energy uses N equal parts of mass M/N, a rough model of a proton. -/
+  neglected; the remodelling energy uses N equal parts of mass M/N, a rough model of a proton.
+* Running the truss (§61): rules are local and time advances in equal ticks everywhere.
+* Arrow of time (§62): the leak rule `heat`, with equal exchange both ways along each strut. It has a
+  direction of time built in and is not derived from the wave rule.
+* Short-range forces (§63): the leak m is an input, and the pion mass is measured.
+* Three dimensions (§65): pull spreads evenly over a surface growing as r^(d−1); Newtonian orbits. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where

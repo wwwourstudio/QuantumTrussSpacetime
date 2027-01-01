@@ -102,10 +102,17 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Space.CosmicRayTest` — What ultra-high-energy cosmic rays require of matter on the truss (§59)
 - `QTS.Space.ProtonTest` — Proton survival, remodelling energy, and the GZK effect on the truss (§60)
 
+### Algorithms
+- `QTS.Algorithms.SpeedLimit` — Programs that run the truss; speed limit from locality; waves with ticks (§61)
+- `QTS.Algorithms.ArrowOfTime` — Heat flow; the second law on any truss (§62)
+- `QTS.Algorithms.ShortRange` — Leaking fields fall off exponentially; solver with an error bound (§63)
+- `QTS.Algorithms.CausalityChecker` — Decides whether a network has time loops; dates its events (§64)
+- `QTS.Algorithms.WhyThree` — Stable orbits and escape together only in three dimensions (§65)
+
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 340 of the 416 theorems; every one
+`QTS.lean` imports every module and runs `#print axioms` on 382 of the 458 theorems; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.
