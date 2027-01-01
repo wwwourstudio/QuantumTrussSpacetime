@@ -19,43 +19,66 @@ Each physical assumption that a theorem uses as a hypothesis is bundled here as 
 structure, so that a theorem's type shows which assumption it rests on. The proofs reuse the
 theorems above; nothing new is assumed.
 
-Hypotheses this file does not prove:
-* Schläfli's identity in 3D/4D (`Regge4.schlafli`) — a classical theorem, not yet in Mathlib;
-  required only on admissible (nondegenerate) edge lengths.
-* The quantum Regge Hamiltonian (`reggeMoveHamiltonian`, §29): the Regge action used as an
-  energy, and the amplitudes T for moves between geometries. Both are modelling choices.
-* The truss Poisson law (`QTSTruss.poisson`).
-* The Regge–Newton bridge (`ReggeNewtonBridge`) — taken from weak-field GR.
-* Morris–Thorne / Ford–Roman scaling (`ThroatBounds`), with O(1) factors explicit.
-* The collapse member law (`EffectiveDensityModel`).
-* A global time function (`CausalTruss`) — on a finite truss, equivalent to having no loops
+What the theorems rest on, in groups.
+
+**1. Once assumed, now derived.**
+* The truss Poisson law (`QTSTruss.poisson`), the wave rule with ticks, and the leaking field of §63
+  all follow from one strut energy (§67). They remain hypotheses where earlier sections use them.
+* A global time function (`CausalTruss`): on a finite truss it is equivalent to having no loops
   (`time_iff_acyclic`), so only acyclicity is assumed.
-* The value of Λ (`lambda_hierarchy`, Planck 2018).
-* The lapse in §37 — taken from GR.
-* The Schwarzschild effective potentials (`photonV`, `orbitV`, §47) — taken from GR.
-* How strut conductance grows with radius (`ShellTruss.w`, §46) — an input, not derived.
-* Power-law and soft strut responses (`powerField`, `softField`, §49) — inputs, equivalent to
-  MOND in the slope-4 case.
+* Smooth time and motion along a strut in the radiation test (§59): `no_radiation_ticks` in §66
+  holds for every stable tick and every direction.
+
+**2. Known mathematics not yet in Mathlib.**
+* Schläfli's identity in 3D/4D (`Regge4.schlafli`), required only on admissible (nondegenerate) edge
+  lengths.
+
+**3. Taken from established physics, not derived from the truss.**
+* The Regge–Newton bridge (`ReggeNewtonBridge`) from weak-field GR; the lapse in §37; the
+  Schwarzschild effective potentials (`photonV`, `orbitV`, §47); light deflection, Hawking
+  evaporation and gravitational-wave loss rates (§51); Schwarzschild's interior solution (§54).
+* Morris–Thorne / Ford–Roman scaling (`ThroatBounds`), with O(1) factors explicit.
 * Uniform background and linear gravity in the Jeans analysis (`jeansSq`, §50).
-* Light deflection, Hawking evaporation and gravitational-wave loss rates (§51) — taken from GR.
-* The debris growth law, pair risks, constant-density drag and the 40 J/g threshold (§52).
-* ER = EPR itself (§53): a strut's weight is its entanglement, and horizon area counts entangled
-  pairs. The first is how QTS is built, the second is the Bekenstein–Hawking area law.
 * Stellar inputs (§54): the virial relation, black-body emission, constant opacity, degenerate
-  electron pressure, and Schwarzschild's interior solution.
-* Life elsewhere (§55): planets are independent with equal chance p, a search misses nothing, and
-  civilisations are spread evenly over a disc.
-* Thermal struts (§56): Unruh temperature, equipartition and Debye freezing. A candidate only; it
-  is not part of QTS and fails the tests given there.
+  electron pressure.
 * Negative energy (§57): ½ħω per mode, fixed ends, the Ford–Roman inequality, and the parallel-plate
-  Casimir density — standard quantum theory, not derived from the truss.
+  Casimir density.
 * Space travel (§58): special relativity, momentum conservation in the ship's frame, thrust 2P/c on
   a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
   say which waves could keep pace with a ship, not how strongly it couples to them.
-* Cosmic-ray test (§59): the stopping lengths rest on leading-order emission rates for a point
-  particle, entered as formulas and not derived from the truss.
-* Proton test (§60): constituents obey the wave rule along one strut direction; binding energy is
-  neglected; the remodelling energy uses N equal parts of mass M/N, a rough model of a proton. -/
+* Three dimensions (§65): pull spreads evenly over a surface growing as r^(d−1); Newtonian orbits.
+
+**4. Measured, not predicted.**
+* G, ħ, c and particle masses, and the value of Λ (`lambda_hierarchy`, Planck 2018).
+
+**5. QTS's own hypotheses.** No proof can settle these; only observation can.
+* Space is a truss, here a cubic one, with a preferred frame and time advancing in equal ticks, and
+  its rules are local (§61).
+* Struts store energy quadratically, the action is stationary, and mass loads the truss with
+  strength 4πG (§67).
+* Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
+  §66).
+* A strut's weight is its entanglement, and horizon area counts entangled pairs (§53). The first is
+  how QTS is built, the second is the Bekenstein–Hawking area law.
+* The quantum Regge Hamiltonian (`reggeMoveHamiltonian`, §29): the Regge action used as an energy,
+  and the amplitudes T for moves between geometries.
+* The collapse member law (`EffectiveDensityModel`).
+* How strut conductance grows with radius (`ShellTruss.w`, §46), and the power-law and soft strut
+  responses (`powerField`, `softField`, §49), equivalent to MOND in the slope-4 case.
+* Thermal struts (§56): Unruh temperature, equipartition and Debye freezing. A candidate only; it
+  is not part of QTS and fails the tests given there.
+
+**6. Simplified models.**
+* The debris growth law, pair risks, constant-density drag and the 40 J/g threshold (§52).
+* Life elsewhere (§55): planets are independent with equal chance p, a search misses nothing, and
+  civilisations are spread evenly over a disc.
+* Cosmic rays (§59, §66): stopping lengths rest on leading-order emission rates for a point
+  particle, entered as formulas.
+* Proton test (§60, §66): a proton is N equal parts of mass M/N moving along a strut, with binding
+  energy neglected. Off the strut, §66 uses the leading lag factor χ, which is not derived in Lean.
+* Arrow of time (§62): the leak rule `heat`, with equal exchange both ways along each strut. It has a
+  direction of time built in and is not derived from the wave rule.
+* Short-range forces (§63): the leak m is an input, fixed by the measured pion mass. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where

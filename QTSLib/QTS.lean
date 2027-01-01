@@ -69,6 +69,13 @@
   §58 Space travel                  — relativistic rocket; ship time; fuel; drag from the truss
   §59 Cosmic-ray test               — one rule for all forbids radiation; it fixes r² = 1 for matter
   §60 Proton test                   — protons survive; remodelling energy; GZK effect switched off
+  §61 Running the truss             — programs, checked; speed limit from locality; ticks cannot remove lag
+  §62 The arrow of time             — waves run backwards, heat does not; second law on any truss
+  §63 Short-range forces            — a leak gives exponential decay and rest mass; solver error bound
+  §64 Time-loop checker             — decides if a network has loops; dates its events
+  §65 Why three dimensions?         — stable orbits and escape together iff d = 3
+  §66 Cosmic rays with ticks        — §59, §60 for every stable tick; direction; nuclei; neutral pions
+  §67 One principle                 — wave rule, Poisson and leak all from one strut energy
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -143,6 +150,13 @@ import QTS.Space.NegativeEnergy
 import QTS.Space.SpaceTravel
 import QTS.Space.CosmicRayTest
 import QTS.Space.ProtonTest
+import QTS.Algorithms.SpeedLimit
+import QTS.Algorithms.ArrowOfTime
+import QTS.Algorithms.ShortRange
+import QTS.Algorithms.CausalityChecker
+import QTS.Algorithms.WhyThree
+import QTS.Algorithms.TicksAndCosmicRays
+import QTS.Algorithms.OnePrinciple
 
 open Real Filter Topology
 
@@ -490,5 +504,72 @@ namespace QTS
 #print axioms splitting_cost
 #print axioms pion_cost
 #print axioms pion_production_shut
+#print axioms runArr_get
+#print axioms Within.succ
+#print axioms Within.self
+#print axioms speed_limit
+#print axioms waveTick_local
+#print axioms waveTick_undo
+#print axioms history_recovered
+#print axioms chain_no_lag
+#print axioms tick_dispersion
+#print axioms cubic_tick_limit
+#print axioms diagonal_no_lag
+#print axioms axis_lag
+#print axioms heat_local
+#print axioms heat_total
+#print axioms share_sum
+#print axioms share_nonneg
+#print axioms share_symm
+#print axioms heat_eq
+#print axioms heat_le
+#print axioms le_heat
+#print axioms share_swap
+#print axioms heat_convex
+#print axioms second_law
+#print axioms second_law_strict
+#print axioms no_return
+#print axioms relax_fixed_iff
+#print axioms leak_ratio
+#print axioms relax_contracts
+#print axioms relax_error
+#print axioms short_range
+#print axioms yukawa_chain
+#print axioms rest_frequency
+#print axioms pion_range
+#print axioms loop_survives
+#print axioms peel_card_lt
+#print axioms peel_card_le
+#print axioms loopFree_iff
+#print axioms age_lt
+#print axioms radialAccel_deriv
+#print axioms orbit_stable_iff
+#print axioms escape_iff_dimension
+#print axioms only_three
+#print axioms waveVec_inner
+#print axioms waveVec_norm
+#print axioms waveVec_angle
+#print axioms no_radiation_ticks
+#print axioms tickPhase_rule
+#print axioms light_at_most_c
+#print axioms lagFactor_nonneg
+#print axioms near_diagonal
+#print axioms leading_fragment_concave
+#print axioms axis_concave
+#print axioms leading_fragment_ticks
+#print axioms remodelling_ticks
+#print axioms remodelling_nucleus
+#print axioms pion_decay_shares
+#print axioms pion_no_equal_split
+#print axioms proton_remodelling_ticks
+#print axioms pion_shut_ticks
+#print axioms lap_add_smul
+#print axioms lap_selfadjoint
+#print axioms fieldEnergy_shift
+#print axioms vanishes_of_pushes
+#print axioms least_energy_iff
+#print axioms poisson_from_energy
+#print axioms gauss_from_energy
+#print axioms stationary_iff_tick
 
 end QTS

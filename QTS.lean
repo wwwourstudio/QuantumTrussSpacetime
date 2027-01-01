@@ -21,7 +21,7 @@
   §13 Closed truss                  — Poisson forces mass = compaction excess (total zero)
   §14 Orbits                        — Kepler's third law from truss gravity
   §15 Quantum gauge sector          — U(1) Kogut–Susskind: gauge invariance, energy ≤ Φ² (quadratic at small Φ), EPR log d
-  §16 Causality                     — strict time function ⇒ no closed timelike loops
+  §16 Causality                     — strict time function ⇔ no closed loops (finite truss)
   §17 Cosmology                     — Friedmann eras, acceleration iff w < −1/3, de Sitter
   §18 Regge dynamics (3+1D)         — ∂S/∂ℓ_k = Σ_h ∂A_h/∂ℓ_k δ_h; flat solves; = −8πG T_k (Schläfli assumed)
   §19 Matter                        — lattice Dirac: Clifford algebra, on-shell, doublers, Wilson, gauge hopping
@@ -69,6 +69,13 @@
   §58 Space travel                  — relativistic rocket; ship time; fuel; drag from the truss
   §59 Cosmic-ray test               — one rule for all forbids radiation; it fixes r² = 1 for matter
   §60 Proton test                   — protons survive; remodelling energy; GZK effect switched off
+  §61 Running the truss             — programs, checked; speed limit from locality; ticks cannot remove lag
+  §62 The arrow of time             — waves run backwards, heat does not; second law on any truss
+  §63 Short-range forces            — a leak gives exponential decay and rest mass; solver error bound
+  §64 Time-loop checker             — decides if a network has loops; dates its events
+  §65 Why three dimensions?         — stable orbits and escape together iff d = 3
+  §66 Cosmic rays with ticks        — §59, §60 for every stable tick; direction; nuclei; neutral pions
+  §67 One principle                 — wave rule, Poisson and leak all from one strut energy
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -815,8 +822,9 @@ theorem entropy_term_nonneg (p : ℝ) (h0 : 0 ≤ p) (h1 : p ≤ 1) : 0 ≤ Real
 /-! ## §16 Causality: no closed timelike loops
 
 A causal link carries a signal at speed ≤ c_L. If a global time function rises strictly along
-every causal link, no chain of links returns to its start. CJ-1 ("lock-up") is the claim that
-the truss always keeps such a time function; that part remains a conjecture. -/
+every causal link, no chain of links returns to its start. On a finite truss the converse also
+holds: having no loops is enough to build a time function (`time_iff_acyclic`). Whether the
+truss's dynamics always keeps it loop-free (CJ-1, "lock-up") is an open conjecture. -/
 
 theorem time_increases {V : Type*} (step : V → V → Prop) (t : V → ℝ)
     (ht : ∀ x y, step x y → t x < t y) {x y : V} (h : Relation.TransGen step x y) :
@@ -834,6 +842,37 @@ theorem no_closed_causal_loop {V : Type*} (step : V → V → Prop) (t : V → �
 theorem link_delay_pos (ℓ cL : ℝ) (hℓ : 0 < ℓ) (hc : 0 < cL) (t₀ : ℝ) : t₀ < t₀ + ℓ / cL := by
   have : 0 < ℓ / cL := div_pos hℓ hc
   linarith
+
+/-- On a finite network with no loops, counting each node's causal predecessors is a time
+    function: every step goes strictly forward. -/
+theorem time_of_acyclic {V : Type*} [Fintype V] (step : V → V → Prop)
+    (hacyc : ∀ x, ¬ Relation.TransGen step x x) :
+    ∃ t : V → ℝ, ∀ x y, step x y → t x < t y := by
+  classical
+  refine ⟨fun x => ((Finset.univ.filter fun z => Relation.TransGen step z x).card : ℝ), ?_⟩
+  intro x y hxy
+  have hsub : (Finset.univ.filter fun z => Relation.TransGen step z x) ⊂
+      (Finset.univ.filter fun z => Relation.TransGen step z y) := by
+    rw [Finset.ssubset_iff_of_subset]
+    · exact ⟨x, by simp [Relation.TransGen.single hxy], by simp [hacyc x]⟩
+    · intro z hz
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hz ⊢
+      exact hz.tail hxy
+  dsimp only
+  exact_mod_cast Finset.card_lt_card hsub
+
+/-- A finite network has a time function iff it has no loops. -/
+theorem time_iff_acyclic {V : Type*} [Fintype V] (step : V → V → Prop) :
+    (∃ t : V → ℝ, ∀ x y, step x y → t x < t y) ↔ ∀ x, ¬ Relation.TransGen step x x := by
+  constructor
+  · rintro ⟨t, ht⟩ x h
+    have key : ∀ {a b}, Relation.TransGen step a b → t a < t b := by
+      intro a b h
+      induction h with
+      | single hab => exact ht _ _ hab
+      | tail _ hbc ih => exact ih.trans (ht _ _ hbc)
+    exact lt_irrefl _ (key h)
+  · exact time_of_acyclic step
 
 /-! ## §17 Cosmology: the universe as an expanding truss
 
@@ -2550,42 +2589,66 @@ Each physical assumption that a theorem uses as a hypothesis is bundled here as 
 structure, so that a theorem's type shows which assumption it rests on. The proofs reuse the
 theorems above; nothing new is assumed.
 
-Hypotheses this file does not prove:
-* Schläfli's identity in 3D/4D (`Regge4.schlafli`) — a classical theorem, not yet in Mathlib;
-  required only on admissible (nondegenerate) edge lengths.
-* The quantum Regge Hamiltonian (`reggeMoveHamiltonian`, §29): the Regge action used as an
-  energy, and the amplitudes T for moves between geometries. Both are modelling choices.
-* The truss Poisson law (`QTSTruss.poisson`).
-* The Regge–Newton bridge (`ReggeNewtonBridge`) — taken from weak-field GR.
+What the theorems rest on, in groups.
+
+**1. Once assumed, now derived.**
+* The truss Poisson law (`QTSTruss.poisson`), the wave rule with ticks, and the leaking field of §63
+  all follow from one strut energy (§67). They remain hypotheses where earlier sections use them.
+* A global time function (`CausalTruss`): on a finite truss it is equivalent to having no loops
+  (`time_iff_acyclic`), so only acyclicity is assumed.
+* Smooth time and motion along a strut in the radiation test (§59): `no_radiation_ticks` in §66
+  holds for every stable tick and every direction.
+
+**2. Known mathematics not yet in Mathlib.**
+* Schläfli's identity in 3D/4D (`Regge4.schlafli`), required only on admissible (nondegenerate) edge
+  lengths.
+
+**3. Taken from established physics, not derived from the truss.**
+* The Regge–Newton bridge (`ReggeNewtonBridge`) from weak-field GR; the lapse in §37; the
+  Schwarzschild effective potentials (`photonV`, `orbitV`, §47); light deflection, Hawking
+  evaporation and gravitational-wave loss rates (§51); Schwarzschild's interior solution (§54).
 * Morris–Thorne / Ford–Roman scaling (`ThroatBounds`), with O(1) factors explicit.
-* The collapse member law (`EffectiveDensityModel`).
-* A global time function (`CausalTruss`).
-* The value of Λ (`lambda_hierarchy`, Planck 2018).
-* The lapse in §37 — taken from GR.
-* The Schwarzschild effective potentials (`photonV`, `orbitV`, §47) — taken from GR.
-* How strut conductance grows with radius (`ShellTruss.w`, §46) — an input, not derived.
-* Power-law and soft strut responses (`powerField`, `softField`, §49) — inputs, equivalent to
-  MOND in the slope-4 case.
 * Uniform background and linear gravity in the Jeans analysis (`jeansSq`, §50).
-* Light deflection, Hawking evaporation and gravitational-wave loss rates (§51) — taken from GR.
-* The debris growth law, pair risks, constant-density drag and the 40 J/g threshold (§52).
-* ER = EPR itself (§53): a strut's weight is its entanglement, and horizon area counts entangled
-  pairs. The first is how QTS is built, the second is the Bekenstein–Hawking area law.
 * Stellar inputs (§54): the virial relation, black-body emission, constant opacity, degenerate
-  electron pressure, and Schwarzschild's interior solution.
-* Life elsewhere (§55): planets are independent with equal chance p, a search misses nothing, and
-  civilisations are spread evenly over a disc.
-* Thermal struts (§56): Unruh temperature, equipartition and Debye freezing. A candidate only; it
-  is not part of QTS and fails the tests given there.
+  electron pressure.
 * Negative energy (§57): ½ħω per mode, fixed ends, the Ford–Roman inequality, and the parallel-plate
-  Casimir density — standard quantum theory, not derived from the truss.
+  Casimir density.
 * Space travel (§58): special relativity, momentum conservation in the ship's frame, thrust 2P/c on
   a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
   say which waves could keep pace with a ship, not how strongly it couples to them.
-* Cosmic-ray test (§59): the stopping lengths rest on leading-order emission rates for a point
-  particle, entered as formulas and not derived from the truss.
-* Proton test (§60): constituents obey the wave rule along one strut direction; binding energy is
-  neglected; the remodelling energy uses N equal parts of mass M/N, a rough model of a proton. -/
+* Three dimensions (§65): pull spreads evenly over a surface growing as r^(d−1); Newtonian orbits.
+
+**4. Measured, not predicted.**
+* G, ħ, c and particle masses, and the value of Λ (`lambda_hierarchy`, Planck 2018).
+
+**5. QTS's own hypotheses.** No proof can settle these; only observation can.
+* Space is a truss, here a cubic one, with a preferred frame and time advancing in equal ticks, and
+  its rules are local (§61).
+* Struts store energy quadratically, the action is stationary, and mass loads the truss with
+  strength 4πG (§67).
+* Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
+  §66).
+* A strut's weight is its entanglement, and horizon area counts entangled pairs (§53). The first is
+  how QTS is built, the second is the Bekenstein–Hawking area law.
+* The quantum Regge Hamiltonian (`reggeMoveHamiltonian`, §29): the Regge action used as an energy,
+  and the amplitudes T for moves between geometries.
+* The collapse member law (`EffectiveDensityModel`).
+* How strut conductance grows with radius (`ShellTruss.w`, §46), and the power-law and soft strut
+  responses (`powerField`, `softField`, §49), equivalent to MOND in the slope-4 case.
+* Thermal struts (§56): Unruh temperature, equipartition and Debye freezing. A candidate only; it
+  is not part of QTS and fails the tests given there.
+
+**6. Simplified models.**
+* The debris growth law, pair risks, constant-density drag and the 40 J/g threshold (§52).
+* Life elsewhere (§55): planets are independent with equal chance p, a search misses nothing, and
+  civilisations are spread evenly over a disc.
+* Cosmic rays (§59, §66): stopping lengths rest on leading-order emission rates for a point
+  particle, entered as formulas.
+* Proton test (§60, §66): a proton is N equal parts of mass M/N moving along a strut, with binding
+  energy neglected. Off the strut, §66 uses the leading lag factor χ, which is not derived in Lean.
+* Arrow of time (§62): the leak rule `heat`, with equal exchange both ways along each strut. It has a
+  direction of time built in and is not derived from the wave rule.
+* Short-range forces (§63): the leak m is an input, fixed by the measured pion mass. -/
 
 /-- A discrete causal structure with a strictly increasing global time function. -/
 structure CausalTruss (V : Type*) where
@@ -2596,6 +2659,14 @@ structure CausalTruss (V : Type*) where
 theorem CausalTruss.no_loop {V : Type*} (C : CausalTruss V) (x : V) :
     ¬ Relation.TransGen C.step x x :=
   no_closed_causal_loop C.step C.time C.time_strict_mono x
+
+/-- On a finite truss the time function is not an extra assumption: any loop-free step
+    relation has one (`time_of_acyclic`), built from predecessor counts. -/
+noncomputable def CausalTruss.ofAcyclic {V : Type*} [Fintype V] (step : V → V → Prop)
+    (h : ∀ x, ¬ Relation.TransGen step x x) : CausalTruss V where
+  step := step
+  time := Classical.choose (time_of_acyclic step h)
+  time_strict_mono := Classical.choose_spec (time_of_acyclic step h)
 
 /-- Morris–Thorne throat energy bounded by a Ford–Roman sampling bound, O(1) factors explicit. -/
 structure ThroatBounds where
@@ -5546,6 +5617,1377 @@ theorem pion_production_shut (m ξ z : ℝ) (hm : 1.349e8 ≤ m) (hξ : 0 < ξ)
 
 end PionProduction
 
+/-! ## §61 Running the truss: why there is a speed limit
+
+From here on the rules are programs as well as formulas. `#guard` lines run them, in exact
+arithmetic, each time the file is checked. Time advances in ticks, and a rule is *local* if a
+node's next state depends only on itself and the nodes it shares a strut with.
+
+**Why there is a speed limit.** Under any local rule, what a node does after n ticks cannot depend
+on anything more than n struts away (`speed_limit`). No force law, symmetry or metric is used. This
+gives a maximum speed of one strut per tick; that it is the same for every moving observer is more
+than locality can give, and is not shown.
+
+**The wave rule runs backwards.** Swap the last two states, run the same program, and the past comes
+back exactly (`history_recovered`).
+
+**Do ticks change the cosmic-ray tests?** §3 and §59 let time run smoothly. With ticks the wave rule
+is sin²(Ω/2) = λ sin²(θ/2), where Ω is phase per tick, θ phase per strut, and λ = (ch/a)² for tick h
+(`tick_dispersion`). On a single chain λ = 1 is allowed and light has no lag at all
+(`chain_no_lag`). On a d-dimensional cubic truss every wave is stable only if λ ≤ 1/d
+(`cubic_tick_limit`). In three dimensions light at the largest tick then keeps up exactly along the
+body diagonal (`diagonal_no_lag`) but still lags along a strut (`axis_lag`). So ticks change the
+size of the lag and its direction dependence but cannot remove it. The numbers in §59 and §60 are
+for smooth time; §66 gives them for every stable tick. -/
+
+section Running
+
+/-- Run a rule k times on a stored state. -/
+def runArr {α : Type*} {N : ℕ} (F : (Fin N → α) → Fin N → α) : ℕ → Vector α N → Vector α N
+  | 0, v => v
+  | k + 1, v => runArr F k (Vector.ofFn (F v.get))
+
+/-- The program does what the mathematics says: k runs are k applications of the rule. -/
+theorem runArr_get {α : Type*} {N : ℕ} (F : (Fin N → α) → Fin N → α) (k : ℕ) (v : Vector α N) :
+    (runArr F k v).get = F^[k] v.get := by
+  induction k generalizing v with
+  | zero => rfl
+  | succ k ih =>
+    rw [runArr, ih, Function.iterate_succ_apply]
+    congr 1
+    funext i
+    simp only [Vector.get, Vector.toArray_ofFn, Array.getElem_ofFn]
+    rfl
+
+/-- y can be reached from x along at most n links. -/
+def Within {V : Type*} (link : V → V → Prop) : ℕ → V → V → Prop
+  | 0, x, y => x = y
+  | n + 1, x, y => x = y ∨ ∃ z, link x z ∧ Within link n z y
+
+theorem Within.succ {V : Type*} {link : V → V → Prop} {n : ℕ} {x y : V}
+    (h : Within link n x y) : Within link (n + 1) x y := by
+  induction n generalizing x with
+  | zero => exact Or.inl h
+  | succ n ih =>
+    rcases h with h | ⟨z, hz, h⟩
+    · exact Or.inl h
+    · exact Or.inr ⟨z, hz, ih h⟩
+
+theorem Within.self {V : Type*} (link : V → V → Prop) (n : ℕ) (x : V) : Within link n x x := by
+  cases n with
+  | zero => rfl
+  | succ n => exact Or.inl rfl
+
+/-- A rule is local if a node's next state depends only on itself and its linked neighbours. -/
+def IsLocal {V α : Type*} (link : V → V → Prop) (F : (V → α) → V → α) : Prop :=
+  ∀ p q x, p x = q x → (∀ y, link x y → p y = q y) → F p x = F q x
+
+/-- The speed limit. If two states agree at every node within n links of x, then after n ticks of
+    any local rule they still agree at x: news travels at most one link per tick. -/
+theorem speed_limit {V α : Type*} (link : V → V → Prop) (F : (V → α) → V → α)
+    (hF : IsLocal link F) (n : ℕ) (p q : V → α) (x : V)
+    (h : ∀ y, Within link n x y → p y = q y) : F^[n] p x = F^[n] q x := by
+  induction n generalizing x with
+  | zero => exact h x rfl
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
+    refine hF _ _ _ (ih x fun y hy => h y hy.succ) fun z hz => ?_
+    exact ih z fun y hy => h y (Or.inr ⟨z, hz, hy⟩)
+
+end Running
+
+section WaveProgram
+variable {V R : Type*} [Fintype V] [CommRing R]
+
+/-- One tick of the truss wave rule. Each node stores (previous, present); w is strut stiffness
+    times the tick squared. -/
+def waveTick (w : V → V → R) (p : V → R × R) (x : V) : R × R :=
+  ((p x).2, 2 * (p x).2 - (p x).1 + ∑ y, w x y * ((p y).2 - (p x).2))
+
+theorem waveTick_local (w : V → V → R) : IsLocal (fun x y => w x y ≠ 0) (waveTick w) := by
+  intro p q x hx hy
+  unfold waveTick
+  rw [hx]
+  congr 2
+  refine Finset.sum_congr rfl fun y _ => ?_
+  by_cases h : w x y = 0
+  · rw [h, zero_mul, zero_mul]
+  · rw [hy y h]
+
+/-- Exchange previous and present. -/
+def reverse (p : V → R × R) (x : V) : R × R := (p x).swap
+
+theorem waveTick_undo (w : V → V → R) (p : V → R × R) :
+    reverse (waveTick w (reverse (waveTick w p))) = p := by
+  funext x
+  simp only [reverse, waveTick, Prod.swap]
+  ext
+  · dsimp only; ring
+  · rfl
+
+/-- The wave rule has no arrow of time: run n ticks, reverse, run n more, reverse, and the
+    starting state is back exactly. -/
+theorem history_recovered (w : V → V → R) (n : ℕ) (p : V → R × R) :
+    reverse ((waveTick w)^[n] (reverse ((waveTick w)^[n] p))) = p := by
+  induction n generalizing p with
+  | zero => funext x; simp [reverse]
+  | succ n ih =>
+    rw [Function.iterate_succ_apply' _ n p, Function.iterate_succ_apply]
+    have h : waveTick w (reverse (waveTick w ((waveTick w)^[n] p)))
+        = reverse ((waveTick w)^[n] p) := by
+      have := waveTick_undo w ((waveTick w)^[n] p)
+      funext x
+      have hx := congrFun this x
+      simp only [reverse] at hx ⊢
+      rw [← hx, Prod.swap_swap]
+    rw [h, ih]
+
+end WaveProgram
+
+section Ticks
+
+/-- On a chain with λ = 1 a pulse of any shape moves exactly one strut per tick, undistorted. -/
+theorem chain_no_lag {R : Type*} [CommRing R] (f g : ℤ → R) :
+    let u : ℤ → ℤ → R := fun n j => f (j - n) + g (j + n)
+    ∀ n j, u (n + 1) j - 2 * u n j + u (n - 1) j = u n (j + 1) - 2 * u n j + u n (j - 1) := by
+  intro u n j
+  simp only [u]
+  rw [show j - (n + 1) = j - 1 - n by ring, show j + (n + 1) = j + 1 + n by ring,
+    show j - (n - 1) = j + 1 - n by ring, show j + (n - 1) = j - 1 + n by ring]
+  ring
+
+/-- The wave rule with ticks: cos(θj − Ωn) solves it when sin²(Ω/2) = λ sin²(θ/2). -/
+theorem tick_dispersion (lam θ Ω : ℝ)
+    (h : Real.sin (Ω / 2) ^ 2 = lam * Real.sin (θ / 2) ^ 2) (n j : ℤ) :
+    let u : ℝ → ℝ → ℝ := fun n j => Real.cos (θ * j - Ω * n)
+    u (n + 1) j + u (n - 1) j - 2 * u n j = lam * (u n (j + 1) + u n (j - 1) - 2 * u n j) := by
+  intro u
+  simp only [u]
+  have a := second_difference (θ * j - Ω * n) Ω
+  have b := second_difference (θ * j - Ω * n) θ
+  rw [show θ * (j : ℝ) - Ω * (n + 1) = θ * j - Ω * n - Ω by ring,
+    show θ * (j : ℝ) - Ω * (n - 1) = θ * j - Ω * n + Ω by ring,
+    show θ * ((j : ℝ) + 1) - Ω * n = θ * j - Ω * n + θ by ring,
+    show θ * ((j : ℝ) - 1) - Ω * n = θ * j - Ω * n - θ by ring, b]
+  rw [h] at a
+  linarith
+
+/-- On a cubic truss with d directions every wave has a real frequency iff λ ≤ 1/d. -/
+theorem cubic_tick_limit (d : ℕ) (hd : 0 < d) (lam : ℝ) (hl : 0 ≤ lam) :
+    (∀ θ : Fin d → ℝ, lam * ∑ i, Real.sin (θ i / 2) ^ 2 ≤ 1) ↔ lam ≤ 1 / d := by
+  have hd' : (0 : ℝ) < d := by exact_mod_cast hd
+  rw [le_div_iff₀ hd']
+  constructor
+  · intro h
+    simpa using h fun _ => π
+  · intro h θ
+    refine (mul_le_mul_of_nonneg_left ?_ hl).trans h
+    calc ∑ i, Real.sin (θ i / 2) ^ 2 ≤ ∑ _i : Fin d, (1 : ℝ) :=
+          Finset.sum_le_sum fun i _ => Real.sin_sq_le_one _
+      _ = d := by simp
+
+/-- At the largest tick, a wave along the body diagonal of a cubic truss (equal phase θ on every
+    axis) has no lag: Ω = θ, which is the speed c for every wavelength. -/
+theorem diagonal_no_lag (d : ℕ) (hd : 0 < d) (θ Ω : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ π) (w0 : 0 ≤ Ω)
+    (w1 : Ω ≤ π)
+    (h : Real.sin (Ω / 2) ^ 2 = 1 / d * ∑ _i : Fin d, Real.sin (θ / 2) ^ 2) : Ω = θ := by
+  have hd' : (d : ℝ) ≠ 0 := by exact_mod_cast hd.ne'
+  have h2 : Real.sin (Ω / 2) ^ 2 = Real.sin (θ / 2) ^ 2 := by
+    rw [h, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    field_simp
+  have p1 : 0 ≤ Real.sin (Ω / 2) := Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)
+  have p2 : 0 ≤ Real.sin (θ / 2) := Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)
+  have h3 := (pow_left_inj₀ p1 p2 two_ne_zero).mp h2
+  have := Real.injOn_sin (show Ω / 2 ∈ Set.Icc (-(π / 2)) (π / 2) from ⟨by linarith, by linarith⟩)
+    (show θ / 2 ∈ Set.Icc (-(π / 2)) (π / 2) from ⟨by linarith, by linarith⟩) h3
+  linarith
+
+/-- Along a strut, whenever λ < 1, every wave lags: Ω < √λ·θ, so its phase speed is below c.
+    In two or more dimensions λ ≤ 1/d < 1, so no choice of tick removes this. -/
+theorem axis_lag (lam θ Ω : ℝ) (hl : 0 < lam) (hl1 : lam < 1) (h0 : 0 < θ) (h1 : θ ≤ π)
+    (w1 : Ω ≤ π) (h : Real.sin (Ω / 2) = Real.sqrt lam * Real.sin (θ / 2)) :
+    Ω < Real.sqrt lam * θ := by
+  have s0 : 0 < Real.sqrt lam := Real.sqrt_pos.mpr hl
+  have s1 : Real.sqrt lam < 1 := by rw [Real.sqrt_lt' one_pos]; simpa using hl1
+  have hr := sine_ratio (Real.sqrt lam * (θ / 2)) (θ / 2) (by positivity)
+    (by nlinarith) (by linarith)
+  have hlt : Real.sin (Ω / 2) < Real.sin (Real.sqrt lam * (θ / 2)) := by
+    rw [h]
+    refine lt_of_mul_lt_mul_left ?_ (show 0 ≤ θ / 2 by linarith)
+    linarith
+  by_contra hn
+  push Not at hn
+  have hy : 0 < Real.sqrt lam * (θ / 2) := by positivity
+  have := Real.sin_le_sin_of_le_of_le_pi_div_two (x := Real.sqrt lam * (θ / 2)) (y := Ω / 2)
+    (by linarith [Real.pi_pos]) (by linarith) (by linarith)
+  linarith
+
+end Ticks
+
+/-! **Runs.** A ring of 12 nodes with λ = 1, kicked at node 0. -/
+
+/-- Strut weights of a ring. -/
+def ringStruts (N : ℕ) {R : Type*} [Zero R] (k : R) (x y : Fin N) : R :=
+  if (x.val + 1) % N = y.val ∨ (y.val + 1) % N = x.val then k else 0
+
+/-- Present values after n ticks, starting from rest with 1 at node 0. -/
+def kickedRing (N : ℕ) (lam : ℚ) (n : ℕ) : List ℚ :=
+  (runArr (waveTick (ringStruts N lam)) n
+    (Vector.ofFn fun i => if i.val = 0 then (0, 1) else (0, 0))).toList.map Prod.snd
+
+-- After 3 ticks nodes 4 to 8, more than three struts away, have heard nothing.
+#guard kickedRing 12 1 3 = [0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1]
+#guard ((kickedRing 12 (1 / 3) 3).drop 4).take 5 = [0, 0, 0, 0, 0]
+
+/-! ## §62 The arrow of time
+
+The wave rule of §61 runs equally well in both directions. Heat does not. Let a quantity u (energy,
+or probability) leak along struts: each tick, x gains w x y (u y − u x) from every neighbour y, with
+w symmetric and at most all of a node's content leaving per tick.
+
+* The total never changes (`heat_total`) and no node leaves the range of values already present
+  (`heat_le`, `le_heat`).
+* Σ f(u) never rises for any convex f (`heat_convex`). With f = u log u this is the second law:
+  entropy never falls (`second_law`).
+* If any strut joins unequal nodes, entropy strictly rises (`second_law_strict`), and the truss
+  never returns to that state (`no_return`).
+
+**What is assumed.** The leak rule is an input. It is not derived from the wave rule, and it could
+not be derived without a further assumption, since that rule has no direction of time. What is shown
+is that equal exchange along struts is enough; the truss's shape does not matter. -/
+
+section Heat
+variable {V : Type*} [Fintype V]
+
+/-- One tick of heat flow. -/
+def heat {R : Type*} [CommRing R] (w : V → V → R) (u : V → R) (x : V) : R :=
+  u x + ∑ y, w x y * (u y - u x)
+
+theorem heat_local {R : Type*} [CommRing R] (w : V → V → R) :
+    IsLocal (fun x y => w x y ≠ 0) (heat w) := by
+  intro p q x hx hy
+  unfold heat
+  rw [hx]
+  congr 1
+  refine Finset.sum_congr rfl fun y _ => ?_
+  by_cases h : w x y = 0
+  · rw [h, zero_mul, zero_mul]
+  · rw [hy y h]
+
+/-- Nothing is lost. -/
+theorem heat_total (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (u : V → ℝ) :
+    ∑ x, heat w u x = ∑ x, u x := by
+  unfold heat
+  rw [Finset.sum_add_distrib]
+  have h : ∑ x, ∑ y, w x y * (u y - u x) = -∑ x, ∑ y, w x y * (u y - u x) := by
+    conv_lhs => rw [Finset.sum_comm]
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun y _ => ?_
+    rw [hs y x]; ring
+  linarith
+
+variable [DecidableEq V]
+
+/-- The share of y's content found at x after one tick. -/
+def share (w : V → V → ℝ) (x y : V) : ℝ := w x y + if y = x then 1 - ∑ z, w x z else 0
+
+theorem share_sum (w : V → V → ℝ) (x : V) : ∑ y, share w x y = 1 := by
+  simp [share, Finset.sum_add_distrib]
+
+theorem share_nonneg (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (h1 : ∀ x, ∑ y, w x y ≤ 1)
+    (x y : V) : 0 ≤ share w x y := by
+  unfold share
+  have := hw x y; have := h1 x
+  split_ifs <;> linarith
+
+theorem share_symm (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (x y : V) :
+    share w x y = share w y x := by
+  unfold share
+  by_cases h : y = x
+  · rw [h]
+  · rw [hs x y, ite_eq_right h, ite_eq_right (Ne.symm h)]
+
+/-- A tick replaces each value by an average of the old ones. -/
+theorem heat_eq (w : V → V → ℝ) (u : V → ℝ) (x : V) : heat w u x = ∑ y, share w x y * u y := by
+  simp only [heat, share, add_mul, Finset.sum_add_distrib, mul_sub, Finset.sum_sub_distrib,
+    ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true, ← Finset.sum_mul]
+  ring
+
+theorem heat_le (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (h1 : ∀ x, ∑ y, w x y ≤ 1)
+    (u : V → ℝ) (M : ℝ) (hu : ∀ y, u y ≤ M) (x : V) : heat w u x ≤ M := by
+  rw [heat_eq]
+  calc ∑ y, share w x y * u y ≤ ∑ y, share w x y * M :=
+        Finset.sum_le_sum fun y _ => mul_le_mul_of_nonneg_left (hu y) (share_nonneg w hw h1 x y)
+    _ = M := by rw [← Finset.sum_mul, share_sum, one_mul]
+
+theorem le_heat (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (h1 : ∀ x, ∑ y, w x y ≤ 1)
+    (u : V → ℝ) (M : ℝ) (hu : ∀ y, M ≤ u y) (x : V) : M ≤ heat w u x := by
+  rw [heat_eq]
+  calc M = ∑ y, share w x y * M := by rw [← Finset.sum_mul, share_sum, one_mul]
+    _ ≤ ∑ y, share w x y * u y :=
+        Finset.sum_le_sum fun y _ => mul_le_mul_of_nonneg_left (hu y) (share_nonneg w hw h1 x y)
+
+/-- Averaging over columns as well as rows. -/
+theorem share_swap (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (g : V → ℝ) :
+    ∑ x, ∑ y, share w x y * g y = ∑ y, g y := by
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun y _ => ?_
+  rw [← Finset.sum_mul, Finset.sum_congr rfl fun x _ => share_symm w hs x y, share_sum, one_mul]
+
+/-- The general second law: Σ f(u) never rises, for every convex f. -/
+theorem heat_convex (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (hw : ∀ x y, 0 ≤ w x y)
+    (h1 : ∀ x, ∑ y, w x y ≤ 1) (s : Set ℝ) (f : ℝ → ℝ) (hf : ConvexOn ℝ s f) (u : V → ℝ)
+    (hu : ∀ x, u x ∈ s) : ∑ x, f (heat w u x) ≤ ∑ x, f (u x) := by
+  rw [← share_swap w hs fun y => f (u y)]
+  refine Finset.sum_le_sum fun x _ => ?_
+  rw [heat_eq]
+  simpa only [smul_eq_mul] using
+    hf.map_sum_le (fun y _ => share_nonneg w hw h1 x y) (share_sum w x) fun y _ => hu y
+
+/-- Entropy −Σ u log u. -/
+noncomputable def entropy (u : V → ℝ) : ℝ := ∑ x, Real.negMulLog (u x)
+
+/-- The second law on any truss: entropy never falls. -/
+theorem second_law (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (hw : ∀ x y, 0 ≤ w x y)
+    (h1 : ∀ x, ∑ y, w x y ≤ 1) (u : V → ℝ) (hu : ∀ x, 0 ≤ u x) :
+    entropy u ≤ entropy (heat w u) := by
+  have h := heat_convex w hs hw h1 (Set.Ici 0) _ Real.strictConvexOn_mul_log.convexOn u hu
+  simp only [entropy, Real.negMulLog, neg_mul, Finset.sum_neg_distrib]
+  linarith
+
+/-- It strictly rises while any strut joins unequal nodes, if no node empties in one tick. -/
+theorem second_law_strict (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (hw : ∀ x y, 0 ≤ w x y)
+    (h1 : ∀ x, ∑ y, w x y < 1) (u : V → ℝ) (hu : ∀ x, 0 ≤ u x) (a b : V) (hab : 0 < w a b)
+    (hne : u a ≠ u b) : entropy u < entropy (heat w u) := by
+  have hP := share_nonneg w hw fun x => (h1 x).le
+  have hJ : ∀ x, heat w u x * Real.log (heat w u x) ≤
+      ∑ y, share w x y * (u y * Real.log (u y)) := fun x => by
+    rw [heat_eq]
+    simpa only [smul_eq_mul] using Real.strictConvexOn_mul_log.convexOn.map_sum_le
+      (fun y _ => hP x y) (share_sum w x) fun y _ => hu y
+  have hlt : heat w u a * Real.log (heat w u a) <
+      ∑ y, share w a y * (u y * Real.log (u y)) := by
+    refine lt_of_le_of_ne (hJ a) fun he => hne ?_
+    rw [heat_eq] at he
+    have := (Real.strictConvexOn_mul_log.map_sum_eq_iff' (fun y _ => hP a y) (share_sum w a)
+      (fun y _ => hu y)).mp (by simpa only [smul_eq_mul] using he)
+    have ha := this a (Finset.mem_univ _) (by
+      have := hw a a; have := h1 a; simp only [share, ite_true]; linarith)
+    have hb := this b (Finset.mem_univ _) (by
+      have := hP a b
+      have hba : b ≠ a := fun h => hne (by rw [h])
+      simp only [share, ite_eq_right hba]; linarith)
+    rw [ha, hb]
+  have hsum := Finset.sum_lt_sum (fun x _ => hJ x) ⟨a, Finset.mem_univ _, hlt⟩
+  rw [share_swap w hs fun y => u y * Real.log (u y)] at hsum
+  simp only [entropy, Real.negMulLog, neg_mul, Finset.sum_neg_distrib]
+  linarith
+
+/-- The arrow of time: a truss with any unequal strut never comes back to its present state. -/
+theorem no_return (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (hw : ∀ x y, 0 ≤ w x y)
+    (h1 : ∀ x, ∑ y, w x y < 1) (u : V → ℝ) (hu : ∀ x, 0 ≤ u x) (a b : V) (hab : 0 < w a b)
+    (hne : u a ≠ u b) (n : ℕ) : (heat w)^[n + 1] u ≠ u := by
+  have key : ∀ n, (∀ x, 0 ≤ (heat w)^[n + 1] u x) ∧ entropy u < entropy ((heat w)^[n + 1] u) := by
+    intro n
+    induction n with
+    | zero => exact ⟨le_heat w hw (fun x => (h1 x).le) u 0 hu,
+        second_law_strict w hs hw h1 u hu a b hab hne⟩
+    | succ n ih =>
+      rw [Function.iterate_succ_apply']
+      exact ⟨le_heat w hw (fun x => (h1 x).le) _ 0 ih.1,
+        ih.2.trans_le (second_law w hs hw (fun x => (h1 x).le) _ ih.1)⟩
+  intro h
+  have := (key n).2
+  rw [h] at this
+  exact lt_irrefl _ this
+
+end Heat
+
+/-! **Runs.** One unit of heat on a ring of 4 nodes, a quarter leaking along each strut. -/
+
+/-- Heat on a ring after n ticks, starting with 1 at node 0. -/
+def heatedRing (N : ℕ) (k : ℚ) (n : ℕ) : List ℚ :=
+  (runArr (heat (ringStruts N k)) n (Vector.ofFn fun i => if i.val = 0 then 1 else 0)).toList
+
+#guard heatedRing 4 (1 / 4) 1 = [1 / 2, 1 / 4, 0, 1 / 4]
+#guard heatedRing 4 (1 / 4) 2 = [3 / 8, 1 / 4, 1 / 8, 1 / 4]
+#guard (heatedRing 12 (1 / 4) 30).sum = 1
+
+/-! ## §63 Short-range forces, and a solver that knows its error
+
+Gravity on the truss reaches any distance (§40), because flux that enters a node must leave it. Let
+each node instead lose flux at a rate m times its potential:
+
+  Σ_y w x y (φ x − φ y) + m φ x = b x.
+
+* The field then falls by at least the factor q = W/(W + m) with every strut crossed, W being the
+  largest total weight at a node. So it dies exponentially, whatever the truss's shape
+  (`short_range`).
+* On a chain it is exactly e^(−κj), with m = 2 cosh κ − 2 (`yukawa_chain`). This is the lattice form
+  of Yukawa's force, of range 1/κ struts.
+* The same leak gives waves a lowest frequency (`rest_frequency`), which is a rest mass: ħω₀ = Mc².
+  For ranges much longer than a strut, range and mass are then tied by the standard relation
+  range = ħ/(Mc), used here and not proved. For the charged pion that is 1.41 × 10⁻¹⁵ m
+  (`pion_range`), about the distance between neighbours in an atomic nucleus.
+
+**What is assumed.** The leak is an input. The truss does not say which fields leak or how much, and
+the pion's mass is measured, not derived.
+
+**The solver.** Setting every node to the average its neighbours and load ask for, again and again,
+converges to the field from any start, and n rounds leave at most qⁿ of the starting error
+(`relax_error`). -/
+
+section Leak
+variable {V : Type*} [Fintype V]
+
+/-- One round of the solver: every node balances its neighbours, its load b and its leak m. -/
+def relax {R : Type*} [Field R] (w : V → V → R) (m : R) (b φ : V → R) (x : V) : R :=
+  (b x + ∑ y, w x y * φ y) / (m + ∑ y, w x y)
+
+/-- The states the solver leaves alone are exactly the fields of the leaking truss. -/
+theorem relax_fixed_iff (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (m : ℝ) (hm : 0 < m)
+    (b φ : V → ℝ) :
+    relax w m b φ = φ ↔ ∀ x, ∑ y, w x y * (φ x - φ y) + m * φ x = b x := by
+  rw [funext_iff]
+  refine forall_congr' fun x => ?_
+  have hd : 0 < m + ∑ y, w x y := add_pos_of_pos_of_nonneg hm (Finset.sum_nonneg fun y _ => hw x y)
+  unfold relax
+  rw [div_eq_iff hd.ne']
+  simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul]
+  constructor <;> intro h <;> linarith
+
+theorem leak_ratio (W m s : ℝ) (hm : 0 < m) (hs : 0 ≤ s) (h : s ≤ W) :
+    s / (m + s) ≤ W / (W + m) := by
+  rw [div_le_div_iff₀ (by linarith) (by linarith)]
+  nlinarith
+
+/-- One round shrinks the largest difference between two states by q = W/(W + m). -/
+theorem relax_contracts (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (m W : ℝ) (hm : 0 < m)
+    (hW : ∀ x, ∑ y, w x y ≤ W) (b φ ψ : V → ℝ) (D : ℝ) (hD : ∀ y, |φ y - ψ y| ≤ D) (x : V) :
+    |relax w m b φ x - relax w m b ψ x| ≤ W / (W + m) * D := by
+  have hs : 0 ≤ ∑ y, w x y := Finset.sum_nonneg fun y _ => hw x y
+  have hd : 0 < m + ∑ y, w x y := by linarith
+  have hD0 : 0 ≤ D := (abs_nonneg _).trans (hD x)
+  have e : relax w m b φ x - relax w m b ψ x
+      = (∑ y, w x y * (φ y - ψ y)) / (m + ∑ y, w x y) := by
+    unfold relax
+    rw [← sub_div]; congr 1
+    simp only [mul_sub, Finset.sum_sub_distrib]; ring
+  rw [e, abs_div, abs_of_pos hd]
+  calc |∑ y, w x y * (φ y - ψ y)| / (m + ∑ y, w x y)
+      ≤ (∑ y, w x y) * D / (m + ∑ y, w x y) := by
+        refine div_le_div_of_nonneg_right ?_ hd.le
+        rw [Finset.sum_mul]
+        refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun y _ => ?_)
+        rw [abs_mul, abs_of_nonneg (hw x y)]
+        exact mul_le_mul_of_nonneg_left (hD y) (hw x y)
+    _ = (∑ y, w x y) / (m + ∑ y, w x y) * D := by ring
+    _ ≤ W / (W + m) * D := mul_le_mul_of_nonneg_right (leak_ratio W m _ hm hs (hW x)) hD0
+
+/-- Error bound: after n rounds from any start ψ, at most qⁿ of the starting error is left. -/
+theorem relax_error (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (m W : ℝ) (hm : 0 < m)
+    (hW : ∀ x, ∑ y, w x y ≤ W) (b φ ψ : V → ℝ) (hφ : relax w m b φ = φ) (D : ℝ)
+    (hD : ∀ y, |ψ y - φ y| ≤ D) (n : ℕ) (x : V) :
+    |(relax w m b)^[n] ψ x - φ x| ≤ (W / (W + m)) ^ n * D := by
+  induction n generalizing x with
+  | zero => simpa using hD x
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', pow_succ']
+    have h := relax_contracts w hw m W hm hW b _ φ _ ih x
+    rw [hφ] at h
+    rw [mul_assoc]; exact h
+
+/-- Short range. Where no load lies within n struts, the field is at most qⁿ⁺¹ of its largest
+    value. -/
+theorem short_range (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (m W : ℝ) (hm : 0 < m)
+    (hW : ∀ x, ∑ y, w x y ≤ W) (b φ : V → ℝ) (hφ : relax w m b φ = φ) (B : ℝ)
+    (hB : ∀ y, |φ y| ≤ B) (n : ℕ) (x : V)
+    (hb : ∀ y, Within (fun x y => w x y ≠ 0) n x y → b y = 0) :
+    |φ x| ≤ (W / (W + m)) ^ (n + 1) * B := by
+  have step : ∀ (x : V) (D : ℝ), 0 ≤ D → b x = 0 → (∀ y, w x y ≠ 0 → |φ y| ≤ D) →
+      |φ x| ≤ W / (W + m) * D := by
+    intro x D hD hbx hy
+    have hs : 0 ≤ ∑ y, w x y := Finset.sum_nonneg fun y _ => hw x y
+    have hd : 0 < m + ∑ y, w x y := by linarith
+    have e : φ x = (∑ y, w x y * φ y) / (m + ∑ y, w x y) := by
+      have := congrFun hφ x
+      unfold relax at this
+      rw [hbx, zero_add] at this
+      exact this.symm
+    rw [e, abs_div, abs_of_pos hd]
+    calc |∑ y, w x y * φ y| / (m + ∑ y, w x y)
+        ≤ (∑ y, w x y) * D / (m + ∑ y, w x y) := by
+          refine div_le_div_of_nonneg_right ?_ hd.le
+          rw [Finset.sum_mul]
+          refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun y _ => ?_)
+          rw [abs_mul, abs_of_nonneg (hw x y)]
+          by_cases h : w x y = 0
+          · rw [h, zero_mul, zero_mul]
+          · exact mul_le_mul_of_nonneg_left (hy y h) (hw x y)
+      _ = (∑ y, w x y) / (m + ∑ y, w x y) * D := by ring
+      _ ≤ W / (W + m) * D := mul_le_mul_of_nonneg_right (leak_ratio W m _ hm hs (hW x)) hD
+  have hB0 : 0 ≤ B := (abs_nonneg _).trans (hB x)
+  have hW0 : 0 ≤ W := (Finset.sum_nonneg fun y _ => hw x y).trans (hW x)
+  have hq : 0 ≤ W / (W + m) := by positivity
+  induction n generalizing x with
+  | zero =>
+    rw [zero_add, pow_one]
+    exact step x B hB0 (hb x rfl) fun y _ => hB y
+  | succ n ih =>
+    rw [pow_succ', mul_assoc]
+    exact step x _ (by positivity) (hb x (Within.self _ _ x)) fun y hy =>
+      ih y fun z hz => hb z (Or.inr ⟨y, hy, hz⟩)
+
+end Leak
+
+section Yukawa
+
+/-- On a chain the leaking field is exactly exponential, away from the load. -/
+theorem yukawa_chain (κ m j : ℝ) (hm : m = 2 * Real.cosh κ - 2) :
+    Real.exp (-κ * (j + 1)) + Real.exp (-κ * (j - 1)) - 2 * Real.exp (-κ * j)
+      = m * Real.exp (-κ * j) := by
+  rw [hm, Real.cosh_eq, show -κ * (j + 1) = -κ * j + -κ by ring,
+    show -κ * (j - 1) = -κ * j + κ by ring, Real.exp_add, Real.exp_add]
+  ring
+
+/-- With a leak, every wave has at least the rest frequency: ω² = ω₀² + 4s sin²(ka/2) ≥ ω₀², with
+    equality only for the uniform wave (0 ≤ ka ≤ π). -/
+theorem rest_frequency (ω ω₀ s k a : ℝ) (hs : 0 < s) (h0 : 0 ≤ k * a) (h1 : k * a ≤ π)
+    (h : ω ^ 2 = ω₀ ^ 2 + 4 * s * Real.sin (k * a / 2) ^ 2) :
+    ω₀ ^ 2 ≤ ω ^ 2 ∧ (ω ^ 2 = ω₀ ^ 2 ↔ k * a = 0) := by
+  refine ⟨by rw [h]; nlinarith [sq_nonneg (Real.sin (k * a / 2))], fun he => ?_, fun he => ?_⟩
+  · by_contra hn
+    have hp : 0 < k * a := lt_of_le_of_ne h0 (Ne.symm hn)
+    have : 0 < Real.sin (k * a / 2) := Real.sin_pos_of_pos_of_lt_pi (by linarith)
+      (by linarith [Real.pi_pos])
+    have : 0 < 4 * s * Real.sin (k * a / 2) ^ 2 := by positivity
+    linarith
+  · rw [h, he]; simp
+
+/-- Range ħ/(Mc) of a force carried by the charged pion, Mc² = 139.570 MeV. -/
+theorem pion_range (M : ℝ) (hM : M * SI.c ^ 2 = 139.570e6 * 1.602176634e-19) :
+    1.41e-15 < SI.ħ / (M * SI.c) ∧ SI.ħ / (M * SI.c) < 1.42e-15 := by
+  have hc : SI.c ≠ 0 := by norm_num [SI]
+  have e : M * SI.c = 139.570e6 * 1.602176634e-19 / SI.c := by
+    rw [eq_div_iff hc, ← hM]; ring
+  rw [e]
+  constructor
+  · norm_num [SI]
+  · norm_num [SI]
+
+end Yukawa
+
+/-! **Runs.** A unit load at node 0 of a ring of 12, struts of weight 1 and leak 1, so q = 2/3. -/
+
+/-- The solver after n rounds from zero. -/
+def leakyRing (N : ℕ) (m : ℚ) (n : ℕ) : List ℚ :=
+  (runArr (relax (ringStruts N 1) m fun i => if i.val = 0 then 1 else 0) n
+    (Vector.replicate N 0)).toList
+
+-- A node n struts away is untouched until round n + 1 (§61).
+#guard leakyRing 12 1 3 = [11 / 27, 1 / 9, 1 / 27, 0, 0, 0, 0, 0, 0, 0, 1 / 27, 1 / 9]
+-- After 40 rounds, two more change no node by as much as one part in a million.
+#guard ((leakyRing 12 1 40).zip (leakyRing 12 1 42)).all fun p => |p.1 - p.2| < 1 / 10 ^ 6
+
+/-! ## §64 A program that checks for time loops
+
+§16 showed that a finite network has a time function exactly when it has no loops, without saying
+how to tell. Here is how. Strike out every event that nothing remaining leads to, and repeat. After
+as many rounds as there are events, nothing is left exactly when there were no loops
+(`loopFree_iff`). The round in which an event goes is then its date, and every step runs from an
+earlier date to a later one (`age_lt`).
+
+So on a finite truss the order of time can be computed from the links alone. Whether the truss's
+dynamics keeps it loop-free remains open (§16). -/
+
+section Checker
+variable {V : Type*} [Fintype V] [DecidableEq V] (step : V → V → Prop) [DecidableRel step]
+
+/-- Keep only the events that some remaining event leads to. -/
+def peel (S : Finset V) : Finset V := S.filter fun y => ∃ x ∈ S, step x y
+
+/-- The checker. -/
+def loopFree : Bool := decide ((peel step)^[Fintype.card V] Finset.univ = ∅)
+
+/-- The number of rounds an event survives: its date. -/
+def age (x : V) : ℕ :=
+  ((Finset.range (Fintype.card V)).filter fun k => x ∈ (peel step)^[k] Finset.univ).card
+
+omit [DecidableEq V] in
+theorem loop_survives (n : ℕ) (x : V) (hx : Relation.TransGen step x x) :
+    x ∈ (peel step)^[n] Finset.univ := by
+  induction n generalizing x with
+  | zero => exact Finset.mem_univ x
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', peel, Finset.mem_filter]
+    refine ⟨ih x hx, ?_⟩
+    obtain ⟨y, hxy, hyx⟩ := Relation.TransGen.tail'_iff.mp hx
+    exact ⟨y, ih y (Relation.TransGen.head' hyx hxy), hyx⟩
+
+omit [DecidableEq V] in
+theorem peel_card_lt (h : ∀ x, ¬ Relation.TransGen step x x) (S : Finset V) (hS : S.Nonempty) :
+    (peel step S).card < S.card := by
+  obtain ⟨t, ht⟩ := time_of_acyclic step h
+  obtain ⟨x, hx, hmin⟩ := S.exists_min_image t hS
+  refine Finset.card_lt_card (Finset.filter_ssubset.mpr ⟨x, hx, ?_⟩)
+  rintro ⟨y, hy, hyx⟩
+  exact absurd (ht y x hyx) (not_lt.mpr (hmin y hy))
+
+omit [DecidableEq V] in
+theorem peel_card_le (h : ∀ x, ¬ Relation.TransGen step x x) (n : ℕ) :
+    ((peel step)^[n] Finset.univ).card ≤ Fintype.card V - n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Function.iterate_succ_apply']
+    rcases ((peel step)^[n] Finset.univ).eq_empty_or_nonempty with he | hne
+    · rw [he]; simp [peel]
+    · have := peel_card_lt step h _ hne
+      omega
+
+/-- The checker is right: it answers true exactly when no chain of steps returns to its start. -/
+theorem loopFree_iff : loopFree step = true ↔ ∀ x, ¬ Relation.TransGen step x x := by
+  unfold loopFree
+  rw [decide_eq_true_iff]
+  constructor
+  · intro h x hx
+    have := loop_survives step (Fintype.card V) x hx
+    rw [h] at this
+    exact absurd this (Finset.notMem_empty x)
+  · intro h
+    have := peel_card_le step h (Fintype.card V)
+    rw [Nat.sub_self] at this
+    exact Finset.card_eq_zero.mp (Nat.le_zero.mp this)
+
+/-- The dates are right: when the checker passes, every step goes to a strictly later date. -/
+theorem age_lt (h : loopFree step = true) (x y : V) (hxy : step x y) : age step x < age step y := by
+  unfold loopFree at h
+  rw [decide_eq_true_iff] at h
+  set L : V → Finset ℕ := fun z =>
+    (Finset.range (Fintype.card V)).filter fun k => z ∈ (peel step)^[k] Finset.univ with hL
+  have next : ∀ k, x ∈ (peel step)^[k] Finset.univ → y ∈ (peel step)^[k] Finset.univ →
+      y ∈ (peel step)^[k + 1] Finset.univ := fun k hx hy => by
+    rw [Function.iterate_succ_apply', peel, Finset.mem_filter]
+    exact ⟨hy, x, hx, hxy⟩
+  have down : ∀ k z, z ∈ (peel step)^[k + 1] Finset.univ → z ∈ (peel step)^[k] Finset.univ :=
+    fun k z hz => by
+      rw [Function.iterate_succ_apply', peel, Finset.mem_filter] at hz
+      exact hz.1
+  have both : ∀ k, x ∈ (peel step)^[k] Finset.univ → y ∈ (peel step)^[k + 1] Finset.univ := by
+    intro k
+    induction k with
+    | zero => exact fun hx => next 0 hx (Finset.mem_univ y)
+    | succ k ih => exact fun hx => next (k + 1) hx (ih (down k x hx))
+  have hsub : insert 0 ((L x).image Nat.succ) ⊆ L y := by
+    intro k hk
+    rw [Finset.mem_insert, Finset.mem_image] at hk
+    rcases hk with rfl | ⟨j, hj, rfl⟩
+    · simp only [hL, Finset.mem_filter, Finset.mem_range]
+      exact ⟨Fintype.card_pos_iff.mpr ⟨y⟩, Finset.mem_univ y⟩
+    · simp only [hL, Finset.mem_filter, Finset.mem_range] at hj ⊢
+      have hy := both j hj.2
+      refine ⟨lt_of_le_of_ne hj.1 fun he => ?_, hy⟩
+      rw [Nat.succ_eq_add_one] at he
+      rw [he, h] at hy
+      exact Finset.notMem_empty y hy
+  have hc := Finset.card_le_card hsub
+  rw [Finset.card_insert_of_notMem (by simp), Finset.card_image_of_injective _ Nat.succ_injective]
+    at hc
+  exact hc
+
+end Checker
+
+/-! **Runs.** -/
+
+/-- Steps of a network of N events given as a list of pairs. -/
+def steps (N : ℕ) (l : List (ℕ × ℕ)) (x y : Fin N) : Prop := (x.val, y.val) ∈ l
+
+instance (N : ℕ) (l : List (ℕ × ℕ)) : DecidableRel (steps N l) := fun _ _ =>
+  inferInstanceAs (Decidable (_ ∈ l))
+
+-- Two routes from event 0 to event 4, then the same network with a step back from 4 to 1.
+#guard loopFree (steps 5 [(0, 1), (1, 2), (2, 4), (0, 3), (3, 4)])
+#guard List.ofFn (age (steps 5 [(0, 1), (1, 2), (2, 4), (0, 3), (3, 4)])) = [1, 2, 3, 2, 4]
+#guard !loopFree (steps 5 [(0, 1), (1, 2), (2, 4), (0, 3), (3, 4), (4, 1)])
+
+/-! ## §65 Why three dimensions?
+
+Let space have d dimensions, and let a mass's pull spread evenly over the surface around it, as in
+§9b. That surface grows as r^(d−1), so the pull falls as 1/r^(d−1).
+
+* **Orbits.** A circular orbit survives a small push iff d < 4 (`orbit_stable_iff`). In four
+  dimensions or more, a planet nudged inward falls in and one nudged outward is lost.
+* **Escape.** A mass can be escaped iff d ≥ 3 (`escape_iff_dimension`). In one or two dimensions the
+  climb costs unlimited energy.
+* **Both** hold iff d = 3 (`only_three`).
+
+The orbit half is Ehrenfest's argument of 1917; the escape half is the criterion of §48. Gravity is
+Newtonian and orbits are slow. This says what three dimensions make possible. It does not say why
+the truss should have three, which QTS takes as given. -/
+
+section Dimension
+
+/-- Radial acceleration at distance r of a body with angular momentum L (per unit mass), pulled
+    with strength k/r^(d−1). -/
+noncomputable def radialAccel (L k : ℝ) (d : ℕ) (r : ℝ) : ℝ := L ^ 2 / r ^ 3 - k / r ^ (d - 1)
+
+/-- At a circular orbit the acceleration changes with r at the rate (d − 4)L²/r⁴. -/
+theorem radialAccel_deriv (L k : ℝ) (d : ℕ) (hd : 1 ≤ d) (r : ℝ) (hr : 0 < r)
+    (circular : radialAccel L k d r = 0) :
+    HasDerivAt (radialAccel L k d) (((d : ℝ) - 4) * L ^ 2 / r ^ 4) r := by
+  obtain ⟨n, rfl⟩ : ∃ n, d = n + 1 := ⟨d - 1, by omega⟩
+  have h1 : HasDerivAt (fun r : ℝ => L ^ 2 / r ^ 3) (-(L ^ 2 * (3 * r ^ 2)) / (r ^ 3) ^ 2) r := by
+    refine ((hasDerivAt_const r (L ^ 2)).div (hasDerivAt_pow 3 r) (by positivity)).congr_deriv ?_
+    norm_num
+  have h2 : HasDerivAt (fun r : ℝ => k / r ^ n) (-(k * (n * r ^ (n - 1))) / (r ^ n) ^ 2) r := by
+    refine ((hasDerivAt_const r k).div (hasDerivAt_pow n r) (by positivity)).congr_deriv ?_
+    ring
+  have h := h1.sub h2
+  have hk : k = L ^ 2 * r ^ n / r ^ 3 := by
+    simp only [radialAccel, Nat.add_sub_cancel] at circular
+    have hn : r ^ n ≠ 0 := by positivity
+    field_simp at circular ⊢
+    linarith
+  have hpow : (n : ℝ) * r ^ (n - 1) * r = n * r ^ n := by
+    cases n with
+    | zero => simp
+    | succ n => rw [Nat.add_sub_cancel, pow_succ]; ring
+  have e : ((n + 1 : ℕ) - 4 : ℝ) * L ^ 2 / r ^ 4 =
+      -(L ^ 2 * (3 * r ^ 2)) / (r ^ 3) ^ 2 - -(k * (n * r ^ (n - 1))) / (r ^ n) ^ 2 := by
+    have hn : r ^ n ≠ 0 := by positivity
+    have h3 : (n : ℝ) * r ^ (n - 1) = n * r ^ n / r := by rw [eq_div_iff hr.ne']; exact hpow
+    rw [h3, hk]; push_cast
+    field_simp
+    ring
+  rw [e]
+  exact h
+
+/-- A circular orbit is stable (a push outward pulls it back in) iff space has fewer than four
+    dimensions. -/
+theorem orbit_stable_iff (L k : ℝ) (hL : L ≠ 0) (d : ℕ) (hd : 1 ≤ d) (r : ℝ) (hr : 0 < r)
+    (circular : radialAccel L k d r = 0) : deriv (radialAccel L k d) r < 0 ↔ d < 4 := by
+  rw [(radialAccel_deriv L k d hd r hr circular).deriv, mul_div_assoc]
+  have hp : 0 < L ^ 2 / r ^ 4 := by positivity
+  have h : ((d : ℝ) - 4) * (L ^ 2 / r ^ 4) < 0 ↔ (d : ℝ) < 4 :=
+    ⟨fun h => by by_contra hn; push Not at hn; nlinarith, fun h => by nlinarith⟩
+  rw [h]; exact_mod_cast Iff.rfl
+
+/-- With struts per shell growing as r^(d−1), an isolated mass can be escaped iff d ≥ 3. -/
+theorem escape_iff_dimension (T : ShellTruss) (N : ℕ) (hM : 0 < T.enclosed N)
+    (hvac : ∀ i, N < i → T.m i = 0) (κ : ℝ) (hκ : 0 < κ) (d : ℕ) (hd : 1 ≤ d)
+    (hw : ∀ n, T.w n = κ * (n + 1) ^ (d - 1)) : T.Escapable N ↔ 3 ≤ d := by
+  rw [T.escape_iff N hM hvac]
+  have e : (fun n => 1 / T.w n) =
+      fun n : ℕ => κ⁻¹ * (1 / ((n + 1 : ℕ) : ℝ) ^ (d - 1)) := by
+    funext n; rw [hw n]; push_cast; rw [one_div, one_div, mul_inv]
+  rw [e, summable_mul_left_iff (inv_ne_zero hκ.ne'),
+    summable_nat_add_iff (f := fun n : ℕ => 1 / (n : ℝ) ^ (d - 1)) 1,
+    Real.summable_one_div_nat_pow]
+  omega
+
+/-- Stable orbits and escape together single out three dimensions. -/
+theorem only_three (T : ShellTruss) (N : ℕ) (hM : 0 < T.enclosed N)
+    (hvac : ∀ i, N < i → T.m i = 0) (κ : ℝ) (hκ : 0 < κ) (d : ℕ) (hd : 1 ≤ d)
+    (hw : ∀ n, T.w n = κ * (n + 1) ^ (d - 1)) (L k : ℝ) (hL : L ≠ 0) (r : ℝ) (hr : 0 < r)
+    (circular : radialAccel L k d r = 0) :
+    (deriv (radialAccel L k d) r < 0 ∧ T.Escapable N) ↔ d = 3 := by
+  rw [orbit_stable_iff L k hL d hd r hr circular,
+    escape_iff_dimension T N hM hvac κ hκ d hd hw]
+  omega
+
+end Dimension
+
+/-! ## §66 The cosmic-ray tests with ticks
+
+§59 and §60 assumed smooth time and motion along a strut. Here both are dropped. Let time advance in
+ticks h on a cubic truss with d directions, λ = (ch/a)², and let a particle of mass m have phase
+Ω = Eh/ħ per tick, with sin²(Ω/2) = μ/2 + λ Σ sin²(θᵢ/2), μ = (mc²h/ħ)²/2 (`tickPhase_rule`).
+Smooth time is the limit λ → 0.
+
+**A single particle still cannot radiate**, at any energy, in any direction, for every tick at which
+the truss is stable (`no_radiation_ticks`). The reason is geometric: cos Ω is the inner product of
+two unit vectors, so energy is an angle, and angles obey the triangle inequality. Nor does light
+ever outrun c (`light_at_most_c`).
+
+**One number carries the ticks and the direction.** To leading order light moving along the unit
+vector n lags by χ(ka)²/24, where χ = Σ nᵢ⁴ − λ (`lagFactor`). This expansion is standard Taylor
+algebra and is used here, not proved. χ is never negative (`lagFactor_nonneg`). It is 1 in the old
+calculation, 2/3 along a strut at the largest tick in three dimensions, and 0 along a body diagonal
+there.
+
+* A body of N equal parts still keeps 1/N of its momentum in one piece (`leading_fragment_ticks`).
+* Its remodelling energy rises as χ^(−1/4) (`remodelling_ticks`); along a strut at the largest tick
+  a proton's is 9.2 × 10¹⁸ eV (`proton_remodelling_ticks`).
+* Pion production on the microwave background is shut wherever χ ≥ 1/1000 (`pion_shut_ticks`). Only
+  directions within about 3° of a body diagonal can fail that (`near_diagonal`), well under one per
+  cent of the sky.
+
+So ticks move the numbers but leave the cosmic-ray test standing. They add a prediction: pion losses
+could survive only for protons travelling near the eight body diagonals.
+
+**What the sky shows.** The Pierre Auger Observatory finds that cosmic rays above 5 × 10¹⁹ eV are
+mostly heavy nuclei (arXiv:2406.06315). A nucleus of A nucleons is remodelled only at A times the
+proton's energy (`remodelling_nucleus`), so these nuclei behave normally and do not test the truss.
+The test needs protons. A second one is open: above 2.6 × 10¹⁸ eV · χ^(−1/4) a neutral pion can no
+longer split into two equal photons (`pion_no_equal_split`), which would change air showers. -/
+
+section TickRadiation
+variable {ι : Type*} [Fintype ι]
+
+/-- Phase per tick of a quantum with phases θ per strut; lam = (ch/a)², mu = (mc²h/ħ)²/2. -/
+noncomputable def tickPhase (lam mu : ℝ) (θ : ι → ℝ) : ℝ :=
+  Real.arccos (1 - mu - lam * ∑ i, (1 - Real.cos (θ i)))
+
+/-- The unit vector behind a wave. -/
+noncomputable def waveVec (C s β : ℝ) (θ : ι → ℝ) : EuclideanSpace ℝ (Fin 2 ⊕ (ι ⊕ ι)) :=
+  WithLp.toLp 2 (Sum.elim ![C * Real.cos β, C * Real.sin β]
+    (Sum.elim (fun i => s * Real.cos (θ i)) fun i => s * Real.sin (θ i)))
+
+theorem waveVec_inner (C s β γ : ℝ) (θ φ : ι → ℝ) :
+    inner ℝ (waveVec C s β θ) (waveVec C s γ φ)
+      = C ^ 2 * Real.cos (γ - β) + s ^ 2 * ∑ i, Real.cos (φ i - θ i) := by
+  simp only [waveVec, PiLp.inner_apply, Fintype.sum_sum_type, Fin.sum_univ_two, Sum.elim_inl,
+    Sum.elim_inr, Matrix.cons_val_zero, Matrix.cons_val_one, RCLike.inner_apply, conj_trivial]
+  simp only [Real.cos_sub, Finset.mul_sum, ← Finset.sum_add_distrib]
+  congr 1
+  · ring
+  · exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem waveVec_norm (C s β : ℝ) (θ : ι → ℝ) (h : C ^ 2 + s ^ 2 * Fintype.card ι = 1) :
+    ‖waveVec C s β θ‖ = 1 := by
+  have := waveVec_inner C s β β θ θ
+  simp only [sub_self, Real.cos_zero, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+    mul_one] at this
+  rw [h, real_inner_self_eq_norm_sq] at this
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp this
+
+theorem waveVec_angle (C s β γ : ℝ) (θ φ : ι → ℝ) (h : C ^ 2 + s ^ 2 * Fintype.card ι = 1) :
+    InnerProductGeometry.angle (waveVec C s β θ) (waveVec C s γ φ)
+      = Real.arccos (C ^ 2 * Real.cos (γ - β) + s ^ 2 * ∑ i, Real.cos (φ i - θ i)) := by
+  rw [InnerProductGeometry.angle, waveVec_norm C s β θ h, waveVec_norm C s γ φ h, waveVec_inner]
+  simp
+
+/-- No radiation, with ticks. On a stable truss a particle of mass m and phases p + k never has more
+    energy than the same particle with p plus a massless quantum with k. -/
+theorem no_radiation_ticks (lam mu : ℝ) (hl : 0 ≤ lam) (hm : 0 ≤ mu)
+    (stable : mu / 2 + lam * Fintype.card ι ≤ 1) (p k : ι → ℝ) :
+    tickPhase lam mu (fun i => p i + k i) ≤ tickPhase lam mu p + tickPhase lam 0 k := by
+  set D := 1 - lam * Fintype.card ι with hD
+  have hD0 : 0 ≤ D := by linarith
+  obtain ⟨β, hβ⟩ : ∃ β, D * Real.cos β = D - mu := by
+    rcases hD0.eq_or_lt with h | h
+    · exact ⟨0, by rw [Real.cos_zero, ← h]; linarith⟩
+    · refine ⟨Real.arccos (1 - mu / D), ?_⟩
+      rw [Real.cos_arccos]
+      · field_simp
+      · have : mu / D ≤ 2 := by rw [div_le_iff₀ h]; linarith
+        linarith
+      · have : 0 ≤ mu / D := by positivity
+        linarith
+  have hC : Real.sqrt D ^ 2 = D := Real.sq_sqrt hD0
+  have hs : Real.sqrt lam ^ 2 = lam := Real.sq_sqrt hl
+  have h1 : Real.sqrt D ^ 2 + Real.sqrt lam ^ 2 * Fintype.card ι = 1 := by rw [hC, hs, hD]; ring
+  have tri := InnerProductGeometry.angle_le_angle_add_angle
+    (waveVec (Real.sqrt D) (Real.sqrt lam) β fun _ : ι => 0)
+    (waveVec (Real.sqrt D) (Real.sqrt lam) 0 p)
+    (waveVec (Real.sqrt D) (Real.sqrt lam) 0 fun i => p i + k i)
+  rw [waveVec_angle _ _ _ _ _ _ h1, waveVec_angle _ _ _ _ _ _ h1,
+    waveVec_angle _ _ _ _ _ _ h1, hC, hs] at tri
+  simp only [sub_zero, zero_sub, Real.cos_neg, hβ, Real.cos_zero, add_sub_cancel_left,
+    sub_self, mul_one] at tri
+  have e : ∀ (m : ℝ) (θ : ι → ℝ), 1 - m - lam * ∑ i, (1 - Real.cos (θ i))
+      = D - m + lam * ∑ i, Real.cos (θ i) := fun m θ => by
+    rw [Finset.sum_sub_distrib, hD]
+    simp; ring
+  unfold tickPhase
+  rw [e, e, e, sub_zero]
+  exact tri
+
+/-- The phase obeys the wave rule with ticks. -/
+theorem tickPhase_rule (lam mu : ℝ) (hl : 0 ≤ lam) (hm : 0 ≤ mu)
+    (stable : mu / 2 + lam * Fintype.card ι ≤ 1) (θ : ι → ℝ) :
+    Real.sin (tickPhase lam mu θ / 2) ^ 2 = mu / 2 + lam * ∑ i, Real.sin (θ i / 2) ^ 2 := by
+  have half : ∀ x, 1 - Real.cos x = 2 * Real.sin (x / 2) ^ 2 := fun x => by
+    have h := Real.cos_two_mul (x / 2)
+    have h' := Real.sin_sq_add_cos_sq (x / 2)
+    rw [show 2 * (x / 2) = x by ring] at h; linarith
+  have s0 : 0 ≤ ∑ i, (1 - Real.cos (θ i)) :=
+    Finset.sum_nonneg fun i _ => by linarith [Real.cos_le_one (θ i)]
+  have s1 : ∑ i, (1 - Real.cos (θ i)) ≤ 2 * Fintype.card ι := by
+    calc ∑ i, (1 - Real.cos (θ i)) ≤ ∑ _i : ι, (2 : ℝ) :=
+          Finset.sum_le_sum fun i _ => by linarith [Real.neg_one_le_cos (θ i)]
+      _ = 2 * Fintype.card ι := by simp [mul_comm]
+  have b0 := mul_nonneg hl s0
+  have b1 := mul_le_mul_of_nonneg_left s1 hl
+  have c : Real.cos (tickPhase lam mu θ) = 1 - mu - lam * ∑ i, (1 - Real.cos (θ i)) :=
+    Real.cos_arccos (by linarith) (by linarith)
+  have h := half (tickPhase lam mu θ)
+  have e : ∑ i, (1 - Real.cos (θ i)) = 2 * ∑ i, Real.sin (θ i / 2) ^ 2 := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => half _
+  rw [c, e] at h
+  linarith
+
+/-- Light never outruns c: its phase per tick is at most √λ times its phase across the truss. -/
+theorem light_at_most_c (lam : ℝ) (hl : 0 ≤ lam) (stable : lam * Fintype.card ι ≤ 1)
+    (θ : ι → ℝ) : tickPhase lam 0 θ ≤ Real.sqrt (lam * ∑ i, θ i ^ 2) := by
+  set b := Real.sqrt (lam * ∑ i, θ i ^ 2) with hb
+  have hbb : 0 ≤ lam * ∑ i, θ i ^ 2 :=
+    mul_nonneg hl (Finset.sum_nonneg fun i _ => sq_nonneg _)
+  have b0 : 0 ≤ b := Real.sqrt_nonneg _
+  have b2 : b ^ 2 = lam * ∑ i, θ i ^ 2 := Real.sq_sqrt hbb
+  have st : (0 : ℝ) / 2 + lam * Fintype.card ι ≤ 1 := by linarith
+  have sub : ∀ (n : ℕ) (φ : ι → ℝ),
+      tickPhase lam 0 (fun i => (n + 1 : ℕ) * φ i) ≤ (n + 1 : ℕ) * tickPhase lam 0 φ := by
+    intro n φ
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have h := no_radiation_ticks lam 0 hl le_rfl st (fun i => (n + 1 : ℕ) * φ i) φ
+      have e : (fun i => ((n + 1 + 1 : ℕ) : ℝ) * φ i)
+          = fun i => ((n + 1 : ℕ) : ℝ) * φ i + φ i := by funext i; push_cast; ring
+      rw [e]; push_cast at h ih ⊢; linarith
+  have small : ∀ φ : ι → ℝ, tickPhase lam 0 φ
+      ≤ 2 * Real.arcsin (Real.sqrt (lam * ∑ i, φ i ^ 2) / 2) := by
+    intro φ
+    have r := tickPhase_rule lam 0 hl le_rfl st φ
+    have t0 : 0 ≤ tickPhase lam 0 φ := Real.arccos_nonneg _
+    have t1 : tickPhase lam 0 φ ≤ π := Real.arccos_le_pi _
+    have hs : Real.sin (tickPhase lam 0 φ / 2) ≤ Real.sqrt (lam * ∑ i, φ i ^ 2) / 2 := by
+      refine le_of_sq_le_sq ?_ (by positivity)
+      rw [r, div_pow, Real.sq_sqrt (mul_nonneg hl (Finset.sum_nonneg fun i _ => sq_nonneg _)),
+        zero_div, zero_add, mul_div_assoc, Finset.sum_div]
+      refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ => ?_) hl
+      have := sq_le_sq.mpr (Real.abs_sin_le_abs (x := φ i / 2))
+      calc _ ≤ (φ i / 2) ^ 2 := this
+        _ = φ i ^ 2 / 2 ^ 2 := by ring
+    have := Real.monotone_arcsin hs
+    rw [Real.arcsin_sin (by linarith) (by linarith)] at this
+    linarith
+  have bound : ∀ n : ℕ, tickPhase lam 0 θ
+      ≤ (n + 1 : ℕ) * (2 * Real.arcsin (b / 2 * ((n + 1 : ℕ) : ℝ)⁻¹)) := by
+    intro n
+    have hn : (0 : ℝ) < (n + 1 : ℕ) := by positivity
+    have h := sub n fun i => θ i / (n + 1 : ℕ)
+    have e : (fun i => ((n + 1 : ℕ) : ℝ) * (θ i / (n + 1 : ℕ))) = θ := by
+      funext i; field_simp
+    rw [e] at h
+    refine h.trans (mul_le_mul_of_nonneg_left ?_ hn.le)
+    refine (small _).trans (le_of_eq ?_)
+    congr 2
+    have : lam * ∑ i, (θ i / (n + 1 : ℕ)) ^ 2 = (b * ((n + 1 : ℕ) : ℝ)⁻¹) ^ 2 := by
+      rw [mul_pow, b2]; simp only [div_pow, ← Finset.sum_div]; field_simp
+    rw [this, Real.sqrt_sq (by positivity)]; ring
+  have lim : Tendsto (fun n : ℕ => ((n + 1 : ℕ) : ℝ) * (2 * Real.arcsin (b / 2 *
+      ((n + 1 : ℕ) : ℝ)⁻¹))) atTop (𝓝 b) := by
+    have hd : HasDerivAt (fun x : ℝ => Real.arcsin (b / 2 * x)) (b / 2) 0 := by
+      have h0 : HasDerivAt Real.arcsin 1 (b / 2 * 0) := by
+        have := Real.hasDerivAt_arcsin (x := 0) (by norm_num) (by norm_num)
+        simpa using this
+      have h1 : HasDerivAt (fun x : ℝ => b / 2 * x) (b / 2) 0 := by
+        simpa using (hasDerivAt_id (0 : ℝ)).const_mul (b / 2)
+      exact (HasDerivAt.comp (h := fun x : ℝ => b / 2 * x) 0 h0 h1).congr_deriv (one_mul _)
+    have ht := hd.tendsto_slope_zero
+    have hinv : Tendsto (fun n : ℕ => ((n + 1 : ℕ) : ℝ)⁻¹) atTop (𝓝[≠] 0) := by
+      refine tendsto_nhdsWithin_iff.mpr ⟨?_, Eventually.of_forall fun n => ?_⟩
+      · exact (tendsto_add_atTop_iff_nat 1).mpr tendsto_inv_atTop_nhds_zero_nat
+      · exact inv_ne_zero (by positivity)
+    have h := (ht.comp hinv).const_mul 2
+    rw [show 2 * (b / 2) = b by ring] at h
+    refine h.congr fun n => ?_
+    simp only [Function.comp, zero_add, mul_zero, Real.arcsin_zero, sub_zero, smul_eq_mul, inv_inv]
+    ring
+  exact ge_of_tendsto' lim bound
+
+end TickRadiation
+
+section Direction
+
+/-- How much ticks and direction scale the lag of light moving along the unit vector n. -/
+def lagFactor {ι : Type*} [Fintype ι] (lam : ℝ) (n : ι → ℝ) : ℝ := ∑ i, n i ^ 4 - lam
+
+/-- On a stable truss light never leads: χ ≥ 0 in every direction. -/
+theorem lagFactor_nonneg {ι : Type*} [Fintype ι] (lam : ℝ) (stable : lam * Fintype.card ι ≤ 1)
+    (n : ι → ℝ) (hn : ∑ i, n i ^ 2 = 1) : 0 ≤ lagFactor lam n := by
+  have cs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun i => n i ^ 2) fun _ => (1 : ℝ)
+  simp only [mul_one, one_pow, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at cs
+  rw [hn] at cs
+  have e : ∑ i, (n i ^ 2) ^ 2 = ∑ i, n i ^ 4 := Finset.sum_congr rfl fun i _ => by ring
+  rw [e] at cs
+  unfold lagFactor
+  have hc : (0 : ℝ) < Fintype.card ι := by
+    rcases (Nat.cast_nonneg (α := ℝ) (Fintype.card ι)).eq_or_lt with h0 | h0
+    · rw [← h0] at cs; norm_num at cs
+    · exact h0
+  nlinarith
+
+/-- A small χ means a direction close to a body diagonal: the distance between (|n₁|,|n₂|,|n₃|) and
+    (1,1,1)/√3 is at most √(3χ). At χ = 1/1000 that is 0.055, about 3°. -/
+theorem near_diagonal (n : Fin 3 → ℝ) (hn : ∑ i, n i ^ 2 = 1) :
+    ∑ i, (|n i| - 1 / Real.sqrt 3) ^ 2 ≤ 3 * lagFactor (1 / 3) n := by
+  have h3 : (1 / Real.sqrt 3) ^ 2 = 1 / 3 := by rw [div_pow, Real.sq_sqrt (by norm_num)]; norm_num
+  have hp : 0 < 1 / Real.sqrt 3 := by positivity
+  have key : ∀ i, (|n i| - 1 / Real.sqrt 3) ^ 2 ≤ 3 * (n i ^ 2 - 1 / 3) ^ 2 := by
+    intro i
+    have e : n i ^ 2 - 1 / 3 = (|n i| - 1 / Real.sqrt 3) * (|n i| + 1 / Real.sqrt 3) := by
+      rw [← sq_abs, ← h3]; ring
+    rw [e, mul_pow]
+    have h1 : 1 / 3 ≤ (|n i| + 1 / Real.sqrt 3) ^ 2 := by
+      rw [← h3]; exact pow_le_pow_left₀ hp.le (by linarith [abs_nonneg (n i)]) 2
+    nlinarith [sq_nonneg (|n i| - 1 / Real.sqrt 3)]
+  refine (Finset.sum_le_sum fun i _ => key i).trans (le_of_eq ?_)
+  unfold lagFactor
+  simp only [Fin.sum_univ_three] at hn ⊢
+  linear_combination (-2 : ℝ) * hn
+
+end Direction
+
+section TickComposites
+
+/-- The leading fragment for any strictly concave energy law F. -/
+theorem leading_fragment_concave {ι : Type*} [Fintype ι] (F : ℝ → ℝ) (B : ℝ)
+    (hF : StrictConcaveOn ℝ (Set.Icc 0 B) F) (F0 : F 0 = 0) (N : ℕ) (hN : 0 < N) (X : ℝ)
+    (hX : 0 < X) (hz : X / N ≤ B) (y : ι → ℝ) (hy : ∀ i, 0 ≤ y i) (momentum : ∑ i, y i = X)
+    (energy : ∑ i, F (y i) ≤ N * F (X / N)) : ∃ i, X / N ≤ y i := by
+  by_contra hn
+  push Not at hn
+  have hN' : (0 : ℝ) < N := by exact_mod_cast hN
+  have hm : 0 < X / N := by positivity
+  have ratio : ∀ t, 0 < t → t < X / N → t * F (X / N) < X / N * F t := by
+    intro t ht htm
+    have h := hF.2 (show (0 : ℝ) ∈ Set.Icc 0 B from ⟨le_rfl, hm.le.trans hz⟩)
+      (show X / N ∈ Set.Icc 0 B from ⟨hm.le, hz⟩) hm.ne
+      (show 0 < 1 - t / (X / N) by rw [sub_pos, div_lt_one₀ hm]; exact htm)
+      (show 0 < t / (X / N) by positivity) (by ring)
+    simp only [smul_eq_mul, mul_zero, F0, zero_add] at h
+    rw [div_mul_cancel₀ _ hm.ne'] at h
+    have h2 := mul_lt_mul_of_pos_left h hm
+    have e : X / N * (t / (X / N) * F (X / N)) = t * F (X / N) := by field_simp
+    rwa [e] at h2
+  have hle : ∀ i, y i * F (X / N) ≤ X / N * F (y i) := fun i => by
+    rcases (hy i).eq_or_lt with h | h
+    · rw [← h, F0]; simp
+    · exact (ratio _ h (hn i)).le
+  obtain ⟨j, hj⟩ : ∃ j, 0 < y j := by
+    by_contra h; push Not at h
+    have : ∑ i, y i ≤ 0 := Finset.sum_nonpos fun i _ => h i
+    linarith
+  have hlt : ∑ i, y i * F (X / N) < ∑ i, X / N * F (y i) :=
+    Finset.sum_lt_sum (fun i _ => hle i) ⟨j, Finset.mem_univ _, ratio _ hj (hn j)⟩
+  rw [← Finset.sum_mul, ← Finset.mul_sum, momentum] at hlt
+  have h2 := mul_le_mul_of_nonneg_left energy hm.le
+  have e : X / N * (N * F (X / N)) = X * F (X / N) := by field_simp
+  rw [e] at h2; linarith
+
+/-- Along a strut the energy law with ticks is strictly concave for λ < 1. -/
+theorem axis_concave (lam : ℝ) (hl : 0 < lam) (hl1 : lam < 1) :
+    StrictConcaveOn ℝ (Set.Icc 0 (π / 2))
+      fun y => Real.arcsin (Real.sqrt lam * Real.sin y) := by
+  have s0 : 0 < Real.sqrt lam := Real.sqrt_pos.mpr hl
+  have sq : Real.sqrt lam ^ 2 = lam := Real.sq_sqrt hl.le
+  have hd : ∀ y ∈ Set.Ioo 0 (π / 2), HasDerivAt
+      (fun y => Real.arcsin (Real.sqrt lam * Real.sin y))
+      (Real.sqrt ((lam - lam * Real.sin y ^ 2) / (1 - lam * Real.sin y ^ 2))) y := by
+    intro y hy
+    have hsin : 0 < Real.sin y := Real.sin_pos_of_pos_of_lt_pi hy.1 (by linarith [hy.2, Real.pi_pos])
+    have hcos : 0 < Real.cos y := Real.cos_pos_of_mem_Ioo ⟨by linarith [hy.1, Real.pi_pos], hy.2⟩
+    have hs1 := Real.sin_sq_le_one y
+    have hlt : Real.sqrt lam * Real.sin y < 1 := by
+      have a : Real.sqrt lam < 1 := by rw [Real.sqrt_lt' one_pos]; simpa using hl1
+      nlinarith [Real.sin_le_one y]
+    have hpos : 0 < Real.sqrt lam * Real.sin y := by positivity
+    have h := HasDerivAt.comp (h := fun y => Real.sqrt lam * Real.sin y) y
+      (Real.hasDerivAt_arcsin (by linarith) hlt.ne)
+      ((Real.hasDerivAt_sin y).const_mul (Real.sqrt lam))
+    refine h.congr_deriv ?_
+    rw [mul_pow, sq, show lam - lam * Real.sin y ^ 2 = (Real.sqrt lam * Real.cos y) ^ 2 by
+      rw [mul_pow, sq, Real.cos_sq']; ring, Real.sqrt_div (sq_nonneg _),
+      Real.sqrt_sq (by positivity)]
+    ring
+  refine StrictAntiOn.strictConcaveOn_of_deriv (convex_Icc _ _) (by fun_prop) ?_
+  rw [interior_Icc]
+  intro x hx y hy hxy
+  rw [(hd x hx).deriv, (hd y hy).deriv]
+  have hsx : 0 < Real.sin x := Real.sin_pos_of_pos_of_lt_pi hx.1 (by linarith [hx.2, Real.pi_pos])
+  have hsy : 0 < Real.sin y := Real.sin_pos_of_pos_of_lt_pi hy.1 (by linarith [hy.2, Real.pi_pos])
+  have hsxy : Real.sin x < Real.sin y :=
+    Real.sin_lt_sin_of_lt_of_le_pi_div_two (by linarith [hx.1, Real.pi_pos]) hy.2.le hxy
+  have q : Real.sin x ^ 2 < Real.sin y ^ 2 := pow_lt_pow_left₀ hsxy hsx.le two_ne_zero
+  have q1 := Real.sin_sq_le_one y
+  have q2 := Real.sin_sq_le_one x
+  have dx : 0 < 1 - lam * Real.sin x ^ 2 := by nlinarith
+  have dy : 0 < 1 - lam * Real.sin y ^ 2 := by nlinarith
+  refine Real.sqrt_lt_sqrt (div_nonneg (by nlinarith) dy.le) ?_
+  rw [div_lt_div_iff₀ dy dx]
+  nlinarith [mul_pos hl (sub_pos.mpr hl1), mul_pos (mul_pos hl (sub_pos.mpr hl1)) (sub_pos.mpr q)]
+
+/-- With ticks as without, a body of N equal parts moving along a strut keeps at least 1/N of its
+    momentum in one piece. X and y are half-phases per strut, energies are half-phases per tick. -/
+theorem leading_fragment_ticks {ι : Type*} [Fintype ι] (lam : ℝ) (hl : 0 < lam) (hl1 : lam < 1)
+    (N : ℕ) (hN : 0 < N) (X : ℝ) (hX : 0 < X) (hz : X / N ≤ π / 2) (y : ι → ℝ)
+    (hy : ∀ i, 0 ≤ y i) (momentum : ∑ i, y i = X)
+    (energy : ∑ i, Real.arcsin (Real.sqrt lam * Real.sin (y i))
+      ≤ N * Real.arcsin (Real.sqrt lam * Real.sin (X / N))) : ∃ i, X / N ≤ y i :=
+  leading_fragment_concave _ _ (axis_concave lam hl hl1) (by simp) N hN X hX hz y hy momentum energy
+
+/-- The remodelling condition with lag factor χ: equal shares hold iff χE⁴ ≤ (2NM·E_P)². -/
+theorem remodelling_ticks (N M E EP χ : ℝ) (hN : 0 < N) (hP : 0 < EP) :
+    3 * (1 / N) ^ 4 * (χ * E ^ 4 / (12 * EP ^ 2)) ≤ (M / N) ^ 2 ↔
+      χ * E ^ 4 ≤ (2 * N * M * EP) ^ 2 := by
+  have e1 : 3 * (1 / N) ^ 4 * (χ * E ^ 4 / (12 * EP ^ 2)) = χ * E ^ 4 / (4 * N ^ 4 * EP ^ 2) := by
+    field_simp; ring
+  have e2 : (M / N) ^ 2 = (2 * N * M * EP) ^ 2 / (4 * N ^ 4 * EP ^ 2) := by field_simp; ring
+  rw [e1, e2, div_le_div_iff_of_pos_right (by positivity)]
+
+/-- A nucleus of A nucleons is remodelled only at A times the energy of one nucleon, so heavy cosmic
+    rays keep their ordinary structure where a single proton would not. -/
+theorem remodelling_nucleus (A N M E EP χ : ℝ) (hA : 0 < A) :
+    χ * E ^ 4 ≤ (2 * (A * N) * (A * M) * EP) ^ 2 ↔ χ * (E / A) ^ 4 ≤ (2 * N * M * EP) ^ 2 := by
+  have e : (2 * (A * N) * (A * M) * EP) ^ 2 = (2 * N * M * EP) ^ 2 * A ^ 4 := by ring
+  rw [e, div_pow, ← mul_div_assoc, div_le_iff₀ (by positivity)]
+
+/-- Two-photon decay of a neutral pion: the lag of the shares z and 1 − z is affordable iff
+    χE⁴z(1 − z) ≤ 4m²·E_P². -/
+theorem pion_decay_shares (m EP χ E z : ℝ) (hE : 0 < E) (hP : 0 < EP) :
+    χ * E ^ 3 / (24 * EP ^ 2) * (1 - z ^ 3 - (1 - z) ^ 3) ≤ m ^ 2 / (2 * E) ↔
+      χ * E ^ 4 * (z * (1 - z)) ≤ 4 * m ^ 2 * EP ^ 2 := by
+  have e1 : χ * E ^ 3 / (24 * EP ^ 2) * (1 - z ^ 3 - (1 - z) ^ 3)
+      = χ * E ^ 4 * (z * (1 - z)) / (8 * E * EP ^ 2) := by field_simp; ring
+  have e2 : m ^ 2 / (2 * E) = 4 * m ^ 2 * EP ^ 2 / (8 * E * EP ^ 2) := by field_simp; ring
+  rw [e1, e2, div_le_div_iff_of_pos_right (by positivity)]
+
+/-- Above χE⁴ = 16m²·E_P² a neutral pion can no longer split into equal photons. -/
+theorem pion_no_equal_split (m EP χ E : ℝ) (hE : 0 < E) (hP : 0 < EP)
+    (h : 16 * m ^ 2 * EP ^ 2 < χ * E ^ 4) :
+    ¬ χ * E ^ 3 / (24 * EP ^ 2) * (1 - (1 / 2) ^ 3 - (1 - 1 / 2) ^ 3) ≤ m ^ 2 / (2 * E) := by
+  rw [pion_decay_shares m EP χ E (1 / 2) hE hP]
+  linarith
+
+/-- Along a strut at the largest tick (χ = 2/3) a proton is remodelled at 9.1 to 9.3 × 10¹⁸ eV. -/
+theorem proton_remodelling_ticks (E EP : ℝ) (hE : 0 < E)
+    (planck : EP ^ 2 = SI.ħ * SI.c ^ 5 / SI.G)
+    (h : 2 / 3 * E ^ 4 = (2 * 3 * 1.50328e-10 * EP) ^ 2) :
+    9.1e18 * 1.602176634e-19 < E ∧ E < 9.3e18 * 1.602176634e-19 := by
+  rw [mul_pow, planck] at h
+  constructor
+  · refine lt_of_pow_lt_pow_left₀ 4 hE.le ?_
+    norm_num [SI] at h ⊢; linarith
+  · refine lt_of_pow_lt_pow_left₀ 4 (by norm_num) ?_
+    norm_num [SI] at h ⊢; linarith
+
+/-- Pion production at 5 × 10¹⁹ eV stays unaffordable in every direction with χ ≥ 1/1000, with the
+    same generous photon as `pion_production_shut`. Energies in eV. -/
+theorem pion_shut_ticks (m ξ z χ : ℝ) (hm : 1.349e8 ≤ m) (hξ : 0 < ξ)
+    (hx : ξ ^ 2 = (5e19 * 1.602176634e-19 / (SI.ħ * SI.c)) ^ 2 * lp2 SI) (hz : 0 < z)
+    (hz2 : z ≤ 1 / 2) (hχ : 1 / 1000 ≤ χ) :
+    2 * 3e-3 < m ^ 2 / (2 * z * 5e19) + χ * (5e19 * ξ ^ 2 * z * (1 - z) / 8) := by
+  have hm0 : 0 < m := lt_of_lt_of_le (by norm_num) hm
+  have hχ0 : 0 < χ := lt_of_lt_of_le (by norm_num) hχ
+  have h := pion_cost m 5e19 (Real.sqrt χ * ξ) z hm0 (by norm_num) (by positivity) hz hz2
+  have sq : (Real.sqrt χ * ξ) ^ 2 = χ * ξ ^ 2 := by rw [mul_pow, Real.sq_sqrt hχ0.le]
+  have hb : (1.6e-17 : ℝ) < ξ ^ 2 := by rw [hx]; unfold lp2; norm_num [SI]
+  have hm2 : (1.349e8 : ℝ) ^ 2 ≤ m ^ 2 := pow_le_pow_left₀ (by norm_num) hm 2
+  have hb2 : 1 / 1000 * 1.6e-17 < χ * ξ ^ 2 := by nlinarith
+  have h1 : (2 * 3e-3 : ℝ) ^ 2 < (m * (Real.sqrt χ * ξ)) ^ 2 / 8 := by
+    have := mul_le_mul_of_nonneg_right hm2 (by positivity : 0 ≤ χ * ξ ^ 2)
+    rw [show (m * (Real.sqrt χ * ξ)) ^ 2 = m ^ 2 * (χ * ξ ^ 2) by rw [mul_pow, sq]]
+    norm_num at hb2 this ⊢; linarith
+  have hz3 : 0 ≤ 1 - z := by linarith
+  have h2 := lt_of_pow_lt_pow_left₀ 2 (by positivity) (h1.trans_le h)
+  rw [sq] at h2
+  have e : 5e19 * (χ * ξ ^ 2) * z * (1 - z) / 8 = χ * (5e19 * ξ ^ 2 * z * (1 - z) / 8) := by ring
+  rw [e] at h2; exact h2
+
+end TickComposites
+
+/-! ## §67 One principle behind the field rules
+
+Earlier sections assumed separately the wave rule (§3, §61), Poisson's law (§9b) and the leaking
+field (§63). Here all three follow from one statement about energy. Let each strut store energy
+½w(φ y − φ x)², each node store ½mφ², and a load b couple as bφ.
+
+* **Fields at rest.** A field has least energy iff Lφ = mφ + b (`least_energy_iff`). With m = 0 and
+  b = 4πGρ this is Poisson's law (`poisson_from_energy`), so Gauss's law follows from energy alone
+  (`gauss_from_energy`). With m > 0 it is the leaking field of §63.
+* **Fields in motion.** Give each node unit inertia and let time tick. The action is stationary iff
+  the next state is the one the wave rule gives (`stationary_iff_tick`).
+
+**What is still assumed.** That struts store energy quadratically, that nature makes the action
+stationary, and that mass loads the truss with strength 4πG. Newton's constant and the masses are
+measured. Three assumptions have become one; none of this shows that space is a truss. -/
+
+section Principle
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- Energy of a field: struts, leak and load. -/
+noncomputable def fieldEnergy (w : V → V → ℝ) (m : ℝ) (b φ : V → ℝ) : ℝ :=
+  strutEnergy w φ / 2 + m / 2 * ∑ x, φ x ^ 2 + ∑ x, b x * φ x
+
+omit [DecidableEq V] in
+theorem lap_add_smul (w : V → V → ℝ) (φ η : V → ℝ) (t : ℝ) (x : V) :
+    lap w (fun y => φ y + t * η y) x = lap w φ x + t * lap w η x := by
+  unfold lap
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun y _ => by ring
+
+omit [DecidableEq V] in
+theorem lap_selfadjoint (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (φ η : V → ℝ) :
+    ∑ x, φ x * lap w η x = ∑ x, η x * lap w φ x := by
+  have e : ∀ f g : V → ℝ, ∑ x, f x * lap w g x
+      = ∑ x, ∑ y, w x y * (f x * g y) - ∑ x, ∑ y, w x y * (f x * g x) := fun f g => by
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    unfold lap
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun y _ => by ring
+  rw [e, e]
+  congr 1
+  · rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by rw [hs y x]; ring
+  · exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
+
+omit [DecidableEq V] in
+/-- Energy of a displaced field: exact to second order. -/
+theorem fieldEnergy_shift (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (m : ℝ) (b φ η : V → ℝ)
+    (t : ℝ) : fieldEnergy w m b (fun x => φ x + t * η x) = fieldEnergy w m b φ
+      + t * ∑ x, η x * (m * φ x + b x - lap w φ x)
+      + t ^ 2 * (strutEnergy w η / 2 + m / 2 * ∑ x, η x ^ 2) := by
+  have E : ∀ f : V → ℝ, strutEnergy w f = -∑ x, f x * lap w f x := fun f => by
+    rw [sum_mul_lap w hs f]; ring
+  have sa := lap_selfadjoint w hs φ η
+  unfold fieldEnergy
+  rw [E, E, E]
+  simp only [lap_add_smul, mul_add, add_mul, add_sq, mul_sub, Finset.sum_add_distrib,
+    Finset.sum_sub_distrib]
+  have a1 : ∑ x, φ x * (t * lap w η x) = t * ∑ x, η x * lap w φ x := by
+    rw [← sa, Finset.mul_sum]; exact Finset.sum_congr rfl fun x _ => by ring
+  have a2 : ∑ x, t * η x * lap w φ x = t * ∑ x, η x * lap w φ x := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun x _ => by ring
+  have a3 : ∑ x, t * η x * (t * lap w η x) = t ^ 2 * ∑ x, η x * lap w η x := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun x _ => by ring
+  have a4 : ∑ x, 2 * φ x * (t * η x) = 2 * t * ∑ x, η x * φ x := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun x _ => by ring
+  have a5 : ∑ x, (t * η x) ^ 2 = t ^ 2 * ∑ x, η x ^ 2 := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun x _ => by ring
+  have a6 : ∑ x, b x * (t * η x) = t * ∑ x, η x * b x := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun x _ => by ring
+  have a7 : ∑ x, η x * (m * φ x) = m * ∑ x, η x * φ x := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun x _ => by ring
+  rw [a1, a2, a3, a4, a5, a6, a7]; ring
+
+/-- A linear term that vanishes against every push vanishes at every node. -/
+theorem vanishes_of_pushes (r : V → ℝ) (h : ∀ η : V → ℝ, ∑ x, η x * r x = 0) (x : V) :
+    r x = 0 := by
+  simpa using h fun y => if y = x then 1 else 0
+
+/-- Least energy is the field equation: no more and no less. -/
+theorem least_energy_iff (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (hw : ∀ x y, 0 ≤ w x y)
+    (m : ℝ) (hm : 0 ≤ m) (b φ : V → ℝ) :
+    (∀ ψ, fieldEnergy w m b φ ≤ fieldEnergy w m b ψ) ↔ ∀ x, lap w φ x = m * φ x + b x := by
+  have Q : ∀ η : V → ℝ, 0 ≤ strutEnergy w η / 2 + m / 2 * ∑ x, η x ^ 2 := fun η => by
+    have := strutEnergy_nonneg w hw η
+    have := Finset.sum_nonneg fun x (_ : x ∈ Finset.univ) => sq_nonneg (η x)
+    positivity
+  constructor
+  · intro h x
+    have : m * φ x + b x - lap w φ x = 0 := by
+      refine vanishes_of_pushes (fun x => m * φ x + b x - lap w φ x) (fun η => ?_) x
+      set g := ∑ x, η x * (m * φ x + b x - lap w φ x) with hg
+      set q := strutEnergy w η / 2 + m / 2 * ∑ x, η x ^ 2 with hq
+      have ht : ∀ t : ℝ, 0 ≤ t * g + t ^ 2 * q := fun t => by
+        have := h fun x => φ x + t * η x
+        rw [fieldEnergy_shift w hs m b φ η t, ← hg, ← hq] at this; linarith
+      have hq0 : 0 ≤ q := Q η
+      have h1 := ht (-g / (q + 1))
+      have hp : 0 < q + 1 := by linarith
+      have e : -g / (q + 1) * g + (-g / (q + 1)) ^ 2 * q = -(g ^ 2 / (q + 1) ^ 2) := by
+        field_simp; ring
+      rw [e] at h1
+      have h2 : g ^ 2 / (q + 1) ^ 2 = 0 := le_antisymm (by linarith) (by positivity)
+      rcases div_eq_zero_iff.mp h2 with h3 | h3
+      · exact pow_eq_zero_iff two_ne_zero |>.mp h3
+      · exact absurd h3 (by positivity)
+    linarith
+  · intro h ψ
+    have e : ψ = fun x => φ x + 1 * (ψ x - φ x) := by funext x; ring
+    rw [e, fieldEnergy_shift w hs m b φ _ 1]
+    have z : ∑ x, (ψ x - φ x) * (m * φ x + b x - lap w φ x) = 0 :=
+      Finset.sum_eq_zero fun x _ => by rw [h x]; ring
+    rw [z]
+    have := Q fun x => ψ x - φ x
+    linarith
+
+/-- Poisson's law is least energy. -/
+theorem poisson_from_energy (G : ℝ) (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x)
+    (hw : ∀ x y, 0 ≤ w x y) (φ ρ : V → ℝ) :
+    (∀ ψ, fieldEnergy w 0 (fun x => 4 * π * G * ρ x) φ
+        ≤ fieldEnergy w 0 (fun x => 4 * π * G * ρ x) ψ) ↔
+      ∀ x, lap w φ x = 4 * π * G * ρ x := by
+  rw [least_energy_iff w hs hw 0 le_rfl]
+  simp
+
+/-- Gauss's law with Poisson's law no longer assumed. -/
+theorem gauss_from_energy (G : ℝ) (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x)
+    (hw : ∀ x y, 0 ≤ w x y) (φ ρ : V → ℝ)
+    (least : ∀ ψ, fieldEnergy w 0 (fun x => 4 * π * G * ρ x) φ
+      ≤ fieldEnergy w 0 (fun x => 4 * π * G * ρ x) ψ) (A : Finset V) :
+    boundaryFlux w φ A = 4 * π * G * ∑ x ∈ A, ρ x :=
+  gauss_law G w hs φ ρ ((poisson_from_energy G w hs hw φ ρ).mp least) A
+
+/-- The part of the action that involves the present state q, between previous state p and next
+    state r: kinetic energy of both ticks less the field energy. -/
+noncomputable def tickAction (w : V → V → ℝ) (m : ℝ) (b p r q : V → ℝ) : ℝ :=
+  (∑ x, (q x - p x) ^ 2) / 2 + (∑ x, (r x - q x) ^ 2) / 2 - fieldEnergy w m b q
+
+/-- The action is stationary exactly when the next state obeys the wave rule, with leak m and load
+    b. For m = 0 and b = 0 this is `waveTick`. -/
+theorem stationary_iff_tick (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (m : ℝ)
+    (b p q r : V → ℝ) :
+    (∀ η : V → ℝ, HasDerivAt (fun t : ℝ => tickAction w m b p r fun x => q x + t * η x) 0 0) ↔
+      ∀ x, r x = 2 * q x - p x + lap w q x - m * q x - b x := by
+  have shift : ∀ (η : V → ℝ) (t : ℝ), tickAction w m b p r (fun x => q x + t * η x)
+      = tickAction w m b p r q
+        + t * ∑ x, η x * (2 * q x - p x + lap w q x - m * q x - b x - r x)
+        + t ^ 2 * (∑ x, η x ^ 2 - (strutEnergy w η / 2 + m / 2 * ∑ x, η x ^ 2)) := by
+    intro η t
+    unfold tickAction
+    rw [fieldEnergy_shift w hs]
+    have k1 : ∑ x, (q x + t * η x - p x) ^ 2 = ∑ x, (q x - p x) ^ 2
+        + 2 * t * ∑ x, η x * (q x - p x) + t ^ 2 * ∑ x, η x ^ 2 := by
+      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun x _ => by ring
+    have k2 : ∑ x, (r x - (q x + t * η x)) ^ 2 = ∑ x, (r x - q x) ^ 2
+        - 2 * t * ∑ x, η x * (r x - q x) + t ^ 2 * ∑ x, η x ^ 2 := by
+      simp only [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun x _ => by ring
+    have k3 : ∑ x, η x * (2 * q x - p x + lap w q x - m * q x - b x - r x)
+        = ∑ x, η x * (q x - p x) - ∑ x, η x * (r x - q x)
+          - ∑ x, η x * (m * q x + b x - lap w q x) := by
+      simp only [← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun x _ => by ring
+    rw [k1, k2, k3]; ring
+  have der : ∀ η : V → ℝ, HasDerivAt
+      (fun t : ℝ => tickAction w m b p r fun x => q x + t * η x)
+      (∑ x, η x * (2 * q x - p x + lap w q x - m * q x - b x - r x)) 0 := by
+    intro η
+    simp only [shift η]
+    refine ((((hasDerivAt_id (0 : ℝ)).mul_const _).const_add _).add
+      ((hasDerivAt_pow 2 (0 : ℝ)).mul_const _)).congr_deriv ?_
+    simp
+  constructor
+  · intro h x
+    have := vanishes_of_pushes (fun x => 2 * q x - p x + lap w q x - m * q x - b x - r x)
+      (fun η => (der η).unique (h η)) x
+    linarith
+  · intro h η
+    have z : ∑ x, η x * (2 * q x - p x + lap w q x - m * q x - b x - r x) = 0 :=
+      Finset.sum_eq_zero fun x _ => by rw [h x]; ring
+    have := der η
+    rwa [z] at this
+
+end Principle
+
 /-! ## Axiom audit -/
 
 #print axioms planck_bridge
@@ -5673,6 +7115,8 @@ end PionProduction
 #print axioms QuantumTrussModel.probability_conserved
 #print axioms QuantumTrussModel.energy_conserved
 #print axioms QuantumTrussModel.ofRegge_sharp
+#print axioms time_of_acyclic
+#print axioms time_iff_acyclic
 #print axioms waveQ_lower
 #print axioms waveQ_pos
 #print axioms heronSq_pos
@@ -5886,5 +7330,72 @@ end PionProduction
 #print axioms splitting_cost
 #print axioms pion_cost
 #print axioms pion_production_shut
+#print axioms runArr_get
+#print axioms Within.succ
+#print axioms Within.self
+#print axioms speed_limit
+#print axioms waveTick_local
+#print axioms waveTick_undo
+#print axioms history_recovered
+#print axioms chain_no_lag
+#print axioms tick_dispersion
+#print axioms cubic_tick_limit
+#print axioms diagonal_no_lag
+#print axioms axis_lag
+#print axioms heat_local
+#print axioms heat_total
+#print axioms share_sum
+#print axioms share_nonneg
+#print axioms share_symm
+#print axioms heat_eq
+#print axioms heat_le
+#print axioms le_heat
+#print axioms share_swap
+#print axioms heat_convex
+#print axioms second_law
+#print axioms second_law_strict
+#print axioms no_return
+#print axioms relax_fixed_iff
+#print axioms leak_ratio
+#print axioms relax_contracts
+#print axioms relax_error
+#print axioms short_range
+#print axioms yukawa_chain
+#print axioms rest_frequency
+#print axioms pion_range
+#print axioms loop_survives
+#print axioms peel_card_lt
+#print axioms peel_card_le
+#print axioms loopFree_iff
+#print axioms age_lt
+#print axioms radialAccel_deriv
+#print axioms orbit_stable_iff
+#print axioms escape_iff_dimension
+#print axioms only_three
+#print axioms waveVec_inner
+#print axioms waveVec_norm
+#print axioms waveVec_angle
+#print axioms no_radiation_ticks
+#print axioms tickPhase_rule
+#print axioms light_at_most_c
+#print axioms lagFactor_nonneg
+#print axioms near_diagonal
+#print axioms leading_fragment_concave
+#print axioms axis_concave
+#print axioms leading_fragment_ticks
+#print axioms remodelling_ticks
+#print axioms remodelling_nucleus
+#print axioms pion_decay_shares
+#print axioms pion_no_equal_split
+#print axioms proton_remodelling_ticks
+#print axioms pion_shut_ticks
+#print axioms lap_add_smul
+#print axioms lap_selfadjoint
+#print axioms fieldEnergy_shift
+#print axioms vanishes_of_pushes
+#print axioms least_energy_iff
+#print axioms poisson_from_energy
+#print axioms gauss_from_energy
+#print axioms stationary_iff_tick
 
 end QTS
