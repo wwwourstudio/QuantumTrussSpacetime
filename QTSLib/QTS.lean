@@ -682,6 +682,10 @@ namespace QTS
 #print axioms einstein_from_energy_conservation
 #print axioms blind_iff_conserved
 #print axioms gravity_unlimited_range
+#print axioms on_add
+#print axioms on_sub
+#print axioms on_smul
+#print axioms on_zero
 #print axioms work_eq
 #print axioms work_triangle
 #print axioms no_free_work_iff

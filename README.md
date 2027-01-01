@@ -98,7 +98,7 @@ Published measurements so far neither confirm nor exclude QTS with Planck-length
 
 ## Checking the proofs
 
-**In a browser.** Open [`QTS.lean`](QTS.lean), copy the whole file, and paste it into the [Lean web editor](https://live.lean-lang.org). Allow several minutes. If it hangs, delete the `#print axioms` lines at the end. Files from `QTSLib/` do not work there: the editor has no copy of this library and reports `unknown module prefix 'QTS'`.
+**In a browser.** [Open `QTS.lean` in the Lean web editor](https://live.lean-lang.org/#url=https://raw.githubusercontent.com/wwwourstudio/QuantumTrussSpacetime/main/QTS.lean). Nothing needs copying; allow several minutes. To paste it instead, copy the whole file, starting with its first line, `import Mathlib`. `unknown tactic` means that line is missing or the text was changed by accident. If it hangs, delete the `#print axioms` lines at the end. Files from `QTSLib/` do not work there: the editor has no copy of this library and reports `unknown module prefix 'QTS'`.
 
 **On your computer.** Install [elan](https://github.com/leanprover/elan), then:
 
@@ -114,9 +114,9 @@ To check the single file against the same Mathlib, run this from `QTSLib` afterw
 lake env lean ../QTS.lean
 ```
 
-The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2, the version the web editor uses.
+The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 577 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 501 of them. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 581 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 505 of them. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
 
 ## Feedback
 

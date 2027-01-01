@@ -63,7 +63,7 @@ theorem blind3 (u u' a b c l : V4) :
   have a1 := R.blind u u' a l
   have a2 := R.blind u u' b l
   have a3 := R.blind u u' c l
-  simp only [map_add, LinearMap.add_apply, R.s2 b a, R.s2 c a, R.s2 c b] at h1 h2 h3 h4
+  simp only [map_add, on_add, R.s2 b a, R.s2 c a, R.s2 c b] at h1 h2 h3 h4
   rw [R.s2 c a]
   linarith
 
@@ -172,13 +172,13 @@ variable (R : TrussRule)
 theorem alt_left (u p v y1 y2 y3 : V4) :
     R.alt u p v y1 y2 y3 = ∑ e, vol u p v e * onBox (fun a b c => R.alt a b c y1 y2 y3) e := by
   refine volumes_suffice (fun a b c => R.alt a b c y1 y2 y3) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ u p v <;>
-    intros <;> simp only [alt, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
+    intros <;> simp only [alt, map_add, map_smul, on_add, on_smul,
       smul_eq_mul] <;> ring
 
 theorem alt_right (u p v x1 x2 x3 : V4) :
     R.alt x1 x2 x3 u p v = ∑ e, vol u p v e * onBox (fun a b c => R.alt x1 x2 x3 a b c) e := by
   refine volumes_suffice (fun a b c => R.alt x1 x2 x3 a b c) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ u p v <;>
-    intros <;> simp only [alt, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
+    intros <;> simp only [alt, map_add, map_smul, on_add, on_smul,
       smul_eq_mul] <;> ring
 
 end TrussRule

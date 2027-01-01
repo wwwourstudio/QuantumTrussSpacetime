@@ -1,3 +1,5 @@
+import Mathlib
+
 /-
   Quantum Truss Spacetime (QTS) in Lean 4
 
@@ -22,7 +24,8 @@
   reasoning, not that the assumptions describe nature. One classical theorem not yet in Mathlib
   (Schläfli's identity) is a field of `Regge4`.
 
-  To run it. Paste this whole file into live.lean-lang.org and allow several minutes, or see README.md.
+  To run it. Open the one-click link in README.md, or paste this whole file into live.lean-lang.org,
+  and allow several minutes. The first line, `import Mathlib`, must be there.
 
   Contents
   §1  Units and the Planck bridge   — ℓ_p² = ħG/c³, where geometry (G) meets quantum (ħ)
@@ -128,7 +131,6 @@
     unaccounted mass         — load the visible members do not explain (physics: "dark matter")
     collapsed zone           — region inside a horizon (black hole)
 -/
-import Mathlib
 
 open Real Filter Topology
 
@@ -8342,6 +8344,19 @@ So the third assumption of §69 becomes the absence of perpetual motion (`einste
 **What is assumed instead.** The response is proportional to small changes, and a slow closed cycle
 yields no net work. -/
 
+section Values
+variable {M N P : Type*} [AddCommMonoid M] [Module ℝ M] [AddCommMonoid N] [Module ℝ N]
+  [AddCommGroup P] [Module ℝ P]
+
+/-- Value of a sum, difference, multiple and zero of linear maps. Stated here so that the file does
+    not depend on Mathlib's names for them, which differ between versions. -/
+theorem on_add (f g : M →ₗ[ℝ] N) (x : M) : (f + g) x = f x + g x := rfl
+theorem on_sub (f g : M →ₗ[ℝ] P) (x : M) : (f - g) x = f x - g x := rfl
+theorem on_smul (c : ℝ) (f : M →ₗ[ℝ] N) (x : M) : (c • f) x = c • f x := rfl
+theorem on_zero (x : M) : (0 : M →ₗ[ℝ] N) x = 0 := rfl
+
+end Values
+
 section WhyEnergy
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
@@ -8359,13 +8374,13 @@ theorem work_eq (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (u v : V) :
   rw [e, intervalIntegral.integral_add (by simp) (by
     exact (continuous_id.mul continuous_const).intervalIntegrable _ _),
     intervalIntegral.integral_const, intervalIntegral.integral_mul_const, integral_id]
-  simp only [map_sub, LinearMap.sub_apply, smul_eq_mul]
+  simp only [map_sub, on_sub, smul_eq_mul]
   ring
 
 /-- Work round a triangle from rest: half the failure of reciprocity. -/
 theorem work_triangle (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (f g : V) :
     work B 0 f + work B f g + work B g 0 = (B f g - B g f) / 2 := by
-  simp only [work_eq, map_zero, LinearMap.zero_apply]; ring
+  simp only [work_eq, map_zero, on_zero]; ring
 
 theorem no_free_work_iff (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) :
     (∀ u v w, work B u v + work B v w + work B w u = 0) ↔ ∀ f g, B f g = B g f := by
@@ -8465,7 +8480,7 @@ theorem blind3 (u u' a b c l : V4) :
   have a1 := R.blind u u' a l
   have a2 := R.blind u u' b l
   have a3 := R.blind u u' c l
-  simp only [map_add, LinearMap.add_apply, R.s2 b a, R.s2 c a, R.s2 c b] at h1 h2 h3 h4
+  simp only [map_add, on_add, R.s2 b a, R.s2 c a, R.s2 c b] at h1 h2 h3 h4
   rw [R.s2 c a]
   linarith
 
@@ -8574,13 +8589,13 @@ variable (R : TrussRule)
 theorem alt_left (u p v y1 y2 y3 : V4) :
     R.alt u p v y1 y2 y3 = ∑ e, vol u p v e * onBox (fun a b c => R.alt a b c y1 y2 y3) e := by
   refine volumes_suffice (fun a b c => R.alt a b c y1 y2 y3) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ u p v <;>
-    intros <;> simp only [alt, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
+    intros <;> simp only [alt, map_add, map_smul, on_add, on_smul,
       smul_eq_mul] <;> ring
 
 theorem alt_right (u p v x1 x2 x3 : V4) :
     R.alt x1 x2 x3 u p v = ∑ e, vol u p v e * onBox (fun a b c => R.alt x1 x2 x3 a b c) e := by
   refine volumes_suffice (fun a b c => R.alt x1 x2 x3 a b c) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ u p v <;>
-    intros <;> simp only [alt, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
+    intros <;> simp only [alt, map_add, map_smul, on_add, on_smul,
       smul_eq_mul] <;> ring
 
 end TrussRule
@@ -9514,6 +9529,10 @@ end LightStruts
 #print axioms einstein_from_energy_conservation
 #print axioms blind_iff_conserved
 #print axioms gravity_unlimited_range
+#print axioms on_add
+#print axioms on_sub
+#print axioms on_smul
+#print axioms on_zero
 #print axioms work_eq
 #print axioms work_triangle
 #print axioms no_free_work_iff
