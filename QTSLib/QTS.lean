@@ -126,6 +126,8 @@
   §89 Three dimensions              — one corner of 3D space lets you escape; flat space never does
   §90 Crystal stars                 — which stars are lattices, and why crystals fuse least
   §91 The hidden symmetry           — nodes have no frame of rest; finitely many struts must pick one
+  §92 Fading struts                 — struts that fade with distance pick a frame too
+  §93 The price of negative energy  — how low it can go, who pays, and what entanglement changes
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -231,6 +233,8 @@ import QTS.Origins.AnyShape
 import QTS.Origins.ThreeDimensions
 import QTS.Origins.Stars
 import QTS.Origins.HiddenSymmetry
+import QTS.Origins.FadingStruts
+import QTS.Origins.PriceOfNegativeEnergy
 
 open Real Filter Topology
 
@@ -863,5 +867,20 @@ namespace QTS
 #print axioms no_fastest_boost
 #print axioms struts_pick_a_frame
 #print axioms finite_rule_picks_a_frame
+#print axioms fading_rule_picks_a_frame
+#print axioms symmetric_rule_diverges
+#print axioms gap_price
+#print axioms gap_floor
+#print axioms node_floor
+#print axioms debt_is_covered
+#print axioms kick
+#print axioms kick_floor
+#print axioms news_price
+#print axioms no_news_no_gain
+#print axioms strut_cost_eq
+#print axioms new_strut_costs
+#print axioms free_strut_iff
+#print axioms wormhole_bill
+#print axioms bill_is_two_black_holes
 
 end QTS

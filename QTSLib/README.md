@@ -140,11 +140,13 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Origins.ThreeDimensions` — Why three dimensions let you escape (§89)
 - `QTS.Origins.Stars` — Which stars are crystals, and why crystals fuse least (§90)
 - `QTS.Origins.HiddenSymmetry` — The nodes share Einstein's symmetry; few struts cannot (§91)
+- `QTS.Origins.FadingStruts` — Struts that fade with distance pick a frame too (§92)
+- `QTS.Origins.PriceOfNegativeEnergy` — How low negative energy can go, and who pays (§93)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 625 of the 725 theorems; every one
+`QTS.lean` imports every module and runs `#print axioms` on 640 of the 740 theorems; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.

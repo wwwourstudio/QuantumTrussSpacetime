@@ -1,6 +1,6 @@
 # What is missing from QTS: an audit
 
-Carried out on 1 January 2027 over §1–§91. It has three parts: a mechanical check in Lean, gaps now filled, and gaps that remain.
+Carried out on 1 January 2027 over §1–§93. It has three parts: a mechanical check in Lean, gaps now filled, and gaps that remain.
 
 ## What was checked mechanically
 
@@ -33,7 +33,7 @@ Ordered by how much depends on it.
 |---|---|---|
 | **The smooth limit.** No theorem shows that a fine truss approaches a curved spacetime | Without it, full general relativity is not derived | Hard; published studies of triangulated space support it |
 | **The nonlinear equations.** Gravity's own energy as a source | Black holes, cosmology and light deflection in QTS still use formulas taken from general relativity | Hard |
-| **An answer to the everyday-effects problem (§76).** A lattice with a preferred frame normally shows up strongly at low energy once forces are included | The most serious known objection to QTS | Open in physics. §91 narrows it: the nodes share the symmetry, and finitely many struts cannot, so an answer needs infinitely many struts or a reason the frame stays hidden |
+| **An answer to the everyday-effects problem (§76).** A lattice with a preferred frame normally shows up strongly at low energy once forces are included | The most serious known objection to QTS | Open in physics. §91 narrows it: the nodes share the symmetry, and struts cannot, whether few or fading with distance (§92). An answer needs a rule that is not linear with fixed, summable weights, or a reason the frame stays hidden |
 | **One energy for both directions.** Masses at rest pull each other equally (§88). For moving matter, §85 (matter makes gravity) and §86 (gravity moves matter) are not derived from one shared energy | Action and reaction between moving bodies need it | Within reach for weak gravity |
 | **The ray rule for packets (§86)** | Falling is derived from it; it is assumed, not proved from the wave rule | Known mathematics, not yet in Lean |
 | **Photons.** A quantum version of §84 in three dimensions, with its energy levels | Light is quantum | Within reach for a free field |
@@ -48,4 +48,4 @@ Ordered by how much depends on it.
 
 1. Carry the lag's error bound through the proton energies, since these are the predictions nearest to a test.
 2. Derive §85 and §86 from one energy, so that action equals reaction for moving matter too.
-3. Write a wave rule with infinitely many struts that keeps the symmetry of §91, and check that it is stable and fades with distance. If there is none, QTS with a preferred frame is in serious trouble.
+3. Look for a wave rule of another kind that keeps the symmetry of §91. §92 rules out fixed weights that can be added up. A rule whose struts depend on the field or on measured distances is not ruled out. If there is none, QTS with a preferred frame is in serious trouble.

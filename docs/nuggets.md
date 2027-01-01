@@ -9,6 +9,9 @@ An audit on 1 January 2027 for results in QTS that had gone unnoticed, followed 
 | Nugget | Theorem | Known before? |
 |---|---|---|
 | **The nodes have no frame of rest; the struts make one.** Whole-number nodes look the same to observers at speeds as near to light as you like, and no finite pattern of struts with an extent in time does | `no_fastest_boost`, `struts_pick_a_frame` (§91) | Whole-number boosts: Schild 1949. That links must then be without limit is a known theme of causal set theory |
+| **Fading struts cannot hide the frame.** No linear rule with fixed weights that can be added up keeps the symmetry, if any strut has an extent in time | `fading_rule_picks_a_frame`, `symmetric_rule_diverges` (§92) | The tension between few neighbours and the symmetry is well known in causal set theory. No earlier source found for this statement on whole-number nodes |
+| **Negative energy has a floor on a truss**, in every gap and at every node, which smooth space lacks | `gap_floor`, `node_floor` (§93) | Simple consequences of a smallest length. No earlier source found for the gap bound |
+| **Entanglement makes a strut cheap.** It is free exactly when its two ends always agree | `strut_cost_eq`, `free_strut_iff` (§93) | No earlier source found for the reading |
 | **Gravity is the chance of finding the mass.** The potential at a place is that at the mass times the chance that a random walker from there reaches the mass before it is lost | `well_exists` (§88) | The mathematics is classical for electrical networks. No earlier source found for the reading as gravity |
 | **The well and the wanderer.** Depth × strut weight at the mass × chance of never returning = 4πGM, on a truss of any shape | `well_depth` (§87) | As above |
 | **A mass can be escaped exactly when a random walker can get lost** | `escape_iff_lost` (§87) | As above |
@@ -33,4 +36,4 @@ Of the large unsolved claims, the one that gave way was **why gravity lets go in
 
 The biggest one still open is the **everyday-effects problem** (§76): a lattice with a preferred frame should normally show up strongly once forces are included. It remains the most serious objection to QTS.
 
-**This is the result that would change everything.** §91 shows where to look. The nodes already have the symmetry that nature shows; finitely many struts lose it. If a stable wave rule with infinitely many struts kept it, and its far struts faded fast enough, the objection would fall for that rule. Nobody has shown that for QTS. §91 covers one tick per strut length of light travel, while the present cubic rule needs shorter ticks.
+**This is the result that would change everything.** §91 shows where to look. The nodes already have the symmetry that nature shows; finitely many struts lose it. §92 then closes the simplest way out: struts that fade with distance lose it too. What remains is a rule whose struts are not fixed in advance, or a reason the frame does not show. Nobody has shown either for QTS. §91 covers one tick per strut length of light travel, while the present cubic rule needs shorter ticks.

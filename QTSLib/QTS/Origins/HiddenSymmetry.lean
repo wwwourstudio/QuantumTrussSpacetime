@@ -27,7 +27,8 @@ time, the pattern cannot look the same to all of these observers (`struts_pick_a
 for the weights of any rule with finitely many terms (`finite_rule_picks_a_frame`).
 
 So the preferred frame of §76 comes from the struts, not from the nodes, and the choice is sharp. Either
-struts are few and there is a preferred frame, or there is none and each node has infinitely many struts.
+struts are few and there is a preferred frame, or there is none and each node has infinitely many struts. §92
+shows that those struts cannot even fade with distance.
 This does not answer §76. It proves what an answer must look like: with these nodes, infinitely many struts
 at each, or some reason why the frame does not show.
 

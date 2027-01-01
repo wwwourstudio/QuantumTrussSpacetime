@@ -13,11 +13,13 @@ This repository works out what follows, in [Lean 4](https://lean-lang.org) with 
 | If you want | Go to |
 |---|---|
 | The best findings, and what was known before | [`docs/nuggets.md`](docs/nuggets.md) |
+| What is known about negative energy, and what we added | [`docs/negative-energy.md`](docs/negative-energy.md) |
 | Everything about stars, audited | [`docs/stars.md`](docs/stars.md) |
 | The argument as pictures, from the bottom up | [`docs/dependency-graphs.md`](docs/dependency-graphs.md) |
 | The testable predictions and what measurements say | [`paper/truss-dispersion.pdf`](paper/truss-dispersion.pdf) |
 | Everything in one Lean file | [`QTS.lean`](QTS.lean) |
 | The same as a library, one module per topic | [`QTSLib/`](QTSLib/README.md) |
+| The website, with the findings in simple English | [`site/`](site/README.md) |
 | Every physical assumption in one place | [`Assumptions.lean`](QTSLib/QTS/Assumptions/Assumptions.lean) |
 
 ## From struts to gravity
@@ -60,9 +62,21 @@ These are the equations of weak gravity. The full equations of general relativit
 - The nodes, one tick per strut length of light travel, look exactly the same to a family of moving observers, at speeds as near to light as you like: `boost_bijective`, `boost_interval`, `no_fastest_boost`.
 - A pattern with finitely many struts at each node cannot, if any strut has an extent in time: `struts_pick_a_frame`. Nor can any rule with finitely many terms: `finite_rule_picks_a_frame`.
 
-So the preferred frame comes from the struts, not the nodes. This does not remove the objection, but it narrows what an answer can be: infinitely many struts at each node, or a reason why the frame does not show. Whole-number boosts go back to [Schild 1949](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/discrete-spacetime-and-integral-lorentztransformations/27EE727F21012449B8A3B095B900CC72).
+- Infinitely many struts do not help if they fade with distance. Whenever the weights can be added up, the struts pick a frame too: `fading_rule_picks_a_frame`, `symmetric_rule_diverges` (§92).
 
-**Gravity is a chance (§87–§89). Let a walker hop at random along the struts. The pull of a mass, on a truss of any shape, follows the walker:
+So the preferred frame comes from the struts, not the nodes, and no linear rule with fixed weights that can be added up escapes it. An answer needs a different kind of rule, or a reason why the frame does not show. Whole-number boosts go back to [Schild 1949](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/discrete-spacetime-and-integral-lorentztransformations/27EE727F21012449B8A3B095B900CC72).
+
+**The price of negative energy (§93).** Negative energy exists on a truss (§57). This is what it costs:
+
+- On a truss it has a floor. A gap holds at worst −πħ√s/16, however narrow: `gap_floor`. No node sinks below its vacuum by more than the vacuum's own share: `node_floor`.
+- Someone pays. What one region lacks, the rest has in surplus: `debt_is_covered`.
+- Energy can be drawn from one node only with news about the rest, and only so much: `kick_floor`, `news_price`, `no_news_no_gain`.
+- A new strut never releases energy, but it gets cheaper as its two ends move together: `new_strut_costs`, `free_strut_iff`.
+- A wormhole would need at least one node at the Planck floor for every Planck length of radius: `wormhole_bill`.
+
+It stays far from cheap. The [negative energy audit](docs/negative-energy.md) covers what is known and how it connects.
+
+**Gravity is a chance (§87–§89).** Let a walker hop at random along the struts. The pull of a mass, on a truss of any shape, follows the walker:
 
 - The potential at a place is that at the mass times the chance that a walker from there finds the mass: `well_exists`.
 - Depth of the well × strut weight at the mass × chance of never coming back = 4πGM: `well_depth`.
@@ -142,7 +156,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 725 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 625 of them. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 740 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 640 of them. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
 
 ## Feedback
 
