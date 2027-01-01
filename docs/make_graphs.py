@@ -437,6 +437,8 @@ TOPS = {
     "General relativity": ["einstein_forced", "source_conserved", "newton_from_einstein", "poisson_from_energy",
         "matter_conserved", "only_conserved_sources", "energy_attracts", "gravity_pushes", "fall_law",
         "well_depth", "action_reaction", "corner_frees", "flat_traps"],
+    "Full gravity": ["FullGravity." + n for n in ("full_gravity", "schlafli_truss", "every_truss_exists",
+        "tip_is_finite", "einstein_from_light", "eight_are_not_enough")],
     "The hidden symmetry": ["no_fastest_boost", "finite_rule_picks_a_frame", "symmetric_rule_diverges"],
     "The price of negative energy": ["gap_floor", "news_price", "free_strut_iff", "wormhole_bill"],
     "The four assumptions behind weak gravity": [
@@ -457,7 +459,7 @@ DRILLED = {t for ts in TOPS.values() for t in ts}
 def drill(graph):
     """Links from a graph to the subgraphs of the theorems named in it."""
     names = [t for t in dict.fromkeys(re.findall(r"<i>(.*?)</i>", graph)) if t in DRILLED]
-    return "**Drill down:** " + " · ".join(f"[`{t}`](subgraphs.md#{t})" for t in names) if names else ""
+    return "**Drill down:** " + " · ".join(f"[`{t}`](subgraphs.md#{t.lower().replace('.', '')})" for t in names) if names else ""
 
 
 FOUR = "\n\n".join(f"### {t}\n\n{note}\n\n{g}\n\n{drill(g)}".rstrip() for t, (g, note) in four.items())
@@ -479,13 +481,14 @@ whole = overview({
     "lag": (P, "Light lags in three dimensions", "energy_lag"),
     "cosmic": (P, "Cosmic-ray predictions", "remodelling_ticks"),
     "gw": (M, "Gravity and light equally fast:<br/>GW170817"),
-    "gr": (O, "Full general relativity"),
+    "regge": (P, "Full gravity on a truss<br/>(Regge's equations)", "FullGravity.full_gravity"),
+    "gr": (O, "Smooth limit:<br/>Einstein's full equations"),
     "em": (P, "Electric and magnetic fields", "light_is_maxwell"),
     "photon": (O, "Photons"),
     "const": (O, "Strength of gravity,<br/>masses, dark energy"),
 }, [("strut", "tensor"), ("tensor", "geo"), ("fit", "geo"), ("geo", "ein"), ("same", "ein"), ("energy", "wave"),
     ("tick", "wave"), ("wave", "light"), ("wave", "lag"), ("light", "made"), ("lag", "cosmic"), ("ein", "gw"),
-    ("ein", "newton"), ("newton", "bend"), ("ein", "gr", 1), ("wave", "em", 1), ("em", "photon", 1), ("newton", "const", 1)])
+    ("ein", "newton"), ("newton", "bend"), ("strut", "regge"), ("regge", "gr", 1), ("wave", "em", 1), ("em", "photon", 1), ("newton", "const", 1)])
 
 doc = f"""# Dependency graphs
 
@@ -495,7 +498,7 @@ What the hardest questions about QTS rest on, and how far the proofs go. {LEGEND
 
 | Question | Answer so far |
 |---|---|
-| Does general relativity follow from the truss? | Its linear, weak-field equations do, and the four assumptions behind them are now [traced to simpler ones](#the-four-assumptions-behind-weak-gravity). The full theory is not proved here. |
+| Does general relativity follow from the truss? | Its linear, weak-field equations do, and the four assumptions behind them are now [traced to simpler ones](#the-four-assumptions-behind-weak-gravity). The full, nonlinear equations are proved on the truss, in Regge's form (§98). That they become Einstein's when struts are short is not proved here. |
 | Can QTS predict particle masses, the strength of gravity and dark energy? | No. It is proved that the present rules fit other values equally well. One measured number links strut length and G. |
 | Is space really a truss? | No proof can say. Any given strut length can be refuted by observation; no measurement so far reaches the Planck length. |
 
@@ -513,7 +516,7 @@ What the hardest questions about QTS rest on, and how far the proofs go. {LEGEND
 
 {drill(gravity)}
 
-**Still needed.** The full, nonlinear equations. Others have cut a lattice into simplices with diagonals and recovered the graviton of general relativity ([review, section on the lattice weak-field expansion](https://arxiv.org/abs/0901.0964)), and studies of triangulated space conclude that it converges to Einstein's theory ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)). That is not yet proved in Lean.
+**Still needed.** The smooth limit. The nonlinear equations are proved on a truss in Regge's form ([`full_gravity`](subgraphs.md#fullgravityfull_gravity), §98), for blocks with ordinary angles. Others have cut a lattice into simplices with diagonals and recovered the graviton of general relativity ([review, section on the lattice weak-field expansion](https://arxiv.org/abs/0901.0964)), and studies of triangulated space conclude that it converges to Einstein's theory ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)). That is not yet proved in Lean.
 
 ## The four assumptions behind weak gravity
 

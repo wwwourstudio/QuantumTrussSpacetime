@@ -39,7 +39,7 @@ Each step is a theorem. Names in code font can be searched in `QTS.lean`.
 
 Step 5 makes a prediction: gravity and light travel equally fast. The neutron-star merger [GW170817](https://arxiv.org/abs/1710.05834) confirms it to about 10⁻¹⁵. General relativity predicts the same, so this supports QTS without singling it out.
 
-These are the equations of weak gravity. The full equations of general relativity are not proved here. Others have recovered its graviton from a lattice cut into triangles in the same way ([review](https://arxiv.org/abs/0901.0964)), and conclude that triangulated space converges to Einstein's theory ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)).
+These are the equations of weak gravity. The full, nonlinear equations follow on the truss too, in the form Regge gave them ([§98](#full-gravity-98)). That these become Einstein's when the struts are short is not proved here. Others have recovered its graviton from a lattice cut into triangles in the same way ([review](https://arxiv.org/abs/0901.0964)), and conclude that triangulated space converges to Einstein's theory ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)).
 
 ## Light and the 45° members
 
@@ -60,6 +60,17 @@ These are the equations of weak gravity. The full equations of general relativit
 **Matter falls (§86).** Matter that runs its wave rule on stretched struts is pushed by the slope of gravity, exactly, node by node: `gravity_pushes`. A wide packet at rest then falls: `rest_matter_falls`. Its mass drops out, except for a correction of λM/4, where M is the squared mass in truss units. So QTS says heavier elementary waves fall very slightly faster: by less than 1 part in 10³⁸ for a proton's mass, if the struts are a Planck length long. That is far too small to measure. Light crossing the slope falls twice as much: `light_falls_double`. That packets follow the ray rule is assumed.
 
 **Coupled sources (§97).** When matter is pushed by something besides its free wave rule, its energy and momentum no longer balance alone. Any correction to the source must cancel the difference exactly: `residual_identity`, `correction_required`. Whether such a correction exists is open.
+
+### Full gravity (§98)
+
+Gravity far from weak, on a truss built from four-dimensional blocks.
+
+- **The missing brick.** Schläfli's identity says that when struts change, the changes in angle cancel. QTS used to assume it in four dimensions. It is now proved for every truss: `schlafli_truss`.
+- **The full law.** With it, stationary action gives the nonlinear equations of gravity, in Regge's form, for any truss and any matter: `full_gravity`. Such trusses always exist: `every_truss_exists`.
+- **Light decides.** Check gravity's weak law along nine struts of light, and all of it follows, except one constant, the same everywhere: `nine_light_struts`, `einstein_from_light`. Eight struts are never enough: `eight_are_not_enough`. [Jacobson 1995](https://arxiv.org/abs/gr-qc/9504004) took a similar step in smooth spacetime.
+- **Naked singularities, kept finite.** All the curvature of a truss sits at the tips of cones, one on each triangle, with no horizon around them. Every tip is finite: `tip_is_finite`.
+
+**What this does not show.** The blocks have ordinary angles, without the minus sign of time. Regge's equations are the truss version of Einstein's. Their curvature is known to match smooth curvature when struts are short ([Cheeger, Müller and Schrader 1984](https://projecteuclid.org/euclid.cmp/1103940867)), but that step is not in Lean. G and Λ are not predicted. Only measurement can show that nature obeys these equations.
 
 **The hidden symmetry (§91).** The most serious objection to QTS is that a lattice should pick out a frame of rest, and nature shows none. This locates the problem:
 
@@ -180,7 +191,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 787 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 687 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 832 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 703 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
 
 ## Feedback
 

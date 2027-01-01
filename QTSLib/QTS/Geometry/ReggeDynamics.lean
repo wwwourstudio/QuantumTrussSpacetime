@@ -20,9 +20,9 @@ the variables (timelike edges carry evolution between spatial slices), curvature
 triangles h (the hinges), and S_Regge = (1/8πG) Σ_h A_h δ_h. The 3D reduction takes hinges =
 edges and A_h = ℓ_h.
 
-**Assumed, not proved here:** Schläfli's identity Σ_h A_h ∂δ_h/∂ℓ_k = 0 (Schläfli 1858;
-Regge 1961). It is a classical theorem of polyhedral geometry that Mathlib does not yet
-have, so it enters as a structure field, not an axiom.
+**Schläfli's identity** Σ_h A_h ∂δ_h/∂ℓ_k = 0 (Schläfli 1858; Regge 1961) is a classical theorem of
+polyhedral geometry that Mathlib does not yet have. Here it enters as a structure field. §98 proves it
+in four dimensions and builds the structure for any truss.
 
 **Domain.** Edge lengths must satisfy the (generalised) triangle inequalities. At the edge of
 that region areas are not differentiable (`heron_no_global_derivative`), so derivatives and

@@ -33,7 +33,7 @@ Ordered by how much depends on it.
 | Missing | Why it matters | Kind of problem |
 |---|---|---|
 | **The smooth limit.** No theorem shows that a fine truss approaches a curved spacetime | Without it, full general relativity is not derived | Hard; published studies of triangulated space support it |
-| **The nonlinear equations.** Gravity's own energy as a source | Black holes, cosmology and light deflection in QTS still use formulas taken from general relativity | Hard |
+| **The smooth limit of full gravity.** §98 proves the nonlinear equations on a truss, in Regge's form, for blocks with ordinary angles. Still missing: blocks with a time direction, and the step to Einstein's equations when struts are short | Black holes, cosmology and light deflection in QTS still use formulas taken from general relativity | Blocks with time: within reach. The smooth limit: hard |
 | **An answer to the everyday-effects problem (§76).** A lattice with a preferred frame normally shows up strongly at low energy once forces are included | The most serious known objection to QTS | Open in physics. §91 narrows it: the nodes share the symmetry, and struts cannot, whether few or fading with distance (§92). An answer needs a rule that is not linear with fixed, summable weights, or a reason the frame stays hidden |
 | **One energy for both directions.** Masses at rest pull each other equally (§88). For moving matter, §85 (matter makes gravity) and §86 (gravity moves matter) are not derived from one shared energy | Action and reaction between moving bodies need it | Within reach for weak gravity |
 | **The ray rule for packets (§86)** | Falling is derived from it; it is assumed, not proved from the wave rule | Known mathematics, not yet in Lean |
@@ -42,7 +42,7 @@ Ordered by how much depends on it.
 | **The particles and forces actually seen** | QTS allows many gauge groups and explains none | Needs a new rule |
 | **Values of G, the masses and dark energy** | The present rules cannot fix them (§70) | Needs a new rule |
 | **Entropy from counting.** The horizon area law is assumed in §53, not counted | The link between entanglement and gravity rests on it | Hard |
-| **Schläfli's identity in three and four dimensions** | An assumption of `Regge4`; known mathematics, not yet in Mathlib | Long but standard |
+| **Schläfli's identity in three dimensions.** Proved in two (§30) and in four (§98) | `Regge4` models with edges as hinges still assume it | Within reach: the proof of §98 carries over |
 | **Errors in the proton energies (§60, §66).** The exact lag is known (§68) but not carried through | The sharpest predictions use a leading term and a rough proton model | Within reach |
 
 ## What to do next
