@@ -31,8 +31,9 @@ flowchart BT
   n14["Cosmic-ray predictions<br/><i>remodelling_ticks</i>"]:::proved
   n15[/"Gravity and light equally fast:<br/>GW170817"/]:::measured
   n16{{"Full general relativity"}}:::open
-  n17{{"Electric and magnetic fields,<br/>photons"}}:::open
-  n18{{"Strength of gravity,<br/>masses, dark energy"}}:::open
+  n17["Electric and magnetic fields<br/><i>light_is_maxwell</i>"]:::proved
+  n18{{"Photons"}}:::open
+  n19{{"Strength of gravity,<br/>masses, dark energy"}}:::open
   n0 --> n5
   n5 --> n6
   n2 --> n6
@@ -48,8 +49,9 @@ flowchart BT
   n10 --> n11
   n11 --> n12
   n10 -.-> n16
-  n9 -.-> n17
-  n11 -.-> n18
+  n7 -.-> n17
+  n17 -.-> n18
+  n11 -.-> n19
   classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
   classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
   classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
@@ -58,7 +60,7 @@ flowchart BT
   classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
 ```
 
-**Drill down:** [`lengths_fix_tensor`](subgraphs.md#lengths_fix_tensor) · [`one_geometry`](subgraphs.md#one_geometry) · [`light_keeps_shape`](subgraphs.md#light_keeps_shape) · [`light_is_sum_of_sources`](subgraphs.md#light_is_sum_of_sources) · [`light_fixes_gravity`](subgraphs.md#light_fixes_gravity) · [`newton_from_einstein`](subgraphs.md#newton_from_einstein) · [`energy_lag`](subgraphs.md#energy_lag)
+**Drill down:** [`lengths_fix_tensor`](subgraphs.md#lengths_fix_tensor) · [`one_geometry`](subgraphs.md#one_geometry) · [`light_keeps_shape`](subgraphs.md#light_keeps_shape) · [`light_is_sum_of_sources`](subgraphs.md#light_is_sum_of_sources) · [`light_fixes_gravity`](subgraphs.md#light_fixes_gravity) · [`newton_from_einstein`](subgraphs.md#newton_from_einstein) · [`energy_lag`](subgraphs.md#energy_lag) · [`light_is_maxwell`](subgraphs.md#light_is_maxwell)
 
 **Level 2** is the rest of this page: one graph per question. **Level 3** is the [subgraphs](subgraphs.md): each theorem down to Mathlib and Lean's axioms.
 
@@ -243,6 +245,41 @@ flowchart BT
 ```
 
 **Drill down:** [`one_geometry`](subgraphs.md#one_geometry) · [`light_fixes_gravity`](subgraphs.md#light_fixes_gravity) · [`gravity_wave_rule`](subgraphs.md#gravity_wave_rule)
+
+### Electric and magnetic fields (§84)
+
+**Proved** on a cubic truss in three dimensions. This is standard lattice gauge theory, checked in Lean.
+
+```mermaid
+flowchart BT
+  n0(["Each strut carries one number"]):::assumed
+  n1(["The flow of the field out of a node<br/>is the current there"]):::assumed
+  n2["Differences in two directions<br/>can be taken in either order<br/><i>ahead_comm</i>"]:::proved
+  n3["Faraday's law,<br/>no magnetic charge<br/><i>no_monopoles</i>"]:::proved
+  n4["Some changes of the strut numbers<br/>change no field<br/><i>gauge_invisible</i>"]:::proved
+  n5["Charge is conserved<br/><i>charge_conserved</i>"]:::proved
+  n6["In empty space each part follows<br/>the wave rule of light<br/><i>light_is_maxwell</i>"]:::proved
+  n7{{"Photons: the quantum version"}}:::open
+  n8{{"Strength of electric charge"}}:::open
+  n0 --> n3
+  n2 --> n3
+  n2 --> n4
+  n0 --> n4
+  n1 --> n5
+  n0 --> n5
+  n1 --> n6
+  n4 -.-> n6
+  n6 -.-> n7
+  n5 -.-> n8
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+**Drill down:** [`no_monopoles`](subgraphs.md#no_monopoles) · [`gauge_invisible`](subgraphs.md#gauge_invisible) · [`charge_conserved`](subgraphs.md#charge_conserved) · [`light_is_maxwell`](subgraphs.md#light_is_maxwell)
 
 ### 45° members and light (§82)
 

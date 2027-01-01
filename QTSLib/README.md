@@ -131,11 +131,13 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Origins.OneGeometry` — Any such rule carries one geometry; gravity waves follow light's wave rule (§80)
 - `QTS.Origins.SizeOfUniverse` — Distance measures speeds but does not equalise them; ordinary crystals (§81)
 - `QTS.Origins.LightStruts` — 45° members shared with light give gravity the speed of light (§82)
+- `QTS.Origins.EveryGeometry` — Every geometry has a rule; examples for earlier structures (§83)
+- `QTS.Origins.Electromagnetism` — Maxwell's equations on the struts, conserved charge (§84)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 505 of the 581 theorems; every one
+`QTS.lean` imports every module and runs `#print axioms` on 528 of the 628 theorems; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.

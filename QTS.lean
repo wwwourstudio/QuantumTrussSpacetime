@@ -13,6 +13,7 @@ import Mathlib
     Gravity has one geometry          forced by the three lines above (§80)
     It is the geometry of light       when both use the same 45° members (§82)
     Einstein's linear equations       follow, and Newton's law solves them (§69)
+    Electric and magnetic fields      obey Maxwell's equations on the struts (§84)
     One strut energy                  gives Poisson's law and the wave rule (§67)
 
   What does not follow. The full, nonlinear equations of general relativity are not proved here. The
@@ -113,6 +114,8 @@ import Mathlib
   §80 One geometry                  — any such rule has one 4×4 geometry; a cube leaves one gravity speed
   §81 Size and crystals             — distance measures speeds but does not equalise them
   §82 The 45° members               — shared by gravity and light, they give gravity the speed of light
+  §83 Do such rules exist?          — one for every geometry, and examples for earlier structures
+  §84 Electromagnetism              — Maxwell's equations, conserved charge, light as a wave of the field
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -2646,7 +2649,8 @@ What the theorems rest on, in groups.
   lengths.
 
 **3. Taken from established physics, not derived from the truss.**
-* The Regge–Newton bridge (`ReggeNewtonBridge`) from weak-field GR; the lapse in §37; the
+* The Regge–Newton bridge (`ReggeNewtonBridge`) from weak-field GR. It can always be met by choice of
+  curvature (`bridge_exists`, §83), so its content is the meaning given to curvature. The lapse in §37; the
   Schwarzschild effective potentials (`photonV`, `orbitV`, §47); light deflection, Hawking
   evaporation and gravitational-wave loss rates (§51); Schwarzschild's interior solution (§54).
 * Morris–Thorne / Ford–Roman scaling (`ThroatBounds`), with O(1) factors explicit.
@@ -2676,6 +2680,8 @@ What the theorems rest on, in groups.
   energy is stored only where members do not fit, slow closed cycles give no net work, and
   gravity and light share the same 45° members, in every direction. The last can be tested: it
   predicts equal speeds, which GW170817 confirms to about 10⁻¹⁵.
+* Electromagnetism (§84): each strut carries one number, and the field equation is the simplest one
+  that gauge changes leave alone. The strength of charge is not predicted.
 * Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
   §66).
 * A strut's weight is its entanglement, and horizon area counts entangled pairs (§53). The first is
@@ -9059,6 +9065,335 @@ theorem light_is_sum_of_sources (q s : ℤ → ℤ → ℝ)
 
 end LightStruts
 
+/-! ## §83 Do such rules exist?
+
+§80 and §82 speak of any `TrussRule`. If no such rule existed, those theorems would be empty. They
+are not: every 4×4 grid is the geometry of some rule (`every_geometry`), and the geometry of a rule
+is unique (`geometry_unique`). So the list of §80 is complete, with exactly ten free numbers.
+Einstein's rule is on it (`einstein_is_a_rule`), and it gives light struts zero length, as §82 asks
+(`einstein_has_light_struts`).
+
+Three earlier structures also lacked an example. Throats and the collapse model have one
+(`throat_exists`, `collapse_cap_reached`). The Regge–Newton bridge turns out to hold on every truss
+by choice of curvature (`bridge_exists`), so it is a definition there, not a result. -/
+
+section EveryGeometry
+
+theorem vol_add1 (a b p v : V4) (e : Fin 4) : vol (a + b) p v e = vol a p v e + vol b p v e := by
+  fin_cases e <;> simp [vol] <;> ring
+theorem vol_add2 (a b u v : V4) (e : Fin 4) : vol u (a + b) v e = vol u a v e + vol u b v e := by
+  fin_cases e <;> simp [vol] <;> ring
+theorem vol_add3 (a b u p : V4) (e : Fin 4) : vol u p (a + b) e = vol u p a e + vol u p b e := by
+  fin_cases e <;> simp [vol] <;> ring
+theorem vol_smul1 (c : ℝ) (a p v : V4) (e : Fin 4) : vol (c • a) p v e = c * vol a p v e := by
+  fin_cases e <;> simp [vol] <;> ring
+theorem vol_smul2 (c : ℝ) (a u v : V4) (e : Fin 4) : vol u (c • a) v e = c * vol u a v e := by
+  fin_cases e <;> simp [vol] <;> ring
+theorem vol_smul3 (c : ℝ) (a u p : V4) (e : Fin 4) : vol u p (c • a) e = c * vol u p a e := by
+  fin_cases e <;> simp [vol] <;> ring
+theorem vol_same (u p : V4) (e : Fin 4) : vol u p p e = 0 := by
+  fin_cases e <;> simp [vol] <;> ring
+theorem vol_swap (u p v : V4) (e : Fin 4) : vol v p u e = -vol u p v e := by
+  fin_cases e <;> simp [vol] <;> ring
+
+/-- Two volumes joined by the grid g. -/
+def joined (g : Fin 4 → Fin 4 → ℝ) (u u' p p' v v' : V4) : ℝ :=
+  ∑ e, ∑ f, g e f * vol u p v e * vol u' p' v' f
+
+private theorem joined_add1 (g : Fin 4 → Fin 4 → ℝ) (a b u' p p' v v' : V4) :
+    joined g (a + b) u' p p' v v' = joined g a u' p p' v v' + joined g b u' p p' v v' := by
+  simp only [joined, vol_add1, add_mul, mul_add, Finset.sum_add_distrib]
+private theorem joined_smul1 (g : Fin 4 → Fin 4 → ℝ) (c : ℝ) (a u' p p' v v' : V4) :
+    joined g (c • a) u' p p' v v' = c * joined g a u' p p' v v' := by
+  simp only [joined, vol_smul1, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+private theorem joined_add2 (g : Fin 4 → Fin 4 → ℝ) (a b u p p' v v' : V4) :
+    joined g u (a + b) p p' v v' = joined g u a p p' v v' + joined g u b p p' v v' := by
+  simp only [joined, vol_add1, mul_add, Finset.sum_add_distrib]
+private theorem joined_smul2 (g : Fin 4 → Fin 4 → ℝ) (c : ℝ) (a u p p' v v' : V4) :
+    joined g u (c • a) p p' v v' = c * joined g u a p p' v v' := by
+  simp only [joined, vol_smul1, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+private theorem joined_add3 (g : Fin 4 → Fin 4 → ℝ) (a b u u' p' v v' : V4) :
+    joined g u u' (a + b) p' v v' = joined g u u' a p' v v' + joined g u u' b p' v v' := by
+  simp only [joined, vol_add2, add_mul, mul_add, Finset.sum_add_distrib]
+private theorem joined_smul3 (g : Fin 4 → Fin 4 → ℝ) (c : ℝ) (a u u' p' v v' : V4) :
+    joined g u u' (c • a) p' v v' = c * joined g u u' a p' v v' := by
+  simp only [joined, vol_smul2, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+private theorem joined_add4 (g : Fin 4 → Fin 4 → ℝ) (a b u u' p v v' : V4) :
+    joined g u u' p (a + b) v v' = joined g u u' p a v v' + joined g u u' p b v v' := by
+  simp only [joined, vol_add2, mul_add, Finset.sum_add_distrib]
+private theorem joined_smul4 (g : Fin 4 → Fin 4 → ℝ) (c : ℝ) (a u u' p v v' : V4) :
+    joined g u u' p (c • a) v v' = c * joined g u u' p a v v' := by
+  simp only [joined, vol_smul2, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+private theorem joined_add5 (g : Fin 4 → Fin 4 → ℝ) (a b u u' p p' v' : V4) :
+    joined g u u' p p' (a + b) v' = joined g u u' p p' a v' + joined g u u' p p' b v' := by
+  simp only [joined, vol_add3, add_mul, mul_add, Finset.sum_add_distrib]
+private theorem joined_smul5 (g : Fin 4 → Fin 4 → ℝ) (c : ℝ) (a u u' p p' v' : V4) :
+    joined g u u' p p' (c • a) v' = c * joined g u u' p p' a v' := by
+  simp only [joined, vol_smul3, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+private theorem joined_add6 (g : Fin 4 → Fin 4 → ℝ) (a b u u' p p' v : V4) :
+    joined g u u' p p' v (a + b) = joined g u u' p p' v a + joined g u u' p p' v b := by
+  simp only [joined, vol_add3, mul_add, Finset.sum_add_distrib]
+private theorem joined_smul6 (g : Fin 4 → Fin 4 → ℝ) (c : ℝ) (a u u' p p' v : V4) :
+    joined g u u' p p' v (c • a) = c * joined g u u' p p' v a := by
+  simp only [joined, vol_smul3, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+
+/-- The same, not caring which vector of a pair comes first. -/
+noncomputable def evened (g : Fin 4 → Fin 4 → ℝ) (u u' p p' v v' : V4) : ℝ :=
+  (joined g u u' p p' v v' + joined g u' u p p' v v' + joined g u u' p' p v v'
+    + joined g u' u p' p v v' + joined g u u' p p' v' v + joined g u' u p p' v' v
+    + joined g u u' p' p v' v + joined g u' u p' p v' v) / 8
+
+private theorem evened_add1 (g : Fin 4 → Fin 4 → ℝ) (a b u' p p' v v' : V4) :
+    evened g (a + b) u' p p' v v' = evened g a u' p p' v v' + evened g b u' p p' v v' := by
+  simp only [evened, joined_add1, joined_add2]; ring
+private theorem evened_smul1 (g : Fin 4 → Fin 4 → ℝ) (c : ℝ) (a u' p p' v v' : V4) :
+    evened g (c • a) u' p p' v v' = c * evened g a u' p p' v v' := by
+  simp only [evened, joined_smul1, joined_smul2]; ring
+private theorem evened_add2 (g : Fin 4 → Fin 4 → ℝ) (a b u p p' v v' : V4) :
+    evened g u (a + b) p p' v v' = evened g u a p p' v v' + evened g u b p p' v v' := by
+  simp only [evened, joined_add2, joined_add1]; ring
+private theorem evened_smul2 (g : Fin 4 → Fin 4 → ℝ) (c : ℝ) (a u p p' v v' : V4) :
+    evened g u (c • a) p p' v v' = c * evened g u a p p' v v' := by
+  simp only [evened, joined_smul2, joined_smul1]; ring
+private theorem evened_add3 (g : Fin 4 → Fin 4 → ℝ) (a b u u' p' v v' : V4) :
+    evened g u u' (a + b) p' v v' = evened g u u' a p' v v' + evened g u u' b p' v v' := by
+  simp only [evened, joined_add3, joined_add4]; ring
+private theorem evened_smul3 (g : Fin 4 → Fin 4 → ℝ) (c : ℝ) (a u u' p' v v' : V4) :
+    evened g u u' (c • a) p' v v' = c * evened g u u' a p' v v' := by
+  simp only [evened, joined_smul3, joined_smul4]; ring
+private theorem evened_add4 (g : Fin 4 → Fin 4 → ℝ) (a b u u' p v v' : V4) :
+    evened g u u' p (a + b) v v' = evened g u u' p a v v' + evened g u u' p b v v' := by
+  simp only [evened, joined_add4, joined_add3]; ring
+private theorem evened_smul4 (g : Fin 4 → Fin 4 → ℝ) (c : ℝ) (a u u' p v v' : V4) :
+    evened g u u' p (c • a) v v' = c * evened g u u' p a v v' := by
+  simp only [evened, joined_smul4, joined_smul3]; ring
+private theorem evened_add5 (g : Fin 4 → Fin 4 → ℝ) (a b u u' p p' v' : V4) :
+    evened g u u' p p' (a + b) v' = evened g u u' p p' a v' + evened g u u' p p' b v' := by
+  simp only [evened, joined_add5, joined_add6]; ring
+private theorem evened_smul5 (g : Fin 4 → Fin 4 → ℝ) (c : ℝ) (a u u' p p' v' : V4) :
+    evened g u u' p p' (c • a) v' = c * evened g u u' p p' a v' := by
+  simp only [evened, joined_smul5, joined_smul6]; ring
+private theorem evened_add6 (g : Fin 4 → Fin 4 → ℝ) (a b u u' p p' v : V4) :
+    evened g u u' p p' v (a + b) = evened g u u' p p' v a + evened g u u' p p' v b := by
+  simp only [evened, joined_add6, joined_add5]; ring
+private theorem evened_smul6 (g : Fin 4 → Fin 4 → ℝ) (c : ℝ) (a u u' p p' v : V4) :
+    evened g u u' p p' v (c • a) = c * evened g u u' p p' v a := by
+  simp only [evened, joined_smul6, joined_smul5]; ring
+
+/-- The rule built up two places at a time. -/
+noncomputable def layer3 (g : Fin 4 → Fin 4 → ℝ) (u u' p p' : V4) : V4 →ₗ[ℝ] V4 →ₗ[ℝ] ℝ :=
+  LinearMap.mk₂ ℝ (evened g u u' p p') (fun _ _ _ => evened_add5 ..) (fun _ _ _ => evened_smul5 ..)
+    (fun _ _ _ => evened_add6 ..) (fun _ _ _ => evened_smul6 ..)
+
+noncomputable def layer2 (g : Fin 4 → Fin 4 → ℝ) (u u' : V4) :
+    V4 →ₗ[ℝ] V4 →ₗ[ℝ] V4 →ₗ[ℝ] V4 →ₗ[ℝ] ℝ :=
+  LinearMap.mk₂ ℝ (layer3 g u u')
+    (fun _ _ _ => LinearMap.ext₂ fun _ _ => evened_add3 ..)
+    (fun _ _ _ => LinearMap.ext₂ fun _ _ => evened_smul3 ..)
+    (fun _ _ _ => LinearMap.ext₂ fun _ _ => evened_add4 ..)
+    (fun _ _ _ => LinearMap.ext₂ fun _ _ => evened_smul4 ..)
+
+/-- The rule with geometry g. -/
+noncomputable def ruleOf (g : Fin 4 → Fin 4 → ℝ) : TrussRule where
+  Q := LinearMap.mk₂ ℝ (layer2 g)
+    (fun _ _ _ => LinearMap.ext₂ fun _ _ => LinearMap.ext₂ fun _ _ => evened_add1 ..)
+    (fun _ _ _ => LinearMap.ext₂ fun _ _ => LinearMap.ext₂ fun _ _ => evened_smul1 ..)
+    (fun _ _ _ => LinearMap.ext₂ fun _ _ => LinearMap.ext₂ fun _ _ => evened_add2 ..)
+    (fun _ _ _ => LinearMap.ext₂ fun _ _ => LinearMap.ext₂ fun _ _ => evened_smul2 ..)
+  s1 u u' p p' v v' := by change evened g u u' p p' v v' = evened g u' u p p' v v'; unfold evened; ring
+  s2 p p' u u' v v' := by change evened g u u' p p' v v' = evened g u u' p' p v v'; unfold evened; ring
+  s3 v v' u u' p p' := by change evened g u u' p p' v v' = evened g u u' p p' v' v; unfold evened; ring
+  energy u u' p p' v v' := by
+    have h : ∀ a a' b b' c c', joined g c c' b b' a a' = joined g a a' b b' c c' := by
+      intro a a' b b' c c'
+      simp only [joined, vol_swap a b c, vol_swap a' b' c', mul_neg, neg_mul, neg_neg]
+    change evened g u u' p p' v v' = evened g v v' p p' u u'
+    simp only [evened, h u, h u']; ring
+  blind u u' p ξ := by
+    change evened g u u' p p p ξ = 0
+    simp [evened, joined, vol_same]
+
+theorem rule_geometry (g : Fin 4 → Fin 4 → ℝ) (u p v : V4) : (ruleOf g).Q u u p p v v
+    = ∑ e, ∑ f, g e f * vol u p v e * vol u p v f := by
+  change evened g u u p p v v = _
+  unfold evened joined; ring
+
+/-- Every grid is the geometry of some rule. -/
+theorem every_geometry (g : Fin 4 → Fin 4 → ℝ) : ∃ R : TrussRule,
+    ∀ u p v, R.Q u u p p v v = ∑ e, ∑ f, g e f * vol u p v e * vol u p v f :=
+  ⟨ruleOf g, rule_geometry g⟩
+
+/-- A rule has only one geometry: ten numbers, none of them idle. -/
+theorem geometry_unique (g k : Fin 4 → Fin 4 → ℝ) (hg : ∀ e f, g e f = g f e)
+    (hk : ∀ e f, k e f = k f e)
+    (same : ∀ u p v, ∑ e, ∑ f, g e f * vol u p v e * vol u p v f
+      = ∑ e, ∑ f, k e f * vol u p v e * vol u p v f) : g = k := by
+  have h0 := same ![0, 1, 0, 0] ![0, 0, 1, 0] ![0, 0, 0, 1]
+  have h1 := same ![1, 0, 0, 0] ![0, 0, 1, 0] ![0, 0, 0, 1]
+  have h2 := same ![1, 0, 0, 0] ![0, 1, 0, 0] ![0, 0, 0, 1]
+  have h3 := same ![1, 0, 0, 0] ![0, 1, 0, 0] ![0, 0, 1, 0]
+  have h01 := same ![1, 1, 0, 0] ![0, 0, 1, 0] ![0, 0, 0, 1]
+  have h02 := same ![1, 0, 1, 0] ![0, 1, 0, 0] ![0, 0, 0, 1]
+  have h03 := same ![1, 0, 0, 1] ![0, 1, 0, 0] ![0, 0, 1, 0]
+  have h12 := same ![0, 1, 1, 0] ![1, 0, 0, 0] ![0, 0, 0, 1]
+  have h13 := same ![0, 1, 0, 1] ![1, 0, 0, 0] ![0, 0, 1, 0]
+  have h23 := same ![0, 0, 1, 1] ![1, 0, 0, 0] ![0, 1, 0, 0]
+  simp [Fin.sum_univ_four, vol, hg 1 0, hg 2 0, hg 3 0, hg 2 1, hg 3 1, hg 3 2, hk 1 0, hk 2 0,
+    hk 3 0, hk 2 1, hk 3 1, hk 3 2] at h0 h1 h2 h3 h01 h02 h03 h12 h13 h23
+  funext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [hg 1 0, hg 2 0, hg 3 0, hg 2 1, hg 3 1, hg 3 2, hk 1 0, hk 2 0, hk 3 0, hk 2 1, hk 3 1,
+      hk 3 2] <;> linarith
+
+/-- The geometry of Einstein's rule: one for space, minus one for time. -/
+noncomputable def einsteinGrid (e f : Fin 4) : ℝ := if e = f then (if e = 0 then -1 else 1) / 2 else 0
+
+/-- Einstein's linear rule is one of them. -/
+theorem einstein_is_a_rule (u p v : V4) : (ruleOf einsteinGrid).Q u u p p v v
+    = pair (fun i j => u i * u j) (einstein.op p fun i j => v i * v j) := by
+  rw [einstein_volumes, rule_geometry]
+  simp [einsteinGrid, Fin.sum_univ_four]
+  ring
+
+/-- It gives light struts zero length, so the condition of §82 can be met. -/
+theorem einstein_has_light_struts (u p v : V4) (h : IsLightStrut (vol u p v)) :
+    (ruleOf einsteinGrid).Q u u p p v v = 0 := by
+  rw [einstein_is_a_rule, einstein_volumes]
+  simp only [IsLightStrut] at h
+  linarith
+
+/-- Throats within the bounds of §43 exist, and the largest with all factors 1 is a Planck length
+    wide. -/
+theorem throat_exists (K : Consts) : ∃ B : ThroatBounds K, B.r ^ 2 = lp2 K := by
+  have hc := K.c_pos
+  have hG := K.G_pos
+  have hh := K.ħ_pos
+  have h2 : 0 < lp2 K := by unfold lp2; positivity
+  have hr : 0 < √(lp2 K) := Real.sqrt_pos.mpr h2
+  have sq : √(lp2 K) ^ 2 = lp2 K := Real.sq_sqrt h2.le
+  refine ⟨⟨√(lp2 K), 1, 1, 1, hr, one_pos, one_pos, one_pos, ?_⟩, sq⟩
+  rw [div_le_div_iff₀ hG (by positivity)]
+  have : √(lp2 K) * √(lp2 K) = K.ħ * K.G / K.c ^ 3 := Real.mul_self_sqrt h2.le
+  have e : 1 * K.c ^ 4 * √(lp2 K) * (1 * √(lp2 K) / K.c)
+      = K.c ^ 3 * (√(lp2 K) * √(lp2 K)) := by field_simp
+  rw [e, this]
+  exact le_of_eq (by field_simp)
+
+/-- Every truss has a Regge–Newton bridge: curvature can always be read off from mass. So the bridge
+    is a definition of curvature in the weak-field limit, and not a test of it. -/
+theorem bridge_exists {V : Type*} [Fintype V] [DecidableEq V] (T : QTSTruss V) (c : ℝ) :
+    Nonempty (ReggeNewtonBridge T c) :=
+  ⟨⟨fun A => 8 * π * T.G * T.mass A / c ^ 2, fun _ => rfl⟩⟩
+
+/-- The collapse model of §42 has a member that reaches its density cap, H² = 0. -/
+theorem collapse_cap_reached : ∃ M : EffectiveDensityModel, 0 < M.α ∧ M.H2 = 0 :=
+  ⟨⟨1, 1, 1, 1, one_pos, one_pos, zero_le_one⟩, one_pos, by simp [EffectiveDensityModel.H2]⟩
+
+end EveryGeometry
+
+/-! ## §84 Electric and magnetic fields
+
+Earlier sections treat light as a wave of one number. Real light is made of electric and magnetic
+fields. Here every strut of a cubic truss in spacetime carries a number A, and the field F of a face
+is what is left over on going round it. This is lattice gauge theory, worked out in Lean.
+
+* Half of Maxwell's equations need no physics: going round all faces of a cube gives zero
+  (`no_monopoles`). That is Faraday's law and the absence of magnetic charge.
+* Changing A by a difference changes no field (`gauge_invisible`), like relabelling in §78.
+* The other half says that the flow of F out of a node is the current there. Then charge is conserved
+  (`charge_conserved`).
+* With the usual choice of A, each part of it obeys the wave rule of light (`light_is_maxwell`), so
+  the lag of §68 holds for real light too.
+
+**What is assumed.** Each strut carries one number, and the field equation is the simplest one that
+gauge changes leave alone. The strength of electric charge is not predicted. Photons need the quantum
+version (§15). -/
+
+section Electromagnetism
+
+/-- A node of the spacetime truss: a tick and three coordinates. -/
+abbrev Node := Fin 4 → ℤ
+
+/-- Difference along a strut, looking ahead. -/
+def ahead (i : Fin 4) (f : Node → ℝ) (x : Node) : ℝ := f (x + Pi.single i 1) - f x
+
+/-- Difference along a strut, looking back. -/
+def back (i : Fin 4) (f : Node → ℝ) (x : Node) : ℝ := f x - f (x - Pi.single i 1)
+
+theorem ahead_comm (i j : Fin 4) (f : Node → ℝ) (x : Node) :
+    ahead i (ahead j f) x = ahead j (ahead i f) x := by
+  simp only [ahead, add_right_comm x (Pi.single i 1) (Pi.single j 1)]; ring
+
+theorem back_comm (i j : Fin 4) (f : Node → ℝ) (x : Node) :
+    back i (back j f) x = back j (back i f) x := by
+  simp only [back, sub_right_comm x (Pi.single i 1) (Pi.single j 1)]; ring
+
+theorem back_ahead (i j : Fin 4) (f : Node → ℝ) (x : Node) :
+    back i (ahead j f) x = ahead j (back i f) x := by
+  simp only [back, ahead, add_sub_right_comm x (Pi.single j 1) (Pi.single i 1)]; ring
+
+/-- The field of the face spanned by directions i and j. -/
+def field (A : Fin 4 → Node → ℝ) (i j : Fin 4) (x : Node) : ℝ := ahead i (A j) x - ahead j (A i) x
+
+/-- Going round all faces of a cube gives zero: Faraday's law, and no magnetic charge. -/
+theorem no_monopoles (A : Fin 4 → Node → ℝ) (i j k : Fin 4) (x : Node) :
+    ahead i (field A j k) x + ahead j (field A k i) x + ahead k (field A i j) x = 0 := by
+  have h1 := ahead_comm i j (A k) x
+  have h2 := ahead_comm j k (A i) x
+  have h3 := ahead_comm k i (A j) x
+  simp only [field, ahead] at *
+  linarith
+
+/-- Changing A by a difference changes no field. -/
+theorem gauge_invisible (A : Fin 4 → Node → ℝ) (c : Node → ℝ) (i j : Fin 4) (x : Node) :
+    field (fun k y => A k y + ahead k c y) i j x = field A i j x := by
+  have h := ahead_comm i j c x
+  simp only [field, ahead] at *
+  linarith
+
+/-- Current at a node: the flow of the field out of it, time counted with the opposite sign. -/
+noncomputable def current (A : Fin 4 → Node → ℝ) (j : Fin 4) (x : Node) : ℝ := ∑ i, sgn i * back i (field A i j) x
+
+/-- Charge is conserved. -/
+theorem charge_conserved (A : Fin 4 → Node → ℝ) (x : Node) :
+    ∑ j, sgn j * back j (current A j) x = 0 := by
+  have e : ∀ j, back j (current A j) x = ∑ i, sgn i * back j (back i (field A i j)) x := fun j => by
+    simp only [current, back, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have anti : ∀ i j, back j (back i (field A i j)) x = -back i (back j (field A j i)) x :=
+    fun i j => by
+      rw [back_comm j i]; simp only [back, field]; ring
+  have h : ∑ j, sgn j * back j (current A j) x = -∑ j, sgn j * back j (current A j) x := by
+    simp only [e, Finset.mul_sum]
+    conv_lhs => rw [Finset.sum_comm]
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun j _ => by rw [anti i j]; ring
+  linarith
+
+/-- With the usual choice of A, every part of it obeys the wave rule of light: in empty space the
+    double difference in time equals the sum of the double differences in space. -/
+theorem light_is_maxwell (A : Fin 4 → Node → ℝ)
+    (choice : ∀ x, ∑ i, sgn i * back i (A i) x = 0) (j : Fin 4) (x : Node) :
+    current A j x = ∑ i, sgn i * back i (ahead i (A j)) x := by
+  have h : ∑ i, sgn i * back i (ahead j (A i)) x = 0 := by
+    have e : ∑ i, sgn i * back i (ahead j (A i)) x
+        = (∑ i, sgn i * back i (A i) (x + Pi.single j 1)) - ∑ i, sgn i * back i (A i) x := by
+      rw [← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun i _ => by rw [back_ahead, ahead]; ring
+    rw [e, choice, choice, sub_zero]
+  rw [← sub_zero (∑ i, sgn i * back i (ahead i (A j)) x), ← h, ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun i _ => by simp only [back, field]; ring
+
+end Electromagnetism
+
 /-! ## Axiom audit -/
 
 #print axioms planck_bridge
@@ -9566,5 +9901,28 @@ end LightStruts
 #print axioms mass_breaks_light
 #print axioms light_made_by_source
 #print axioms light_is_sum_of_sources
+#print axioms vol_add1
+#print axioms vol_add2
+#print axioms vol_add3
+#print axioms vol_smul1
+#print axioms vol_smul2
+#print axioms vol_smul3
+#print axioms vol_same
+#print axioms vol_swap
+#print axioms rule_geometry
+#print axioms every_geometry
+#print axioms geometry_unique
+#print axioms einstein_is_a_rule
+#print axioms einstein_has_light_struts
+#print axioms throat_exists
+#print axioms bridge_exists
+#print axioms collapse_cap_reached
+#print axioms ahead_comm
+#print axioms back_comm
+#print axioms back_ahead
+#print axioms no_monopoles
+#print axioms gauge_invisible
+#print axioms charge_conserved
+#print axioms light_is_maxwell
 
 end QTS

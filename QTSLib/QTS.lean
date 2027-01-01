@@ -11,6 +11,7 @@
     Gravity has one geometry          forced by the three lines above (§80)
     It is the geometry of light       when both use the same 45° members (§82)
     Einstein's linear equations       follow, and Newton's law solves them (§69)
+    Electric and magnetic fields      obey Maxwell's equations on the struts (§84)
     One strut energy                  gives Poisson's law and the wave rule (§67)
 
   What does not follow. The full, nonlinear equations of general relativity are not proved here. The
@@ -111,6 +112,8 @@
   §80 One geometry                  — any such rule has one 4×4 geometry; a cube leaves one gravity speed
   §81 Size and crystals             — distance measures speeds but does not equalise them
   §82 The 45° members               — shared by gravity and light, they give gravity the speed of light
+  §83 Do such rules exist?          — one for every geometry, and examples for earlier structures
+  §84 Electromagnetism              — Maxwell's equations, conserved charge, light as a wave of the field
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -207,6 +210,8 @@ import QTS.Origins.WhyEnergy
 import QTS.Origins.OneGeometry
 import QTS.Origins.SizeOfUniverse
 import QTS.Origins.LightStruts
+import QTS.Origins.EveryGeometry
+import QTS.Origins.Electromagnetism
 
 open Real Filter Topology
 
@@ -719,5 +724,28 @@ namespace QTS
 #print axioms mass_breaks_light
 #print axioms light_made_by_source
 #print axioms light_is_sum_of_sources
+#print axioms vol_add1
+#print axioms vol_add2
+#print axioms vol_add3
+#print axioms vol_smul1
+#print axioms vol_smul2
+#print axioms vol_smul3
+#print axioms vol_same
+#print axioms vol_swap
+#print axioms rule_geometry
+#print axioms every_geometry
+#print axioms geometry_unique
+#print axioms einstein_is_a_rule
+#print axioms einstein_has_light_struts
+#print axioms throat_exists
+#print axioms bridge_exists
+#print axioms collapse_cap_reached
+#print axioms ahead_comm
+#print axioms back_comm
+#print axioms back_ahead
+#print axioms no_monopoles
+#print axioms gauge_invisible
+#print axioms charge_conserved
+#print axioms light_is_maxwell
 
 end QTS
