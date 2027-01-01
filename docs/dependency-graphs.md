@@ -288,7 +288,7 @@ flowchart BT
 
 **Drill down:** [`well_depth`](subgraphs.md#well_depth) · [`action_reaction`](subgraphs.md#action_reaction) · [`corner_frees`](subgraphs.md#corner_frees) · [`flat_traps`](subgraphs.md#flat_traps)
 
-### The hidden symmetry (§91)
+### The hidden symmetry (§91, §92)
 
 **Proved** where the preferred frame comes from. Why nature shows none is still open.
 
@@ -300,14 +300,16 @@ flowchart BT
   n3["Repeated, it nears<br/>the speed of light<br/><i>no_fastest_boost</i>"]:::proved
   n4["Finitely many struts<br/>pick a frame<br/><i>struts_pick_a_frame</i>"]:::proved
   n5["So does every rule with<br/>finitely many terms<br/><i>finite_rule_picks_a_frame</i>"]:::proved
-  n6{{"Answer to §76: infinitely many struts,<br/>or a frame that stays hidden"}}:::open
+  n6["So do infinitely many struts<br/>that fade with distance<br/><i>fading_rule_picks_a_frame</i>"]:::proved
+  n7{{"Answer to §76: another kind of rule,<br/>or a frame that stays hidden"}}:::open
   n0 --> n1
   n0 --> n2
   n1 --> n3
   n2 --> n4
   n4 --> n5
-  n5 -.-> n6
-  n3 -.-> n6
+  n4 --> n6
+  n6 -.-> n7
+  n3 -.-> n7
   classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
   classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
   classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
@@ -317,6 +319,44 @@ flowchart BT
 ```
 
 **Drill down:** [`no_fastest_boost`](subgraphs.md#no_fastest_boost) · [`finite_rule_picks_a_frame`](subgraphs.md#finite_rule_picks_a_frame)
+
+### The price of negative energy (§93)
+
+**Proved** what negative energy costs on a truss. Nothing here makes it cheap.
+
+```mermaid
+flowchart BT
+  n0(["Every vibration holds ½ħω<br/>even at rest"]):::assumed
+  n1(["Mean values are averages<br/>over positions"]):::assumed
+  n2(["A wormhole wants<br/>c⁴r/G of it (§6)"]):::assumed
+  n3["A gap between walls<br/>has negative energy<br/><i>casimir_negative</i>"]:::proved
+  n4["But never below a floor,<br/>however narrow<br/><i>gap_floor</i>"]:::proved
+  n5["Each node has a floor too<br/><i>node_floor</i>"]:::proved
+  n6["The rest of the truss pays<br/><i>debt_is_covered</i>"]:::proved
+  n7["One node gives up at most<br/>force² ÷ twice its stiffness<br/><i>kick_floor</i>"]:::proved
+  n8["The gain is set by how good<br/>the news is<br/><i>news_price</i><br/><i>no_news_no_gain</i>"]:::proved
+  n9["A strut is free exactly when<br/>its ends always agree<br/><i>free_strut_iff</i>"]:::proved
+  n10["One Planck node for each<br/>Planck length of radius<br/><i>wormhole_bill</i>"]:::proved
+  n11{{"A way to bring nodes<br/>to the floor, and keep them there"}}:::open
+  n0 --> n3
+  n3 --> n4
+  n1 --> n7
+  n7 --> n8
+  n1 --> n9
+  n2 --> n10
+  n5 -.-> n10
+  n10 -.-> n11
+  n9 -.-> n11
+  n6 -.-> n11
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+**Drill down:** [`gap_floor`](subgraphs.md#gap_floor) · [`news_price`](subgraphs.md#news_price) · [`free_strut_iff`](subgraphs.md#free_strut_iff) · [`wormhole_bill`](subgraphs.md#wormhole_bill)
 
 ### Crystal stars (§90)
 
