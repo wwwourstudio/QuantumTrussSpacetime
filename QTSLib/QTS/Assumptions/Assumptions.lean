@@ -82,6 +82,9 @@ What the theorems rest on, in groups.
   at the edge of the region.
 * The hidden symmetry (§91): nodes with whole-number coordinates, one tick per strut length of light
   travel.
+* Fading struts (§92): a linear rule with weights fixed in advance, on the nodes of §91.
+* The price of negative energy (§93): expectation values as averages over positions, and the estimate
+  c⁴r/G of §6 for a wormhole.
 * Crystal stars (§90): nuclei on a ring, tunnelling at a fixed decay length, freezing near Γ = 175, and
   measured densities and temperatures. This is ordinary physics and does not use the truss.
 * Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
