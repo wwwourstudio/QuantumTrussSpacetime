@@ -33,8 +33,8 @@ S(i, j) = q(x+i) q(x+j) − q(x) q(x+i+j).
   rest is what pulls (`energy_attracts`).
 
 **What is assumed.** Gravity couples to S and nothing else, with a strength κ that is not predicted.
-S is fixed only up to terms that are conserved by themselves. Gravity does not act back on matter
-here, and gravity's own energy is left out, so this is still weak gravity. For matter at rest only
+S is fixed only up to terms that are conserved by themselves. Gravity acts back on matter in §86,
+and gravity's own energy is left out, so this is still weak gravity. For matter at rest only
 the time part of the law is compared with Newton; its internal stresses are not solved for. -/
 
 section MatterGravity

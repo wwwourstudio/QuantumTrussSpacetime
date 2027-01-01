@@ -181,6 +181,20 @@ four = {
     }, [("any", "b3"), ("b3", "alt"), ("alt", "one"), ("vol", "one"), ("one", "sp"), ("one", "cube"), ("one", "fin"),
         ("null", "fin"), ("diag", "lg", 1), ("lg", "fin", 1), ("fin", "gw", 1), ("far", "obs"), ("gw", "obs", 1)]),
         "**Solved** if gravity and light share the same 45° members. Their equal speed is then a prediction, and it agrees with observation."),
+    "Matter falls (§86)": (overview({
+        "felt": (A, "Matter runs its wave rule<br/>on stretched struts"),
+        "ray": (A, "Wide packets follow<br/>the ray rule"),
+        "ticks": (P, "Around a mass at rest only the<br/>tick struts and cells change", "newton_stretch"),
+        "push": (P, "The push is the slope<br/>of the potential, exactly", "gravity_pushes"),
+        "tone": (P, "The tone of a wave<br/>in a potential", "tone_solves"),
+        "exist": (P, "Falling packets exist", "packet_exists"),
+        "fall": (P, "One law of falling", "fall_law"),
+        "rest": (P, "Matter at rest falls,<br/>mass nearly drops out", "rest_matter_falls", "nearly_alike"),
+        "light": (P, "Light falls twice as much", "light_falls_double"),
+        "one": (O, "One energy for both directions:<br/>action equals reaction"),
+    }, [("felt", "ticks"), ("ticks", "push"), ("ticks", "tone"), ("tone", "fall", 1), ("ray", "fall"), ("ray", "exist"),
+        ("exist", "fall", 1), ("fall", "rest"), ("fall", "light"), ("push", "one", 1)]),
+        "**Proved** for weak gravity at rest, from the two assumptions at the bottom."),
     "Matter makes gravity (§85)": (overview({
         "wave": (A, "Matter follows the wave rule"),
         "couple": (A, "Gravity couples to energy<br/>and momentum, and nothing else"),
@@ -191,7 +205,7 @@ four = {
         "only": (P, "Only conserved sources<br/>are possible", "only_conserved_sources"),
         "newton": (P, "Newton's law on the struts", "newton_on_truss"),
         "pull": (P, "The energy of matter<br/>at rest is what pulls", "energy_attracts"),
-        "back": (O, "Gravity acting back<br/>on matter"),
+        "back": (P, "Gravity acts back:<br/>matter falls (§86)", "rest_matter_falls"),
         "self": (O, "Gravity's own energy"),
     }, [("wave", "stress"), ("stress", "plane", 1), ("bend", "only"), ("stress", "pull", 1), ("only", "pull", 1),
         ("newton", "pull"), ("couple", "pull"), ("relabel", "bend", 1), ("pull", "back", 1), ("pull", "self", 1)]),
@@ -312,7 +326,7 @@ LEGEND = ("Green boxes are proved, with the theorem name in italics. Yellow are 
 
 TOPS = {
     "General relativity": ["einstein_forced", "source_conserved", "newton_from_einstein", "poisson_from_energy",
-        "matter_conserved", "only_conserved_sources", "energy_attracts"],
+        "matter_conserved", "only_conserved_sources", "energy_attracts", "gravity_pushes", "fall_law"],
     "The four assumptions behind weak gravity": [
         "lengths_fix_tensor", "blind_iff_misfit", "blind_iff_conserved", "einstein_no_free_work", "one_geometry",
         "energy_exists", "light_fixes_gravity", "gravity_wave_rule",

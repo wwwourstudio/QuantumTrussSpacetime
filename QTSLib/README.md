@@ -134,11 +134,12 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Origins.EveryGeometry` — Every geometry has a rule; examples for earlier structures (§83)
 - `QTS.Origins.Electromagnetism` — Maxwell's equations on the struts, conserved charge (§84)
 - `QTS.Origins.MatterGravity` — Matter's energy and momentum as the source of gravity (§85)
+- `QTS.Origins.Falling` — Gravity pushes matter and light, and they fall (§86)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 548 of the 648 theorems; every one
+`QTS.lean` imports every module and runs `#print axioms` on 563 of the 663 theorems; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.
