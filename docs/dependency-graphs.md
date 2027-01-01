@@ -246,6 +246,109 @@ flowchart BT
 
 **Drill down:** [`one_geometry`](subgraphs.md#one_geometry) · [`light_fixes_gravity`](subgraphs.md#light_fixes_gravity) · [`gravity_wave_rule`](subgraphs.md#gravity_wave_rule)
 
+### Why three dimensions let you escape (§87–§89)
+
+**Proved** for a truss of any shape, in weak gravity. The mathematics is classical; the reading as gravity is ours.
+
+```mermaid
+flowchart BT
+  n0(["Weak gravity, one mass at rest,<br/>potential zero at the edge"]):::assumed
+  n1["The truss answers alike<br/>in both directions<br/><i>lap_selfadjoint</i>"]:::proved
+  n2["A walker's chance of finding the mass<br/>is an average over neighbours<br/><i>homing_hop</i>"]:::proved
+  n3["Gravity is that chance<br/><i>well_exists</i>"]:::proved
+  n4["Depth × struts × chance of<br/>getting lost = 4πGM<br/><i>well_depth</i>"]:::proved
+  n5["Action equals reaction<br/>for masses at rest<br/><i>action_reaction</i>"]:::proved
+  n6["You can escape exactly when<br/>a walker can get lost<br/><i>escape_iff_lost</i>"]:::proved
+  n7["Water on a corner of 3D space<br/>spreads evenly over each level<br/><i>level_step</i>"]:::proved
+  n8["Its cost is at most<br/>1 + 1/3 + 1/6 + … = 2<br/><i>water_cost</i><br/><i>triangular_sum</i>"]:::proved
+  n9["One corner of 3D space<br/>sets you free<br/><i>corner_frees</i>"]:::proved
+  n10["Layers deepen a well<br/><i>layers_deepen</i>"]:::proved
+  n11["Flat space is a trap<br/><i>flat_traps</i>"]:::proved
+  n0 --> n3
+  n2 --> n3
+  n0 --> n4
+  n1 --> n4
+  n2 --> n4
+  n1 --> n5
+  n0 --> n5
+  n4 --> n6
+  n7 --> n9
+  n8 --> n9
+  n1 --> n10
+  n10 --> n11
+  n9 -.-> n6
+  n11 -.-> n6
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+**Drill down:** [`well_depth`](subgraphs.md#well_depth) · [`action_reaction`](subgraphs.md#action_reaction) · [`corner_frees`](subgraphs.md#corner_frees) · [`flat_traps`](subgraphs.md#flat_traps)
+
+### The hidden symmetry (§91)
+
+**Proved** where the preferred frame comes from. Why nature shows none is still open.
+
+```mermaid
+flowchart BT
+  n0(["Nodes at whole-number points,<br/>one tick per strut length"]):::assumed
+  n1["A boost keeps every interval<br/><i>boost_interval</i>"]:::proved
+  n2["It carries nodes to nodes<br/><i>boost_bijective</i>"]:::proved
+  n3["Repeated, it nears<br/>the speed of light<br/><i>no_fastest_boost</i>"]:::proved
+  n4["Finitely many struts<br/>pick a frame<br/><i>struts_pick_a_frame</i>"]:::proved
+  n5["So does every rule with<br/>finitely many terms<br/><i>finite_rule_picks_a_frame</i>"]:::proved
+  n6{{"Answer to §76: infinitely many struts,<br/>or a frame that stays hidden"}}:::open
+  n0 --> n1
+  n0 --> n2
+  n1 --> n3
+  n2 --> n4
+  n4 --> n5
+  n5 -.-> n6
+  n3 -.-> n6
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+**Drill down:** [`no_fastest_boost`](subgraphs.md#no_fastest_boost) · [`finite_rule_picks_a_frame`](subgraphs.md#finite_rule_picks_a_frame)
+
+### Crystal stars (§90)
+
+**Proved**, as ordinary physics. It does not test QTS.
+
+```mermaid
+flowchart BT
+  n0(["Nuclei on a ring,<br/>at a given density"]):::assumed
+  n1(["Tunnelling at a<br/>fixed decay length"]):::assumed
+  n2[/"Densities, temperatures,<br/>freezing near Γ = 175"/]:::measured
+  n3["For a convex law only even<br/>spacing has the least total<br/><i>only_even_is_least</i>"]:::proved
+  n4["Cold nuclei form a crystal<br/><i>repulsion_makes_crystals</i>"]:::proved
+  n5["The perfect crystal<br/>fuses least<br/><i>crystal_fuses_least</i>"]:::proved
+  n6["The Sun is not a crystal<br/><i>sun_is_not_crystal</i>"]:::proved
+  n7["Old white dwarfs are<br/><i>old_dwarf_is_crystal</i>"]:::proved
+  n8["Hot gas has one best energy,<br/>and more heat helps<br/><i>gamow_peak</i><br/><i>hotter_fuses_faster</i>"]:::proved
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+  n1 --> n5
+  n2 --> n6
+  n2 --> n7
+  n4 -.-> n7
+  n8 -.-> n6
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
 ### Matter falls (§86)
 
 **Proved** for weak gravity at rest, from the two assumptions at the bottom.
@@ -261,7 +364,7 @@ flowchart BT
   n6["One law of falling<br/><i>fall_law</i>"]:::proved
   n7["Matter at rest falls,<br/>mass nearly drops out<br/><i>rest_matter_falls</i><br/><i>nearly_alike</i>"]:::proved
   n8["Light falls twice as much<br/><i>light_falls_double</i>"]:::proved
-  n9{{"One energy for both directions:<br/>action equals reaction"}}:::open
+  n9{{"One energy for both directions,<br/>for moving matter too"}}:::open
   n0 --> n2
   n2 --> n3
   n2 --> n4

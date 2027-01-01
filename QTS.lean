@@ -15,6 +15,9 @@ import Mathlib
     Einstein's linear equations       follow, and Newton's law solves them (§69)
     Energy and momentum of matter     are conserved exactly, and are what gravity answers to (§85)
     Matter on stretched struts        falls, whatever its mass, and light twice as much (§86)
+    Escaping a mass                   is possible on any shape holding a corner of 3D space (§89)
+    Nodes                             have no frame of rest; finitely many struts pick one (§91)
+    Masses at rest                    pull each other equally, whatever the shape (§88)
     Electric and magnetic fields      obey Maxwell's equations on the struts (§84)
     One strut energy                  gives Poisson's law and the wave rule (§67)
 
@@ -120,6 +123,11 @@ import Mathlib
   §84 Electromagnetism              — Maxwell's equations, conserved charge, light as a wave of the field
   §85 Matter makes gravity          — energy and momentum conserved on the truss, and what gravity answers to
   §86 Matter falls                  — the push of gravity, falling, and light falling twice as much
+  §87 The wanderer                  — a well's depth is a random walker's chance of getting lost
+  §88 Laws for any shape            — gravity as a chance, action = reaction, entanglement and wells
+  §89 Three dimensions              — one corner of 3D space lets you escape; flat space never does
+  §90 Crystal stars                 — which stars are lattices, and why crystals fuse least
+  §91 The hidden symmetry           — nodes have no frame of rest; finitely many struts must pick one
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -2689,7 +2697,14 @@ What the theorems rest on, in groups.
 * Matter as the source of gravity (§85): gravity couples to the energy and momentum of the wave and to
   nothing else. The strength is not predicted.
 * Gravity acting on matter (§86): matter runs its rule on the stretched struts, to first order, and wide
-  packets follow the ray rule. That both directions come from one energy is not proved.
+  packets follow the ray rule. That both directions come from one energy is proved only for masses at
+  rest (§88).
+* Wells of any shape (§87–§89): the weak-field rule of §9b, one mass at rest, and a potential that is zero
+  at the edge of the region.
+* The hidden symmetry (§91): nodes with whole-number coordinates, one tick per strut length of light
+  travel.
+* Crystal stars (§90): nuclei on a ring, tunnelling at a fixed decay length, freezing near Γ = 175, and
+  measured densities and temperatures. This is ordinary physics and does not use the truss.
 * Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
   §66).
 * A strut's weight is its entanglement, and horizon area counts entangled pairs (§53). The first is
@@ -4251,8 +4266,9 @@ theorem sun_pressure_floor : 4.4e13 < SI.G * 1.989e30 ^ 2 / (8 * π * 6.957e8 ^ 
 
 end ShellStar
 
-/-- Stars have negative heat capacity: with the virial relation 2K + U = 0, thermal energy K rises
-    by exactly the energy lost to space. -/
+/-- Losing energy speeds a star's particles up: with the virial relation 2K + U = 0, their energy of
+    motion K rises by exactly the energy lost to space. In a star of ordinary gas that means it gets
+    hotter. In a white dwarf K is mostly not heat, and the star cools. -/
 theorem star_heats_as_it_radiates (K₁ U₁ K₂ U₂ lost : ℝ) (v₁ : 2 * K₁ + U₁ = 0)
     (v₂ : 2 * K₂ + U₂ = 0) (h : K₂ + U₂ = K₁ + U₁ - lost) : K₂ = K₁ + lost := by linarith
 
@@ -10038,6 +10054,1149 @@ theorem nearly_alike (a μ : ℝ) (h0 : 0 ≤ μ) (h1 : μ ≤ 1 / 2) : |a / (1 
 
 end Falling
 
+/-! ## §87 The wanderer
+
+Found by an audit of the earlier sections: escape (§48), heat (§62) and the three dimensions of space
+(§65) are one fact.
+
+Let a walker hop at random from node to node, choosing each strut in proportion to its weight w. It
+starts at the mass M and is lost when it reaches the edge of the region. Then, for a truss of any shape,
+
+  depth of the well × total weight of the struts at the mass × chance of never coming back = 4πGM
+
+(`well_depth`). Here `home n x` is the chance that the walker at x reaches the mass within n hops before
+it is lost; `homing` is its limit.
+
+* A mass can be escaped exactly when a walker starting there can get lost for good, however large the
+  region (`escape_iff_lost`). Which trusses allow that is the subject of §89: three dimensions do, a
+  plane does not. That is §65 without its assumption of round shells.
+* The weight of the struts at the mass is also their entanglement, up to a constant (§9). So for a given
+  mass, more entanglement makes a shallower well (`depth_from_entanglement`).
+* The well has a bottom. In weak gravity a single node on a cubic truss of Planck-length struts cannot
+  hold a quarter of a Planck mass without an escape speed above that of light (`node_mass_limit`).
+
+A second fact came out of the same audit. Mass and perfect light exclude each other: the largest tick
+number 1/3, at which light along a body diagonal has no lag, is allowed only if nothing has mass
+(`mass_spoils_perfect_light`).
+
+**What is known.** The link between walks, resistance and finite-energy flows is classical (Pólya 1921,
+Nash-Williams 1959, Lyons 1983), and so is a ceiling on mass from discrete time (Jaroszkiewicz and
+Norton 1997). The reading in terms of gravity was not found in a short search of the literature, which
+is no proof that it is new. -/
+
+section Wanderer
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- Total weight of the struts at a node. -/
+def grip (w : V → V → ℝ) (x : V) : ℝ := ∑ y, w x y
+
+/-- One hop: the average over neighbours, each weighted by its strut. -/
+noncomputable def hop (w : V → V → ℝ) (u : V → ℝ) (x : V) : ℝ := (∑ y, w x y * u y) / grip w x
+
+/-- Chance that a walker at x reaches a within n hops, before it is lost at the edge. -/
+noncomputable def home (w : V → V → ℝ) (a : V) (edge : Finset V) : ℕ → V → ℝ
+  | 0, x => if x = a then 1 else 0
+  | n + 1, x => if x = a then 1 else if x ∈ edge then 0 else hop w (home w a edge n) x
+
+omit [DecidableEq V] in
+theorem hop_mono (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (u v : V → ℝ) (h : ∀ x, u x ≤ v x) (x : V) :
+    hop w u x ≤ hop w v x :=
+  div_le_div_of_nonneg_right (Finset.sum_le_sum fun y _ => mul_le_mul_of_nonneg_left (h y) (hw x y))
+    (Finset.sum_nonneg fun y _ => hw x y)
+
+omit [DecidableEq V] in
+theorem hop_range (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (u : V → ℝ) (h : ∀ x, 0 ≤ u x ∧ u x ≤ 1)
+    (x : V) : 0 ≤ hop w u x ∧ hop w u x ≤ 1 := by
+  have g : 0 ≤ grip w x := Finset.sum_nonneg fun y _ => hw x y
+  refine ⟨div_nonneg (Finset.sum_nonneg fun y _ => mul_nonneg (hw x y) (h y).1) g, ?_⟩
+  refine div_le_one_of_le₀ (Finset.sum_le_sum fun y _ => ?_) g
+  exact mul_le_of_le_one_right (hw x y) (h y).2
+
+theorem home_range (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (a : V) (edge : Finset V) (n : ℕ) (x : V) :
+    0 ≤ home w a edge n x ∧ home w a edge n x ≤ 1 := by
+  induction n generalizing x with
+  | zero => unfold home; split_ifs <;> norm_num
+  | succ n ih =>
+    unfold home; split_ifs
+    · norm_num
+    · norm_num
+    · exact hop_range w hw _ ih x
+
+/-- More hops, more chance to get home. -/
+theorem home_mono (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (a : V) (edge : Finset V) (x : V) :
+    Monotone fun n => home w a edge n x := by
+  refine monotone_nat_of_le_succ fun n => ?_
+  induction n generalizing x with
+  | zero =>
+    by_cases h : x = a
+    · simp [home, h]
+    · simpa [home, h] using (home_range w hw a edge 1 x).1
+  | succ n ih =>
+    show home w a edge (n + 1) x ≤ home w a edge (n + 1 + 1) x
+    rw [home, home]; split_ifs
+    · exact le_rfl
+    · exact le_rfl
+    · exact hop_mono w hw _ _ ih x
+
+/-- Chance that a walker at x ever reaches a. -/
+noncomputable def homing (w : V → V → ℝ) (a : V) (edge : Finset V) (x : V) : ℝ :=
+  ⨆ n, home w a edge n x
+
+theorem home_tendsto (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (a : V) (edge : Finset V) (x : V) :
+    Tendsto (fun n => home w a edge n x) atTop (𝓝 (homing w a edge x)) :=
+  tendsto_atTop_ciSup (home_mono w hw a edge x) ⟨1, by rintro _ ⟨n, rfl⟩; exact (home_range w hw a edge n x).2⟩
+
+theorem homing_range (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (a : V) (edge : Finset V) (x : V) :
+    0 ≤ homing w a edge x ∧ homing w a edge x ≤ 1 :=
+  ⟨ge_of_tendsto' (home_tendsto w hw a edge x) fun n => (home_range w hw a edge n x).1,
+    le_of_tendsto' (home_tendsto w hw a edge x) fun n => (home_range w hw a edge n x).2⟩
+
+theorem homing_start (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (a : V) (edge : Finset V) :
+    homing w a edge a = 1 :=
+  tendsto_nhds_unique (home_tendsto w hw a edge a)
+    (tendsto_const_nhds.congr fun n => by cases n <;> simp [home])
+
+theorem homing_edge (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (a : V) (edge : Finset V) (ha : a ∉ edge)
+    (x : V) (hx : x ∈ edge) : homing w a edge x = 0 :=
+  tendsto_nhds_unique (home_tendsto w hw a edge x)
+    (tendsto_const_nhds.congr fun n => by
+      have : x ≠ a := fun h => ha (h ▸ hx)
+      cases n <;> simp [home, this, hx])
+
+/-- Elsewhere the chance is the average of the chances next door. -/
+theorem homing_hop (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (a : V) (edge : Finset V) (x : V)
+    (hx : x ∉ edge) (hxa : x ≠ a) : homing w a edge x = hop w (homing w a edge) x := by
+  refine tendsto_nhds_unique ((home_tendsto w hw a edge x).comp (tendsto_add_atTop_nat 1)) ?_
+  have : Tendsto (fun n => hop w (home w a edge n) x) atTop (𝓝 (hop w (homing w a edge) x)) :=
+    (tendsto_finsetSum _ fun y _ => (home_tendsto w hw a edge y).const_mul (w x y)).div_const _
+  exact this.congr fun n => by simp [home, hx, hxa]
+
+/-- Chance that a walker starting at a never comes back. -/
+noncomputable def lost (w : V → V → ℝ) (a : V) (edge : Finset V) : ℝ := 1 - hop w (homing w a edge) a
+
+theorem lost_range (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (a : V) (edge : Finset V) :
+    0 ≤ lost w a edge ∧ lost w a edge ≤ 1 := by
+  have := hop_range w hw _ (homing_range w hw a edge) a
+  exact ⟨by unfold lost; linarith, by unfold lost; linarith⟩
+
+omit [DecidableEq V] in
+theorem lap_hop (w : V → V → ℝ) (u : V → ℝ) (x : V) (hg : grip w x ≠ 0) :
+    lap w u x = grip w x * (hop w u x - u x) := by
+  rw [mul_sub, hop, mul_div_cancel₀ _ hg, lap, grip, Finset.sum_mul, ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun y _ => by ring
+
+/-- **The well and the wanderer.** On a truss of any shape, the depth of the well of a mass M at a,
+    times the strut weight at a, times the chance that a random walker from a never returns, is 4πGM.
+    The potential is measured from the edge. -/
+theorem well_depth (G M : ℝ) (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (hs : ∀ x y, w x y = w y x)
+    (a : V) (edge : Finset V) (ha : a ∉ edge) (hg : ∀ x, 0 < grip w x) (φ : V → ℝ)
+    (rim : ∀ x ∈ edge, φ x = 0)
+    (field : ∀ x, x ∉ edge → lap w φ x = 4 * π * G * if x = a then M else 0) :
+    -φ a * grip w a * lost w a edge = 4 * π * G * M := by
+  have green := lap_selfadjoint w hs (homing w a edge) φ
+  have l : ∑ x, homing w a edge x * lap w φ x = 4 * π * G * M := by
+    rw [Finset.sum_eq_single a]
+    · rw [homing_start w hw, field a ha, ite_eq_left rfl, one_mul]
+    · intro x _ hx
+      by_cases he : x ∈ edge
+      · rw [homing_edge w hw a edge ha x he, zero_mul]
+      · rw [field x he, ite_eq_right hx]; ring
+    · simp
+  have r : ∑ x, φ x * lap w (homing w a edge) x = -φ a * grip w a * lost w a edge := by
+    rw [Finset.sum_eq_single a]
+    · rw [lap_hop w _ a (hg a).ne', homing_start w hw, lost]; ring
+    · intro x _ hx
+      by_cases he : x ∈ edge
+      · rw [rim x he, zero_mul]
+      · rw [lap_hop w _ x (hg x).ne', ← homing_hop w hw a edge x he hx]; ring
+    · simp
+  rw [← r, ← green, l]
+
+/-- The well in terms of entanglement: the struts at the mass carry entropy s × weight (§9), so more
+    entanglement makes a shallower well. -/
+theorem depth_from_entanglement (G M s : ℝ) (hs0 : 0 < s) (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y)
+    (hs : ∀ x y, w x y = w y x) (a : V) (edge : Finset V) (ha : a ∉ edge) (hg : ∀ x, 0 < grip w x)
+    (hl : 0 < lost w a edge) (φ : V → ℝ) (rim : ∀ x ∈ edge, φ x = 0)
+    (field : ∀ x, x ∉ edge → lap w φ x = 4 * π * G * if x = a then M else 0) :
+    -φ a = 4 * π * G * M * s / ((s * grip w a) * lost w a edge) := by
+  have h := well_depth G M w hw hs a edge ha hg φ rim field
+  have := hg a
+  rw [eq_div_iff (by positivity), ← h]; ring
+
+/-- Mass on one node: where the escape speed stays below c, the mass is at most W c²/(8πG). -/
+theorem node_mass_bound (G M c : ℝ) (hG : 0 < G) (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y)
+    (hs : ∀ x y, w x y = w y x) (a : V) (edge : Finset V) (ha : a ∉ edge) (hg : ∀ x, 0 < grip w x)
+    (φ : V → ℝ) (rim : ∀ x ∈ edge, φ x = 0)
+    (field : ∀ x, x ∉ edge → lap w φ x = 4 * π * G * if x = a then M else 0)
+    (slow : 2 * -φ a ≤ c ^ 2) : M ≤ grip w a * c ^ 2 / (8 * π * G) := by
+  have h := well_depth G M w hw hs a edge ha hg φ rim field
+  have g := hg a
+  obtain ⟨l0, l1⟩ := lost_range w hw a edge
+  have hπ := pi_pos
+  rw [le_div_iff₀ (by positivity)]
+  have b : 2 * -φ a * (grip w a * lost w a edge) ≤ c ^ 2 * (grip w a * lost w a edge) :=
+    mul_le_mul_of_nonneg_right slow (by positivity)
+  have b2 : c ^ 2 * (grip w a * lost w a edge) ≤ c ^ 2 * (grip w a * 1) := by gcongr
+  nlinarith
+
+/-- A node with six struts of Planck length and Planck area holds less than a quarter of a Planck mass
+    √(ħc/G), if its escape speed stays below c in weak gravity. -/
+theorem node_mass_limit (K : Consts) (M : ℝ) (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y)
+    (hs : ∀ x y, w x y = w y x) (a : V) (edge : Finset V) (ha : a ∉ edge) (hg : ∀ x, 0 < grip w x)
+    (six : grip w a = 6 * lp K) (φ : V → ℝ) (rim : ∀ x ∈ edge, φ x = 0)
+    (field : ∀ x, x ∉ edge → lap w φ x = 4 * π * K.G * if x = a then M else 0)
+    (slow : 2 * -φ a ≤ K.c ^ 2) : M < √(K.ħ * K.c / K.G) / 4 := by
+  have hc := K.c_pos
+  have hG := K.G_pos
+  have hh := K.ħ_pos
+  have b := node_mass_bound K.G M K.c hG w hw hs a edge ha hg φ rim field slow
+  have e : lp K * K.c ^ 2 / K.G = √(K.ħ * K.c / K.G) := by
+    rw [eq_comm, Real.sqrt_eq_iff_mul_self_eq (by positivity) (by have := lp_pos K; positivity)]
+    have := lp_sq K
+    rw [show lp K * K.c ^ 2 / K.G * (lp K * K.c ^ 2 / K.G) = lp K ^ 2 * K.c ^ 4 / K.G ^ 2 by ring,
+      this, lp2]
+    field_simp
+  rw [six, show 6 * lp K * K.c ^ 2 / (8 * π * K.G) = lp K * K.c ^ 2 / K.G * (3 / (4 * π)) by
+    field_simp; ring, e] at b
+  have p : 0 < √(K.ħ * K.c / K.G) := by positivity
+  refine b.trans_lt ?_
+  rw [div_eq_mul_inv _ (4 : ℝ)]
+  refine mul_lt_mul_of_pos_left ?_ p
+  rw [div_lt_iff₀ (by positivity)]
+  linarith [pi_gt_three]
+
+end Wanderer
+
+/-- **Escape and the lost walker.** Take larger and larger regions around a mass, of any shape. The
+    energy needed to leave stays bounded exactly when the chance of getting lost stays above some
+    p > 0. -/
+theorem escape_iff_lost (G M W : ℝ) (hG : 0 < G) (hM : 0 < M) (hW : 0 < W) (V : ℕ → Type*)
+    [∀ n, Fintype (V n)] [∀ n, DecidableEq (V n)] (w : ∀ n, V n → V n → ℝ)
+    (hw : ∀ n x y, 0 ≤ w n x y) (hs : ∀ n x y, w n x y = w n y x) (a : ∀ n, V n)
+    (edge : ∀ n, Finset (V n)) (ha : ∀ n, a n ∉ edge n) (hg : ∀ n x, 0 < grip (w n) x)
+    (same : ∀ n, grip (w n) (a n) = W) (φ : ∀ n, V n → ℝ) (rim : ∀ n, ∀ x ∈ edge n, φ n x = 0)
+    (field : ∀ n x, x ∉ edge n → lap (w n) (φ n) x = 4 * π * G * if x = a n then M else 0) :
+    (∃ D, ∀ n, -φ n (a n) ≤ D) ↔ ∃ p > 0, ∀ n, p ≤ lost (w n) (a n) (edge n) := by
+  have hc : 0 < 4 * π * G * M := by have := pi_pos; positivity
+  have h : ∀ n, -φ n (a n) * W * lost (w n) (a n) (edge n) = 4 * π * G * M := fun n => by
+    rw [← same n]; exact well_depth G M (w n) (hw n) (hs n) _ _ (ha n) (hg n) _ (rim n) (field n)
+  have l0 : ∀ n, 0 ≤ lost (w n) (a n) (edge n) := fun n => (lost_range _ (hw n) _ _).1
+  constructor
+  · rintro ⟨D, hD⟩
+    have hD1 : 0 < |D| + 1 := by positivity
+    refine ⟨4 * π * G * M / ((|D| + 1) * W), by positivity, fun n => ?_⟩
+    rw [div_le_iff₀ (by positivity), ← h n]
+    have : -φ n (a n) ≤ |D| + 1 := (hD n).trans ((le_abs_self D).trans (by linarith))
+    have := mul_le_mul_of_nonneg_right this (mul_nonneg hW.le (l0 n))
+    linarith
+  · rintro ⟨p, hp, hl⟩
+    refine ⟨4 * π * G * M / (W * p), fun n => ?_⟩
+    rw [le_div_iff₀ (by positivity), ← h n]
+    have d : 0 ≤ -φ n (a n) := by
+      by_contra hn
+      have := mul_nonneg hW.le (l0 n)
+      have := mul_nonpos_of_nonpos_of_nonneg (not_le.mp hn).le this
+      linarith [h n]
+    have := mul_le_mul_of_nonneg_left (hl n) (mul_nonneg d hW.le)
+    linarith
+
+/-! ### Mass and perfect light -/
+
+/-- With squared mass M, every wave on a cubic truss has a real tone iff λ(12 + M) ≤ 4. -/
+theorem massive_tick_limit (lam M : ℝ) (hl : 0 < lam) :
+    (∀ θ : Fin 3 → ℝ, lam * (∑ i, sin (θ i / 2) ^ 2 + M / 4) ≤ 1) ↔ M ≤ 4 * (1 / lam - 3) := by
+  have e : M ≤ 4 * (1 / lam - 3) ↔ lam * (3 + M / 4) ≤ 1 := by
+    rw [show 4 * (1 / lam - 3) = (4 - 12 * lam) / lam by field_simp; ring, le_div_iff₀ hl]
+    constructor <;> intro h <;> linarith
+  rw [e]
+  constructor
+  · intro h; simpa using h fun _ => π
+  · intro h θ
+    have : ∑ i, sin (θ i / 2) ^ 2 ≤ 3 :=
+      (Finset.sum_le_sum fun i _ => sin_sq_le_one (θ i / 2)).trans (by simp)
+    exact (mul_le_mul_of_nonneg_left (by linarith) hl.le).trans h
+
+/-- **Mass spoils perfect light.** Light along a body diagonal lags by the factor 1/3 − λ (§68). If
+    anything has mass, every wave being stable, that lag is at least λM/12: it cannot vanish. -/
+theorem mass_spoils_perfect_light (lam M : ℝ) (hl : 0 < lam) (hM : 0 < M)
+    (stable : ∀ θ : Fin 3 → ℝ, lam * (∑ i, sin (θ i / 2) ^ 2 + M / 4) ≤ 1) :
+    lam * M / 12 ≤ 1 / 3 - lam ∧ lam < 1 / 3 := by
+  have h := stable fun _ => π
+  simp at h
+  have : 0 < lam * M := mul_pos hl hM
+  constructor <;> linarith
+
+/-! ## §88 Five laws for any shape
+
+These hold whatever the truss looks like: crystal, rough, curved or with wormholes.
+
+* **Gravity is the chance of finding the mass** (`well_exists`). The potential at a place is that at the
+  mass times the chance that a walker from the place gets to the mass before it is lost.
+* **Gravity counts visits** (`gravity_counts_visits`). The potential at a place is 4πGM times the mean
+  number of times a walker from the mass passes there, divided by the strut weight of the place.
+* **Action equals reaction** (`action_reaction`). For masses at rest, the energy of the second in the
+  field of the first is that of the first in the field of the second.
+* **Entanglement makes wells shallower** (`more_struts_shallower`). Adding or strengthening struts
+  anywhere, a wormhole included, never deepens the well of a given mass. So entanglement can free a
+  mass but never trap it (`struts_never_trap`).
+* **Merging counts nodes** (`merging_counts_nodes`). Take the energy released when two equal masses m on
+  neighbouring nodes move onto one of them, averaged over which one. Added up over all struts, each
+  counted with its weight, it is 2πGm² times the number of nodes inside the edge, whatever the shape.
+
+It also turns out that the truss correction to falling in §86 is a function of the tone alone: matter
+falls faster by 1/cos² of half its phase per tick (`fall_by_tone`).
+
+**What is known.** As facts about electrical networks these are classical: Green's function and visits,
+reciprocity, Rayleigh's monotonicity law and Foster's theorem (1949). Here they are read as laws of
+gravity, in the weak-field rule of §9b, with the potential measured from the edge of the region. -/
+
+section AnyShape
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- φ is the field of a mass M at a, measured from the edge. -/
+structure Well (G M : ℝ) (w : V → V → ℝ) (edge : Finset V) (a : V) (φ : V → ℝ) : Prop where
+  rim : ∀ x ∈ edge, φ x = 0
+  field : ∀ x, x ∉ edge → lap w φ x = 4 * π * G * if x = a then M else 0
+
+/-- Testing the field of a mass with any function that vanishes at the edge. -/
+theorem Well.test {G M : ℝ} {w : V → V → ℝ} {edge : Finset V} {a : V} {φ : V → ℝ}
+    (h : Well G M w edge a φ) (ha : a ∉ edge) (u : V → ℝ) (hu : ∀ x ∈ edge, u x = 0) :
+    ∑ x, u x * lap w φ x = 4 * π * G * M * u a := by
+  rw [Finset.sum_eq_single a]
+  · rw [h.field a ha, ite_eq_left rfl]; ring
+  · intro x _ hx
+    by_cases he : x ∈ edge
+    · rw [hu x he, zero_mul]
+    · rw [h.field x he, ite_eq_right hx]; ring
+  · simp
+
+/-- **Gravity is the chance of finding the mass.** The potential at x is that at the mass times the chance
+    that a walker from x gets there. This is a field of the mass M, so wells exist. -/
+theorem well_exists (G M : ℝ) (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (hg : ∀ x, 0 < grip w x)
+    (edge : Finset V) (a : V) (ha : a ∉ edge) (hl : 0 < lost w a edge) :
+    Well G M w edge a fun x => -(4 * π * G * M / (grip w a * lost w a edge)) * homing w a edge x := by
+  set k := -(4 * π * G * M / (grip w a * lost w a edge)) with hk
+  have l : ∀ x, lap w (fun y => k * homing w a edge y) x = k * lap w (homing w a edge) x := fun x => by
+    rw [lap, lap, Finset.mul_sum]; exact Finset.sum_congr rfl fun y _ => by ring
+  refine ⟨fun x hx => by rw [homing_edge w hw a edge ha x hx, mul_zero], fun x hx => ?_⟩
+  rw [l, lap_hop w _ x (hg x).ne']
+  by_cases h : x = a
+  · subst h
+    have := (hg x).ne'
+    have := hl.ne'
+    rw [homing_start w hw, ite_eq_left rfl,
+      show hop w (homing w x edge) x - 1 = -lost w x edge by rw [lost]; ring, hk]
+    field_simp
+  · rw [← homing_hop w hw a edge x hx h, ite_eq_right h]; ring
+
+/-- **Gravity counts visits.** A walker from the mass at a reaches b with chance `homing w b edge a`, and
+    once there passes it 1/`lost` times on average. -/
+theorem gravity_counts_visits (G M : ℝ) (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y)
+    (hs : ∀ x y, w x y = w y x) (hg : ∀ x, 0 < grip w x) (edge : Finset V) (a b : V) (ha : a ∉ edge)
+    (hb : b ∉ edge) (φ : V → ℝ) (h : Well G M w edge a φ) :
+    -φ b * grip w b * lost w b edge = 4 * π * G * M * homing w b edge a := by
+  rw [← h.test ha (homing w b edge) fun x => homing_edge w hw b edge hb x,
+    lap_selfadjoint w hs (homing w b edge) φ, Finset.sum_eq_single b]
+  · rw [lap_hop w _ b (hg b).ne', homing_start w hw, lost]; ring
+  · intro x _ hx
+    by_cases he : x ∈ edge
+    · rw [h.rim x he, zero_mul]
+    · rw [lap_hop w _ x (hg x).ne', ← homing_hop w hw b edge x he hx]; ring
+  · simp
+
+/-- **Action equals reaction**, for masses at rest on a truss of any shape. -/
+theorem action_reaction (G M m : ℝ) (hG : G ≠ 0) (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x)
+    (edge : Finset V) (a b : V) (ha : a ∉ edge) (hb : b ∉ edge) (φ ψ : V → ℝ)
+    (h : Well G M w edge a φ) (k : Well G m w edge b ψ) : m * φ b = M * ψ a := by
+  have e := lap_selfadjoint w hs ψ φ
+  rw [h.test ha ψ k.rim, k.test hb φ h.rim] at e
+  have : 4 * π * G ≠ 0 := by have := pi_pos; positivity
+  exact mul_left_cancel₀ this (by linarith)
+
+omit [DecidableEq V] in
+/-- Strut energy as a sum over struts, never negative. -/
+theorem energy_squares (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (φ : V → ℝ) :
+    -∑ x, φ x * lap w φ x = (∑ x, ∑ y, w x y * (φ y - φ x) ^ 2) / 2 := by
+  have e : ∑ x, φ x * lap w φ x = ∑ x, ∑ y, w x y * (φ x * (φ y - φ x)) := by
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [lap, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun y _ => by ring
+  have f : ∑ x, ∑ y, w x y * (φ x * (φ y - φ x)) = ∑ x, ∑ y, w x y * (φ y * (φ x - φ y)) := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by rw [hs]
+  have g : ∑ x, ∑ y, w x y * (φ y - φ x) ^ 2
+      = -(∑ x, ∑ y, w x y * (φ x * (φ y - φ x))) - ∑ x, ∑ y, w x y * (φ y * (φ x - φ y)) := by
+    rw [← Finset.sum_neg_distrib, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [← Finset.sum_neg_distrib, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun y _ => by ring
+  rw [e, g, ← f]; ring
+
+/-- **More entanglement, shallower wells.** Strengthen struts or add new ones anywhere (w ≤ w'): the
+    well of the same mass does not get deeper. -/
+theorem more_struts_shallower (G M : ℝ) (hG : 0 < G) (hM : 0 < M) (w w' : V → V → ℝ)
+    (hw : ∀ x y, 0 ≤ w x y) (hs : ∀ x y, w x y = w y x) (hs' : ∀ x y, w' x y = w' y x)
+    (more : ∀ x y, w x y ≤ w' x y) (edge : Finset V) (a : V) (ha : a ∉ edge) (φ φ' : V → ℝ)
+    (h : Well G M w edge a φ) (h' : Well G M w' edge a φ') : -φ' a ≤ -φ a := by
+  have hc : 0 < 4 * π * G * M := by have := pi_pos; positivity
+  have e1 := energy_squares w hs (fun x => φ x - φ' x)
+  have l : ∀ x, lap w (fun y => φ y - φ' y) x = lap w φ x - lap w φ' x := fun x => by
+    simp only [lap, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun y _ => by ring
+  have p : 0 ≤ (∑ x, ∑ y, w x y * ((φ y - φ' y) - (φ x - φ' x)) ^ 2) / 2 :=
+    div_nonneg (Finset.sum_nonneg fun x _ => Finset.sum_nonneg fun y _ =>
+      mul_nonneg (hw x y) (sq_nonneg _)) (by norm_num)
+  have t : ∑ x, (φ x - φ' x) * lap w (fun y => φ y - φ' y) x
+      = ∑ x, φ x * lap w φ x - 2 * ∑ x, φ' x * lap w φ x + ∑ x, φ' x * lap w φ' x := by
+    have s := lap_selfadjoint w hs φ φ'
+    have : ∑ x, (φ x - φ' x) * lap w (fun y => φ y - φ' y) x
+        = ∑ x, φ x * lap w φ x - ∑ x, φ' x * lap w φ x - ∑ x, φ x * lap w φ' x
+          + ∑ x, φ' x * lap w φ' x := by
+      rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun x _ => by rw [l]; ring
+    rw [this, s]; ring
+  rw [t, h.test ha φ h.rim, h.test ha φ' h'.rim] at e1
+  have q : -∑ x, φ' x * lap w φ' x ≤ -∑ x, φ' x * lap w' φ' x := by
+    rw [energy_squares w hs, energy_squares w' hs']
+    refine div_le_div_of_nonneg_right ?_ (by norm_num)
+    exact Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun y _ =>
+      mul_le_mul_of_nonneg_right (more x y) (sq_nonneg _)
+  rw [h'.test ha φ' h'.rim] at q
+  have : 0 ≤ 4 * π * G * M * (φ' a - φ a) := by linarith
+  linarith [nonneg_of_mul_nonneg_right this hc]
+
+/-- Energy released when masses m at neighbours x and y move onto one of them, averaged over which. The
+    field at y of a unit mass at x is g x y. -/
+noncomputable def merging (m : ℝ) (g : V → V → ℝ) (x y : V) : ℝ :=
+  m ^ 2 / 2 * (g x x + g y y + g x y + g y x) - (2 * m ^ 2 * g x x + 2 * m ^ 2 * g y y) / 2
+
+/-- **Merging counts nodes.** The sum is over ordered pairs, so each strut is halved. -/
+theorem merging_counts_nodes (G m : ℝ) (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (edge : Finset V)
+    (g : V → V → ℝ) (h : ∀ x, x ∉ edge → Well G 1 w edge x (g x)) (h0 : ∀ x ∈ edge, ∀ y, g x y = 0) :
+    (∑ x, ∑ y, w x y * merging m g x y) / 2 = 2 * π * G * m ^ 2 * (edgeᶜ).card := by
+  have one : ∑ x, lap w (g x) x = 4 * π * G * (edgeᶜ).card := by
+    rw [← Finset.sum_add_sum_compl edge, Finset.sum_eq_zero, zero_add,
+      Finset.sum_congr rfl fun x hx => ?_, Finset.sum_const, nsmul_eq_mul, mul_comm]
+    · rw [(h x (Finset.mem_compl.mp hx)).field x (Finset.mem_compl.mp hx), ite_eq_left rfl, mul_one]
+    · exact fun x hx => by simp [lap, h0 x hx]
+  have two : ∑ x, ∑ y, w x y * (g y x - g y y) = ∑ x, lap w (g x) x := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by rw [hs]
+  have split : ∑ x, ∑ y, w x y * merging m g x y
+      = m ^ 2 / 2 * (∑ x, lap w (g x) x + ∑ x, ∑ y, w x y * (g y x - g y y)) := by
+    rw [← Finset.sum_add_distrib, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [lap, ← Finset.sum_add_distrib, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun y _ => by rw [merging]; ring
+  rw [split, two, one]; ring
+
+end AnyShape
+
+/-- **Entanglement never traps.** If a mass can be escaped, it still can after struts are added. -/
+theorem struts_never_trap (G M : ℝ) (hG : 0 < G) (hM : 0 < M) (V : ℕ → Type*) [∀ n, Fintype (V n)]
+    [∀ n, DecidableEq (V n)] (w w' : ∀ n, V n → V n → ℝ) (hw : ∀ n x y, 0 ≤ w n x y)
+    (hs : ∀ n x y, w n x y = w n y x) (hs' : ∀ n x y, w' n x y = w' n y x)
+    (more : ∀ n x y, w n x y ≤ w' n x y) (edge : ∀ n, Finset (V n)) (a : ∀ n, V n)
+    (ha : ∀ n, a n ∉ edge n) (φ φ' : ∀ n, V n → ℝ) (h : ∀ n, Well G M (w n) (edge n) (a n) (φ n))
+    (h' : ∀ n, Well G M (w' n) (edge n) (a n) (φ' n)) (free : ∃ D, ∀ n, -φ n (a n) ≤ D) :
+    ∃ D, ∀ n, -φ' n (a n) ≤ D :=
+  free.imp fun _ hD n => (more_struts_shallower G M hG hM (w n) (w' n) (hw n) (hs n) (hs' n) (more n)
+    (edge n) (a n) (ha n) (φ n) (φ' n) (h n) (h' n)).trans (hD n)
+
+/-- The truss correction to falling, by the tone ω of matter at rest: 1 − λM/4 = cos²(ω/2). -/
+theorem fall_by_tone (lam M : ℝ) (h0 : 0 ≤ lam * M / 4) (h1 : lam * M / 4 ≤ 1) :
+    1 - lam * M / 4 = cos (tone lam M 0 0 0 / 2) ^ 2 := by
+  have e : toneShare lam M 0 0 0 = lam * M / 4 := by rw [toneShare, cos_zero]; ring
+  rw [cos_sq, mul_div_cancel₀ _ (two_ne_zero' ℝ), tone, e, cos_arccos (by linarith) (by linarith)]
+  ring
+
+/-! ## §89 One corner of space sets you free
+
+§65 found that masses can be escaped only in three or more dimensions, but it assumed round shells. Here
+the truss may have any shape.
+
+* **A corner is enough** (`corner_frees`). If a truss contains one corner of ordinary three-dimensional
+  space, the nodes (x, y, z) with x, y, z ≥ 0 and struts of weight at least k, then the well of a mass M
+  at the tip is at most 16πGM/k deep, whatever else is attached. The region ends where the corner reaches
+  a level N, and the bound is the same for every N.
+* **Flatland is a trap** (`flat_traps`). If the struts from each layer to the next weigh at most κ(n + 1)
+  in total, as in a plane, the well gets deeper without limit as the region grows.
+
+The proof of the first is a story about water. Pour one litre a second in at the tip. At the node
+(x, y, z) on level n = x + y + z let it run on in the three directions in the ratio x+1 : y+1 : z+1. Then
+every node of a level gets the same share (`level_step`). The levels have 1, 3, 6, 10, … nodes, the
+triangular numbers, and the cost of the flow is at most the sum of their reciprocals,
+1 + 1/3 + 1/6 + 1/10 + … = 2. In a plane the levels have 1, 2, 3, … nodes, and 1 + 1/2 + 1/3 + … has no
+limit. That is the whole difference between two and three dimensions.
+
+**What is known.** This is Pólya's theorem (1921) in the language of gravity. The flow comes from a known
+proof with Pólya's urn, and the layer bound is that of Nash-Williams (1959). That a square lattice has
+layers of this kind (8n + 4 struts) is simple counting, not done in Lean. -/
+
+section ThreeDimensions
+
+/-! ### Water on the corner -/
+
+/-- Level n of the corner: the nodes with x + y + z = n. -/
+def level (n : ℕ) : Finset (Fin 3 → ℕ) := Finset.piAntidiag Finset.univ n
+
+theorem mem_level (n : ℕ) (v : Fin 3 → ℕ) : v ∈ level n ↔ ∑ i, v i = n := by
+  simp [level, Finset.mem_piAntidiag]
+
+/-- One step in direction i. -/
+def onto (v : Fin 3 → ℕ) (i : Fin 3) : Fin 3 → ℕ := v + Pi.single i 1
+
+theorem onto_sum (v : Fin 3 → ℕ) (i : Fin 3) : ∑ j, onto v i j = ∑ j, v j + 1 := by
+  simp [onto, Finset.sum_add_distrib]
+
+/-- Each node receives from below in proportion to its coordinates. -/
+theorem level_shift (n : ℕ) (F : (Fin 3 → ℕ) → ℝ) (i : Fin 3) :
+    ∑ v ∈ level n, ((v i : ℝ) + 1) * F (onto v i) = ∑ u ∈ level (n + 1), (u i : ℝ) * F u := by
+  refine Finset.sum_of_injOn (fun v => onto v i) (fun v _ v' _ h => add_right_cancel h) ?_ ?_ ?_
+  · intro v hv
+    have := (mem_level n v).mp hv
+    exact (mem_level _ _).mpr (by rw [onto_sum, this])
+  · intro u hu hn
+    by_cases h : u i = 0
+    · simp [h]
+    · refine absurd ?_ hn
+      have e : onto (u - Pi.single i 1) i = u := by
+        funext j
+        by_cases hj : j = i
+        · subst hj; simp [onto]; omega
+        · simp [onto, hj]
+      refine ⟨u - Pi.single i 1, ?_, e⟩
+      have a := onto_sum (u - Pi.single i 1) i
+      rw [e, (mem_level _ _).mp hu] at a
+      exact (mem_level _ _).mpr (by omega)
+  · intro v _; simp [onto]
+
+theorem level_shift_all (n : ℕ) (F : (Fin 3 → ℕ) → ℝ) :
+    ∑ v ∈ level n, ∑ i, ((v i : ℝ) + 1) * F (onto v i) = (n + 1) * ∑ u ∈ level (n + 1), F u := by
+  rw [Finset.sum_comm, Finset.sum_congr rfl fun i _ => level_shift n F i, Finset.sum_comm,
+    Finset.mul_sum]
+  refine Finset.sum_congr rfl fun u hu => ?_
+  have : ∑ i, (u i : ℝ) = n + 1 := by exact_mod_cast (mem_level _ _).mp hu
+  rw [← Finset.sum_mul, this]
+
+theorem level_weight (n : ℕ) (v : Fin 3 → ℕ) (hv : v ∈ level n) : ∑ i, ((v i : ℝ) + 1) = n + 3 := by
+  have : ∑ i, (v i : ℝ) = n := by exact_mod_cast (mem_level _ _).mp hv
+  rw [Finset.sum_add_distrib, this]; simp
+
+/-- Level n has (n + 1)(n + 2)/2 nodes, a triangular number. -/
+theorem level_card (n : ℕ) : ((level n).card : ℝ) = (n + 1) * (n + 2) / 2 := by
+  induction n with
+  | zero =>
+    have : level 0 = {0} := by
+      ext v; rw [mem_level]; simp [funext_iff]
+    simp [this]
+  | succ n ih =>
+    have h := level_shift_all n fun _ => 1
+    simp only [mul_one, Finset.sum_const, nsmul_eq_mul] at h
+    rw [Finset.sum_congr rfl fun v hv => level_weight n v hv, Finset.sum_const, nsmul_eq_mul, ih] at h
+    have : (n : ℝ) + 1 ≠ 0 := by positivity
+    push_cast
+    exact mul_left_cancel₀ this (by linarith)
+
+/-- Water in the strut from v in direction i, on level n. -/
+noncomputable def water (n : ℕ) (v : Fin 3 → ℕ) (i : Fin 3) : ℝ :=
+  ((v i : ℝ) + 1) / ((n + 3) * ((n + 1) * (n + 2) / 2))
+
+/-- **Every node of a level gets the same share**: carried by the water, the mean of any function F moves
+    from one level to the next. -/
+theorem level_step (n : ℕ) (F : (Fin 3 → ℕ) → ℝ) :
+    ∑ v ∈ level n, ∑ i, water n v i * (F (onto v i) - F v)
+      = (∑ u ∈ level (n + 1), F u) / (level (n + 1)).card - (∑ v ∈ level n, F v) / (level n).card := by
+  have a : ∑ v ∈ level n, ∑ i, ((v i : ℝ) + 1) * F v = (n + 3) * ∑ v ∈ level n, F v := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun v hv => by rw [← Finset.sum_mul, level_weight n v hv]
+  have e : ∑ v ∈ level n, ∑ i, water n v i * (F (onto v i) - F v)
+      = ((n + 1) * ∑ u ∈ level (n + 1), F u - (n + 3) * ∑ v ∈ level n, F v)
+        / ((n + 3) * ((n + 1) * (n + 2) / 2)) := by
+    rw [← level_shift_all, ← a, ← Finset.sum_sub_distrib, Finset.sum_div]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    rw [← Finset.sum_sub_distrib, Finset.sum_div]
+    exact Finset.sum_congr rfl fun i _ => by rw [water]; ring
+  rw [e, level_card, level_card]
+  push_cast
+  field_simp
+  ring
+
+/-- The cost of the water on level n is at most one over the number of nodes there. -/
+theorem water_cost (n : ℕ) : ∑ v ∈ level n, ∑ i, water n v i ^ 2 ≤ 2 * (1 / (n + 1) - 1 / (n + 2)) := by
+  have each : ∀ v ∈ level n, ∑ i, water n v i ^ 2 ≤ 1 / (((n : ℝ) + 1) * (n + 2) / 2) ^ 2 := fun v hv => by
+    have s := level_weight n v hv
+    have b : ∑ i, ((v i : ℝ) + 1) ^ 2 ≤ ((n : ℝ) + 3) ^ 2 := by
+      rw [← s]; exact Finset.sum_sq_le_sq_sum_of_nonneg fun i _ => by positivity
+    have : ∑ i, water n v i ^ 2 = (∑ i, ((v i : ℝ) + 1) ^ 2) / (((n : ℝ) + 3) * ((n + 1) * (n + 2) / 2)) ^ 2 := by
+      rw [Finset.sum_div]; exact Finset.sum_congr rfl fun i _ => by rw [water, div_pow]
+    rw [this, mul_pow, div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_right b (by positivity : (0:ℝ) ≤ ((n + 1) * (n + 2) / 2 : ℝ) ^ 2)]
+  refine (Finset.sum_le_sum each).trans (le_of_eq ?_)
+  rw [Finset.sum_const, nsmul_eq_mul, level_card]
+  field_simp
+  ring
+
+/-- 1 + 1/3 + 1/6 + 1/10 + … never passes 2. -/
+theorem triangular_sum (N : ℕ) : ∑ n ∈ Finset.range N, 2 * (1 / ((n : ℝ) + 1) - 1 / (n + 2)) ≤ 2 := by
+  have : ∑ n ∈ Finset.range N, 2 * (1 / ((n : ℝ) + 1) - 1 / (n + 2)) = 2 - 2 / (N + 1) := by
+    induction N with
+    | zero => simp
+    | succ N ih => rw [Finset.sum_range_succ, ih]; push_cast; field_simp; ring
+  rw [this]
+  have : (0 : ℝ) ≤ 2 / (N + 1) := by positivity
+  linarith
+
+/-! ### Escape -/
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- The water's nodes below level N. -/
+def below (N : ℕ) : Finset ((_ : ℕ) × (_ : Fin 3 → ℕ) × Fin 3) :=
+  (Finset.range N).sigma fun n => (level n).sigma fun _ => Finset.univ
+
+/-- **One corner of space sets you free.** ι places the corner, up to level N, in a truss of any shape; its
+    last level lies on the edge. The depth of the well at the tip does not depend on N. -/
+theorem corner_frees (G M k : ℝ) (hG : 0 < G) (hM : 0 < M) (hk : 0 < k) (w : V → V → ℝ)
+    (hw : ∀ x y, 0 ≤ w x y) (hs : ∀ x y, w x y = w y x) (edge : Finset V) (N : ℕ)
+    (ι : (Fin 3 → ℕ) → V) (place : ∀ u v, ∑ i, u i ≤ N → ∑ i, v i ≤ N → ι u = ι v → u = v)
+    (struts : ∀ v i, ∑ j, v j < N → k ≤ w (ι v) (ι (onto v i)))
+    (last : ∀ v, ∑ i, v i = N → ι v ∈ edge) (tip : ι 0 ∉ edge) (φ : V → ℝ)
+    (h : Well G M w edge (ι 0) φ) : -φ (ι 0) ≤ 16 * π * G * M / k := by
+  have hc : 0 < 4 * π * G * M := by have := pi_pos; positivity
+  set D := -φ (ι 0) with hD
+  let p : ((_ : ℕ) × (_ : Fin 3 → ℕ) × Fin 3) → V × V := fun s => (ι s.2.1, ι (onto s.2.1 s.2.2))
+  let dφ : ((_ : ℕ) × (_ : Fin 3 → ℕ) × Fin 3) → ℝ := fun s => φ (p s).2 - φ (p s).1
+  -- what the water carries down is the whole depth
+  have carried : ∑ s ∈ below N, water s.1 s.2.1 s.2.2 * dφ s = D := by
+    have tele : ∀ m, ∑ n ∈ Finset.range m, ∑ v ∈ level n, ∑ i, water n v i * (φ (ι (onto v i)) - φ (ι v))
+        = (∑ u ∈ level m, φ (ι u)) / (level m).card - φ (ι 0) := fun m => by
+      induction m with
+      | zero =>
+        have : level 0 = {0} := by ext v; rw [mem_level]; simp [funext_iff]
+        simp [this]
+      | succ m ih => rw [Finset.sum_range_succ, ih, level_step m fun v => φ (ι v)]; ring
+    have z : ∑ u ∈ level N, φ (ι u) = 0 :=
+      Finset.sum_eq_zero fun u hu => h.rim _ (last u ((mem_level _ _).mp hu))
+    have := tele N
+    rw [z, zero_div, zero_sub] at this
+    rw [hD, ← this, below, Finset.sum_sigma]
+    exact Finset.sum_congr rfl fun n _ => by rw [Finset.sum_sigma]
+  have cost : ∑ s ∈ below N, water s.1 s.2.1 s.2.2 ^ 2 ≤ 2 := by
+    rw [below, Finset.sum_sigma]
+    refine (Finset.sum_le_sum fun n _ => ?_).trans (triangular_sum N)
+    rw [Finset.sum_sigma]; exact water_cost n
+  -- the struts of the corner hold part of the energy of the field
+  have energy : k * ∑ s ∈ below N, dφ s ^ 2 ≤ 2 * (4 * π * G * M * D) := by
+    have e := energy_squares w hs φ
+    rw [h.test tip φ h.rim] at e
+    have lev : ∀ s ∈ below N, ∑ j, s.2.1 j = s.1 ∧ s.1 < N := fun s hs => by
+      simp only [below, Finset.mem_sigma, Finset.mem_range, mem_level] at hs; exact ⟨hs.2.1, hs.1⟩
+    have inj : Set.InjOn p (below N) := by
+      rintro ⟨n, v, i⟩ hs ⟨n', v', i'⟩ hs' e
+      obtain ⟨a, b⟩ := lev _ hs
+      obtain ⟨a', b'⟩ := lev _ hs'
+      simp only [p, Prod.mk.injEq] at e a a' b b'
+      obtain rfl := place v v' (by omega) (by omega) e.1
+      have := place _ _ (by rw [onto_sum]; omega) (by rw [onto_sum]; omega) e.2
+      have ii : i = i' := by
+        by_contra ne
+        have := congrFun this i
+        simp [onto, ne] at this
+      subst ii; subst a; subst a'; rfl
+    calc k * ∑ s ∈ below N, dφ s ^ 2
+        ≤ ∑ s ∈ below N, w (p s).1 (p s).2 * (φ (p s).2 - φ (p s).1) ^ 2 := by
+          rw [Finset.mul_sum]
+          refine Finset.sum_le_sum fun s hs => mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+          obtain ⟨a, b⟩ := lev s hs
+          exact struts _ _ (by omega)
+      _ = ∑ q ∈ (below N).image p, w q.1 q.2 * (φ q.2 - φ q.1) ^ 2 := 
+          (Finset.sum_image (f := fun q : V × V => w q.1 q.2 * (φ q.2 - φ q.1) ^ 2) inj).symm
+      _ ≤ ∑ q : V × V, w q.1 q.2 * (φ q.2 - φ q.1) ^ 2 :=
+          Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun q _ _ =>
+            mul_nonneg (hw _ _) (sq_nonneg _)
+      _ = 2 * (4 * π * G * M * D) := by rw [Fintype.sum_prod_type]; rw [hD]; linarith
+  have cs := Finset.sum_mul_sq_le_sq_mul_sq (below N) (fun s => water s.1 s.2.1 s.2.2) dφ
+  rw [carried] at cs
+  have e0 : 0 ≤ ∑ s ∈ below N, dφ s ^ 2 := Finset.sum_nonneg fun s _ => sq_nonneg _
+  have c2 : D ^ 2 ≤ 2 * ∑ s ∈ below N, dφ s ^ 2 := cs.trans (mul_le_mul_of_nonneg_right cost e0)
+  have c3 : k * D ^ 2 ≤ 4 * (4 * π * G * M) * D := by nlinarith
+  rw [le_div_iff₀ hk]
+  by_contra no
+  push Not at no
+  have dp : 0 < D := by
+    by_contra hn
+    have : D * k ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hn) hk.le
+    linarith
+  nlinarith
+
+/-! ### Flatland -/
+
+/-- Layers make a well deep. Every node has a layer, struts join only equal or neighbouring layers, and
+    those from layer n to n + 1 weigh C n in total. Then the well is at least 4πGM Σ 1/C n deep. -/
+theorem layers_deepen (G M : ℝ) (w : V → V → ℝ) (hw : ∀ x y, 0 ≤ w x y) (hs : ∀ x y, w x y = w y x)
+    (edge : Finset V) (a : V) (ha : a ∉ edge) (N : ℕ) (layer : V → ℕ) (start : layer a = 0)
+    (rim : ∀ x ∈ edge, N ≤ layer x) (near : ∀ x y, w x y ≠ 0 → layer y ≤ layer x + 1)
+    (C : ℕ → ℝ) (hC : ∀ n, 0 < C n)
+    (total : ∀ n < N, ∑ x, ∑ y, (if layer x = n ∧ layer y = n + 1 then w x y else 0) ≤ C n)
+    (φ : V → ℝ) (h : Well G M w edge a φ) (deep : 0 < 4 * π * G * M) :
+    4 * π * G * M * ∑ n ∈ Finset.range N, 1 / C n ≤ -φ a := by
+  let c := 4 * π * G * M
+  let R := ∑ n ∈ Finset.range N, 1 / C n
+  let ψ : V → ℝ := fun x => ∑ n ∈ Finset.range N, if layer x ≤ n then 1 / C n else 0
+  have ψa : ψ a = R := by simp [ψ, R, start]
+  have ψrim : ∀ x ∈ edge, ψ x = 0 := fun x hx =>
+    Finset.sum_eq_zero fun n hn => ite_eq_right (by have := rim x hx; have := Finset.mem_range.mp hn; omega)
+  -- squared step of ψ along a strut
+  have up : ∀ x y, w x y * (ψ y - ψ x) ^ 2 = ∑ n ∈ Finset.range N,
+      ((if layer x = n ∧ layer y = n + 1 then w x y else 0) / C n ^ 2
+        + (if layer y = n ∧ layer x = n + 1 then w y x else 0) / C n ^ 2) := fun x y => by
+    by_cases h0 : w x y = 0
+    · rw [h0, zero_mul, eq_comm]
+      exact Finset.sum_eq_zero fun n _ => by simp [hs y x, h0]
+    have l1 := near x y h0
+    have l2 := near y x (by rwa [hs])
+    have gap : ∀ x y : V, layer y = layer x + 1 → ψ x - ψ y
+        = if layer x < N then 1 / C (layer x) else 0 := fun x y e => by
+      simp only [ψ, ← Finset.sum_sub_distrib]
+      rw [show (if layer x < N then 1 / C (layer x) else 0)
+        = ∑ n ∈ Finset.range N, if n = layer x then 1 / C n else 0 by simp]
+      refine Finset.sum_congr rfl fun n _ => ?_
+      by_cases h1 : n = layer x
+      · subst h1; simp [e]
+      · by_cases h2 : layer x ≤ n
+        · have : layer y ≤ n := by omega
+          simp [h1, h2, this]
+        · have : ¬ layer y ≤ n := by omega
+          simp [h1, h2, this]
+    have pick : ∀ x y : V, layer y = layer x + 1 → ∑ n ∈ Finset.range N,
+        (if layer x = n ∧ layer y = n + 1 then w x y else 0) / C n ^ 2
+          = if layer x < N then w x y / C (layer x) ^ 2 else 0 := fun x y e => by
+      rw [show (if layer x < N then w x y / C (layer x) ^ 2 else 0)
+        = ∑ n ∈ Finset.range N, if layer x = n then w x y / C n ^ 2 else 0 by simp]
+      refine Finset.sum_congr rfl fun n _ => ?_
+      by_cases h1 : layer x = n
+      · subst h1; simp [e]
+      · simp [h1]
+    have none : ∀ x y : V, layer y ≠ layer x + 1 → ∑ n ∈ Finset.range N,
+        (if layer x = n ∧ layer y = n + 1 then w x y else 0) / C n ^ 2 = 0 := fun x y e =>
+      Finset.sum_eq_zero fun n _ => by
+        rw [ite_eq_right (by rintro ⟨rfl, h⟩; exact e h), zero_div]
+    rw [Finset.sum_add_distrib]
+    rcases (by omega : layer y = layer x + 1 ∨ layer x = layer y + 1 ∨ layer x = layer y) with e | e | e
+    · rw [pick x y e, none y x (by omega), add_zero, show (ψ y - ψ x) ^ 2 = (ψ x - ψ y) ^ 2 by ring,
+        gap x y e]
+      split_ifs <;> ring
+    · rw [pick y x e, none x y (by omega), zero_add, gap y x e, hs x y]
+      split_ifs <;> ring
+    · rw [none x y (by omega), none y x (by omega)]
+      have : ψ y = ψ x := by simp only [ψ, e]
+      rw [this]; ring
+  have Eψ : (∑ x, ∑ y, w x y * (ψ y - ψ x) ^ 2) / 2 ≤ R := by
+    have s : ∑ x, ∑ y, w x y * (ψ y - ψ x) ^ 2 = 2 * ∑ n ∈ Finset.range N,
+        (∑ x, ∑ y, if layer x = n ∧ layer y = n + 1 then w x y else 0) / C n ^ 2 := by
+      have one : ∑ x, ∑ y, ∑ n ∈ Finset.range N,
+          (if layer x = n ∧ layer y = n + 1 then w x y else 0) / C n ^ 2
+          = ∑ n ∈ Finset.range N,
+            (∑ x, ∑ y, if layer x = n ∧ layer y = n + 1 then w x y else 0) / C n ^ 2 := by
+        rw [Finset.sum_congr rfl fun x _ => Finset.sum_comm, Finset.sum_comm]
+        refine Finset.sum_congr rfl fun n _ => ?_
+        rw [Finset.sum_div]
+        exact Finset.sum_congr rfl fun x _ => (Finset.sum_div ..).symm
+      have two : ∑ x, ∑ y, ∑ n ∈ Finset.range N,
+          (if layer y = n ∧ layer x = n + 1 then w y x else 0) / C n ^ 2
+          = ∑ x, ∑ y, ∑ n ∈ Finset.range N,
+          (if layer x = n ∧ layer y = n + 1 then w x y else 0) / C n ^ 2 := Finset.sum_comm
+      simp only [up, Finset.sum_add_distrib]
+      rw [two, one]; ring
+    rw [s, mul_div_cancel_left₀ _ (two_ne_zero' ℝ)]
+    refine Finset.sum_le_sum fun n hn => ?_
+    have := hC n
+    rw [div_le_div_iff₀ (by positivity) this, one_mul]
+    nlinarith [mul_le_mul_of_nonneg_right (total n (Finset.mem_range.mp hn)) this.le]
+  have pos : 0 ≤ -∑ x, (φ x + c * ψ x) * lap w (fun y => φ y + c * ψ y) x := by
+    rw [energy_squares w hs]
+    exact div_nonneg (Finset.sum_nonneg fun x _ => Finset.sum_nonneg fun y _ =>
+      mul_nonneg (hw x y) (sq_nonneg _)) (by norm_num)
+  have open' : ∑ x, (φ x + c * ψ x) * lap w (fun y => φ y + c * ψ y) x
+      = ∑ x, φ x * lap w φ x + 2 * c * ∑ x, ψ x * lap w φ x + c ^ 2 * ∑ x, ψ x * lap w ψ x := by
+    have s := lap_selfadjoint w hs φ ψ
+    have : ∑ x, (φ x + c * ψ x) * lap w (fun y => φ y + c * ψ y) x
+        = ∑ x, φ x * lap w φ x + c * ∑ x, φ x * lap w ψ x + c * ∑ x, ψ x * lap w φ x
+          + c ^ 2 * ∑ x, ψ x * lap w ψ x := by
+      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun x _ => by rw [lap_add_smul]; ring
+    rw [this, s]; ring
+  have Eψ' : -∑ x, ψ x * lap w ψ x ≤ R := by rw [energy_squares w hs]; exact Eψ
+  rw [open', h.test ha φ h.rim, h.test ha ψ ψrim, ψa] at pos
+  have hcR : c ^ 2 * -∑ x, ψ x * lap w ψ x ≤ c ^ 2 * R := mul_le_mul_of_nonneg_left Eψ' (sq_nonneg c)
+  have fin : 0 ≤ c * (-φ a - c * R) := by
+    have : 4 * π * G * M = c := rfl
+    rw [this] at pos; nlinarith
+  have := nonneg_of_mul_nonneg_right fin deep
+  show c * R ≤ -φ a
+  linarith
+
+end ThreeDimensions
+
+/-- **Flatland is a trap.** If the layers around a mass grow no faster than in a plane, no finite energy is
+    enough to leave every region. -/
+theorem flat_traps (G M κ : ℝ) (hG : 0 < G) (hM : 0 < M) (hκ : 0 < κ) (V : ℕ → Type*)
+    [∀ N, Fintype (V N)] [∀ N, DecidableEq (V N)] (w : ∀ N, V N → V N → ℝ)
+    (hw : ∀ N x y, 0 ≤ w N x y) (hs : ∀ N x y, w N x y = w N y x) (edge : ∀ N, Finset (V N))
+    (a : ∀ N, V N) (ha : ∀ N, a N ∉ edge N) (layer : ∀ N, V N → ℕ) (start : ∀ N, layer N (a N) = 0)
+    (rim : ∀ N, ∀ x ∈ edge N, N ≤ layer N x)
+    (near : ∀ N x y, w N x y ≠ 0 → layer N y ≤ layer N x + 1)
+    (flat : ∀ N, ∀ n < N, ∑ x, ∑ y, (if layer N x = n ∧ layer N y = n + 1 then w N x y else 0)
+      ≤ κ * (n + 1)) (φ : ∀ N, V N → ℝ) (h : ∀ N, Well G M (w N) (edge N) (a N) (φ N)) :
+    ¬∃ D, ∀ N, -φ N (a N) ≤ D := by
+  rintro ⟨D, hD⟩
+  have hc : 0 < 4 * π * G * M := by have := pi_pos; positivity
+  have low : ∀ N, 4 * π * G * M / κ * ∑ n ∈ Finset.range N, 1 / ((n : ℝ) + 1) ≤ D := fun N => by
+    have := layers_deepen G M (w N) (hw N) (hs N) (edge N) (a N) (ha N) N (layer N) (start N) (rim N)
+      (near N) (fun n => κ * (n + 1)) (fun n => by positivity) (flat N) (φ N) (h N) hc
+    refine le_trans (le_of_eq ?_) (this.trans (hD N))
+    rw [Finset.mul_sum, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun n _ => by field_simp
+  have up := Real.tendsto_sum_range_one_div_nat_succ_atTop.const_mul_atTop (div_pos hc hκ)
+  obtain ⟨N, hN⟩ := (up.eventually (eventually_gt_atTop D)).exists
+  exact absurd (low N) (not_le.mpr hN)
+
+/-! ## §90 Crystal stars
+
+Two questions: are stars lattices, and does fusion work best in a lattice?
+
+Put nuclei on a closed ring, so that there is no edge, with any gaps between them. Let each pair have an
+energy, or a fusion rate, that depends on distance in a convex way: it falls, ever more slowly. Then the
+evenly spaced ring has the **least** total (`even_is_least`), and if the curve is strictly convex it is the
+only one that does (`only_even_is_least`).
+
+* **Repulsion is such a curve**, so cold charged nuclei settle into a crystal (`repulsion_makes_crystals`).
+* **Tunnelling is such a curve**, so at the same density the perfect crystal fuses **slowest**
+  (`crystal_fuses_least`). The evenness that makes a crystal calm keeps every pair apart, and fusion feeds
+  on close pairs. Jostling only helps (`jostling_helps`).
+
+So the one inequality answers both questions: cold dense matter does form lattices, and at the same
+density the perfect lattice is the worst arrangement for fusion, not the best.
+
+What stars like the Sun use is heat. Fusion in a hot gas has one sweet spot of energy (`gamow_peak`), and
+more heat always makes it easier (`hotter_fuses_faster`).
+
+Whether a star is a crystal depends on the grip Γ, the repulsion of neighbours over the heat. Simulations
+put freezing near Γ = 175. In the core of the Sun Γ is below 1/2 (`sun_is_not_crystal`); in an old white
+dwarf it is above 175 (`old_dwarf_is_crystal`).
+
+**What this does not say.** A ring is one-dimensional; in three dimensions the best pattern is a harder
+problem. Tunnelling is taken at a fixed decay length. It leaves out electrons in a metal, which weaken the
+repulsion, and it leaves out how long fuel can be held together. None of this uses the truss of space: a
+crystal star is a lattice of nuclei in space, not evidence that space is a lattice.
+
+**What is known.** All of it is standard physics. Freezing was predicted by Kirzhnits, Abrikosov and
+Salpeter about 1960 and seen in Gaia's star survey (Tremblay and others, 2019). -/
+
+section Stars
+
+variable {n : ℕ} [NeZero n]
+
+/-- Distance from nucleus i to the k-th one further round the ring, for gaps g. -/
+def reach (g : ZMod n → ℝ) (k : ℕ) (i : ZMod n) : ℝ := ∑ j ∈ Finset.range k, g (i + j)
+
+/-- Total over pairs of a quantity f of their distance, each nucleus with its next m along the ring. -/
+def ringSum (f : ℝ → ℝ) (m : ℕ) (g : ZMod n → ℝ) : ℝ := ∑ k ∈ Finset.Icc 1 m, ∑ i, f (reach g k i)
+
+theorem reach_sum (g : ZMod n → ℝ) (k : ℕ) : ∑ i, reach g k i = k * ∑ i, g i := by
+  unfold reach
+  rw [Finset.sum_comm, Finset.sum_congr rfl fun (j : ℕ) _ =>
+    show ∑ i, g (i + (j : ZMod n)) = ∑ i, g i from Equiv.sum_comp (Equiv.addRight (j : ZMod n)) g]
+  simp
+
+omit [NeZero n] in
+theorem reach_pos (g : ZMod n → ℝ) (hg : ∀ i, 0 < g i) (k : ℕ) (hk : 1 ≤ k) (i : ZMod n) :
+    0 < reach g k i :=
+  Finset.sum_pos (fun _ _ => hg _) ⟨0, Finset.mem_range.mpr hk⟩
+
+/-- The average of a convex function is at least its value at the average. -/
+theorem mean_le (f : ℝ → ℝ) (hf : ConvexOn ℝ (Set.Ioi 0) f) (r : ZMod n → ℝ) (hr : ∀ i, 0 < r i) :
+    n * f ((∑ i, r i) / n) ≤ ∑ i, f (r i) := by
+  have hn : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
+  have h := hf.map_sum_le (t := Finset.univ) (w := fun _ : ZMod n => (1 : ℝ) / n) (p := r)
+    (fun _ _ => by positivity) (by simp [hn.ne']) (fun i _ => hr i)
+  simp only [smul_eq_mul, ← Finset.mul_sum] at h
+  rw [one_div_mul_eq_div, one_div_mul_eq_div, le_div_iff₀ hn] at h
+  linarith
+
+/-- **Even spacing has the least total**, for any convex pair law, any number of neighbours and any gaps
+    with the same mean d, that is at the same density. -/
+theorem even_is_least (f : ℝ → ℝ) (hf : ConvexOn ℝ (Set.Ioi 0) f) (m : ℕ) (g : ZMod n → ℝ)
+    (hg : ∀ i, 0 < g i) (d : ℝ) (hd : ∑ i, g i = n * d) : ringSum f m (fun _ : ZMod n => d) ≤ ringSum f m g := by
+  have hn : (n : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne n
+  refine Finset.sum_le_sum fun k hk => ?_
+  have h := mean_le f hf (reach g k) (reach_pos g hg k (Finset.mem_Icc.mp hk).1)
+  rw [reach_sum, hd, show (k : ℝ) * (n * d) / n = k * d by field_simp] at h
+  simpa [reach] using h
+
+/-- **Only even spacing does**, if the law is strictly convex. -/
+theorem only_even_is_least (f : ℝ → ℝ) (hf : StrictConvexOn ℝ (Set.Ioi 0) f) (m : ℕ) (hm : 1 ≤ m)
+    (g : ZMod n → ℝ) (hg : ∀ i, 0 < g i) (d : ℝ) (hd : ∑ i, g i = n * d) (i j : ZMod n)
+    (uneven : g i ≠ g j) : ringSum f m (fun _ : ZMod n => d) < ringSum f m g := by
+  have hn : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
+  have weak : ∀ k ∈ Finset.Icc 1 m, ∑ i : ZMod n, f (reach (fun _ : ZMod n => d) k i)
+      ≤ ∑ i, f (reach g k i) := fun k hk => by
+    have h := mean_le f hf.convexOn (reach g k) (reach_pos g hg k (Finset.mem_Icc.mp hk).1)
+    rw [reach_sum, hd, show (k : ℝ) * (n * d) / n = k * d by field_simp] at h
+    simpa [reach] using h
+  refine Finset.sum_lt_sum weak ⟨1, Finset.mem_Icc.mpr ⟨le_rfl, hm⟩, ?_⟩
+  have h := hf.map_sum_lt (t := Finset.univ) (w := fun _ : ZMod n => (1 : ℝ) / n) (p := g)
+    (fun _ _ => by positivity) (by simp [hn.ne']) (fun i _ => hg i)
+    ⟨i, Finset.mem_univ i, j, Finset.mem_univ j, uneven⟩
+  simp only [smul_eq_mul, ← Finset.mul_sum] at h
+  rw [one_div_mul_eq_div, one_div_mul_eq_div, hd, mul_div_cancel_left₀ _ hn.ne', lt_div_iff₀ hn] at h
+  simp [reach]
+  linarith
+
+/-- Repulsion q²/r is strictly convex. -/
+theorem repulsion_convex (q : ℝ) (hq : q ≠ 0) : StrictConvexOn ℝ (Set.Ioi 0) fun r => q ^ 2 / r := by
+  have h := strictConvexOn_zpow (m := -1) (by norm_num) (by norm_num)
+  refine ⟨h.1, fun x hx y hy xy a b ha hb ab => ?_⟩
+  have := mul_lt_mul_of_pos_left (h.2 hx hy xy ha hb ab) (by positivity : 0 < q ^ 2)
+  simp only [zpow_neg_one, smul_eq_mul] at this ⊢
+  calc q ^ 2 / (a * x + b * y) = q ^ 2 * (a * x + b * y)⁻¹ := div_eq_mul_inv _ _
+    _ < q ^ 2 * (a * x⁻¹ + b * y⁻¹) := this
+    _ = a * (q ^ 2 / x) + b * (q ^ 2 / y) := by ring
+
+/-- Tunnelling over a distance r, with decay rate κ and prefactor A, is strictly convex. -/
+theorem tunnelling_convex (A κ : ℝ) (hA : 0 < A) (hκ : κ ≠ 0) :
+    StrictConvexOn ℝ (Set.Ioi 0) fun r => A * exp (-κ * r) := by
+  refine ⟨convex_Ioi 0, fun x _ y _ xy a b ha hb ab => ?_⟩
+  have ne : -κ * x ≠ -κ * y := fun h => xy (mul_left_cancel₀ (neg_ne_zero.mpr hκ) h)
+  have := mul_lt_mul_of_pos_left
+    (strictConvexOn_exp.2 (Set.mem_univ (-κ * x)) (Set.mem_univ (-κ * y)) ne ha hb ab) hA
+  simp only [smul_eq_mul] at this ⊢
+  rw [show -κ * (a * x + b * y) = a * (-κ * x) + b * (-κ * y) by ring]
+  linarith
+
+/-- **Repulsion makes crystals**: of all rings with the same density, only the even one has the least
+    energy. -/
+theorem repulsion_makes_crystals (q : ℝ) (hq : q ≠ 0) (m : ℕ) (hm : 1 ≤ m) (g : ZMod n → ℝ)
+    (hg : ∀ i, 0 < g i) (d : ℝ) (hd : ∑ i, g i = n * d) (i j : ZMod n) (uneven : g i ≠ g j) :
+    ringSum (fun r => q ^ 2 / r) m (fun _ : ZMod n => d) < ringSum (fun r => q ^ 2 / r) m g :=
+  only_even_is_least _ (repulsion_convex q hq) m hm g hg d hd i j uneven
+
+/-- **The perfect crystal fuses least**: every uneven arrangement of the same density tunnels more. -/
+theorem crystal_fuses_least (A κ : ℝ) (hA : 0 < A) (hκ : κ ≠ 0) (m : ℕ) (hm : 1 ≤ m) (g : ZMod n → ℝ)
+    (hg : ∀ i, 0 < g i) (d : ℝ) (hd : ∑ i, g i = n * d) (i j : ZMod n) (uneven : g i ≠ g j) :
+    ringSum (fun r => A * exp (-κ * r)) m (fun _ : ZMod n => d)
+      < ringSum (fun r => A * exp (-κ * r)) m g :=
+  only_even_is_least _ (tunnelling_convex A κ hA hκ) m hm g hg d hd i j uneven
+
+end Stars
+
+/-- Jostling helps: a gap that swings by s either way tunnels cosh(κs) times as much on average. -/
+theorem jostling_helps (A κ d s : ℝ) :
+    (A * exp (-κ * (d - s)) + A * exp (-κ * (d + s))) / 2 = A * exp (-κ * d) * cosh (κ * s) := by
+  rw [cosh_eq, show -κ * (d - s) = -κ * d + κ * s by ring, show -κ * (d + s) = -κ * d + -(κ * s) by ring,
+    exp_add, exp_add]
+  ring
+
+/-! ### Why hot gas fuses well -/
+
+/-- **The sweet spot of hot fusion** (Gamow, 1928). In a gas of heat τ = kT few pairs have much energy E,
+    which costs E/τ, and slow pairs rarely tunnel, which costs b/√E. Write E = s². The total cost is least
+    at just one energy, s₀² with 2s₀³ = bτ, and it is 3s₀²/τ there. -/
+theorem gamow_peak (b τ s s₀ : ℝ) (hτ : 0 < τ) (hs : 0 < s) (h0 : 0 < s₀) (peak : 2 * s₀ ^ 3 = b * τ) :
+    3 * s₀ ^ 2 / τ ≤ s ^ 2 / τ + b / s ∧ (s ^ 2 / τ + b / s = 3 * s₀ ^ 2 / τ ↔ s = s₀) := by
+  have e : s ^ 2 / τ + b / s = 3 * s₀ ^ 2 / τ + (s - s₀) ^ 2 * (s + 2 * s₀) / (τ * s) := by
+    have : b = 2 * s₀ ^ 3 / τ := by rw [peak]; field_simp
+    rw [this]; field_simp; ring
+  constructor
+  · rw [e]; have : 0 ≤ (s - s₀) ^ 2 * (s + 2 * s₀) / (τ * s) := by positivity
+    linarith
+  · rw [e, add_eq_left, div_eq_zero_iff, or_iff_left (by positivity), mul_eq_zero,
+      or_iff_left (by positivity), sq_eq_zero_iff, sub_eq_zero]
+
+/-- **Hotter is easier**: the least cost falls as the gas heats up. -/
+theorem hotter_fuses_faster (b τ τ' s₀ s₁ : ℝ) (hb : 0 < b) (hτ : 0 < τ) (hot : τ < τ') (h0 : 0 < s₀)
+    (h1 : 0 < s₁) (peak : 2 * s₀ ^ 3 = b * τ) (peak' : 2 * s₁ ^ 3 = b * τ') :
+    3 * s₁ ^ 2 / τ' < 3 * s₀ ^ 2 / τ := by
+  have hτ' := hτ.trans hot
+  have u : ∀ s t : ℝ, 0 < s → 0 < t → 2 * s ^ 3 = b * t → 3 * s ^ 2 / t = 3 * b / (2 * s) :=
+    fun s t hs ht h => by rw [div_eq_div_iff ht.ne' (by positivity)]; linarith
+  rw [u _ _ h1 hτ' peak', u _ _ h0 hτ peak]
+  have : s₀ < s₁ := by
+    refine lt_of_pow_lt_pow_left₀ 3 h1.le ?_
+    have := mul_lt_mul_of_pos_left hot hb
+    linarith
+  exact div_lt_div_of_pos_left (by positivity) (by positivity) (by linarith)
+
+/-! ### Which stars are frozen -/
+
+/-- The grip: repulsion of neighbours of charge Z at distance a, over the heat k T. Here
+    2.307 × 10⁻²⁸ J m is e²/(4πε₀) and 1.381 × 10⁻²³ J/K is Boltzmann's constant. -/
+noncomputable def coulombGrip (Z a T : ℝ) : ℝ := Z ^ 2 * 2.307e-28 / (a * (1.381e-23 * T))
+
+/-- **The Sun is not a crystal.** In its core at 15 million kelvin, with at most 1.5 × 10³² nuclei per
+    cubic metre, the grip is below 1/2, even if all of them were helium. -/
+theorem sun_is_not_crystal (Z a N : ℝ) (hZ0 : 0 ≤ Z) (hZ : Z ≤ 2) (ha : 0 < a) (hN : 0 < N)
+    (dense : N ≤ 1.5e32) (spacing : 4 / 3 * π * a ^ 3 * N = 1) : coulombGrip Z a 1.5e7 < 1 / 2 := by
+  have low : 1e-11 < a := by
+    by_contra h
+    have h3 : a ^ 3 ≤ (1e-11) ^ 3 := pow_le_pow_left₀ ha.le (not_lt.mp h) 3
+    have : 4 / 3 * π * a ^ 3 * N ≤ 4 / 3 * 3.15 * (1e-11) ^ 3 * 1.5e32 := by
+      have := pi_lt_d2
+      gcongr
+    norm_num at this; linarith
+  rw [coulombGrip, div_lt_iff₀ (by positivity)]
+  have : Z ^ 2 ≤ 2 ^ 2 := pow_le_pow_left₀ hZ0 hZ 2
+  nlinarith
+
+/-- **An old white dwarf is a crystal.** With a carbon core (Z = 6) of at least 5 × 10³⁴ nuclei per cubic
+    metre, about a million times as dense as water, cooled to 1.9 million kelvin or less, the grip is
+    above 175. -/
+theorem old_dwarf_is_crystal (a N T : ℝ) (ha : 0 < a) (hT : 0 < T) (cold : T ≤ 1.9e6)
+    (dense : 5e34 ≤ N) (spacing : 4 / 3 * π * a ^ 3 * N = 1) : 175 < coulombGrip 6 a T := by
+  have high : a < 1.7e-12 := by
+    by_contra h
+    have h3 : (1.7e-12) ^ 3 ≤ a ^ 3 := pow_le_pow_left₀ (by norm_num) (not_lt.mp h) 3
+    have : 4 / 3 * 3.14 * (1.7e-12) ^ 3 * 5e34 ≤ 4 / 3 * π * a ^ 3 * N := by
+      have := pi_gt_d2
+      gcongr
+    norm_num at this; linarith
+  rw [coulombGrip, lt_div_iff₀ (by positivity)]
+  have : a * T ≤ 1.7e-12 * 1.9e6 := by gcongr
+  nlinarith
+
+/-! ## §91 The hidden symmetry
+
+The most serious objection to QTS (§76) is that a lattice picks out a frame of rest, and nature shows none.
+This section finds exactly where that frame comes from.
+
+Take the nodes of §84, with time and distance in matching units: every point of spacetime with whole-number
+coordinates. There is a boost, a change to a moving observer, that carries nodes to nodes and leaves none
+out (`boost_bijective`). It keeps every spacetime interval exactly (`boost_interval`). Repeated, it reaches
+speeds as near to light as you like (`no_fastest_boost`). So **the nodes have no frame of rest** among all
+these observers: each of them sees the very same nodes.
+
+The struts are another matter. If each node has finitely many struts, and at least one has any extent in
+time, the pattern cannot look the same to all of these observers (`struts_pick_a_frame`). The same holds
+for the weights of any rule with finitely many terms (`finite_rule_picks_a_frame`).
+
+So the preferred frame of §76 comes from the struts, not from the nodes, and the choice is sharp. Either
+struts are few and there is a preferred frame, or there is none and each node has infinitely many struts.
+This does not answer §76. It proves what an answer must look like: with these nodes, infinitely many struts
+at each, or some reason why the frame does not show.
+
+The theorems are for one tick per strut length of light travel. The wave rule on a cubic truss needs ticks
+shorter than that (§61), a case that is not covered here.
+
+**What is known.** Whole-number Lorentz transformations go back to Schild (1949). That a discrete spacetime
+with the full symmetry needs links without limit is a known theme of causal set theory. -/
+
+/-- The spacetime interval between the origin and a node, in units where light has speed 1. -/
+def interval (v : Node) : ℤ := -v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 + v 3 ^ 2
+
+/-- A boost between the first two directions, with a mirror in it, in whole numbers. -/
+def boost (v : Node) : Node :=
+  ![3 * v 0 + 2 * v 1 + 2 * v 2, 2 * v 0 + v 1 + 2 * v 2, 2 * v 0 + 2 * v 1 + v 2, v 3]
+
+/-- The way back. -/
+def unboost (v : Node) : Node :=
+  ![3 * v 0 - 2 * v 1 - 2 * v 2, -2 * v 0 + v 1 + 2 * v 2, -2 * v 0 + 2 * v 1 + v 2, v 3]
+
+/-- **Every interval is kept exactly**, so light still moves at the speed of light. -/
+theorem boost_interval (u v : Node) : interval (boost u - boost v) = interval (u - v) := by
+  simp [interval, boost]; ring
+
+theorem unboost_boost (v : Node) : unboost (boost v) = v := by
+  funext i; fin_cases i <;> simp [boost, unboost] <;> ring
+
+theorem boost_unboost (v : Node) : boost (unboost v) = v := by
+  funext i; fin_cases i <;> simp [boost, unboost] <;> ring
+
+/-- **Nodes go to nodes, and none is left out.** -/
+theorem boost_bijective : Function.Bijective boost :=
+  ⟨Function.LeftInverse.injective unboost_boost, Function.RightInverse.surjective boost_unboost⟩
+
+/-- One tick at rest, seen after n boosts. -/
+def seen (n : ℕ) : Node := boost^[n] ![1, 0, 0, 0]
+
+theorem seen_interval (n : ℕ) : interval (seen n) = -1 := by
+  induction n with
+  | zero => simp [seen, interval]
+  | succ n ih =>
+    have z : boost 0 = 0 := by funext i; fin_cases i <;> simp [boost]
+    have h := boost_interval (seen n) 0
+    rw [z, sub_zero, sub_zero] at h
+    rw [seen, Function.iterate_succ_apply', ← seen, h, ih]
+
+theorem seen_grows (n : ℕ) : (3 : ℤ) ^ n ≤ seen n 0 ∧ 0 ≤ seen n 1 ∧ 0 ≤ seen n 2 := by
+  induction n with
+  | zero => simp [seen]
+  | succ n ih =>
+    obtain ⟨a, b, c⟩ := ih
+    have p : (0 : ℤ) < 3 ^ n := by positivity
+    rw [seen, Function.iterate_succ_apply', ← seen]
+    simp only [boost, pow_succ, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    refine ⟨?_, ?_, ?_⟩ <;> linarith
+
+/-- **No fastest boost.** After n boosts the squared speed of something that was at rest is at least
+    1 − 1/9ⁿ, in units of light speed, and still below 1. -/
+theorem no_fastest_boost (n : ℕ) :
+    1 - 1 / 9 ^ n ≤ ((seen n 1 : ℝ) ^ 2 + (seen n 2 : ℝ) ^ 2 + (seen n 3 : ℝ) ^ 2) / (seen n 0 : ℝ) ^ 2 ∧
+      ((seen n 1 : ℝ) ^ 2 + (seen n 2 : ℝ) ^ 2 + (seen n 3 : ℝ) ^ 2) / (seen n 0 : ℝ) ^ 2 < 1 := by
+  have i : -(seen n 0 : ℝ) ^ 2 + (seen n 1 : ℝ) ^ 2 + (seen n 2 : ℝ) ^ 2 + (seen n 3 : ℝ) ^ 2 = -1 := by
+    exact_mod_cast seen_interval n
+  have g : (3 : ℝ) ^ n ≤ seen n 0 := by exact_mod_cast (seen_grows n).1
+  have p : (0 : ℝ) < 3 ^ n := by positivity
+  have t : 0 < (seen n 0 : ℝ) := p.trans_le g
+  have sq : (9 : ℝ) ^ n ≤ (seen n 0 : ℝ) ^ 2 := by
+    rw [show (9 : ℝ) ^ n = (3 ^ n) ^ 2 by rw [← pow_mul, mul_comm, pow_mul]; norm_num]
+    exact pow_le_pow_left₀ p.le g 2
+  have e : ((seen n 1 : ℝ) ^ 2 + (seen n 2 : ℝ) ^ 2 + (seen n 3 : ℝ) ^ 2) / (seen n 0 : ℝ) ^ 2
+      = 1 - 1 / (seen n 0 : ℝ) ^ 2 := by
+    rw [eq_sub_iff_add_eq, ← add_div, div_eq_one_iff_eq (by positivity)]; linarith
+  rw [e]
+  refine ⟨sub_le_sub_left (one_div_le_one_div_of_le (by positivity) sq) 1, ?_⟩
+  have : 0 < 1 / (seen n 0 : ℝ) ^ 2 := by positivity
+  linarith
+
+/-- **Finitely many struts pick a frame.** If a finite set of struts looks the same after the boost, none
+    of them has any extent in time. -/
+theorem struts_pick_a_frame (S : Finset Node) (same : ∀ v ∈ S, boost v ∈ S) :
+    ∀ v ∈ S, v 0 = 0 ∧ v 1 + v 2 = 0 := by
+  have back : ∀ v ∈ S, unboost v ∈ S := fun v hv => by
+    have im : S.image boost = S := Finset.eq_of_subset_of_card_le
+      (fun u hu => by obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hu; exact same x hx)
+      (Finset.card_image_of_injective S boost_bijective.1).ge
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp (im.symm ▸ hv)
+    rwa [unboost_boost]
+  have still : ∀ v ∈ S, v 0 = 0 := by
+    intro v hv
+    obtain ⟨m, hm, top⟩ := S.exists_max_image (fun u => |u 0|) ⟨v, hv⟩
+    have a := top _ (same m hm)
+    have b := top _ (back m hm)
+    have s : boost m 0 + unboost m 0 = 6 * m 0 := by simp [boost, unboost]; ring
+    have six : |6 * m 0| ≤ |m 0| + |m 0| := by rw [← s]; exact (abs_add_le _ _).trans (add_le_add a b)
+    rw [abs_mul, show |(6 : ℤ)| = 6 by norm_num] at six
+    have := top v hv
+    have := abs_nonneg (v 0)
+    exact abs_eq_zero.mp (by omega)
+  intro v hv
+  have h := still _ (same v hv)
+  have := still v hv
+  simp [boost] at h
+  exact ⟨this, by omega⟩
+
+/-- **So does every rule with finitely many terms.** Weights w on the struts, zero on all but finitely
+    many, that are the same for both observers vanish on every strut with any extent in time. -/
+theorem finite_rule_picks_a_frame (w : Node → ℝ) (few : (Function.support w).Finite)
+    (same : ∀ v, w (boost v) = w v) (v : Node) (hv : v 0 ≠ 0) : w v = 0 := by
+  by_contra h
+  refine hv (struts_pick_a_frame few.toFinset (fun u hu => ?_) v (by simpa using h)).1
+  simp only [Set.Finite.mem_toFinset, Function.mem_support] at hu ⊢
+  rwa [same]
+
 /-! ## Axiom audit -/
 
 #print axioms planck_bridge
@@ -10603,5 +11762,67 @@ end Falling
 #print axioms rest_matter_falls
 #print axioms light_falls_double
 #print axioms nearly_alike
+#print axioms hop_mono
+#print axioms hop_range
+#print axioms home_range
+#print axioms home_mono
+#print axioms home_tendsto
+#print axioms homing_range
+#print axioms homing_start
+#print axioms homing_edge
+#print axioms homing_hop
+#print axioms lost_range
+#print axioms lap_hop
+#print axioms well_depth
+#print axioms depth_from_entanglement
+#print axioms node_mass_bound
+#print axioms node_mass_limit
+#print axioms escape_iff_lost
+#print axioms massive_tick_limit
+#print axioms mass_spoils_perfect_light
+#print axioms Well.test
+#print axioms well_exists
+#print axioms gravity_counts_visits
+#print axioms action_reaction
+#print axioms energy_squares
+#print axioms more_struts_shallower
+#print axioms merging_counts_nodes
+#print axioms struts_never_trap
+#print axioms fall_by_tone
+#print axioms mem_level
+#print axioms onto_sum
+#print axioms level_shift
+#print axioms level_shift_all
+#print axioms level_weight
+#print axioms level_card
+#print axioms level_step
+#print axioms water_cost
+#print axioms triangular_sum
+#print axioms corner_frees
+#print axioms layers_deepen
+#print axioms flat_traps
+#print axioms reach_sum
+#print axioms reach_pos
+#print axioms mean_le
+#print axioms even_is_least
+#print axioms only_even_is_least
+#print axioms repulsion_convex
+#print axioms tunnelling_convex
+#print axioms repulsion_makes_crystals
+#print axioms crystal_fuses_least
+#print axioms jostling_helps
+#print axioms gamow_peak
+#print axioms hotter_fuses_faster
+#print axioms sun_is_not_crystal
+#print axioms old_dwarf_is_crystal
+#print axioms boost_interval
+#print axioms unboost_boost
+#print axioms boost_unboost
+#print axioms boost_bijective
+#print axioms seen_interval
+#print axioms seen_grows
+#print axioms no_fastest_boost
+#print axioms struts_pick_a_frame
+#print axioms finite_rule_picks_a_frame
 
 end QTS

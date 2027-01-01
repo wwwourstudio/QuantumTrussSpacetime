@@ -12,6 +12,8 @@ This repository works out what follows, in [Lean 4](https://lean-lang.org) with 
 
 | If you want | Go to |
 |---|---|
+| The best findings, and what was known before | [`docs/nuggets.md`](docs/nuggets.md) |
+| Everything about stars, audited | [`docs/stars.md`](docs/stars.md) |
 | The argument as pictures, from the bottom up | [`docs/dependency-graphs.md`](docs/dependency-graphs.md) |
 | The testable predictions and what measurements say | [`paper/truss-dispersion.pdf`](paper/truss-dispersion.pdf) |
 | Everything in one Lean file | [`QTS.lean`](QTS.lean) |
@@ -53,6 +55,23 @@ These are the equations of weak gravity. The full equations of general relativit
 
 **Matter falls (§86).** Matter that runs its wave rule on stretched struts is pushed by the slope of gravity, exactly, node by node: `gravity_pushes`. A wide packet at rest then falls: `rest_matter_falls`. Its mass drops out, except for a correction of λM/4, where M is the squared mass in truss units. So QTS says heavier elementary waves fall very slightly faster: by less than 1 part in 10³⁸ for a proton's mass, if the struts are a Planck length long. That is far too small to measure. Light crossing the slope falls twice as much: `light_falls_double`. That packets follow the ray rule is assumed.
 
+**The hidden symmetry (§91).** The most serious objection to QTS is that a lattice should pick out a frame of rest, and nature shows none. This locates the problem:
+
+- The nodes, one tick per strut length of light travel, look exactly the same to a family of moving observers, at speeds as near to light as you like: `boost_bijective`, `boost_interval`, `no_fastest_boost`.
+- A pattern with finitely many struts at each node cannot, if any strut has an extent in time: `struts_pick_a_frame`. Nor can any rule with finitely many terms: `finite_rule_picks_a_frame`.
+
+So the preferred frame comes from the struts, not the nodes. This does not remove the objection, but it narrows what an answer can be: infinitely many struts at each node, or a reason why the frame does not show. Whole-number boosts go back to [Schild 1949](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/discrete-spacetime-and-integral-lorentztransformations/27EE727F21012449B8A3B095B900CC72).
+
+**Gravity is a chance (§87–§89). Let a walker hop at random along the struts. The pull of a mass, on a truss of any shape, follows the walker:
+
+- The potential at a place is that at the mass times the chance that a walker from there finds the mass: `well_exists`.
+- Depth of the well × strut weight at the mass × chance of never coming back = 4πGM: `well_depth`.
+- A mass can be escaped exactly when a walker can get lost: `escape_iff_lost`.
+- One corner of three-dimensional space is enough to let you escape, whatever else is attached: `corner_frees`. In flat space you never can: `flat_traps`.
+- Masses at rest pull each other equally: `action_reaction`. Adding entanglement never deepens a well: `more_struts_shallower`.
+
+The mathematics is classical for electrical networks (Pólya, Nash-Williams, Rayleigh, Foster). We found no earlier source that reads it as gravity; the [list of nuggets](docs/nuggets.md) says what was searched.
+
 **Electric and magnetic fields (§84).** If each strut carries one number, the fields on the faces obey Maxwell's equations: `no_monopoles`, `gauge_invisible`, `charge_conserved`. In empty space each part of the field follows the wave rule of light: `light_is_maxwell`. This is standard lattice gauge theory, checked in Lean. Photons are not derived yet.
 
 ## Predictions for cosmic rays
@@ -70,7 +89,8 @@ This is the subject of the [paper](paper/truss-dispersion.pdf) (§59, §60, §66
 - **Entanglement.** A truss of definite states with local rules cannot reproduce what experiments see, so the truss must be quantum or have links that reach across: `classical_truss_bell`, `bell_escape` (§72).
 - **Matter.** Built axis by axis on a cubic truss, it comes in at least eight species: `eight_species` (§74).
 - **Momentum** on a ring of struts is conserved exactly when all struts are equal: `momentum_iff_even` (§75).
-- **Three dimensions.** If pull spreads evenly, stable orbits and escape are both possible only in three: `only_three` (§65).
+- **Three dimensions.** If pull spreads evenly, stable orbits and escape are both possible only in three: `only_three` (§65). Escape needs no even spreading: `corner_frees` (§89).
+- **Stars.** The Sun is not a crystal, but the cores of old white dwarfs are: `sun_is_not_crystal`, `old_dwarf_is_crystal`. At the same density a perfect crystal fuses slowest: `crystal_fuses_least` (§90). This is ordinary physics and does not test QTS. See the [star audit](docs/stars.md).
 - **Time.** News travels at most one strut per tick, `speed_limit`, and leaking heat never returns to an unequal state, `no_return` (§61, §62).
 - **Galaxies.** Struts with a linear response cannot explain galaxy rotation: `linear_truss_not_tully_fisher` (§49).
 
@@ -122,7 +142,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 663 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 563 of them. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 725 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 625 of them. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
 
 ## Feedback
 

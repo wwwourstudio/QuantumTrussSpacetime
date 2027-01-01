@@ -520,6 +520,325 @@ flowchart BT
   classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
 ```
 
+### `well_depth`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("LinearOrder.supConvergenceClass<br/>tendsto_atTop_ciSup")]:::base
+  n2[("tendsto_const_nhds<br/>tendsto_nhds_unique")]:::base
+  n3[("Filter.Tendsto.const_mul<br/>Filter.Tendsto.div_const<br/>tendsto_finsetSum<br/>tendsto_nhds_unique")]:::base
+  n4[("tendsto_const_nhds<br/>tendsto_nhds_unique")]:::base
+  n5[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n6("V4"):::definition
+  n7("grip"):::definition
+  n8("lap"):::definition
+  n9("runArr"):::definition
+  n10("verlet"):::definition
+  n11("hop"):::definition
+  n12["lap_selfadjoint"]:::proved
+  n13("vol"):::definition
+  n14("home"):::definition
+  n15["hop_mono"]:::proved
+  n16["hop_range"]:::proved
+  n17("joined"):::definition
+  n18["vol_add1"]:::proved
+  n19["vol_add2"]:::proved
+  n20["vol_add3"]:::proved
+  n21["vol_smul1"]:::proved
+  n22["vol_smul2"]:::proved
+  n23["vol_smul3"]:::proved
+  n24("evened"):::definition
+  n25("homing"):::definition
+  n26["lap_hop"]:::proved
+  n27("lost"):::definition
+  n28("[anonymous]"):::definition
+  n29["home.eq_def"]:::proved
+  n30["home_range"]:::proved
+  n31["home_mono"]:::proved
+  n32["home_tendsto"]:::proved
+  n33["homing_edge"]:::proved
+  n34["homing_hop"]:::proved
+  n35["homing_start"]:::proved
+  n36["well_depth"]:::proved
+  n0 --> n12
+  n0 --> n15
+  n0 --> n16
+  n0 --> n18
+  n0 --> n19
+  n0 --> n20
+  n0 --> n21
+  n0 --> n22
+  n0 --> n23
+  n0 --> n26
+  n0 --> n29
+  n5 --> n1
+  n1 --> n32
+  n5 --> n2
+  n2 --> n33
+  n5 --> n3
+  n3 --> n34
+  n5 --> n4
+  n4 --> n35
+  n5 --> n0
+  n7 --> n11
+  n8 --> n12
+  n6 --> n13
+  n11 --> n14
+  n11 --> n15
+  n11 --> n16
+  n13 --> n17
+  n13 --> n18
+  n13 --> n19
+  n13 --> n20
+  n13 --> n21
+  n13 --> n22
+  n13 --> n23
+  n17 --> n24
+  n14 --> n25
+  n11 --> n26
+  n8 --> n26
+  n25 --> n27
+  n24 --> n28
+  n14 --> n28
+  n9 --> n28
+  n10 --> n28
+  n18 --> n28
+  n19 --> n28
+  n20 --> n28
+  n21 --> n28
+  n22 --> n28
+  n23 --> n28
+  n28 --> n29
+  n29 --> n30
+  n16 --> n30
+  n30 --> n31
+  n15 --> n31
+  n31 --> n32
+  n25 --> n32
+  n32 --> n33
+  n32 --> n34
+  n32 --> n35
+  n33 --> n36
+  n34 --> n36
+  n35 --> n36
+  n26 --> n36
+  n12 --> n36
+  n27 --> n36
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `action_reaction`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Real.pi_pos")]:::base
+  n2[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n3("lap"):::definition
+  n4("Well"):::definition
+  n5["lap_selfadjoint"]:::proved
+  n6["Well.test"]:::proved
+  n7["action_reaction"]:::proved
+  n0 --> n5
+  n0 --> n6
+  n2 --> n1
+  n1 --> n7
+  n2 --> n0
+  n3 --> n4
+  n3 --> n5
+  n4 --> n6
+  n6 --> n7
+  n5 --> n7
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `corner_frees`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Real.pi_pos")]:::base
+  n2[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n3("lap"):::definition
+  n4("level"):::definition
+  n5("onto"):::definition
+  n6["triangular_sum"]:::proved
+  n7("water"):::definition
+  n8("Well"):::definition
+  n9("below"):::definition
+  n10["energy_squares"]:::proved
+  n11["mem_level"]:::proved
+  n12["onto_sum"]:::proved
+  n13["Well.test"]:::proved
+  n14["level_weight"]:::proved
+  n15["level_shift"]:::proved
+  n16["level_shift_all"]:::proved
+  n17["level_card"]:::proved
+  n18["level_step"]:::proved
+  n19["water_cost"]:::proved
+  n20["corner_frees"]:::proved
+  n0 --> n6
+  n0 --> n10
+  n0 --> n11
+  n0 --> n12
+  n0 --> n13
+  n2 --> n1
+  n1 --> n20
+  n2 --> n0
+  n3 --> n8
+  n4 --> n9
+  n3 --> n10
+  n4 --> n11
+  n5 --> n12
+  n8 --> n13
+  n11 --> n14
+  n11 --> n15
+  n12 --> n15
+  n15 --> n16
+  n16 --> n17
+  n14 --> n17
+  n17 --> n18
+  n7 --> n18
+  n17 --> n19
+  n7 --> n19
+  n13 --> n20
+  n9 --> n20
+  n10 --> n20
+  n18 --> n20
+  n6 --> n20
+  n19 --> n20
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `flat_traps`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Real.pi_pos<br/>Real.tendsto_sum_range_one_div_nat_succ_atTop")]:::base
+  n2[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n3("lap"):::definition
+  n4("Well"):::definition
+  n5["energy_squares"]:::proved
+  n6["lap_add_smul"]:::proved
+  n7["lap_selfadjoint"]:::proved
+  n8["Well.test"]:::proved
+  n9["layers_deepen"]:::proved
+  n10["flat_traps"]:::proved
+  n0 --> n5
+  n0 --> n6
+  n0 --> n7
+  n0 --> n8
+  n2 --> n1
+  n1 --> n10
+  n2 --> n0
+  n3 --> n4
+  n3 --> n5
+  n3 --> n6
+  n3 --> n7
+  n4 --> n8
+  n8 --> n9
+  n5 --> n9
+  n6 --> n9
+  n7 --> n9
+  n9 --> n10
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+## The hidden symmetry
+
+### `no_fastest_boost`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("Node"):::definition
+  n3("interval"):::definition
+  n4("boost"):::definition
+  n5["boost_interval"]:::proved
+  n6("seen"):::definition
+  n7["seen_grows"]:::proved
+  n8["seen_interval"]:::proved
+  n9["no_fastest_boost"]:::proved
+  n0 --> n5
+  n0 --> n7
+  n1 --> n0
+  n2 --> n3
+  n3 --> n4
+  n4 --> n5
+  n4 --> n6
+  n6 --> n7
+  n5 --> n8
+  n6 --> n8
+  n7 --> n9
+  n8 --> n9
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `finite_rule_picks_a_frame`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("Node"):::definition
+  n3("interval"):::definition
+  n4("boost"):::definition
+  n5("unboost"):::definition
+  n6["boost_unboost"]:::proved
+  n7["unboost_boost"]:::proved
+  n8["boost_bijective"]:::proved
+  n9["struts_pick_a_frame"]:::proved
+  n10["finite_rule_picks_a_frame"]:::proved
+  n0 --> n6
+  n0 --> n7
+  n1 --> n0
+  n2 --> n3
+  n3 --> n4
+  n3 --> n5
+  n4 --> n6
+  n5 --> n6
+  n4 --> n7
+  n5 --> n7
+  n6 --> n8
+  n7 --> n8
+  n8 --> n9
+  n9 --> n10
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
 ## The four assumptions behind weak gravity
 
 ### `lengths_fix_tensor`
@@ -879,65 +1198,71 @@ flowchart BT
   n0[("Algebra and logic<br/>(Mathlib)")]:::base
   n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
   n2("V4"):::definition
-  n3("runArr"):::definition
-  n4("verlet"):::definition
-  n5("TrussRule"):::definition
-  n6("vol"):::definition
-  n7("joined"):::definition
-  n8["vol_add1"]:::proved
-  n9["vol_add2"]:::proved
-  n10["vol_add3"]:::proved
-  n11["vol_same"]:::proved
-  n12["vol_smul1"]:::proved
-  n13["vol_smul2"]:::proved
-  n14["vol_smul3"]:::proved
-  n15["vol_swap"]:::proved
-  n16("evened"):::definition
-  n17("[anonymous]"):::definition
-  n18("layer3"):::definition
-  n19("layer2"):::definition
-  n20("ruleOf"):::definition
-  n21["rule_geometry"]:::proved
-  n22["every_geometry"]:::proved
-  n0 --> n8
-  n0 --> n9
-  n0 --> n10
+  n3("grip"):::definition
+  n4("runArr"):::definition
+  n5("verlet"):::definition
+  n6("TrussRule"):::definition
+  n7("hop"):::definition
+  n8("vol"):::definition
+  n9("home"):::definition
+  n10("joined"):::definition
+  n11["vol_add1"]:::proved
+  n12["vol_add2"]:::proved
+  n13["vol_add3"]:::proved
+  n14["vol_same"]:::proved
+  n15["vol_smul1"]:::proved
+  n16["vol_smul2"]:::proved
+  n17["vol_smul3"]:::proved
+  n18["vol_swap"]:::proved
+  n19("evened"):::definition
+  n20("[anonymous]"):::definition
+  n21("layer3"):::definition
+  n22("layer2"):::definition
+  n23("ruleOf"):::definition
+  n24["rule_geometry"]:::proved
+  n25["every_geometry"]:::proved
   n0 --> n11
   n0 --> n12
   n0 --> n13
   n0 --> n14
   n0 --> n15
-  n0 --> n21
+  n0 --> n16
+  n0 --> n17
+  n0 --> n18
+  n0 --> n24
   n1 --> n0
-  n2 --> n5
   n2 --> n6
-  n6 --> n7
-  n6 --> n8
-  n6 --> n9
-  n6 --> n10
-  n6 --> n11
-  n6 --> n12
-  n6 --> n13
-  n6 --> n14
-  n6 --> n15
-  n7 --> n16
-  n16 --> n17
-  n3 --> n17
-  n4 --> n17
+  n3 --> n7
+  n2 --> n8
+  n7 --> n9
+  n8 --> n10
+  n8 --> n11
+  n8 --> n12
+  n8 --> n13
+  n8 --> n14
+  n8 --> n15
+  n8 --> n16
   n8 --> n17
-  n9 --> n17
-  n10 --> n17
-  n12 --> n17
-  n13 --> n17
-  n14 --> n17
-  n17 --> n18
-  n18 --> n19
-  n5 --> n20
+  n8 --> n18
+  n10 --> n19
   n19 --> n20
+  n9 --> n20
+  n4 --> n20
+  n5 --> n20
   n11 --> n20
+  n12 --> n20
+  n13 --> n20
   n15 --> n20
+  n16 --> n20
+  n17 --> n20
   n20 --> n21
   n21 --> n22
+  n6 --> n23
+  n22 --> n23
+  n14 --> n23
+  n18 --> n23
+  n23 --> n24
+  n24 --> n25
   classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
   classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
   classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff

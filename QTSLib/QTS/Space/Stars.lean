@@ -79,8 +79,9 @@ theorem sun_pressure_floor : 4.4e13 < SI.G * 1.989e30 ^ 2 / (8 * π * 6.957e8 ^ 
 
 end ShellStar
 
-/-- Stars have negative heat capacity: with the virial relation 2K + U = 0, thermal energy K rises
-    by exactly the energy lost to space. -/
+/-- Losing energy speeds a star's particles up: with the virial relation 2K + U = 0, their energy of
+    motion K rises by exactly the energy lost to space. In a star of ordinary gas that means it gets
+    hotter. In a white dwarf K is mostly not heat, and the star cools. -/
 theorem star_heats_as_it_radiates (K₁ U₁ K₂ U₂ lost : ℝ) (v₁ : 2 * K₁ + U₁ = 0)
     (v₂ : 2 * K₂ + U₂ = 0) (h : K₂ + U₂ = K₁ + U₁ - lost) : K₂ = K₁ + lost := by linarith
 

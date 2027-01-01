@@ -13,6 +13,9 @@
     Einstein's linear equations       follow, and Newton's law solves them (§69)
     Energy and momentum of matter     are conserved exactly, and are what gravity answers to (§85)
     Matter on stretched struts        falls, whatever its mass, and light twice as much (§86)
+    Escaping a mass                   is possible on any shape holding a corner of 3D space (§89)
+    Nodes                             have no frame of rest; finitely many struts pick one (§91)
+    Masses at rest                    pull each other equally, whatever the shape (§88)
     Electric and magnetic fields      obey Maxwell's equations on the struts (§84)
     One strut energy                  gives Poisson's law and the wave rule (§67)
 
@@ -118,6 +121,11 @@
   §84 Electromagnetism              — Maxwell's equations, conserved charge, light as a wave of the field
   §85 Matter makes gravity          — energy and momentum conserved on the truss, and what gravity answers to
   §86 Matter falls                  — the push of gravity, falling, and light falling twice as much
+  §87 The wanderer                  — a well's depth is a random walker's chance of getting lost
+  §88 Laws for any shape            — gravity as a chance, action = reaction, entanglement and wells
+  §89 Three dimensions              — one corner of 3D space lets you escape; flat space never does
+  §90 Crystal stars                 — which stars are lattices, and why crystals fuse least
+  §91 The hidden symmetry           — nodes have no frame of rest; finitely many struts must pick one
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -218,6 +226,11 @@ import QTS.Origins.EveryGeometry
 import QTS.Origins.Electromagnetism
 import QTS.Origins.MatterGravity
 import QTS.Origins.Falling
+import QTS.Origins.Wanderer
+import QTS.Origins.AnyShape
+import QTS.Origins.ThreeDimensions
+import QTS.Origins.Stars
+import QTS.Origins.HiddenSymmetry
 
 open Real Filter Topology
 
@@ -788,5 +801,67 @@ namespace QTS
 #print axioms rest_matter_falls
 #print axioms light_falls_double
 #print axioms nearly_alike
+#print axioms hop_mono
+#print axioms hop_range
+#print axioms home_range
+#print axioms home_mono
+#print axioms home_tendsto
+#print axioms homing_range
+#print axioms homing_start
+#print axioms homing_edge
+#print axioms homing_hop
+#print axioms lost_range
+#print axioms lap_hop
+#print axioms well_depth
+#print axioms depth_from_entanglement
+#print axioms node_mass_bound
+#print axioms node_mass_limit
+#print axioms escape_iff_lost
+#print axioms massive_tick_limit
+#print axioms mass_spoils_perfect_light
+#print axioms Well.test
+#print axioms well_exists
+#print axioms gravity_counts_visits
+#print axioms action_reaction
+#print axioms energy_squares
+#print axioms more_struts_shallower
+#print axioms merging_counts_nodes
+#print axioms struts_never_trap
+#print axioms fall_by_tone
+#print axioms mem_level
+#print axioms onto_sum
+#print axioms level_shift
+#print axioms level_shift_all
+#print axioms level_weight
+#print axioms level_card
+#print axioms level_step
+#print axioms water_cost
+#print axioms triangular_sum
+#print axioms corner_frees
+#print axioms layers_deepen
+#print axioms flat_traps
+#print axioms reach_sum
+#print axioms reach_pos
+#print axioms mean_le
+#print axioms even_is_least
+#print axioms only_even_is_least
+#print axioms repulsion_convex
+#print axioms tunnelling_convex
+#print axioms repulsion_makes_crystals
+#print axioms crystal_fuses_least
+#print axioms jostling_helps
+#print axioms gamow_peak
+#print axioms hotter_fuses_faster
+#print axioms sun_is_not_crystal
+#print axioms old_dwarf_is_crystal
+#print axioms boost_interval
+#print axioms unboost_boost
+#print axioms boost_unboost
+#print axioms boost_bijective
+#print axioms seen_interval
+#print axioms seen_grows
+#print axioms no_fastest_boost
+#print axioms struts_pick_a_frame
+#print axioms finite_rule_picks_a_frame
 
 end QTS

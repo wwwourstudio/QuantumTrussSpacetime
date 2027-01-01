@@ -76,7 +76,14 @@ What the theorems rest on, in groups.
 * Matter as the source of gravity (§85): gravity couples to the energy and momentum of the wave and to
   nothing else. The strength is not predicted.
 * Gravity acting on matter (§86): matter runs its rule on the stretched struts, to first order, and wide
-  packets follow the ray rule. That both directions come from one energy is not proved.
+  packets follow the ray rule. That both directions come from one energy is proved only for masses at
+  rest (§88).
+* Wells of any shape (§87–§89): the weak-field rule of §9b, one mass at rest, and a potential that is zero
+  at the edge of the region.
+* The hidden symmetry (§91): nodes with whole-number coordinates, one tick per strut length of light
+  travel.
+* Crystal stars (§90): nuclei on a ring, tunnelling at a fixed decay length, freezing near Γ = 175, and
+  measured densities and temperatures. This is ordinary physics and does not use the truss.
 * Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
   §66).
 * A strut's weight is its entanglement, and horizon area counts entangled pairs (§53). The first is

@@ -1,0 +1,36 @@
+# The best nuggets
+
+An audit on 1 January 2027 for results in QTS that had gone unnoticed, followed by a search of the literature for each.
+
+"No earlier source found" means only that a few web searches found none. It is not proof that a result is new. An expert in the field should check before anyone claims so.
+
+## New in Lean
+
+| Nugget | Theorem | Known before? |
+|---|---|---|
+| **The nodes have no frame of rest; the struts make one.** Whole-number nodes look the same to observers at speeds as near to light as you like, and no finite pattern of struts with an extent in time does | `no_fastest_boost`, `struts_pick_a_frame` (§91) | Whole-number boosts: Schild 1949. That links must then be without limit is a known theme of causal set theory |
+| **Gravity is the chance of finding the mass.** The potential at a place is that at the mass times the chance that a random walker from there reaches the mass before it is lost | `well_exists` (§88) | The mathematics is classical for electrical networks. No earlier source found for the reading as gravity |
+| **The well and the wanderer.** Depth × strut weight at the mass × chance of never returning = 4πGM, on a truss of any shape | `well_depth` (§87) | As above |
+| **A mass can be escaped exactly when a random walker can get lost** | `escape_iff_lost` (§87) | As above |
+| **One corner of 3D space sets you free**, whatever else is attached. The bound comes from 1 + 1/3 + 1/6 + 1/10 + … = 2 | `corner_frees` (§89) | Pólya 1921, in the language of gravity |
+| **Flatland is a trap** | `flat_traps` (§89) | Nash-Williams 1959, likewise |
+| **More entanglement never deepens a well** | `more_struts_shallower`, `struts_never_trap` (§88) | Rayleigh's monotonicity law. No earlier source found for the reading |
+| **Merging counts nodes.** The energy of merging neighbours, added over all struts, gives the number of nodes, whatever the shape | `merging_counts_nodes` (§88) | Foster's theorem, 1949. No earlier source found for the reading |
+| **Action equals reaction** for masses at rest | `action_reaction` (§88) | Reciprocity of networks |
+| **Mass spoils perfect light.** If anything has mass, light along a body diagonal must lag a little | `mass_spoils_perfect_light` (§87) | No earlier source found. A mass ceiling from discrete time is known ([Norton and Jaroszkiewicz 1997](https://arxiv.org/abs/hep-th/9703080)) |
+| **Crystals form for the reason they fuse least** | `even_is_least` (§90) | Standard physics |
+
+## Already in QTS
+
+| Nugget | Theorem | Known before? |
+|---|---|---|
+| **Heavier things fall very slightly faster on a truss**, by 1/cos² of half their phase per tick | `rest_matter_falls` (§86), `fall_by_tone` (§88) | No earlier source found for this formula. It is about 1 part in 10³⁸ for a proton, far too small to measure |
+| **Energy and momentum conserved exactly**, with ticks and struts both discrete | `matter_conserved` (§85) | Related results are common in numerical mathematics. This form was not searched for in depth |
+
+## The biggest claim within reach
+
+Of the large unsolved claims, the one that gave way was **why gravity lets go in three dimensions**. §65 assumed round shells. §87 and §89 need no particular shape.
+
+The biggest one still open is the **everyday-effects problem** (§76): a lattice with a preferred frame should normally show up strongly once forces are included. It remains the most serious objection to QTS.
+
+**This is the result that would change everything.** §91 shows where to look. The nodes already have the symmetry that nature shows; finitely many struts lose it. If a stable wave rule with infinitely many struts kept it, and its far struts faded fast enough, the objection would fall for that rule. Nobody has shown that for QTS. §91 covers one tick per strut length of light travel, while the present cubic rule needs shorter ticks.

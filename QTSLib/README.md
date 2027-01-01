@@ -135,11 +135,16 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Origins.Electromagnetism` — Maxwell's equations on the struts, conserved charge (§84)
 - `QTS.Origins.MatterGravity` — Matter's energy and momentum as the source of gravity (§85)
 - `QTS.Origins.Falling` — Gravity pushes matter and light, and they fall (§86)
+- `QTS.Origins.Wanderer` — Gravity wells and random walks (§87)
+- `QTS.Origins.AnyShape` — Laws of gravity for a truss of any shape (§88)
+- `QTS.Origins.ThreeDimensions` — Why three dimensions let you escape (§89)
+- `QTS.Origins.Stars` — Which stars are crystals, and why crystals fuse least (§90)
+- `QTS.Origins.HiddenSymmetry` — The nodes share Einstein's symmetry; few struts cannot (§91)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 563 of the 663 theorems; every one
+`QTS.lean` imports every module and runs `#print axioms` on 625 of the 725 theorems; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.
