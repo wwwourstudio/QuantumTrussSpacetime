@@ -30,6 +30,10 @@ What the theorems rest on, in groups.
   holds for every stable tick and every direction.
 * The lag factor χ = Σnᵢ⁴ − λ used in §66 is proved in §68, with an error bound.
 * The double pull on light (the lapse in §37) follows in §69 from the assumptions listed there.
+* The four assumptions of §69. Strut lengths of a braced cell are a symmetric tensor (§77).
+  Relabelling has no effect exactly when energy sits only in misfit (§78). An energy exists because
+  closed cycles give no free work (§79). One geometry for gravity follows from these (§80), and it
+  is light's if the two share the same 45° members (§82).
 
 **2. Known mathematics not yet in Mathlib.**
 * Schläfli's identity in 3D/4D (`Regge4.schlafli`), required only on admissible (nondegenerate) edge
@@ -48,9 +52,8 @@ What the theorems rest on, in groups.
 * Space travel (§58): special relativity, momentum conservation in the ship's frame, thrust 2P/c on
   a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
   say which waves could keep pace with a ship, not how strongly it couples to them.
-* Weak gravity (§69): small changes of strut lengths form a symmetric tensor field, relabelling
-  nodes has no effect, and space and time directions share one speed c. Only the linear equations
-  follow. The full theory and its smooth limit are open.
+* Weak gravity (§69): only the linear equations follow. That the full equations of triangulated space
+  converge to Einstein's is the conclusion of published studies, not proved here.
 * Bell test (§72): switch settings are independent of the truss's starting state.
 * Three dimensions (§65): pull spreads evenly over a surface growing as r^(d−1); Newtonian orbits.
 
@@ -63,6 +66,10 @@ What the theorems rest on, in groups.
   its rules are local (§61).
 * Struts store energy quadratically, the action is stationary, and mass loads the truss with
   strength 4πG (§67).
+* Gravity (§69, §77–§81): the truss is braced by diagonals into triangles, each cell is flat inside,
+  energy is stored only where members do not fit, slow closed cycles give no net work, and
+  gravity and light share the same 45° members, in every direction. The last can be tested: it
+  predicts equal speeds, which GW170817 confirms to about 10⁻¹⁵.
 * Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
   §66).
 * A strut's weight is its entanglement, and horizon area counts entangled pairs (§53). The first is

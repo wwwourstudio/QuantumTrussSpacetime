@@ -111,26 +111,86 @@ def subgraph(top):
 P, A, M, O = "proved", "assumed", "measured", "open"
 
 gravity = overview({
-    "tensor": (A, "Small changes of strut lengths<br/>form a symmetric tensor field"),
-    "label": (A, "Relabelling nodes<br/>changes nothing physical"),
-    "energy": (A, "The rule comes from an energy<br/>with two differences"),
-    "speed": (A, "Space and time directions<br/>share one speed c"),
+    "braced": (A, "The truss is braced into triangles;<br/>each cell is flat inside"),
+    "fit": (A, "Energy is stored only where<br/>members do not fit"),
+    "cycle": (A, "A closed cycle<br/>gives no free work"),
+    "null": (A, "Gravity and light share<br/>the same 45° members"),
     "quad": (A, "Struts store energy quadratically;<br/>mass loads them with strength 4πG"),
-    "forces": (P, "Five free numbers become two", "relabelling_forces"),
-    "sym": (P, "Two become one", "energy_symmetric"),
-    "einstein": (P, "Einstein's linear equations,<br/>up to one strength", "einstein_forced"),
+    "tensor": (P, "1. Strut lengths are a tensor", "lengths_fix_tensor"),
+    "label": (P, "2. Relabelling changes nothing", "blind_iff_misfit"),
+    "energy": (P, "3. There is an energy", "no_free_work_iff", "energy_exists"),
+    "geometry": (P, "Gravity has one geometry", "one_geometry"),
+    "speed": (P, "4. One speed, that of light:<br/>Einstein's linear equations", "light_fixes_gravity"),
     "conserved": (P, "Matter must be conserved", "source_conserved"),
     "poisson": (P, "Poisson's law on the truss", "poisson_from_energy"),
     "newton": (P, "Newton's gravity solves them", "newton_from_einstein"),
     "light": (P, "Light feels twice the pull", "light_feels_double"),
     "G": (M, "Strength of gravity G"),
-    "self": (O, "Gravity's own energy acts as a source<br/>on the truss, at every order"),
-    "smooth": (O, "The truss has a smooth limit<br/>with no preferred direction"),
-    "gr": (O, "Full general relativity"),
-}, [("tensor", "forces"), ("label", "forces"), ("speed", "forces"), ("energy", "sym"),
-    ("forces", "einstein"), ("sym", "einstein"), ("einstein", "conserved"), ("einstein", "newton"),
+    "gr": (O, "Full general relativity:<br/>published studies of triangulated space<br/>find it, not yet proved here"),
+}, [("braced", "tensor"), ("fit", "label"), ("cycle", "energy"), ("tensor", "geometry"), ("label", "geometry"),
+    ("energy", "geometry"), ("geometry", "speed"), ("null", "speed"), ("speed", "conserved"), ("speed", "newton"),
     ("quad", "poisson"), ("poisson", "newton", 1), ("newton", "light"), ("G", "newton"),
-    ("conserved", "self"), ("einstein", "self"), ("self", "gr"), ("smooth", "gr"), ("light", "gr", 1)])
+    ("conserved", "gr"), ("light", "gr", 1)])
+
+four = {
+    "1. Small changes of strut lengths form a tensor field (§77)": (overview({
+        "tri": (A, "Diagonals split every cell<br/>into triangles"),
+        "flat": (A, "Each cell is flat inside"),
+        "ax": (P, "Axis struts give the diagonal entries", "stretch_axis"),
+        "br": (P, "Diagonals give the rest", "stretch_brace"),
+        "fix": (P, "Lengths and tensor are<br/>the same information", "lengths_fix_tensor"),
+        "no": (P, "Without diagonals a cell shears<br/>and no strut notices", "unbraced_shears"),
+    }, [("flat", "ax"), ("flat", "br"), ("tri", "br"), ("ax", "fix"), ("br", "fix"), ("ax", "no")]),
+        "**Solved** for a truss with diagonals. It fails without them."),
+    "2. Relabelling nodes changes nothing physical (§78)": (overview({
+        "mis": (A, "Energy is stored only where<br/>members do not fit"),
+        "con": (M, "Energy and momentum<br/>of matter are conserved"),
+        "mv": (P, "Moving nodes changes lengths<br/>in the relabelling pattern", "moving_nodes"),
+        "nm": (P, "and leaves no misfit", "moving_nodes_no_misfit"),
+        "cv": (P, "No misfit means nodes<br/>were only moved", "no_misfit_is_moving"),
+        "iff": (P, "Ignoring relabelling is the same as<br/>responding to misfit alone", "blind_iff_misfit"),
+        "bc": (P, "For a rule from an energy, it is also<br/>the same as conserving matter", "blind_iff_conserved"),
+        "res": (P, "Gravity's range has no limit", "gravity_unlimited_range"),
+    }, [("mv", "nm", 1), ("nm", "iff"), ("cv", "iff"), ("mis", "iff"), ("con", "bc"), ("iff", "res", 1), ("bc", "res", 1)]),
+        "**Traced to either of two statements:** energy sits only in misfit, or matter is conserved."),
+    "3. The rule comes from an energy (§79)": (overview({
+        "lin": (A, "Response is proportional<br/>to small changes"),
+        "cyc": (A, "A slow closed cycle<br/>gives no free work"),
+        "w": (P, "Work along a straight path", "work_eq"),
+        "t": (P, "Work round a triangle", "work_triangle"),
+        "iff": (P, "No free work is the same as<br/>a symmetric response", "no_free_work_iff"),
+        "e": (P, "An energy exists", "energy_exists"),
+        "g": (P, "Einstein's linear equations", "einstein_no_free_work"),
+    }, [("lin", "w"), ("w", "t"), ("w", "iff"), ("t", "iff"), ("cyc", "iff"), ("iff", "e"), ("t", "g")]),
+        "**Solved** from the absence of perpetual motion."),
+    "4. Space and time directions share one speed (§80–§82)": (overview({
+        "any": (A, "Any rule with two differences,<br/>every direction free"),
+        "null": (A, "Gravity and light share<br/>the same 45° members"),
+        "b3": (P, "Relabelling, spelled out", "TrussRule.blind3"),
+        "alt": (P, "The rule sees only volumes", "TrussRule.push_eq_alt"),
+        "vol": (P, "Four volumes are enough", "volumes_suffice"),
+        "one": (P, "One geometry", "one_geometry"),
+        "sp": (P, "Within space all directions are equal,<br/>however the diagonals run", "space_is_even"),
+        "cube": (P, "Cube symmetry leaves one speed", "cube_geometry"),
+        "diag": (P, "Time-space diagonals are<br/>45° members", "diagonal_is_light"),
+        "lg": (P, "45° members make it light's geometry", "light_fixes_geometry"),
+        "fin": (P, "Gravity moves at the speed of light", "light_fixes_gravity"),
+        "gw": (P, "Gravity waves follow light's wave rule", "gravity_wave_rule"),
+        "obs": (M, "GW170817: speeds agree<br/>to about 10⁻¹⁵"),
+        "far": (P, "Distance measures speeds<br/>but does not equalise them", "speed_from_arrival", "size_shows_difference"),
+    }, [("any", "b3"), ("b3", "alt"), ("alt", "one"), ("vol", "one"), ("one", "sp"), ("one", "cube"), ("one", "fin"),
+        ("null", "fin"), ("diag", "lg", 1), ("lg", "fin", 1), ("fin", "gw", 1), ("far", "obs"), ("gw", "obs", 1)]),
+        "**Solved** if gravity and light share the same 45° members. Their equal speed is then a prediction, and it agrees with observation."),
+    "45° members and light (§82)": (overview({
+        "d": (A, "Differences are handed on unchanged<br/>along 45° members, on one line"),
+        "r": (P, "That is the massless wave rule", "light_from_diagonals"),
+        "k": (P, "The pattern keeps its shape,<br/>one strut per tick", "light_keeps_shape"),
+        "s": (P, "A source makes light, which runs out<br/>along the 45° lines", "light_made_by_source", "light_is_sum_of_sources"),
+        "m": (P, "A mass spoils it", "mass_breaks_light"),
+        "three": (O, "The same in three dimensions,<br/>where the cubic pattern lags"),
+    }, [("d", "r"), ("r", "k"), ("r", "s"), ("r", "m", 1), ("k", "three", 1)]),
+        "**Proved on one line of struts.** In three dimensions light on the cubic pattern lags slightly (§68)."),
+}
 
 constants = overview({
     "rules": (A, "The rules of QTS:<br/>strut energy, wave rule, 4πG loading"),
@@ -222,6 +282,53 @@ LEGEND = ("Green boxes are proved, with the theorem name in italics. Yellow are 
           "red are open. Arrows run upwards and show the line of argument; dotted ones are looser links. The "
           "subgraphs show exactly what each proof uses.")
 
+TOPS = {
+    "General relativity": ["einstein_forced", "source_conserved", "newton_from_einstein", "poisson_from_energy"],
+    "The four assumptions behind weak gravity": [
+        "lengths_fix_tensor", "blind_iff_misfit", "blind_iff_conserved", "einstein_no_free_work", "one_geometry",
+        "energy_exists", "light_fixes_gravity", "gravity_wave_rule"],
+    "Light on the 45° members": ["light_from_diagonals", "light_keeps_shape", "light_is_sum_of_sources", "mass_breaks_light"],
+    "Free constants": ["no_formula_for_gravity", "any_mass_ratio", "vacuum_energy_unfelt_motion", "gravity_from_strut"],
+    "Is space a truss?": ["lag_bounds_spacing", "short_struts_pass"],
+    "Supporting results": ["bell_escape", "energy_lag", "even_lag", "eight_species", "no_exact_match",
+                           "defect_wave", "shares_add_up", "momentum_iff_even", "tuning"],
+}
+
+DRILLED = {t for ts in TOPS.values() for t in ts}
+
+
+def drill(graph):
+    """Links from a graph to the subgraphs of the theorems named in it."""
+    names = [t for t in dict.fromkeys(re.findall(r"<i>(.*?)</i>", graph)) if t in DRILLED]
+    return "**Drill down:** " + " · ".join(f"[`{t}`](subgraphs.md#{t})" for t in names) if names else ""
+
+
+FOUR = "\n\n".join(f"### {t}\n\n{note}\n\n{g}\n\n{drill(g)}".rstrip() for t, (g, note) in four.items())
+
+whole = overview({
+    "strut": (A, "Space is a truss:<br/>nodes, struts and diagonals"),
+    "tick": (A, "Time moves in ticks"),
+    "fit": (A, "Energy sits only in misfit;<br/>closed cycles give no free work"),
+    "energy": (A, "Struts store energy quadratically"),
+    "same": (A, "Gravity and light share<br/>the same 45° members"),
+    "tensor": (P, "Lengths are a tensor", "lengths_fix_tensor"),
+    "geo": (P, "Gravity has one geometry", "one_geometry"),
+    "wave": (P, "The wave rule", "stationary_iff_tick"),
+    "light": (P, "On one line of struts, light<br/>runs along 45° members", "light_keeps_shape"),
+    "made": (P, "Sources make light", "light_is_sum_of_sources"),
+    "ein": (P, "Einstein's linear equations,<br/>at the speed of light", "light_fixes_gravity"),
+    "newton": (P, "Newton's gravity", "newton_from_einstein"),
+    "bend": (P, "Light bends twice as much", "light_feels_double"),
+    "lag": (P, "Light lags in three dimensions", "energy_lag"),
+    "cosmic": (P, "Cosmic-ray predictions", "remodelling_ticks"),
+    "gw": (M, "Gravity and light equally fast:<br/>GW170817"),
+    "gr": (O, "Full general relativity"),
+    "em": (O, "Electric and magnetic fields,<br/>photons"),
+    "const": (O, "Strength of gravity,<br/>masses, dark energy"),
+}, [("strut", "tensor"), ("tensor", "geo"), ("fit", "geo"), ("geo", "ein"), ("same", "ein"), ("energy", "wave"),
+    ("tick", "wave"), ("wave", "light"), ("wave", "lag"), ("light", "made"), ("lag", "cosmic"), ("ein", "gw"),
+    ("ein", "newton"), ("newton", "bend"), ("ein", "gr", 1), ("made", "em", 1), ("newton", "const", 1)])
+
 doc = f"""# Dependency graphs
 
 What the hardest questions about QTS rest on, and how far the proofs go. {LEGEND}
@@ -230,15 +337,29 @@ What the hardest questions about QTS rest on, and how far the proofs go. {LEGEND
 
 | Question | Answer so far |
 |---|---|
-| Does general relativity follow from the truss? | Its linear, weak-field equations do, given four assumptions. The full theory does not yet. |
+| Does general relativity follow from the truss? | Its linear, weak-field equations do, and the four assumptions behind them are now [traced to simpler ones](#the-four-assumptions-behind-weak-gravity). The full theory is not proved here. |
 | Can QTS predict particle masses, the strength of gravity and dark energy? | No. It is proved that the present rules fit other values equally well. One measured number links strut length and G. |
 | Is space really a truss? | No proof can say. Any given strut length can be refuted by observation; no measurement so far reaches the Planck length. |
+
+## Level 1: the whole theory in one picture
+
+{whole}
+
+{drill(whole)}
+
+**Level 2** is the rest of this page: one graph per question. **Level 3** is the [subgraphs](subgraphs.md): each theorem down to Mathlib and Lean's axioms.
 
 ## General relativity from the truss (§69)
 
 {gravity}
 
-**Still needed.** Gravity's own energy must act as a source at every order, and the truss must have a smooth limit. In smooth space the first step is known to lead to Einstein's theory. On a truss both are open.
+{drill(gravity)}
+
+**Still needed.** The full, nonlinear equations. Others have cut a lattice into simplices with diagonals and recovered the graviton of general relativity ([review, section on the lattice weak-field expansion](https://arxiv.org/abs/0901.0964)), and studies of triangulated space conclude that it converges to Einstein's theory ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)). That is not yet proved in Lean.
+
+## The four assumptions behind weak gravity
+
+{FOUR}
 
 ## Masses, the strength of gravity, dark energy (§70)
 
@@ -259,13 +380,6 @@ doc += "\n\n".join(f"### {t}\n\n{g}" for t, g in tracks.items()) + "\n"
 
 # ---------------------------------------------------------------- subgraphs
 
-TOPS = {
-    "General relativity": ["einstein_forced", "source_conserved", "newton_from_einstein", "poisson_from_energy"],
-    "Free constants": ["no_formula_for_gravity", "any_mass_ratio", "vacuum_energy_unfelt_motion", "gravity_from_strut"],
-    "Is space a truss?": ["lag_bounds_spacing", "short_struts_pass"],
-    "Supporting results": ["bell_escape", "energy_lag", "even_lag", "eight_species", "no_exact_match",
-                           "defect_wave", "shares_add_up", "momentum_iff_even", "tuning"],
-}
 sub = """# Subgraphs
 
 Each graph shows everything one theorem rests on. They are generated from the Lean proofs by [`make_graphs.py`](make_graphs.py), so every arrow is a real dependency; arrows already implied by a longer path are left out.

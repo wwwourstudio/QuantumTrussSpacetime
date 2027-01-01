@@ -1,11 +1,30 @@
 /-
-  Quantum Truss Spacetime (QTS) — single-file Lean 4 / Mathlib formalization.
+  Quantum Truss Spacetime (QTS) in Lean 4
 
-  Physics enters only as explicit hypotheses or structure fields. Every theorem is proved;
-  no `sorry`, no project axioms. One classical theorem not yet in Mathlib (Schläfli's identity)
-  is a structure field of `ReggeModel` (see `#print axioms` at the end). Lean checks that each
-  conclusion follows from its stated assumptions, not that the assumptions describe nature.
+  The idea. Space is a truss: nodes joined by struts, braced by diagonals into triangles. Time moves
+  in ticks. A member that covers as much time as distance stands at 45° and carries light.
 
+  What follows, from the bottom up.
+    Strut lengths are a tensor        braced cells fix exactly one (§77)
+    Moving nodes costs nothing        when energy sits only where members do not fit (§78)
+    There is an energy                when closed cycles give no free work (§79)
+    Gravity has one geometry          forced by the three lines above (§80)
+    It is the geometry of light       when both use the same 45° members (§82)
+    Einstein's linear equations       follow, and Newton's law solves them (§69)
+    One strut energy                  gives Poisson's law and the wave rule (§67)
+
+  What does not follow. The full, nonlinear equations of general relativity are not proved here. The
+  present rules cannot fix G, the particle masses or dark energy (§70). Whether space is a truss is
+  for observation to decide (§71).
+
+  How to read it. Physics enters only as explicit hypotheses or structure fields, listed in §43.
+  Every theorem is proved from them, with no `sorry` and no added axioms. Lean checks the
+  reasoning, not that the assumptions describe nature. One classical theorem not yet in Mathlib
+  (Schläfli's identity) is a field of `Regge4`.
+
+  To run it. Paste this whole file into live.lean-lang.org and allow several minutes, or see README.md.
+
+  Contents
   §1  Units and the Planck bridge   — ℓ_p² = ħG/c³, where geometry (G) meets quantum (ħ)
   §2  Regge geometry                — 2D Gauss–Bonnet; 3D N = 5 frustration; 4-simplex: N = 5 overshoots
   §3  Truss waves and light         — lattice dispersion, Planck cutoff, light sees smooth 3D
@@ -85,6 +104,12 @@
   §74 Extra species                 — at least eight on a cubic truss, for matter built axis by axis
   §75 Uneven struts                 — reflection from one odd node; momentum conserved iff struts equal
   §76 Everyday effects              — zero-point jitter does not shrink with the struts
+  §77 Lengths are a tensor          — strut lengths of a braced cell fix exactly one symmetric tensor
+  §78 Why relabelling               — same as energy only in misfit; for energy rules, same as conservation
+  §79 Why an energy                 — no free work round a closed cycle
+  §80 One geometry                  — any such rule has one 4×4 geometry; a cube leaves one gravity speed
+  §81 Size and crystals             — distance measures speeds but does not equalise them
+  §82 The 45° members               — shared by gravity and light, they give gravity the speed of light
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -2609,6 +2634,10 @@ What the theorems rest on, in groups.
   holds for every stable tick and every direction.
 * The lag factor χ = Σnᵢ⁴ − λ used in §66 is proved in §68, with an error bound.
 * The double pull on light (the lapse in §37) follows in §69 from the assumptions listed there.
+* The four assumptions of §69. Strut lengths of a braced cell are a symmetric tensor (§77).
+  Relabelling has no effect exactly when energy sits only in misfit (§78). An energy exists because
+  closed cycles give no free work (§79). One geometry for gravity follows from these (§80), and it
+  is light's if the two share the same 45° members (§82).
 
 **2. Known mathematics not yet in Mathlib.**
 * Schläfli's identity in 3D/4D (`Regge4.schlafli`), required only on admissible (nondegenerate) edge
@@ -2627,9 +2656,8 @@ What the theorems rest on, in groups.
 * Space travel (§58): special relativity, momentum conservation in the ship's frame, thrust 2P/c on
   a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
   say which waves could keep pace with a ship, not how strongly it couples to them.
-* Weak gravity (§69): small changes of strut lengths form a symmetric tensor field, relabelling
-  nodes has no effect, and space and time directions share one speed c. Only the linear equations
-  follow. The full theory and its smooth limit are open.
+* Weak gravity (§69): only the linear equations follow. That the full equations of triangulated space
+  converge to Einstein's is the conclusion of published studies, not proved here.
 * Bell test (§72): switch settings are independent of the truss's starting state.
 * Three dimensions (§65): pull spreads evenly over a surface growing as r^(d−1); Newtonian orbits.
 
@@ -2642,6 +2670,10 @@ What the theorems rest on, in groups.
   its rules are local (§61).
 * Struts store energy quadratically, the action is stationary, and mass loads the truss with
   strength 4πG (§67).
+* Gravity (§69, §77–§81): the truss is braced by diagonals into triangles, each cell is flat inside,
+  energy is stored only where members do not fit, slow closed cycles give no net work, and
+  gravity and light share the same 45° members, in every direction. The last can be tested: it
+  predicts equal speeds, which GW170817 confirms to about 10⁻¹⁵.
 * Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
   §66).
 * A strut's weight is its entanglement, and horizon area counts entangled pairs (§53). The first is
@@ -7245,9 +7277,12 @@ and light feels twice the pull, the bending of §37, now without taking the laps
 **What is assumed.** A tensor field on the truss; no effect of relabelling; an energy with two
 differences; and the same speed c in space and time directions (the signature η).
 
+§77–§81 trace each of these to something more basic.
+
 **What is missing.** The full equations are not linear. In the continuum, gravity's own energy must
-act as a source, and repeating that step is known to build up Einstein's theory. It is an open problem
-whether a truss does the same and has a smooth limit. This section does not claim it. -/
+act as a source, and repeating that step is known to build up Einstein's theory. Published studies of
+triangulated space (Regge calculus) conclude that it converges to that theory. This section does not
+prove it. -/
 
 section LinearGravity
 
@@ -8056,6 +8091,959 @@ theorem tuning (a g₁ g₂ δ : ℝ) (ha : 0 < a) (h : |speedSq a g₁ - speedS
 
 end EverydayEffects
 
+/-! ## §77 Why a tensor?
+
+§69 assumed that small changes of strut lengths form a symmetric tensor field. Here that is derived
+for a **braced** truss. Take a cell with a corner, struts along n directions from it, and a brace
+between the ends of every two: a triangle, a tetrahedron, or in spacetime a 4-simplex with ten
+struts. Any small changes of the squared lengths are given by exactly one symmetric tensor h, as
+h(v, v) for the strut v (`lengths_fix_tensor`). Lengths and tensor are the same information.
+
+Braces are needed. With axis struts alone a cell can shear without any strut changing length
+(`unbraced_shears`), so a plain cubic truss cannot carry gravity as a tensor. QTS needs diagonals, as
+in the even pattern of §73.
+
+**What is assumed instead.** The truss is braced, and each cell is flat inside, as in Regge's
+geometry (§2). -/
+
+section LengthsToTensor
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- Change of squared length of strut v under the tensor h. -/
+def stretch (h : ι → ι → ℝ) (v : ι → ℝ) : ℝ := ∑ i, ∑ j, h i j * v i * v j
+
+/-- Strut from the corner along direction i. -/
+def axisStrut (i : ι) : ι → ℝ := Pi.single i 1
+
+theorem stretch_axis (h : ι → ι → ℝ) (i : ι) : stretch h (axisStrut i) = h i i := by
+  simp [stretch, axisStrut, Pi.single_apply]
+
+theorem stretch_brace (h : ι → ι → ℝ) (i j : ι) :
+    stretch h (axisStrut i - axisStrut j) = h i i + h j j - h i j - h j i := by
+  simp [stretch, axisStrut, Pi.single_apply, mul_sub, Finset.sum_sub_distrib]
+  ring
+
+/-- Any changes s of the corner struts and d of the braces come from exactly one symmetric tensor. -/
+theorem lengths_fix_tensor (s : ι → ℝ) (d : ι → ι → ℝ) (hd : ∀ i j, d i j = d j i) :
+    ∃! h : ι → ι → ℝ, (∀ i j, h i j = h j i) ∧ (∀ i, stretch h (axisStrut i) = s i) ∧
+      ∀ i j, i ≠ j → stretch h (axisStrut i - axisStrut j) = d i j := by
+  refine ⟨fun i j => if i = j then s i else (s i + s j - d i j) / 2, ⟨?_, ?_, ?_⟩, ?_⟩
+  · intro i j
+    by_cases h : i = j
+    · simp [h]
+    · simp only [h, Ne.symm h, ite_false, hd j i]; ring
+  · intro i; simp [stretch_axis]
+  · intro i j h
+    rw [stretch_brace]
+    simp only [h, Ne.symm h, ite_false, ite_true, hd j i]; ring
+  · rintro h ⟨sym, ax, br⟩
+    funext i j
+    by_cases e : i = j
+    · subst e; simpa [stretch_axis] using ax i
+    · have := br i j e
+      rw [stretch_brace, ← stretch_axis h i, ← stretch_axis h j, ax, ax, sym j i] at this
+      simp only [e, ite_false]; linarith
+
+/-- Without braces a cell can shear while every strut keeps its length. -/
+theorem unbraced_shears (i j : ι) (hij : i ≠ j) :
+    ∃ h : ι → ι → ℝ, (∀ a b, h a b = h b a) ∧ h ≠ 0 ∧ ∀ a, stretch h (axisStrut a) = 0 := by
+  refine ⟨fun a b => if (a = i ∧ b = j) ∨ (a = j ∧ b = i) then 1 else 0, ?_, ?_, ?_⟩
+  · intro a b; simp only [and_comm, or_comm]
+  · intro h; have := congrFun (congrFun h i) j; simp at this
+  · intro a
+    rw [stretch_axis, ite_eq_right]
+    rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+    · exact hij (h1.symm.trans h2)
+    · exact hij (h2.symm.trans h1)
+
+end LengthsToTensor
+
+/-! ## §78 Why does relabelling change nothing?
+
+§69 assumed it. Here it is traced to two deeper statements, either of which is enough.
+
+**Route 1: energy lives in misfit.** Moving the nodes of a flat truss changes strut lengths by
+exactly the relabelling pattern pᵢξⱼ + pⱼξᵢ (`moving_nodes`). The members still fit together flat, so
+the misfit, which is the curvature, is zero (`moving_nodes_no_misfit`). The converse holds too: no
+misfit means the nodes were only moved (`no_misfit_is_moving`). So a rule ignores relabelling
+exactly when it responds to misfit alone (`blind_iff_misfit`). That is QTS's own picture of
+curvature (§2): strain that members cannot close flat.
+
+**Route 2: matter is conserved.** If the field always demands a conserved source, two of the five
+numbers of §69 follow directly (`conserved_forces`). For a rule that comes from an energy,
+conservation and relabelling are the same statement (`blind_iff_conserved`).
+
+So of the three statements "relabelling is not felt", "matter is conserved" and "the rule comes from
+an energy", any two give Einstein's linear equations (`einstein_from_conservation`,
+`einstein_from_energy_conservation`, and §69).
+
+Relabelling also forbids a leak of the kind in §63, so gravity has no limit to its range
+(`gravity_unlimited_range`).
+
+**What is assumed instead.** Struts store no energy when they merely change length along with moved
+nodes. Ordinary springs do, so the gravity of QTS is not springs: its energy sits where members do
+not fit, as in Regge's geometry. -/
+
+section WhyRelabelling
+variable {ι : Type*} [Fintype ι]
+
+/-- A strut e from x to x + e, when the node at y is displaced by t·ζ·(p·y): the first change of its
+    squared length is the relabelling pattern applied to e. -/
+theorem moving_nodes (p ζ x e : ι → ℝ) :
+    HasDerivAt (fun t : ℝ => ∑ i, (e i + t * (ζ i * ∑ j, p j * (x j + e j)
+        - ζ i * ∑ j, p j * x j)) ^ 2)
+      (stretch (fun i j => p i * ζ j + p j * ζ i) e) 0 := by
+  have h : HasDerivAt (fun t : ℝ => ∑ i, (e i + t * (ζ i * ∑ j, p j * (x j + e j)
+      - ζ i * ∑ j, p j * x j)) ^ 2) (∑ i, 2 * e i * (ζ i * ∑ j, p j * e j)) 0 := by
+    refine HasDerivAt.fun_sum fun i _ => ?_
+    have := (((hasDerivAt_id (0 : ℝ)).mul_const (ζ i * ∑ j, p j * (x j + e j)
+      - ζ i * ∑ j, p j * x j)).const_add (e i)).pow 2
+    refine this.congr_deriv ?_
+    simp [mul_add, Finset.sum_add_distrib]
+  refine h.congr_deriv ?_
+  have e1 : ∑ i, ∑ j, p i * ζ j * e i * e j = ∑ i, ∑ j, p j * ζ i * e i * e j := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  simp only [stretch, add_mul, Finset.sum_add_distrib, e1, Finset.mul_sum]
+  rw [← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun i _ => by
+    rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun j _ => by ring
+
+/-- Misfit of a wave of strut-length changes: the linear Riemann curvature. -/
+def misfit (p : ι → ℝ) (h : ι → ι → ℝ) (i j k l : ι) : ℝ :=
+  p i * p l * h j k + p j * p k * h i l - p i * p k * h j l - p j * p l * h i k
+
+omit [Fintype ι] in
+theorem moving_nodes_no_misfit (p ξ : ι → ℝ) (i j k l : ι) :
+    misfit p (fun i j => p i * ξ j + p j * ξ i) i j k l = 0 := by
+  unfold misfit; ring
+
+omit [Fintype ι] in
+/-- No misfit means the nodes were only moved. -/
+theorem no_misfit_is_moving (p : ι → ℝ) (hp : p ≠ 0) (h : ι → ι → ℝ) (sym : ∀ i j, h i j = h j i)
+    (flat : ∀ i j k l, misfit p h i j k l = 0) :
+    ∃ ξ : ι → ℝ, h = fun i j => p i * ξ j + p j * ξ i := by
+  obtain ⟨m, hm⟩ := Function.ne_iff.mp hp
+  simp only [Pi.zero_apply] at hm
+  refine ⟨fun j => (h j m - p j * h m m / (2 * p m)) / p m, ?_⟩
+  funext i j
+  have f := flat i m m j
+  unfold misfit at f
+  rw [sym m j] at f
+  field_simp
+  linear_combination 2 * f
+
+omit [Fintype ι] in
+/-- A linear rule ignores relabelling exactly when it responds to misfit alone. -/
+theorem blind_iff_misfit {W : Type*} [AddCommGroup W] [Module ℝ W] (p : ι → ℝ) (hp : p ≠ 0)
+    (K : (ι → ι → ℝ) →ₗ[ℝ] W) :
+    (∀ ξ : ι → ℝ, K (fun i j => p i * ξ j + p j * ξ i) = 0) ↔
+      ∀ h h' : ι → ι → ℝ, (∀ i j, h i j = h j i) → (∀ i j, h' i j = h' j i) →
+        misfit p h = misfit p h' → K h = K h' := by
+  constructor
+  · intro H h h' s s' e
+    obtain ⟨ξ, hξ⟩ := no_misfit_is_moving p hp (h - h')
+      (fun i j => by simp [s i j, s' i j]) (fun i j k l => by
+        have := congrFun (congrFun (congrFun (congrFun e i) j) k) l
+        unfold misfit at this ⊢
+        simp only [Pi.sub_apply]; linarith)
+    have := H ξ
+    rw [← hξ, map_sub] at this
+    exact sub_eq_zero.mp this
+  · intro H ξ
+    rw [← map_zero K]
+    refine H _ _ (fun i j => by ring) (fun _ _ => rfl) ?_
+    funext i j k l
+    rw [moving_nodes_no_misfit]; simp [misfit]
+
+end WhyRelabelling
+
+section Conservation
+
+/-- A rule whose left side never has a divergence, so that only conserved matter can be its
+    source. -/
+def Rule.Conserves (r : Rule) : Prop :=
+  ∀ p h, (∀ i j, h i j = h j i) → ∀ j, mdiv p (r.op p h) j = 0
+
+def Rule.Blind (r : Rule) : Prop := ∀ p ξ i j, r.op p (relabel p ξ) i j = 0
+
+/-- Divergence of any rule's left side. -/
+theorem rule_div (r : Rule) (p : Fin 4 → ℝ) (h : Fin 4 → Fin 4 → ℝ) (sym : ∀ i j, h i j = h j i)
+    (j : Fin 4) : mdiv p (r.op p h) j = (r.a + r.b) * mdot p p * mdiv p h j
+      + (r.b + r.c) * mdot p (mdiv p h) * p j + (r.d + r.e) * mdot p p * mtrace h * p j := by
+  have s1 := sym 0 1; have s2 := sym 0 2; have s3 := sym 0 3
+  have s4 := sym 1 2; have s5 := sym 1 3; have s6 := sym 2 3
+  fin_cases j <;>
+    simp [mdiv, Rule.op, mdot, mtrace, eta, sgn, Fin.sum_univ_four, s1, s2, s3, s4, s5, s6] <;> ring
+
+theorem conserved_forces (r : Rule) (h : r.Conserves) :
+    r.b = -r.a ∧ r.c = r.a ∧ r.e = -r.d := by
+  have h1 := h ![0, 1, 0, 0] (fun i j => if (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 1) then 1 else 0)
+    (fun i j => by simp only [and_comm, or_comm]) 2
+  have h2 := h ![0, 1, 0, 0] (fun i j => if i = 2 ∧ j = 2 then 1 else 0)
+    (fun i j => by simp only [and_comm]) 1
+  have h3 := h ![0, 1, 0, 0] (fun i j => if i = 1 ∧ j = 1 then 1 else 0)
+    (fun i j => by simp only [and_comm]) 1
+  simp [mdiv, Rule.op, mdot, mtrace, eta, sgn, Fin.sum_univ_four] at h1 h2 h3
+  refine ⟨?_, ?_, ?_⟩ <;> linarith
+
+/-- Relabelling and conserved matter give Einstein's linear equations, with no energy assumed. -/
+theorem einstein_from_conservation (r : Rule) (hb : r.Blind) (hc : r.Conserves) (p f i j) :
+    r.op p f i j = 2 * r.a * einstein.op p f i j := by
+  obtain ⟨b, d, e⟩ := relabelling_forces r hb
+  obtain ⟨-, c, -⟩ := conserved_forces r hc
+  simp only [Rule.op, einstein, b, c, d, e]; ring
+
+/-- An energy and conserved matter give them too, with no relabelling assumed. -/
+theorem einstein_from_energy_conservation (r : Rule) (hc : r.Conserves)
+    (s : ∀ p f g, (∀ i j, f i j = f j i) → (∀ i j, g i j = g j i) →
+      pair f (r.op p g) = pair g (r.op p f)) (p f i j) :
+    r.op p f i j = 2 * r.a * einstein.op p f i j := by
+  obtain ⟨b, c, e⟩ := conserved_forces r hc
+  have d := energy_symmetric r s
+  simp only [Rule.op, einstein, b, e, ← d, c]; ring
+
+/-- For a rule from an energy (c = d), ignoring relabelling and conserving matter are the same. -/
+theorem blind_iff_conserved (r : Rule) (hcd : r.c = r.d) : r.Blind ↔ r.Conserves := by
+  constructor
+  · intro h p f sym j
+    obtain ⟨b, d, e⟩ := relabelling_forces r h
+    rw [rule_div r p f sym, b, e, hcd, d]; ring
+  · intro h p ξ i j
+    obtain ⟨b, c, e⟩ := conserved_forces r h
+    have : r.op p (relabel p ξ) i j = 2 * r.a * einstein.op p (relabel p ξ) i j := by
+      simp only [Rule.op, einstein, b, e, ← hcd, c]; ring
+    rw [this, einstein_relabel, mul_zero]
+
+/-- A leak of the field (terms without differences) would be felt under relabelling, so gravity has
+    none, and its range has no limit. -/
+theorem gravity_unlimited_range (r : Rule) (m₁ m₂ : ℝ)
+    (h : ∀ p ξ i j, r.op p (relabel p ξ) i j + m₁ * relabel p ξ i j
+      + m₂ * eta i j * mtrace (relabel p ξ) = 0) : m₁ = 0 ∧ m₂ = 0 := by
+  have a1 := h ![0, 1, 0, 0] ![0, 0, 1, 0] 1 2
+  have a2 := h ![0, 2, 0, 0] ![0, 0, 1, 0] 1 2
+  have b1 := h ![0, 1, 0, 0] ![0, 1, 0, 0] 2 2
+  have b2 := h ![0, 2, 0, 0] ![0, 1, 0, 0] 2 2
+  simp [Rule.op, relabel, mdot, mdiv, mtrace, eta, sgn, Fin.sum_univ_four] at a1 a2 b1 b2
+  constructor <;> linarith
+
+end Conservation
+
+/-! ## §79 Why does the rule come from an energy?
+
+§69 assumed it. Here it follows from a plainer fact: **you cannot get free work by pushing struts
+round a closed cycle.** For forces that grow in proportion to the displacement, the work done round
+any triangle of changes is zero exactly when the response is symmetric (`no_free_work_iff`).
+Engineers know this as Betti's reciprocity. An energy then exists, and the work depends only on the
+start and the end (`energy_exists`).
+
+So the third assumption of §69 becomes the absence of perpetual motion (`einstein_no_free_work`).
+
+**What is assumed instead.** The response is proportional to small changes, and a slow closed cycle
+yields no net work. -/
+
+section WhyEnergy
+variable {V : Type*} [AddCommGroup V] [Module ℝ V]
+
+/-- Work done on the truss along the straight path from u to v, when state x pushes back against the
+    change w with B x w. -/
+noncomputable def work (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (u v : V) : ℝ :=
+  ∫ t in (0 : ℝ)..1, B (u + t • (v - u)) (v - u)
+
+theorem work_eq (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (u v : V) :
+    work B u v = (B u v - B u u + B v v - B v u) / 2 := by
+  have e : (fun t : ℝ => B (u + t • (v - u)) (v - u))
+      = fun t => B u (v - u) + t * B (v - u) (v - u) := by
+    funext t; simp
+  unfold work
+  rw [e, intervalIntegral.integral_add (by simp) (by
+    exact (continuous_id.mul continuous_const).intervalIntegrable _ _),
+    intervalIntegral.integral_const, intervalIntegral.integral_mul_const, integral_id]
+  simp only [map_sub, LinearMap.sub_apply, smul_eq_mul]
+  ring
+
+/-- Work round a triangle from rest: half the failure of reciprocity. -/
+theorem work_triangle (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (f g : V) :
+    work B 0 f + work B f g + work B g 0 = (B f g - B g f) / 2 := by
+  simp only [work_eq, map_zero, LinearMap.zero_apply]; ring
+
+theorem no_free_work_iff (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) :
+    (∀ u v w, work B u v + work B v w + work B w u = 0) ↔ ∀ f g, B f g = B g f := by
+  constructor
+  · intro h f g
+    have := h 0 f g
+    rw [work_triangle] at this; linarith
+  · intro h u v w
+    simp only [work_eq, h v u, h w v, h u w]; ring
+
+/-- Then an energy exists: the work depends only on where the path starts and ends. -/
+theorem energy_exists (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (h : ∀ u v w, work B u v + work B v w + work B w u = 0) (u v : V) :
+    work B u v = B v v / 2 - B u u / 2 := by
+  rw [work_eq, (no_free_work_iff B).mp h v u]; ring
+
+end WhyEnergy
+
+section GravityWork
+
+/-- The push of the field g against the change f, for a rule of §69. -/
+noncomputable def Rule.push (r : Rule) (p : Fin 4 → ℝ) :
+    (Fin 4 → Fin 4 → ℝ) →ₗ[ℝ] (Fin 4 → Fin 4 → ℝ) →ₗ[ℝ] ℝ :=
+  LinearMap.mk₂ ℝ (fun g f => pair f (r.op p g))
+    (fun g g' f => by
+      simp only [pair, Rule.op, mdot, mdiv, mtrace, Pi.add_apply, Fin.sum_univ_four]; ring)
+    (fun c g f => by
+      simp only [pair, Rule.op, mdot, mdiv, mtrace, Pi.smul_apply, smul_eq_mul,
+        Fin.sum_univ_four]; ring)
+    (fun g f f' => by simp only [pair, Pi.add_apply, mul_add, add_mul, Finset.sum_add_distrib])
+    (fun c g f => by
+      simp only [pair, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring)
+
+/-- Einstein's linear equations from relabelling and the absence of free work. -/
+theorem einstein_no_free_work (r : Rule) (hb : r.Blind)
+    (cycle : ∀ p f g, (∀ i j, f i j = f j i) → (∀ i j, g i j = g j i) →
+      work (r.push p) 0 f + work (r.push p) f g + work (r.push p) g 0 = 0) (p f i j) :
+    r.op p f i j = 2 * r.a * einstein.op p f i j := by
+  refine einstein_forced r hb (fun p f g hf hg => ?_) p f i j
+  have := cycle p f g hf hg
+  rw [work_triangle] at this
+  have e : ∀ x y, r.push p x y = pair y (r.op p x) := fun x y => rfl
+  rw [e, e] at this; linarith
+
+end GravityWork
+
+/-! ## §80 Why one speed?
+
+§69 assumed that space and time directions share one speed c, and that all directions are alike. Drop
+both. Take **any** rule for a symmetric tensor with two differences, with every direction free to
+behave in its own way (`TrussRule`). Ask only that it comes from an energy and ignores relabelling.
+
+* Of its many possible numbers, ten survive, and they form one symmetric 4×4 grid g
+  (`one_geometry`): a single geometry, shared by everything gravity does.
+* Within space only one number survives, however the diagonals run (`space_is_even`).
+* On a truss with the symmetry of a cube and no preferred direction of time, two survive
+  (`cube_geometry`). So gravity has the same speed in every direction, though the truss does not
+  look the same in every direction.
+* If the two have opposite signs, as they must for waves to travel, the rule is Einstein's, with time
+  measured in units of gravity's own speed (`einstein_from_any_rule`).
+
+What remains is one number: is gravity's speed that of light? If gravity waves run on the truss with
+the same ticks, they obey exactly the wave rule of light, with the same lag (`gravity_wave_rule`).
+Their tick numbers agree exactly when their waves do (`same_waves_same_tick`). Observation says that
+they agree to about 10⁻¹⁵ (GW170817).
+
+**What is assumed instead.** Two differences only, which is the leading behaviour of long waves; cube
+symmetry; no preferred direction of time; and the one measured fact that gravity and light keep
+pace. -/
+
+section OneGeometry
+
+abbrev V4 := Fin 4 → ℝ
+
+/-- Any rule with two differences. `Q u u' p p' v v'` is the push along the tensor u⊗u' made by the
+    strain v⊗v' of a wave with momentum p = p'. Nothing is assumed about directions. -/
+structure TrussRule where
+  Q : V4 →ₗ[ℝ] V4 →ₗ[ℝ] V4 →ₗ[ℝ] V4 →ₗ[ℝ] V4 →ₗ[ℝ] V4 →ₗ[ℝ] ℝ
+  s1 : ∀ u u' p p' v v', Q u u' p p' v v' = Q u' u p p' v v'
+  s2 : ∀ p p' u u' v v', Q u u' p p' v v' = Q u u' p' p v v'
+  s3 : ∀ v v' u u' p p', Q u u' p p' v v' = Q u u' p p' v' v
+  /-- it comes from an energy -/
+  energy : ∀ u u' p p' v v', Q u u' p p' v v' = Q v v' p p' u u'
+  /-- it ignores relabelling, v⊗v' = p⊗ξ + ξ⊗p -/
+  blind : ∀ u u' p ξ, Q u u' p p p ξ = 0
+
+namespace TrussRule
+variable (R : TrussRule)
+
+theorem blind3 (u u' a b c l : V4) :
+    R.Q u u' a b c l + R.Q u u' b c a l + R.Q u u' c a b l = 0 := by
+  have h1 := R.blind u u' (a + b + c) l
+  have h2 := R.blind u u' (a + b) l
+  have h3 := R.blind u u' (b + c) l
+  have h4 := R.blind u u' (a + c) l
+  have a1 := R.blind u u' a l
+  have a2 := R.blind u u' b l
+  have a3 := R.blind u u' c l
+  simp only [map_add, LinearMap.add_apply, R.s2 b a, R.s2 c a, R.s2 c b] at h1 h2 h3 h4
+  rw [R.s2 c a]
+  linarith
+
+/-- The rule made alternating in each triple of vectors. -/
+noncomputable def alt (x1 x2 x3 y1 y2 y3 : V4) : ℝ :=
+    R.Q x1 y1 x2 y2 x3 y3 - R.Q x1 y1 x2 y3 x3 y2 - R.Q x1 y2 x2 y1 x3 y3
+    + R.Q x1 y2 x2 y3 x3 y1 + R.Q x1 y3 x2 y1 x3 y2 - R.Q x1 y3 x2 y2 x3 y1
+    - R.Q x1 y1 x3 y2 x2 y3 + R.Q x1 y1 x3 y3 x2 y2 + R.Q x1 y2 x3 y1 x2 y3
+    - R.Q x1 y2 x3 y3 x2 y1 - R.Q x1 y3 x3 y1 x2 y2 + R.Q x1 y3 x3 y2 x2 y1
+    - R.Q x2 y1 x1 y2 x3 y3 + R.Q x2 y1 x1 y3 x3 y2 + R.Q x2 y2 x1 y1 x3 y3
+    - R.Q x2 y2 x1 y3 x3 y1 - R.Q x2 y3 x1 y1 x3 y2 + R.Q x2 y3 x1 y2 x3 y1
+    + R.Q x2 y1 x3 y2 x1 y3 - R.Q x2 y1 x3 y3 x1 y2 - R.Q x2 y2 x3 y1 x1 y3
+    + R.Q x2 y2 x3 y3 x1 y1 + R.Q x2 y3 x3 y1 x1 y2 - R.Q x2 y3 x3 y2 x1 y1
+    + R.Q x3 y1 x1 y2 x2 y3 - R.Q x3 y1 x1 y3 x2 y2 - R.Q x3 y2 x1 y1 x2 y3
+    + R.Q x3 y2 x1 y3 x2 y1 + R.Q x3 y3 x1 y1 x2 y2 - R.Q x3 y3 x1 y2 x2 y1
+    - R.Q x3 y1 x2 y2 x1 y3 + R.Q x3 y1 x2 y3 x1 y2 + R.Q x3 y2 x2 y1 x1 y3
+    - R.Q x3 y2 x2 y3 x1 y1 - R.Q x3 y3 x2 y1 x1 y2 + R.Q x3 y3 x2 y2 x1 y1
+
+/-- Energy and relabelling make the rule alternating: it sees only the volume spanned by
+    u, p and v. -/
+theorem push_eq_alt (u p v : V4) : R.Q u u p p v v = R.alt u p v u p v / 18 := by
+  have h0 := R.blind3 p p u u v v
+  have h1 := R.energy p p u u v v
+  have h2 := R.energy p p u v u v
+  have h3 := R.blind3 p p u v v u
+  have h4 := R.energy p p v v u u
+  have h5 := R.blind3 p u p u v v
+  have h6 := R.energy p u p u v v
+  have h7 := R.energy p u p v u v
+  have h8 := R.blind3 p u p v v u
+  have h9 := R.energy p u u v p v
+  have h10 := R.blind3 p u u v v p
+  have h11 := R.blind3 p v p u u v
+  have h12 := R.energy p v p u u v
+  have h13 := R.blind3 p v p u v u
+  have h14 := R.energy p v p v u u
+  have h15 := R.blind3 p v u u v p
+  have h16 := R.blind3 u u p p v v
+  have h17 := R.energy u u p p v v
+  have h18 := R.blind3 u u p v v p
+  have h19 := R.blind3 u v p p u v
+  simp only [R.s1 p u, R.s2 p u, R.s2 v u, R.s2 v p,
+    R.s3 p u, R.s3 v u, R.s3 v p] at *
+  unfold alt
+  simp only [R.s1 p u, R.s1 v u, R.s1 v p, R.s2 p u, R.s2 v u, R.s2 v p,
+    R.s3 p u, R.s3 v u, R.s3 v p]
+  linarith
+
+end TrussRule
+
+/-- Volumes of the boxes spanned by u, p, v, with one direction left out. -/
+def vol (u p v : V4) : Fin 4 → ℝ :=
+  ![u 1 * (p 2 * v 3 - p 3 * v 2) - u 2 * (p 1 * v 3 - p 3 * v 1) + u 3 * (p 1 * v 2 - p 2 * v 1),
+    u 0 * (p 2 * v 3 - p 3 * v 2) - u 2 * (p 0 * v 3 - p 3 * v 0) + u 3 * (p 0 * v 2 - p 2 * v 0),
+    u 0 * (p 1 * v 3 - p 3 * v 1) - u 1 * (p 0 * v 3 - p 3 * v 0) + u 3 * (p 0 * v 1 - p 1 * v 0),
+    u 0 * (p 1 * v 2 - p 2 * v 1) - u 1 * (p 0 * v 2 - p 2 * v 0) + u 2 * (p 0 * v 1 - p 1 * v 0)]
+
+/-- A value on the box that leaves out direction e. -/
+def onBox (T : V4 → V4 → V4 → ℝ) : Fin 4 → ℝ :=
+  let b : Fin 4 → V4 := fun i => Pi.single i 1
+  ![T (b 1) (b 2) (b 3), T (b 0) (b 2) (b 3), T (b 0) (b 1) (b 3), T (b 0) (b 1) (b 2)]
+
+/-- A quantity linear in each of three vectors and zero when two agree depends on them only through
+    the volumes. -/
+theorem volumes_suffice (T : V4 → V4 → V4 → ℝ)
+    (a1 : ∀ x y z w, T (x + y) z w = T x z w + T y z w)
+    (c1 : ∀ (c : ℝ) x z w, T (c • x) z w = c * T x z w)
+    (a2 : ∀ x y z w, T z (x + y) w = T z x w + T z y w)
+    (c2 : ∀ (c : ℝ) x z w, T z (c • x) w = c * T z x w)
+    (a3 : ∀ x y z w, T z w (x + y) = T z w x + T z w y)
+    (c3 : ∀ (c : ℝ) x z w, T z w (c • x) = c * T z w x)
+    (z1 : ∀ x z, T x x z = 0) (z2 : ∀ x z, T z x x = 0) (z3 : ∀ x z, T x z x = 0) (u p v : V4) :
+    T u p v = ∑ e, vol u p v e * onBox T e := by
+  have r1 : ∀ x y z, T y x z = -T x y z := fun x y z => by
+    have := z1 (x + y) z
+    rw [a1, a2, a2, z1, z1] at this; linarith
+  have r2 : ∀ x y z, T x z y = -T x y z := fun x y z => by
+    have := z2 (y + z) x
+    rw [a2, a3, a3, z2, z2] at this; linarith
+  have r3 : ∀ x y z, T z y x = -T x y z := fun x y z => by
+    have := z3 (x + z) y
+    rw [a1, a3, a3, z3, z3] at this; linarith
+  have r4 : ∀ x y z, T y z x = T x y z := fun x y z => by rw [r2, r1, neg_neg]
+  have r5 : ∀ x y z, T z x y = T x y z := fun x y z => by rw [r1, r2, neg_neg]
+  have ex : ∀ x : V4, x = x 0 • (Pi.single 0 1 : V4) + x 1 • (Pi.single 1 1 : V4)
+      + x 2 • (Pi.single 2 1 : V4) + x 3 • (Pi.single 3 1 : V4) := fun x => by
+    funext i; fin_cases i <;> simp
+  set b : Fin 4 → V4 := fun i => Pi.single i 1 with hb
+  have ex' : ∀ x : V4, x = x 0 • b 0 + x 1 • b 1 + x 2 • b 2 + x 3 • b 3 := ex
+  have key : T u p v = T (u 0 • b 0 + u 1 • b 1 + u 2 • b 2 + u 3 • b 3)
+      (p 0 • b 0 + p 1 • b 1 + p 2 • b 2 + p 3 • b 3)
+      (v 0 • b 0 + v 1 • b 1 + v 2 • b 2 + v 3 • b 3) := by rw [← ex' u, ← ex' p, ← ex' v]
+  rw [key]
+  simp only [a1, a2, a3, c1, c2, c3, z1, z2, z3,
+    r1 (b 0) (b 1) (b 2), r2 (b 0) (b 1) (b 2), r3 (b 0) (b 1) (b 2), r4 (b 0) (b 1) (b 2), r5 (b 0) (b 1) (b 2),
+    r1 (b 0) (b 1) (b 3), r2 (b 0) (b 1) (b 3), r3 (b 0) (b 1) (b 3), r4 (b 0) (b 1) (b 3), r5 (b 0) (b 1) (b 3),
+    r1 (b 0) (b 2) (b 3), r2 (b 0) (b 2) (b 3), r3 (b 0) (b 2) (b 3), r4 (b 0) (b 2) (b 3), r5 (b 0) (b 2) (b 3),
+    r1 (b 1) (b 2) (b 3), r2 (b 1) (b 2) (b 3), r3 (b 1) (b 2) (b 3), r4 (b 1) (b 2) (b 3), r5 (b 1) (b 2) (b 3)]
+  simp only [Fin.sum_univ_four, vol, onBox, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val]
+  ring
+
+namespace TrussRule
+variable (R : TrussRule)
+
+theorem alt_left (u p v y1 y2 y3 : V4) :
+    R.alt u p v y1 y2 y3 = ∑ e, vol u p v e * onBox (fun a b c => R.alt a b c y1 y2 y3) e := by
+  refine volumes_suffice (fun a b c => R.alt a b c y1 y2 y3) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ u p v <;>
+    intros <;> simp only [alt, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
+      smul_eq_mul] <;> ring
+
+theorem alt_right (u p v x1 x2 x3 : V4) :
+    R.alt x1 x2 x3 u p v = ∑ e, vol u p v e * onBox (fun a b c => R.alt x1 x2 x3 a b c) e := by
+  refine volumes_suffice (fun a b c => R.alt x1 x2 x3 a b c) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ u p v <;>
+    intros <;> simp only [alt, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
+      smul_eq_mul] <;> ring
+
+end TrussRule
+
+/-- One geometry. Whatever the truss looks like, a rule that comes from an energy and ignores
+    relabelling is fixed by one 4×4 grid g, which can be taken symmetric. -/
+theorem one_geometry (R : TrussRule) : ∃ g : Fin 4 → Fin 4 → ℝ, (∀ e f, g e f = g f e) ∧
+    ∀ u p v, R.Q u u p p v v = ∑ e, ∑ f, g e f * vol u p v e * vol u p v f := by
+  set G : Fin 4 → Fin 4 → ℝ := fun e f =>
+    onBox (fun a b c => onBox (fun a' b' c' => R.alt a b c a' b' c') f) e with hG
+  have h : ∀ u p v, R.Q u u p p v v = (∑ e, ∑ f, G e f * vol u p v e * vol u p v f) / 18 := by
+    intro u p v
+    rw [R.push_eq_alt, R.alt_left]
+    congr 1
+    refine Finset.sum_congr rfl fun e _ => ?_
+    have : onBox (fun a b c => R.alt a b c u p v) e = ∑ f, vol u p v f * G e f := by
+      simp only [R.alt_right u p v, hG]
+      fin_cases e <;> simp [onBox]
+    rw [this, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun f _ => by ring
+  refine ⟨fun e f => (G e f + G f e) / 36, fun e f => by ring, fun u p v => ?_⟩
+  have sw : ∑ e, ∑ f, G f e * vol u p v e * vol u p v f
+      = ∑ e, ∑ f, G e f * vol u p v e * vol u p v f := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun f _ => by ring
+  have sp : ∑ e, ∑ f, (G e f + G f e) / 36 * vol u p v e * vol u p v f
+      = (∑ e, ∑ f, G e f * vol u p v e * vol u p v f) / 36
+        + (∑ e, ∑ f, G f e * vol u p v e * vol u p v f) / 36 := by
+    simp only [Finset.sum_div, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun f _ => by ring
+  rw [h, sp, sw]; ring
+
+/-- However the diagonals run, gravity's stiffness within space is the same in every direction: for
+    vectors in space only the volume u·(p × v) matters, and one number is left. -/
+theorem space_is_even (R : TrussRule) : ∃ K : ℝ, ∀ u p v : V4, u 0 = 0 → p 0 = 0 → v 0 = 0 →
+    R.Q u u p p v v = K * (u 1 * (p 2 * v 3 - p 3 * v 2) - u 2 * (p 1 * v 3 - p 3 * v 1)
+      + u 3 * (p 1 * v 2 - p 2 * v 1)) ^ 2 := by
+  obtain ⟨g, -, h⟩ := one_geometry R
+  refine ⟨g 0 0, fun u p v hu hp hv => ?_⟩
+  rw [h]
+  simp [Fin.sum_univ_four, vol, hu, hp, hv]
+  ring
+
+/-- Reverse direction m. -/
+def flip (m : Fin 4) (x : V4) : V4 := fun i => if i = m then -x i else x i
+
+/-- Exchange directions m and n. -/
+def swapAxes (m n : Fin 4) (x : V4) : V4 := fun i => x (Equiv.swap m n i)
+
+/-- On a truss that looks the same when any axis or time is reversed and when space axes are
+    exchanged, two numbers are left: one for time, one for all directions of space. -/
+theorem cube_geometry (R : TrussRule)
+    (mirror : ∀ m u p v, R.Q (flip m u) (flip m u) (flip m p) (flip m p) (flip m v) (flip m v)
+      = R.Q u u p p v v)
+    (turn : ∀ m n, m ≠ 0 → n ≠ 0 → ∀ u p v, R.Q (swapAxes m n u) (swapAxes m n u) (swapAxes m n p)
+      (swapAxes m n p) (swapAxes m n v) (swapAxes m n v) = R.Q u u p p v v) :
+    ∃ A B : ℝ, ∀ u p v, R.Q u u p p v v
+      = A * vol u p v 0 ^ 2 + B * (vol u p v 1 ^ 2 + vol u p v 2 ^ 2 + vol u p v 3 ^ 2) := by
+  obtain ⟨g, sym, h⟩ := one_geometry R
+  have m01 := mirror 0 ![1, 1, 0, 0] ![0, 0, 1, 0] ![0, 0, 0, 1]
+  have m02 := mirror 0 ![1, 0, 1, 0] ![0, 1, 0, 0] ![0, 0, 0, 1]
+  have m03 := mirror 0 ![1, 0, 0, 1] ![0, 1, 0, 0] ![0, 0, 1, 0]
+  have m12 := mirror 1 ![0, 1, 1, 0] ![1, 0, 0, 0] ![0, 0, 0, 1]
+  have m13 := mirror 1 ![0, 1, 0, 1] ![1, 0, 0, 0] ![0, 0, 1, 0]
+  have m23 := mirror 2 ![0, 0, 1, 1] ![1, 0, 0, 0] ![0, 1, 0, 0]
+  have t12 := turn 1 2 (by decide) (by decide) ![1, 0, 0, 0] ![0, 0, 1, 0] ![0, 0, 0, 1]
+  have t23 := turn 2 3 (by decide) (by decide) ![1, 0, 0, 0] ![0, 1, 0, 0] ![0, 0, 0, 1]
+  have q1 : Equiv.swap (1 : Fin 4) 2 0 = 0 := by decide
+  have q2 : Equiv.swap (1 : Fin 4) 2 3 = 3 := by decide
+  have q3 : Equiv.swap (2 : Fin 4) 3 0 = 0 := by decide
+  have q4 : Equiv.swap (2 : Fin 4) 3 1 = 1 := by decide
+  simp [h, Fin.sum_univ_four, vol, flip, swapAxes, q1, q2, q3, q4, sym 1 0, sym 2 0, sym 3 0,
+    sym 2 1, sym 3 1, sym 3 2] at m01 m02 m03 m12 m13 m23 t12 t23
+  have z01 : g 0 1 = 0 := by linarith
+  have z02 : g 0 2 = 0 := by linarith
+  have z03 : g 0 3 = 0 := by linarith
+  have z12 : g 1 2 = 0 := by linarith
+  have z13 : g 1 3 = 0 := by linarith
+  have z23 : g 2 3 = 0 := by linarith
+  have e12 : g 2 2 = g 1 1 := by linarith
+  have e23 : g 3 3 = g 1 1 := by linarith
+  refine ⟨g 0 0, g 1 1, fun u p v => ?_⟩
+  rw [h]
+  simp only [Fin.sum_univ_four, sym 1 0, sym 2 0, sym 3 0, sym 2 1, sym 3 1, sym 3 2, z01, z02, z03,
+    z12, z13, z23, e12, e23]
+  ring
+
+/-- Measure time in units of 1/s. -/
+def scaleTime (s : ℝ) (x : V4) : V4 := fun i => if i = 0 then s * x 0 else x i
+
+/-- Einstein's linear operator in terms of volumes. -/
+theorem einstein_volumes (u p v : V4) :
+    pair (fun i j => u i * u j) (einstein.op p fun i j => v i * v j)
+      = (vol u p v 1 ^ 2 + vol u p v 2 ^ 2 + vol u p v 3 ^ 2 - vol u p v 0 ^ 2) / 2 := by
+  simp [pair, Rule.op, einstein, mdot, mdiv, mtrace, eta, sgn, Fin.sum_univ_four, vol]
+  ring
+
+/-- A rule with two numbers of opposite sign is Einstein's linear rule, once time is measured with
+    gravity's own speed. -/
+theorem einstein_from_any_rule (R : TrussRule) (A B : ℝ) (waves : A * B < 0)
+    (h : ∀ u p v, R.Q u u p p v v
+      = A * vol u p v 0 ^ 2 + B * (vol u p v 1 ^ 2 + vol u p v 2 ^ 2 + vol u p v 3 ^ 2)) :
+    ∃ s : ℝ, 0 < s ∧ s ^ 2 = -B / A ∧ ∀ u p v, R.Q u u p p v v
+      = -2 * A * pair (fun i j => scaleTime s u i * scaleTime s u j)
+          (einstein.op (scaleTime s p) fun i j => scaleTime s v i * scaleTime s v j) := by
+  have A0 : A ≠ 0 := by rintro rfl; simp at waves
+  have pos : 0 < -B / A := by
+    have : -B / A = -(A * B) / A ^ 2 := by field_simp
+    rw [this]; exact div_pos (by linarith) (by positivity)
+  refine ⟨Real.sqrt (-B / A), Real.sqrt_pos.mpr pos, Real.sq_sqrt pos.le, fun u p v => ?_⟩
+  have s2 := Real.sq_sqrt pos.le
+  set s := Real.sqrt (-B / A)
+  have v0 : vol (scaleTime s u) (scaleTime s p) (scaleTime s v) 0 = vol u p v 0 := by
+    simp [vol, scaleTime]
+  have v1 : vol (scaleTime s u) (scaleTime s p) (scaleTime s v) 1 = s * vol u p v 1 := by
+    simp [vol, scaleTime]; ring
+  have v2 : vol (scaleTime s u) (scaleTime s p) (scaleTime s v) 2 = s * vol u p v 2 := by
+    simp [vol, scaleTime]; ring
+  have v3 : vol (scaleTime s u) (scaleTime s p) (scaleTime s v) 3 = s * vol u p v 3 := by
+    simp [vol, scaleTime]; ring
+  have As : A * s ^ 2 = -B := by rw [s2]; field_simp
+  rw [h, einstein_volumes, v0, v1, v2, v3]
+  linear_combination (vol u p v 1 ^ 2 + vol u p v 2 ^ 2 + vol u p v 3 ^ 2) * As
+
+end OneGeometry
+
+section GravityWaves
+
+/-- In empty space a change that is not mere relabelling must satisfy p·p = 0: gravity waves travel
+    at the speed in the geometry. -/
+theorem gravity_wave_on_cone (p : Fin 4 → ℝ) (h : Fin 4 → Fin 4 → ℝ)
+    (empty : ∀ i j, einstein.op p h i j = 0) (real : ∀ ξ, h ≠ relabel p ξ) : mdot p p = 0 := by
+  by_contra hp
+  have tr : mdot p p * mtrace h = mdot p (mdiv p h) := by
+    have e := congrArg₂ (· + ·) (congrArg₂ (· + ·) (congrArg (-1 * ·) (empty 0 0)) (empty 1 1))
+      (congrArg₂ (· + ·) (empty 2 2) (empty 3 3))
+    have s : -1 * einstein.op p h 0 0 + einstein.op p h 1 1
+        + (einstein.op p h 2 2 + einstein.op p h 3 3) = mdot p (mdiv p h) - mdot p p * mtrace h := by
+      simp [Rule.op, einstein, mdot, mdiv, mtrace, eta, sgn, Fin.sum_univ_four]; ring
+    have e' := s.symm.trans e
+    norm_num at e'; linarith
+  refine real (fun j => (mdiv p h j - p j * mtrace h / 2) / mdot p p) ?_
+  funext i j
+  have e := empty i j
+  simp only [Rule.op, einstein] at e
+  have e2 : mdot p p * h i j = p i * mdiv p h j + p j * mdiv p h i - p i * p j * mtrace h := by
+    linear_combination 2 * e + eta i j * tr
+  unfold relabel
+  field_simp
+  linear_combination 2 * e2
+
+/-- Such waves exist: two directions across the path stretch in turn. -/
+theorem gravity_wave_exists (k : ℝ) : ∃ h : Fin 4 → Fin 4 → ℝ,
+    (∀ i j, einstein.op ![k, 0, 0, k] h i j = 0) ∧ ∀ ξ, h ≠ relabel ![k, 0, 0, k] ξ := by
+  refine ⟨fun i j => if i = j then ![0, 1, -1, 0] i else 0, fun i j => ?_, fun ξ hξ => ?_⟩
+  · fin_cases i <;> fin_cases j <;>
+      simp [Rule.op, einstein, mdot, mdiv, mtrace, eta, sgn, Fin.sum_univ_four]
+  · have := congrFun (congrFun hξ 1) 1
+    simp [relabel] at this
+
+/-- On the truss, with spacing a, tick h and speed c, a gravity wave has the phase per tick that the
+    wave rule gives to light. -/
+theorem gravity_wave_rule (a h c Ω : ℝ) (θ : Fin 3 → ℝ) (ha : 0 < a) (hh : 0 < h) (hc : 0 < c)
+    (stable : (c * h / a) ^ 2 * 3 ≤ 1) (h0 : 0 ≤ Ω) (h1 : Ω ≤ π)
+    (wave : mdot ![2 / (c * h) * Real.sin (Ω / 2), 2 / a * Real.sin (θ 0 / 2),
+        2 / a * Real.sin (θ 1 / 2), 2 / a * Real.sin (θ 2 / 2)]
+      ![2 / (c * h) * Real.sin (Ω / 2), 2 / a * Real.sin (θ 0 / 2),
+        2 / a * Real.sin (θ 1 / 2), 2 / a * Real.sin (θ 2 / 2)] = 0) :
+    Ω = tickPhase ((c * h / a) ^ 2) 0 θ := by
+  have r := tickPhase_rule ((c * h / a) ^ 2) 0 (by positivity) le_rfl (by simpa using stable) θ
+  have e : Real.sin (Ω / 2) ^ 2 = Real.sin (tickPhase ((c * h / a) ^ 2) 0 θ / 2) ^ 2 := by
+    rw [r, Fin.sum_univ_three]
+    simp [mdot, sgn, Fin.sum_univ_four] at wave
+    field_simp at wave ⊢
+    linarith
+  have b0 : 0 ≤ tickPhase ((c * h / a) ^ 2) 0 θ := Real.arccos_nonneg _
+  have b1 : tickPhase ((c * h / a) ^ 2) 0 θ ≤ π := Real.arccos_le_pi _
+  have pi0 := Real.pi_pos
+  have s := (sq_eq_sq₀ (Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith))
+    (Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith))).mp e
+  have := Real.injOn_sin ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ s
+  linarith
+
+/-- Two kinds of wave agree in every direction exactly when they have the same tick number, so one
+    measurement settles whether gravity and light share a speed. -/
+theorem same_waves_same_tick (lam₁ lam₂ : ℝ) (h₁ : 0 ≤ lam₁) (s₁ : lam₁ * 3 ≤ 1) (h₂ : 0 ≤ lam₂)
+    (s₂ : lam₂ * 3 ≤ 1) :
+    (∀ θ : Fin 3 → ℝ, tickPhase lam₁ 0 θ = tickPhase lam₂ 0 θ) ↔ lam₁ = lam₂ := by
+  constructor
+  · intro h
+    have := h ![π, 0, 0]
+    simp only [tickPhase] at this
+    have e := Real.arccos_injOn ⟨by simp [Fin.sum_univ_three]; linarith,
+      by simp [Fin.sum_univ_three]; linarith⟩ ⟨by simp [Fin.sum_univ_three]; linarith,
+      by simp [Fin.sum_univ_three]; linarith⟩ this
+    simp [Fin.sum_univ_three] at e
+    rcases e with e | e
+    · exact e
+    · norm_num at e
+  · rintro rfl θ; rfl
+
+end GravityWaves
+
+/-! ## §81 Does the size of the universe settle the one-speed question?
+
+Even the part we can see is vastly larger than a strut, and the whole may be far larger, or without
+end. No result here uses its size. Being large settles two things, but not a third.
+
+* **Long waves forget the struts.** With κ the phase per strut, the squared speed is λ to within
+  λκ²/8, in every direction (`long_wave_speed`). So the leading behaviour used in §69 and §80 is all
+  that matters for waves much longer than a strut.
+* **Distance measures speeds.** Two signals that leave together and arrive within a time T after a
+  distance D have speeds that differ by at most c₁c₂T/D (`speed_from_arrival`). The larger D, the
+  sharper the test. For GW170817, D is about 130 million light years and T about 2 seconds.
+* **Size does not make two speeds equal.** If they differ, the gap in arrival grows in proportion to
+  the distance and passes any bound (`size_shows_difference`).
+
+So the size of the universe turns the last number of §80 into a measurement. It does not replace
+it.
+
+**The truss is like a crystal.** In an ordinary crystal size does not even out directions either. A
+cubic crystal has three stiffnesses, and its compression waves run equally fast in every direction
+only if C₁₁ = C₁₂ + 2C₄₄ (`crystal_even_iff`), whatever its size. Copper fails this. Gravity on a cubic
+truss escapes, because it ignores relabelling and springs do not (`cube_geometry`, §80). -/
+
+section SizeOfUniverse
+
+theorem long_wave_speed (lam κ : ℝ) (n : Fin 3 → ℝ) (hl : 0 ≤ lam) (stable : lam ≤ 1 / 3)
+    (hn : ∑ i, n i ^ 2 = 1) (h0 : κ ≠ 0) (h1 : |κ| ≤ 1) :
+    |tickPhase lam 0 (fun i => κ * n i) ^ 2 / κ ^ 2 - lam| ≤ lam * κ ^ 2 / 8 := by
+  have h := cubic_lag lam κ n hl stable hn
+  have χ0 : 0 ≤ lagFactor lam n := lagFactor_nonneg lam (by simp; linarith) n hn
+  have χ1 : lagFactor lam n ≤ 1 := by
+    have n1 : ∀ i, n i ^ 2 ≤ 1 := fun i => by
+      rw [← hn]; exact Finset.single_le_sum (f := fun i => n i ^ 2) (fun j _ => sq_nonneg _)
+        (Finset.mem_univ i)
+    have q1 : ∑ i, n i ^ 4 ≤ 1 := by
+      rw [← hn]; exact Finset.sum_le_sum fun i _ => by nlinarith [n1 i, sq_nonneg (n i)]
+    unfold lagFactor; linarith
+  have k0 : 0 < κ ^ 2 := by positivity
+  have k1 : κ ^ 2 ≤ 1 := by rw [← sq_abs]; exact pow_le_one₀ (abs_nonneg κ) h1
+  have b0 : 0 ≤ lam * κ ^ 4 := by positivity
+  have b1 : lam * κ ^ 4 * lagFactor lam n ≤ lam * κ ^ 4 := mul_le_of_le_one_right b0 χ1
+  have b2 : 0 ≤ lam * κ ^ 4 * lagFactor lam n := mul_nonneg b0 χ0
+  have b3 : lam * κ ^ 6 ≤ lam * κ ^ 4 := by
+    have : lam * κ ^ 6 = lam * κ ^ 4 * κ ^ 2 := by ring
+    rw [this]; exact mul_le_of_le_one_right b0 k1
+  have e : tickPhase lam 0 (fun i => κ * n i) ^ 2 / κ ^ 2 - lam
+      = (tickPhase lam 0 (fun i => κ * n i) ^ 2 - lam * κ ^ 2) / κ ^ 2 := by field_simp
+  have t : lam * κ ^ 2 * (1 - lagFactor lam n * κ ^ 2 / 12)
+      = lam * κ ^ 2 - lam * κ ^ 4 * lagFactor lam n / 12 := by ring
+  rw [t, abs_le] at h
+  rw [e, abs_div, abs_of_pos k0, div_le_iff₀ k0, abs_le]
+  have g : lam * κ ^ 2 / 8 * κ ^ 2 = lam * κ ^ 4 / 8 := by ring
+  rw [g]
+  constructor <;> linarith [h.1, h.2]
+
+/-- Gap between the arrivals of two signals that set out together. -/
+theorem arrival_gap (D c₁ c₂ : ℝ) (h₁ : 0 < c₁) (h₂ : 0 < c₂) (hD : 0 ≤ D) :
+    |D / c₁ - D / c₂| = D * |c₁ - c₂| / (c₁ * c₂) := by
+  have : D / c₁ - D / c₂ = -(D * (c₁ - c₂)) / (c₁ * c₂) := by field_simp; ring
+  rw [this, abs_div, abs_neg, abs_mul, abs_of_nonneg hD, abs_of_pos (mul_pos h₁ h₂)]
+
+/-- Arrival within T after a distance D bounds the difference of the speeds. -/
+theorem speed_from_arrival (D T c₁ c₂ : ℝ) (h₁ : 0 < c₁) (h₂ : 0 < c₂) (hD : 0 < D)
+    (together : |D / c₁ - D / c₂| ≤ T) : |c₁ - c₂| ≤ c₁ * c₂ * T / D := by
+  rw [arrival_gap D c₁ c₂ h₁ h₂ hD.le, div_le_iff₀ (mul_pos h₁ h₂)] at together
+  rw [le_div_iff₀ hD]; linarith
+
+/-- Different speeds are not hidden by size: the gap passes any bound T once the universe is large
+    enough. -/
+theorem size_shows_difference (c₁ c₂ T : ℝ) (h₁ : 0 < c₁) (h₂ : 0 < c₂) (ne : c₁ ≠ c₂) :
+    ∃ D₀, ∀ D, D₀ < D → 0 ≤ D → T < |D / c₁ - D / c₂| := by
+  have d : 0 < |c₁ - c₂| := abs_pos.mpr (sub_ne_zero.mpr ne)
+  refine ⟨T * (c₁ * c₂) / |c₁ - c₂|, fun D hD h0 => ?_⟩
+  rw [arrival_gap D c₁ c₂ h₁ h₂ h0, lt_div_iff₀ (mul_pos h₁ h₂)]
+  exact (div_lt_iff₀ d).mp hD
+
+/-- Density times squared speed of a compression wave along n in a cubic crystal with stiffnesses
+    C₁₁, C₁₂ and C₄₄, projected on the direction of travel (the Christoffel form). -/
+def crystalWave (C11 C12 C44 : ℝ) (n : Fin 3 → ℝ) : ℝ :=
+  C11 * ∑ i, n i ^ 4 + (C12 + 2 * C44) * ∑ i, ∑ j, if i = j then 0 else n i ^ 2 * n j ^ 2
+
+/-- An ordinary cubic crystal is the same in every direction only for one special stiffness. -/
+theorem crystal_even_iff (C11 C12 C44 : ℝ) :
+    (∀ n m : Fin 3 → ℝ, ∑ i, n i ^ 2 = 1 → ∑ i, m i ^ 2 = 1 →
+      crystalWave C11 C12 C44 n = crystalWave C11 C12 C44 m) ↔ C11 = C12 + 2 * C44 := by
+  constructor
+  · intro h
+    have := h ![1, 0, 0] ![3 / 5, 4 / 5, 0] (by simp [Fin.sum_univ_three])
+      (by simp [Fin.sum_univ_three]; norm_num)
+    simp [crystalWave, Fin.sum_univ_three] at this
+    linarith
+  · intro h
+    have e : ∀ n : Fin 3 → ℝ, ∑ i, n i ^ 2 = 1 → crystalWave C11 C12 C44 n = C11 := fun n hn => by
+      rw [Fin.sum_univ_three] at hn
+      simp only [crystalWave, ← h, Fin.sum_univ_three]
+      simp
+      linear_combination C11 * (n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 + 1) * hn
+    intro n m hn hm
+    rw [e n hn, e m hm]
+
+end SizeOfUniverse
+
+/-! ## §82 The 45° members
+
+A member that covers as much time as distance stands at 45° in spacetime and has zero length. It
+carries light. In a braced cell of spacetime the diagonals between the time strut and the space
+struts are of this kind (`diagonal_is_light`).
+
+These members settle what §80 left open. Gravity has one geometry (`one_geometry`). If the 45°
+members have zero length in it too, then up to its strength it is the geometry of light
+(`light_fixes_geometry`), and the rule is Einstein's, with gravity moving at the speed of light
+(`light_fixes_gravity`). Cube symmetry is not needed, nor is a measured speed.
+
+So on a truss where gravity and light share the same 45° members, their equal speed is a prediction.
+GW170817 agrees with it to about 10⁻¹⁵.
+
+**45° members make the light rule.** Along one line of struts, suppose each difference across a 45°
+member is handed on unchanged to the next. That is exactly the massless wave rule
+(`light_from_diagonals`), and the pattern then runs for ever at one strut per tick without changing
+shape (`light_keeps_shape`). Light is made where a source pushes on the struts, and adds up along the
+45° lines (`light_made_by_source`, `light_is_sum_of_sources`). A mass spoils it
+(`mass_breaks_light`). This is proved for one line; in
+three dimensions the cubic pattern lags a little (§68).
+
+Triangulated gravity with light struts was studied by Kheyfets, LaFave, Miller and Wheeler
+("null-strut calculus", 1988–1990).
+
+**What is assumed instead.** One truss for both: 45° members in every direction, with zero length for
+gravity as for light. -/
+
+section LightStruts
+
+/-- A member that covers as much time as distance (c = 1). -/
+def IsLightStrut (n : Fin 4 → ℝ) : Prop := n 0 ^ 2 = n 1 ^ 2 + n 2 ^ 2 + n 3 ^ 2
+
+/-- The diagonal between the time strut and a space strut of a cell is a light strut. -/
+theorem diagonal_is_light (i : Fin 4) (hi : i ≠ 0) :
+    IsLightStrut (axisStrut i - axisStrut (0 : Fin 4)) := by
+  fin_cases i <;> simp_all [IsLightStrut, axisStrut]
+
+/-- A light strut has zero length, and only light struts have. -/
+theorem light_strut_iff (n : Fin 4 → ℝ) : IsLightStrut n ↔ mdot n n = 0 := by
+  simp only [IsLightStrut, mdot, sgn, Fin.sum_univ_four]
+  simp
+  constructor <;> intro h <;> linarith
+
+/-- A geometry in which every light strut has zero length is that of light, up to one factor. -/
+theorem light_fixes_geometry (g : Fin 4 → Fin 4 → ℝ) (sym : ∀ i j, g i j = g j i)
+    (light : ∀ n, IsLightStrut n → ∑ i, ∑ j, g i j * n i * n j = 0) (i j : Fin 4) :
+    g i j = -g 0 0 * eta i j := by
+  have a1 := light ![1, 1, 0, 0] (by simp [IsLightStrut])
+  have b1 := light ![1, -1, 0, 0] (by simp [IsLightStrut])
+  have a2 := light ![1, 0, 1, 0] (by simp [IsLightStrut])
+  have b2 := light ![1, 0, -1, 0] (by simp [IsLightStrut])
+  have a3 := light ![1, 0, 0, 1] (by simp [IsLightStrut])
+  have b3 := light ![1, 0, 0, -1] (by simp [IsLightStrut])
+  have d12 := light ![5, 3, 4, 0] (by simp [IsLightStrut]; norm_num)
+  have d13 := light ![5, 3, 0, 4] (by simp [IsLightStrut]; norm_num)
+  have d23 := light ![5, 0, 3, 4] (by simp [IsLightStrut]; norm_num)
+  simp [Fin.sum_univ_four, sym 1 0, sym 2 0, sym 3 0, sym 2 1, sym 3 1, sym 3 2]
+    at a1 b1 a2 b2 a3 b3 d12 d13 d23
+  fin_cases i <;> fin_cases j <;>
+    simp [eta, sgn, sym 1 0, sym 2 0, sym 3 0, sym 2 1, sym 3 1, sym 3 2] <;> linarith
+
+/-- Gravity from the truss. A rule with two differences that comes from an energy, ignores
+    relabelling, and gives the 45° members zero length is Einstein's linear rule at the speed of
+    light. Only its strength K is free. -/
+theorem light_fixes_gravity (R : TrussRule)
+    (light : ∀ u p v, IsLightStrut (vol u p v) → R.Q u u p p v v = 0) :
+    ∃ K : ℝ, ∀ u p v, R.Q u u p p v v
+      = K * pair (fun i j => u i * u j) (einstein.op p fun i j => v i * v j) := by
+  obtain ⟨g, sym, h⟩ := one_geometry R
+  have a1 := light ![1, 1, 0, 0] ![0, 0, 1, 0] ![0, 0, 0, 1] (by simp [IsLightStrut, vol])
+  have b1 := light ![1, -1, 0, 0] ![0, 0, 1, 0] ![0, 0, 0, 1] (by simp [IsLightStrut, vol])
+  have a2 := light ![1, 0, 1, 0] ![0, 1, 0, 0] ![0, 0, 0, 1] (by simp [IsLightStrut, vol])
+  have b2 := light ![1, 0, -1, 0] ![0, 1, 0, 0] ![0, 0, 0, 1] (by simp [IsLightStrut, vol])
+  have a3 := light ![1, 0, 0, 1] ![0, 1, 0, 0] ![0, 0, 1, 0] (by simp [IsLightStrut, vol])
+  have b3 := light ![1, 0, 0, -1] ![0, 1, 0, 0] ![0, 0, 1, 0] (by simp [IsLightStrut, vol])
+  have d12 := light ![0, -4, -3, 0] ![1, 3, 1, 0] ![0, 0, 0, 1]
+    (by simp [IsLightStrut, vol]; norm_num)
+  have d13 := light ![0, -4, 0, 3] ![1, 3, 0, -1] ![0, 0, 1, 0]
+    (by simp [IsLightStrut, vol]; norm_num)
+  have d23 := light ![0, 0, 4, 3] ![1, 0, 1, 2] ![0, 1, 0, 0]
+    (by simp [IsLightStrut, vol]; norm_num)
+  simp [h, Fin.sum_univ_four, vol, sym 1 0, sym 2 0, sym 3 0, sym 2 1, sym 3 1, sym 3 2]
+    at a1 b1 a2 b2 a3 b3 d12 d13 d23
+  have z01 : g 0 1 = 0 := by linarith
+  have z02 : g 0 2 = 0 := by linarith
+  have z03 : g 0 3 = 0 := by linarith
+  have e1 : g 1 1 = -g 0 0 := by linarith
+  have e2 : g 2 2 = -g 0 0 := by linarith
+  have e3 : g 3 3 = -g 0 0 := by linarith
+  have z12 : g 1 2 = 0 := by linarith
+  have z13 : g 1 3 = 0 := by linarith
+  have z23 : g 2 3 = 0 := by linarith
+  refine ⟨-2 * g 0 0, fun u p v => ?_⟩
+  rw [h, einstein_volumes]
+  simp only [Fin.sum_univ_four, sym 1 0, sym 2 0, sym 3 0, sym 2 1, sym 3 1, sym 3 2, z01, z02, z03,
+    z12, z13, z23, e1, e2, e3]
+  ring
+
+/-- Difference across the 45° member that runs from (t, x − 1) to (t + 1, x). -/
+def acrossDiagonal (q : ℤ → ℤ → ℝ) (t x : ℤ) : ℝ := q (t + 1) x - q t (x - 1)
+
+/-- Passing differences along 45° members unchanged is the same as the massless wave rule. -/
+theorem light_from_diagonals (q : ℤ → ℤ → ℝ) :
+    (∀ t x, acrossDiagonal q t x = acrossDiagonal q (t - 1) (x + 1)) ↔
+      ∀ t x, q (t + 1) x = q t (x + 1) + q t (x - 1) - q (t - 1) x := by
+  refine forall_congr' fun t => forall_congr' fun x => ?_
+  unfold acrossDiagonal
+  rw [sub_add_cancel, add_sub_cancel_right]
+  constructor <;> intro h <;> linarith
+
+/-- Such a pattern keeps its shape for ever, moving one strut per tick. -/
+theorem light_keeps_shape (q : ℤ → ℤ → ℝ)
+    (rule : ∀ t x, q (t + 1) x = q t (x + 1) + q t (x - 1) - q (t - 1) x) (n : ℕ) (t x : ℤ) :
+    acrossDiagonal q (t + n) x = acrossDiagonal q t (x + n) := by
+  induction n generalizing x with
+  | zero => simp
+  | succ n ih =>
+    rw [(light_from_diagonals q).mpr rule, show t + ((n + 1 : ℕ) : ℤ) - 1 = t + n by push_cast; ring,
+      ih]
+    congr 1; push_cast; ring
+
+/-- With a mass the pattern is not handed on unchanged, wherever the field is not zero. -/
+theorem mass_breaks_light (q : ℤ → ℤ → ℝ) (m : ℝ) (hm : m ≠ 0)
+    (rule : ∀ t x, q (t + 1) x = q t (x + 1) + q t (x - 1) - q (t - 1) x - m * q t x) (t x : ℤ)
+    (hq : q t x ≠ 0) : acrossDiagonal q t x ≠ acrossDiagonal q (t - 1) (x + 1) := by
+  unfold acrossDiagonal
+  rw [sub_add_cancel, add_sub_cancel_right, rule]
+  intro h
+  exact mul_ne_zero hm hq (by linarith)
+
+/-- How light is made. Where a source s pushes on the struts, the difference across the 45° member
+    there changes by exactly s. Nowhere else does it change. -/
+theorem light_made_by_source (q s : ℤ → ℤ → ℝ)
+    (rule : ∀ t x, q (t + 1) x = q t (x + 1) + q t (x - 1) - q (t - 1) x + s t x) (t x : ℤ) :
+    acrossDiagonal q t x = acrossDiagonal q (t - 1) (x + 1) + s t x := by
+  unfold acrossDiagonal
+  rw [sub_add_cancel, add_sub_cancel_right, rule]
+  ring
+
+/-- Light on a 45° line is what came in along that line plus what sources on it added. -/
+theorem light_is_sum_of_sources (q s : ℤ → ℤ → ℝ)
+    (rule : ∀ t x, q (t + 1) x = q t (x + 1) + q t (x - 1) - q (t - 1) x + s t x) (n : ℕ)
+    (t x : ℤ) : acrossDiagonal q (t + n) x
+      = acrossDiagonal q t (x + n) + ∑ k ∈ Finset.range n, s (t + n - k) (x + k) := by
+  induction n generalizing t with
+  | zero => simp
+  | succ n ih =>
+    have h := ih (t + 1)
+    have e : t + 1 + (n : ℤ) = t + ((n + 1 : ℕ) : ℤ) := by push_cast; ring
+    rw [e, light_made_by_source q s rule (t + 1) (x + n), add_sub_cancel_right] at h
+    rw [h, Finset.sum_range_succ]
+    have e1 : t + ((n + 1 : ℕ) : ℤ) - n = t + 1 := by push_cast; ring
+    have e2 : x + (n : ℤ) + 1 = x + ((n + 1 : ℕ) : ℤ) := by push_cast; ring
+    rw [e1, e2]
+    ring
+
+end LightStruts
+
 /-! ## Axiom audit -/
 
 #print axioms planck_bridge
@@ -8512,5 +9500,52 @@ end EverydayEffects
 #print axioms momentum_iff_even
 #print axioms jitter_any_spacing
 #print axioms tuning
+#print axioms stretch_axis
+#print axioms stretch_brace
+#print axioms lengths_fix_tensor
+#print axioms unbraced_shears
+#print axioms moving_nodes
+#print axioms moving_nodes_no_misfit
+#print axioms no_misfit_is_moving
+#print axioms blind_iff_misfit
+#print axioms rule_div
+#print axioms conserved_forces
+#print axioms einstein_from_conservation
+#print axioms einstein_from_energy_conservation
+#print axioms blind_iff_conserved
+#print axioms gravity_unlimited_range
+#print axioms work_eq
+#print axioms work_triangle
+#print axioms no_free_work_iff
+#print axioms energy_exists
+#print axioms einstein_no_free_work
+#print axioms TrussRule.blind3
+#print axioms TrussRule.push_eq_alt
+#print axioms volumes_suffice
+#print axioms TrussRule.alt_left
+#print axioms TrussRule.alt_right
+#print axioms one_geometry
+#print axioms space_is_even
+#print axioms cube_geometry
+#print axioms einstein_volumes
+#print axioms einstein_from_any_rule
+#print axioms gravity_wave_on_cone
+#print axioms gravity_wave_exists
+#print axioms gravity_wave_rule
+#print axioms same_waves_same_tick
+#print axioms long_wave_speed
+#print axioms arrival_gap
+#print axioms speed_from_arrival
+#print axioms size_shows_difference
+#print axioms crystal_even_iff
+#print axioms diagonal_is_light
+#print axioms light_strut_iff
+#print axioms light_fixes_geometry
+#print axioms light_fixes_gravity
+#print axioms light_from_diagonals
+#print axioms light_keeps_shape
+#print axioms mass_breaks_light
+#print axioms light_made_by_source
+#print axioms light_is_sum_of_sources
 
 end QTS

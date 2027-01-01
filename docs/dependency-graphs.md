@@ -6,47 +6,50 @@ What the hardest questions about QTS rest on, and how far the proofs go. Green b
 
 | Question | Answer so far |
 |---|---|
-| Does general relativity follow from the truss? | Its linear, weak-field equations do, given four assumptions. The full theory does not yet. |
+| Does general relativity follow from the truss? | Its linear, weak-field equations do, and the four assumptions behind them are now [traced to simpler ones](#the-four-assumptions-behind-weak-gravity). The full theory is not proved here. |
 | Can QTS predict particle masses, the strength of gravity and dark energy? | No. It is proved that the present rules fit other values equally well. One measured number links strut length and G. |
 | Is space really a truss? | No proof can say. Any given strut length can be refuted by observation; no measurement so far reaches the Planck length. |
 
-## General relativity from the truss (§69)
+## Level 1: the whole theory in one picture
 
 ```mermaid
 flowchart BT
-  n0(["Small changes of strut lengths<br/>form a symmetric tensor field"]):::assumed
-  n1(["Relabelling nodes<br/>changes nothing physical"]):::assumed
-  n2(["The rule comes from an energy<br/>with two differences"]):::assumed
-  n3(["Space and time directions<br/>share one speed c"]):::assumed
-  n4(["Struts store energy quadratically;<br/>mass loads them with strength 4πG"]):::assumed
-  n5["Five free numbers become two<br/><i>relabelling_forces</i>"]:::proved
-  n6["Two become one<br/><i>energy_symmetric</i>"]:::proved
-  n7["Einstein's linear equations,<br/>up to one strength<br/><i>einstein_forced</i>"]:::proved
-  n8["Matter must be conserved<br/><i>source_conserved</i>"]:::proved
-  n9["Poisson's law on the truss<br/><i>poisson_from_energy</i>"]:::proved
-  n10["Newton's gravity solves them<br/><i>newton_from_einstein</i>"]:::proved
-  n11["Light feels twice the pull<br/><i>light_feels_double</i>"]:::proved
-  n12[/"Strength of gravity G"/]:::measured
-  n13{{"Gravity's own energy acts as a source<br/>on the truss, at every order"}}:::open
-  n14{{"The truss has a smooth limit<br/>with no preferred direction"}}:::open
-  n15{{"Full general relativity"}}:::open
+  n0(["Space is a truss:<br/>nodes, struts and diagonals"]):::assumed
+  n1(["Time moves in ticks"]):::assumed
+  n2(["Energy sits only in misfit;<br/>closed cycles give no free work"]):::assumed
+  n3(["Struts store energy quadratically"]):::assumed
+  n4(["Gravity and light share<br/>the same 45° members"]):::assumed
+  n5["Lengths are a tensor<br/><i>lengths_fix_tensor</i>"]:::proved
+  n6["Gravity has one geometry<br/><i>one_geometry</i>"]:::proved
+  n7["The wave rule<br/><i>stationary_iff_tick</i>"]:::proved
+  n8["On one line of struts, light<br/>runs along 45° members<br/><i>light_keeps_shape</i>"]:::proved
+  n9["Sources make light<br/><i>light_is_sum_of_sources</i>"]:::proved
+  n10["Einstein's linear equations,<br/>at the speed of light<br/><i>light_fixes_gravity</i>"]:::proved
+  n11["Newton's gravity<br/><i>newton_from_einstein</i>"]:::proved
+  n12["Light bends twice as much<br/><i>light_feels_double</i>"]:::proved
+  n13["Light lags in three dimensions<br/><i>energy_lag</i>"]:::proved
+  n14["Cosmic-ray predictions<br/><i>remodelling_ticks</i>"]:::proved
+  n15[/"Gravity and light equally fast:<br/>GW170817"/]:::measured
+  n16{{"Full general relativity"}}:::open
+  n17{{"Electric and magnetic fields,<br/>photons"}}:::open
+  n18{{"Strength of gravity,<br/>masses, dark energy"}}:::open
   n0 --> n5
-  n1 --> n5
-  n3 --> n5
+  n5 --> n6
   n2 --> n6
-  n5 --> n7
-  n6 --> n7
+  n6 --> n10
+  n4 --> n10
+  n3 --> n7
+  n1 --> n7
   n7 --> n8
-  n7 --> n10
-  n4 --> n9
-  n9 -.-> n10
-  n10 --> n11
-  n12 --> n10
-  n8 --> n13
   n7 --> n13
-  n13 --> n15
-  n14 --> n15
-  n11 -.-> n15
+  n8 --> n9
+  n13 --> n14
+  n10 --> n15
+  n10 --> n11
+  n11 --> n12
+  n10 -.-> n16
+  n9 -.-> n17
+  n11 -.-> n18
   classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
   classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
   classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
@@ -55,7 +58,218 @@ flowchart BT
   classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
 ```
 
-**Still needed.** Gravity's own energy must act as a source at every order, and the truss must have a smooth limit. In smooth space the first step is known to lead to Einstein's theory. On a truss both are open.
+**Drill down:** [`lengths_fix_tensor`](subgraphs.md#lengths_fix_tensor) · [`one_geometry`](subgraphs.md#one_geometry) · [`light_keeps_shape`](subgraphs.md#light_keeps_shape) · [`light_is_sum_of_sources`](subgraphs.md#light_is_sum_of_sources) · [`light_fixes_gravity`](subgraphs.md#light_fixes_gravity) · [`newton_from_einstein`](subgraphs.md#newton_from_einstein) · [`energy_lag`](subgraphs.md#energy_lag)
+
+**Level 2** is the rest of this page: one graph per question. **Level 3** is the [subgraphs](subgraphs.md): each theorem down to Mathlib and Lean's axioms.
+
+## General relativity from the truss (§69)
+
+```mermaid
+flowchart BT
+  n0(["The truss is braced into triangles;<br/>each cell is flat inside"]):::assumed
+  n1(["Energy is stored only where<br/>members do not fit"]):::assumed
+  n2(["A closed cycle<br/>gives no free work"]):::assumed
+  n3(["Gravity and light share<br/>the same 45° members"]):::assumed
+  n4(["Struts store energy quadratically;<br/>mass loads them with strength 4πG"]):::assumed
+  n5["1. Strut lengths are a tensor<br/><i>lengths_fix_tensor</i>"]:::proved
+  n6["2. Relabelling changes nothing<br/><i>blind_iff_misfit</i>"]:::proved
+  n7["3. There is an energy<br/><i>no_free_work_iff</i><br/><i>energy_exists</i>"]:::proved
+  n8["Gravity has one geometry<br/><i>one_geometry</i>"]:::proved
+  n9["4. One speed, that of light:<br/>Einstein's linear equations<br/><i>light_fixes_gravity</i>"]:::proved
+  n10["Matter must be conserved<br/><i>source_conserved</i>"]:::proved
+  n11["Poisson's law on the truss<br/><i>poisson_from_energy</i>"]:::proved
+  n12["Newton's gravity solves them<br/><i>newton_from_einstein</i>"]:::proved
+  n13["Light feels twice the pull<br/><i>light_feels_double</i>"]:::proved
+  n14[/"Strength of gravity G"/]:::measured
+  n15{{"Full general relativity:<br/>published studies of triangulated space<br/>find it, not yet proved here"}}:::open
+  n0 --> n5
+  n1 --> n6
+  n2 --> n7
+  n5 --> n8
+  n6 --> n8
+  n7 --> n8
+  n8 --> n9
+  n3 --> n9
+  n9 --> n10
+  n9 --> n12
+  n4 --> n11
+  n11 -.-> n12
+  n12 --> n13
+  n14 --> n12
+  n10 --> n15
+  n13 -.-> n15
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+**Drill down:** [`lengths_fix_tensor`](subgraphs.md#lengths_fix_tensor) · [`blind_iff_misfit`](subgraphs.md#blind_iff_misfit) · [`energy_exists`](subgraphs.md#energy_exists) · [`one_geometry`](subgraphs.md#one_geometry) · [`light_fixes_gravity`](subgraphs.md#light_fixes_gravity) · [`source_conserved`](subgraphs.md#source_conserved) · [`poisson_from_energy`](subgraphs.md#poisson_from_energy) · [`newton_from_einstein`](subgraphs.md#newton_from_einstein)
+
+**Still needed.** The full, nonlinear equations. Others have cut a lattice into simplices with diagonals and recovered the graviton of general relativity ([review, section on the lattice weak-field expansion](https://arxiv.org/abs/0901.0964)), and studies of triangulated space conclude that it converges to Einstein's theory ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)). That is not yet proved in Lean.
+
+## The four assumptions behind weak gravity
+
+### 1. Small changes of strut lengths form a tensor field (§77)
+
+**Solved** for a truss with diagonals. It fails without them.
+
+```mermaid
+flowchart BT
+  n0(["Diagonals split every cell<br/>into triangles"]):::assumed
+  n1(["Each cell is flat inside"]):::assumed
+  n2["Axis struts give the diagonal entries<br/><i>stretch_axis</i>"]:::proved
+  n3["Diagonals give the rest<br/><i>stretch_brace</i>"]:::proved
+  n4["Lengths and tensor are<br/>the same information<br/><i>lengths_fix_tensor</i>"]:::proved
+  n5["Without diagonals a cell shears<br/>and no strut notices<br/><i>unbraced_shears</i>"]:::proved
+  n1 --> n2
+  n1 --> n3
+  n0 --> n3
+  n2 --> n4
+  n3 --> n4
+  n2 --> n5
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+**Drill down:** [`lengths_fix_tensor`](subgraphs.md#lengths_fix_tensor)
+
+### 2. Relabelling nodes changes nothing physical (§78)
+
+**Traced to either of two statements:** energy sits only in misfit, or matter is conserved.
+
+```mermaid
+flowchart BT
+  n0(["Energy is stored only where<br/>members do not fit"]):::assumed
+  n1[/"Energy and momentum<br/>of matter are conserved"/]:::measured
+  n2["Moving nodes changes lengths<br/>in the relabelling pattern<br/><i>moving_nodes</i>"]:::proved
+  n3["and leaves no misfit<br/><i>moving_nodes_no_misfit</i>"]:::proved
+  n4["No misfit means nodes<br/>were only moved<br/><i>no_misfit_is_moving</i>"]:::proved
+  n5["Ignoring relabelling is the same as<br/>responding to misfit alone<br/><i>blind_iff_misfit</i>"]:::proved
+  n6["For a rule from an energy, it is also<br/>the same as conserving matter<br/><i>blind_iff_conserved</i>"]:::proved
+  n7["Gravity's range has no limit<br/><i>gravity_unlimited_range</i>"]:::proved
+  n2 -.-> n3
+  n3 --> n5
+  n4 --> n5
+  n0 --> n5
+  n1 --> n6
+  n5 -.-> n7
+  n6 -.-> n7
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+**Drill down:** [`blind_iff_misfit`](subgraphs.md#blind_iff_misfit) · [`blind_iff_conserved`](subgraphs.md#blind_iff_conserved)
+
+### 3. The rule comes from an energy (§79)
+
+**Solved** from the absence of perpetual motion.
+
+```mermaid
+flowchart BT
+  n0(["Response is proportional<br/>to small changes"]):::assumed
+  n1(["A slow closed cycle<br/>gives no free work"]):::assumed
+  n2["Work along a straight path<br/><i>work_eq</i>"]:::proved
+  n3["Work round a triangle<br/><i>work_triangle</i>"]:::proved
+  n4["No free work is the same as<br/>a symmetric response<br/><i>no_free_work_iff</i>"]:::proved
+  n5["An energy exists<br/><i>energy_exists</i>"]:::proved
+  n6["Einstein's linear equations<br/><i>einstein_no_free_work</i>"]:::proved
+  n0 --> n2
+  n2 --> n3
+  n2 --> n4
+  n3 --> n4
+  n1 --> n4
+  n4 --> n5
+  n3 --> n6
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+**Drill down:** [`energy_exists`](subgraphs.md#energy_exists) · [`einstein_no_free_work`](subgraphs.md#einstein_no_free_work)
+
+### 4. Space and time directions share one speed (§80–§82)
+
+**Solved** if gravity and light share the same 45° members. Their equal speed is then a prediction, and it agrees with observation.
+
+```mermaid
+flowchart BT
+  n0(["Any rule with two differences,<br/>every direction free"]):::assumed
+  n1(["Gravity and light share<br/>the same 45° members"]):::assumed
+  n2["Relabelling, spelled out<br/><i>TrussRule.blind3</i>"]:::proved
+  n3["The rule sees only volumes<br/><i>TrussRule.push_eq_alt</i>"]:::proved
+  n4["Four volumes are enough<br/><i>volumes_suffice</i>"]:::proved
+  n5["One geometry<br/><i>one_geometry</i>"]:::proved
+  n6["Within space all directions are equal,<br/>however the diagonals run<br/><i>space_is_even</i>"]:::proved
+  n7["Cube symmetry leaves one speed<br/><i>cube_geometry</i>"]:::proved
+  n8["Time-space diagonals are<br/>45° members<br/><i>diagonal_is_light</i>"]:::proved
+  n9["45° members make it light's geometry<br/><i>light_fixes_geometry</i>"]:::proved
+  n10["Gravity moves at the speed of light<br/><i>light_fixes_gravity</i>"]:::proved
+  n11["Gravity waves follow light's wave rule<br/><i>gravity_wave_rule</i>"]:::proved
+  n12[/"GW170817: speeds agree<br/>to about 10⁻¹⁵"/]:::measured
+  n13["Distance measures speeds<br/>but does not equalise them<br/><i>speed_from_arrival</i><br/><i>size_shows_difference</i>"]:::proved
+  n0 --> n2
+  n2 --> n3
+  n3 --> n5
+  n4 --> n5
+  n5 --> n6
+  n5 --> n7
+  n5 --> n10
+  n1 --> n10
+  n8 -.-> n9
+  n9 -.-> n10
+  n10 -.-> n11
+  n13 --> n12
+  n11 -.-> n12
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+**Drill down:** [`one_geometry`](subgraphs.md#one_geometry) · [`light_fixes_gravity`](subgraphs.md#light_fixes_gravity) · [`gravity_wave_rule`](subgraphs.md#gravity_wave_rule)
+
+### 45° members and light (§82)
+
+**Proved on one line of struts.** In three dimensions light on the cubic pattern lags slightly (§68).
+
+```mermaid
+flowchart BT
+  n0(["Differences are handed on unchanged<br/>along 45° members, on one line"]):::assumed
+  n1["That is the massless wave rule<br/><i>light_from_diagonals</i>"]:::proved
+  n2["The pattern keeps its shape,<br/>one strut per tick<br/><i>light_keeps_shape</i>"]:::proved
+  n3["A source makes light, which runs out<br/>along the 45° lines<br/><i>light_made_by_source</i><br/><i>light_is_sum_of_sources</i>"]:::proved
+  n4["A mass spoils it<br/><i>mass_breaks_light</i>"]:::proved
+  n5{{"The same in three dimensions,<br/>where the cubic pattern lags"}}:::open
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 -.-> n4
+  n2 -.-> n5
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+**Drill down:** [`light_from_diagonals`](subgraphs.md#light_from_diagonals) · [`light_keeps_shape`](subgraphs.md#light_keeps_shape) · [`light_is_sum_of_sources`](subgraphs.md#light_is_sum_of_sources) · [`mass_breaks_light`](subgraphs.md#mass_breaks_light)
 
 ## Masses, the strength of gravity, dark energy (§70)
 

@@ -2,97 +2,103 @@
 
 [![Lean](https://github.com/wwwourstudio/QuantumTrussSpacetime/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/wwwourstudio/QuantumTrussSpacetime/actions/workflows/lean.yml)
 
-QTS explores one idea: space as a truss, a network of struts joined at nodes. This repository works out what follows from that idea in [Lean 4](https://lean-lang.org) with [Mathlib](https://github.com/leanprover-community/mathlib4), so every step of the mathematics is checked by computer.
+**The idea.** Space is a truss: nodes joined by struts, braced by diagonals into triangles, like a crystal. Time moves in ticks. A member that covers as much time as distance stands at 45° and carries light.
 
-**What the proofs show, and what they don't.** Lean checks that each conclusion follows from its stated assumptions. It does not check that the assumptions describe nature. Many sections are known physics, restated and proved; others apply the truss idea and reach conclusions that observation can test. QTS is not an established theory, and this work has not been peer reviewed.
+This repository works out what follows, in [Lean 4](https://lean-lang.org) with [Mathlib](https://github.com/leanprover-community/mathlib4), so a computer checks every step of the mathematics.
+
+**What the proofs show, and what they don't.** Lean checks that each conclusion follows from its stated assumptions. It cannot check that the assumptions describe nature. QTS is not an established theory, and this work has not been peer reviewed.
 
 ## Where to start
 
 | If you want | Go to |
 |---|---|
-| The testable predictions and what measurements say, in six pages | [`paper/truss-dispersion.pdf`](paper/truss-dispersion.pdf) |
+| The argument as pictures, from the bottom up | [`docs/dependency-graphs.md`](docs/dependency-graphs.md) |
+| The testable predictions and what measurements say | [`paper/truss-dispersion.pdf`](paper/truss-dispersion.pdf) |
 | Everything in one Lean file | [`QTS.lean`](QTS.lean) |
-| The same material as a library, one module per topic | [`QTSLib/`](QTSLib/README.md) |
-| What the hardest questions rest on, as dependency graphs | [`docs/dependency-graphs.md`](docs/dependency-graphs.md) |
+| The same as a library, one module per topic | [`QTSLib/`](QTSLib/README.md) |
 | Every physical assumption in one place | [`Assumptions.lean`](QTSLib/QTS/Assumptions/Assumptions.lean) |
 
-## Results on the truss
+## From struts to gravity
 
-Names in code font are theorems in `QTS.lean`. Search for the name to find the exact statement.
+Each step is a theorem. Names in code font can be searched in `QTS.lean`.
 
-**Cosmic rays (§59, §60, §66; the subject of the paper)**
-- If all particles, matter included, follow the truss wave rule, no single particle can radiate light or gravitational waves by outrunning them. This holds whether time runs smoothly or in ticks, in every direction: `no_radiation`, `no_radiation_ticks`.
-- Massless Wilson fermions match that rule along an axis exactly when r² = 1, and miss it off axis: `wilson_matches_iff`, `wilson_mismatch`.
-- A proton modelled as three equal quarks keeps at least a third of its momentum in one piece, however it breaks up: `leading_fragment`, `leading_fragment_ticks`, `proton_survives`.
-- In the same model, with Planck-length struts, sharing momentum equally becomes unstable near 8.3 × 10¹⁸ eV: `proton_remodelling`. Above that energy, pion production on the microwave background is shut: `pion_production_shut`.
-- Ticks raise that energy a little, to about 1.2 × 10¹⁹ eV on average over the sky, and leave pion production shut except within a few degrees of eight directions, the body diagonals of the lattice: `remodelling_ticks`, `pion_shut_ticks`, `near_diagonal`.
-- A nucleus of A nucleons is remodelled only at A times the proton's energy, so heavy cosmic rays behave normally: `remodelling_nucleus`.
-- Above 2.6 × 10¹⁸ eV or a little more, a neutral pion can no longer split into two equal photons: `pion_no_equal_split`. Air showers could test this.
+| Step | Put in | What follows | Theorem |
+|---|---|---|---|
+| 1 | Diagonals split every cell into triangles, and each cell is flat inside | Strut lengths and a symmetric tensor are the same information. Without diagonals this fails. | `lengths_fix_tensor`, `unbraced_shears` (§77) |
+| 2 | Energy is stored only where members do not fit | Moving the nodes changes nothing physical | `blind_iff_misfit` (§78) |
+| 3 | A slow closed cycle gives no free work | There is an energy | `no_free_work_iff`, `energy_exists` (§79) |
+| 4 | Steps 1–3, for long waves, with every direction left free | Gravity has one geometry, shared by everything it does | `one_geometry` (§80) |
+| 5 | Gravity and light share the same 45° members | That geometry is light's. Gravity obeys Einstein's linear equations and moves at the speed of light. | `light_fixes_gravity` (§82) |
+| 6 | The measured strength of gravity | Newton's law, and light bent twice as much as Newton's gravity alone would bend it | `newton_from_einstein`, `light_feels_double` (§69) |
 
-**One principle behind the field rules (§67)**
-- Give each strut a quadratic energy. Least energy is then Poisson's law, `poisson_from_energy`, so Gauss's law needs no separate assumption: `gauss_from_energy`. Stationary action over ticks is the wave rule: `stationary_iff_tick`.
+Step 5 makes a prediction: gravity and light travel equally fast. The neutron-star merger [GW170817](https://arxiv.org/abs/1710.05834) confirms it to about 10⁻¹⁵. General relativity predicts the same, so this supports QTS without singling it out.
 
-**The hardest questions (§69–§71; see the [dependency graphs](docs/dependency-graphs.md))**
-- *Does general relativity follow?* In weak fields, yes, under four assumptions: small changes of strut lengths form a tensor field, relabelling nodes changes nothing, the rule comes from an energy, and space and time directions share one speed. Then the rule must be Einstein's linear equation, up to one strength: `einstein_forced`. Newton's law solves it, `newton_from_einstein`, and light feels twice the pull, `light_feels_double`. The full theory is still open.
-- *Can QTS predict the strength of gravity, particle masses or dark energy?* No. The present rules fit other values equally well: `no_formula_for_gravity`, `any_mass_ratio`, `vacuum_energy_unfelt`. Predicting them takes a new rule.
-- *Is space really a truss?* No proof can say. Observation can rule out any given strut length, `lag_bounds_spacing`, but short enough struts pass any test, `short_struts_pass`.
+These are the equations of weak gravity. The full equations of general relativity are not proved here. Others have recovered its graviton from a lattice cut into triangles in the same way ([review](https://arxiv.org/abs/0901.0964)), and conclude that triangulated space converges to Einstein's theory ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)).
 
-**Supporting results (§68, §72–§76)**
-- How much light lags, with a proved error bound: `energy_lag`. Another pattern of struts lags equally in every direction, `even_lag_iff`, but still lags: `even_still_lags`.
-- A truss of definite states with local rules cannot reproduce the entanglement seen in experiments: `classical_truss_bell`.
-- Matter built axis by axis on a cubic truss comes in at least eight species: `eight_species`.
-- One uneven node reflects little of a long wave, `reflected_small`, and momentum is conserved exactly when all struts are equal, `momentum_iff_even`.
+## Light and the 45° members
 
-**Gravity and galaxies (§9b, §49, §56)**
-- If gravity on the truss obeys the lattice form of Poisson's equation, the pull through any closed boundary is set by the mass inside: `gauss_law`. When that pull spreads evenly over a sphere, the inverse-square law follows: `inverse_square`.
-- Struts with a linear response cannot give the observed link between a galaxy's mass and its rotation speed: `linear_truss_not_tully_fisher`.
+- Handing a pattern on unchanged along 45° members is the same as the massless wave rule: `light_from_diagonals`. The pattern keeps its shape for ever, `light_keeps_shape`, and a mass spoils it, `mass_breaks_light`.
+- Light is made where a source pushes on the struts. It then runs out along the 45° members, and contributions add up: `light_made_by_source`, `light_is_sum_of_sources`. These results are for one line of struts (§82).
+- In three dimensions, light on a cubic truss lags very slightly, by an amount proved with an error bound: `energy_lag` (§68).
+- With the right diagonals the lag is the same in every direction, but it does not vanish: `even_lag_iff`, `even_still_lags` (§73).
 
-**Programs that run (§61–§64)**
+**Related research.** Nothing we found shows that a 45° angle by itself creates light. 45° is the slope of light when time and distance are measured in matching units. Published work does support the picture around it:
 
-These definitions can be executed, and each is proved to do what it claims. `#guard` lines run them every time the file is checked.
-- Under any rule where nodes respond only to their neighbours, news travels at most one strut per tick: `speed_limit`. The wave rule can be run backwards to recover its past: `history_recovered`.
-- Heat leaking along struts raises entropy on any truss and never returns to an unequal state: `second_law`, `no_return`. The leak rule is assumed; it does not follow from the wave rule.
-- If nodes leak flux, forces fall off exponentially with distance: `short_range`. The solver for such fields has a proved error bound: `relax_error`.
-- A checker decides whether a network has time loops and dates its events: `loopFree_iff`, `age_lt`.
+- General relativity has been built from triangles joined entirely by light-like struts ([null-strut calculus, 1990](https://www.osti.gov/biblio/6734384)).
+- A lattice with light-like faces carries massless particles of spin ½ without extra species ([Foster and Jacobson 2016](https://arxiv.org/abs/1610.01142)).
+- Maxwell's equations can emerge from a discrete rule at long wavelengths, with a slight lag in empty space ([Bisio, D'Ariano and Perinotti 2014](https://arxiv.org/abs/1407.6928)).
+- Light can emerge from a lattice of quantum spins ([Levin and Wen 2004](https://arxiv.org/abs/cond-mat/0407140)).
 
-**Why three dimensions (§65)**
-- If pull spreads evenly through d dimensions, stable orbits and escape are both possible only when d = 3: `only_three`.
+QTS does not yet derive electric and magnetic fields, or photons, from its struts.
 
-**Other applications**
-- The Casimir energy of a truss, summed exactly: `casimir_eq` (§57).
-- A cut between two regions carries no entropy exactly when no strut crosses it: `cut_zero_iff` (§53).
-- Quantum evolution of a truss conserves probability and energy: `probability_conserved`, `energy_conserved` (§44).
+## Predictions for cosmic rays
 
-The sections also cover relativity, black holes, cosmology, lattice matter and gauge fields, stars, orbits, space debris, space travel and the search for life. The comment at the top of `QTS.lean` lists all of them.
+This is the subject of the [paper](paper/truss-dispersion.pdf) (§59, §60, §66). It assumes that all particles follow the truss wave rule, and its energies are for Planck-length struts.
+
+- No single particle can radiate light or gravitational waves by outrunning them: `no_radiation_ticks`.
+- Protons rearrange inside near 10¹⁹ eV, in a simple three-quark model, and then stop losing energy to the microwave background: `remodelling_ticks`, `pion_shut_ticks`.
+- Heavy nuclei behave normally up to much higher energies: `remodelling_nucleus`.
+- Above about 2.6 × 10¹⁸ eV a neutral pion can no longer split into two equal photons: `pion_no_equal_split`. Air showers could test this.
+
+## More results
+
+- **One strut energy** gives both Poisson's law and the wave rule: `poisson_from_energy`, `stationary_iff_tick` (§67).
+- **Entanglement.** A truss of definite states with local rules cannot reproduce what experiments see, so the truss must be quantum or have links that reach across: `classical_truss_bell`, `bell_escape` (§72).
+- **Matter.** Built axis by axis on a cubic truss, it comes in at least eight species: `eight_species` (§74).
+- **Momentum** on a ring of struts is conserved exactly when all struts are equal: `momentum_iff_even` (§75).
+- **Three dimensions.** If pull spreads evenly, stable orbits and escape are both possible only in three: `only_three` (§65).
+- **Time.** News travels at most one strut per tick, `speed_limit`, and leaking heat never returns to an unequal state, `no_return` (§61, §62).
+- **Galaxies.** Struts with a linear response cannot explain galaxy rotation: `linear_truss_not_tully_fisher` (§49).
+
+The comment at the top of `QTS.lean` lists every section, including black holes, cosmology, quantum states, stars, space travel and the search for life.
 
 ## What measurements say
 
-No proof can show that space is a truss. The list in [`Assumptions.lean`](QTSLib/QTS/Assumptions/Assumptions.lean) separates what has been derived from what only observation can settle. Published measurements so far neither confirm nor exclude QTS with Planck-length struts.
+Published measurements so far neither confirm nor exclude QTS with Planck-length struts.
 
 | Measurement | Result | What it means for QTS |
 |---|---|---|
+| [Gravitational waves against light, GW170817](https://arxiv.org/abs/1710.05834) | Same speed to about 10⁻¹⁵ | Agrees with step 5 above |
 | [Cosmic-ray composition, Pierre Auger 2025](https://arxiv.org/abs/2406.06315) | Mostly heavy nuclei from 50 to 100 EeV; protons losing energy to the microwave background do not cause the drop in flux | Compatible. Removes the proton test that would have excluded Planck-length struts |
 | [Cosmogenic neutrinos, IceCube 2025](https://arxiv.org/abs/2502.01963) | At most about 70% protons above 30 EeV, if sources evolve like star formation | Compatible |
 | [Cosmic-ray spectrum read as all protons, Maccione et al. 2009](https://arxiv.org/abs/0902.1756) | Lag coefficient below about 10⁻³ | Would exclude Planck-length struts, if the particles were protons |
 | [Muons in air showers, Pierre Auger 2026](https://arxiv.org/abs/2602.14720) | No first-order slowing of pions | QTS predicts a second-order effect, which this analysis leaves to future work |
 | [Photon arrival times, LHAASO 2024](https://arxiv.org/abs/2402.06009) | No energy-dependent delay | Compatible; the energy scale reached is about 6 × 10⁷ times too low to see the effect |
 | [Speed of light in different directions, Nagel et al. 2015](https://arxiv.org/abs/1412.6954) | Same to about 10⁻¹⁸ | Compatible; QTS predicts about 10⁻⁵⁷ for visible light |
-| [Gravitational waves against light, GW170817](https://arxiv.org/abs/1710.05834) | Same speed to about 10⁻¹⁵ | Compatible |
 
-## Open problems
+## What is still open
 
-These count against the idea as it stands, or are not yet settled.
-
-- **Planck-length struts are not yet tested.** See the measurements below. The test needs protons above 5 × 10¹⁹ eV, and most cosmic rays there are heavier nuclei.
-- **Full general relativity.** Only the weak-field equations are derived (§69). Gravity acting as its own source on a truss, and a smooth limit, are open.
-- **Off-axis protons.** The lag of light is proved in every direction (`energy_lag`), but the proton energies off the axis still use its leading term. The proton model itself is rough.
-- **Low-energy effects.** A preferred frame at the Planck scale generally causes effects at everyday energies far larger than observed, unless parameters are finely tuned ([Collins et al. 2004](https://arxiv.org/abs/gr-qc/0403053)). §76 shows why in a simple model: zero-point jitter does not shrink with the struts (`jitter_any_spacing`), so matter and light would need closely matched couplings (`tuning`). QTS has no reason for that yet.
-- **Dark matter.** QTS does not replace it. The extension tried in §56 gives the right galaxy law but adds a pull inside the solar system (`debye_solar_excess`) that conflicts with measurements there.
-- **Matter on the truss.** The fermions that fit the wave rule in every direction (`half_step_dirac`) come with extra species that are not dealt with. For rules built axis by axis, extra species are unavoidable (`eight_species`).
+- **Is space a truss?** No proof can say. Observation can rule out any given strut length, `lag_bounds_spacing`, but short enough struts pass any test, `short_struts_pass` (§71).
+- **Gravity's strength, particle masses, dark energy.** The present rules fit other values equally well, so they cannot predict them: `no_formula_for_gravity`, `any_mass_ratio`, `vacuum_energy_unfelt` (§70). That takes a new rule.
+- **Full general relativity.** Only the weak-field equations are proved.
+- **Everyday effects.** A preferred frame at the Planck scale generally causes effects far larger than observed, unless parameters are finely tuned ([Collins et al. 2004](https://arxiv.org/abs/gr-qc/0403053)). Shorter struts do not help in the simple model of §76: `jitter_any_spacing`. QTS has no answer yet.
+- **Dark matter.** QTS does not replace it. The extension tried in §56 adds a pull inside the solar system that conflicts with measurements: `debye_solar_excess`.
+- **Extra species of matter** on the truss are not dealt with (§74).
+- **Off-axis protons.** Their energies use only the leading term of the lag, and the proton model is rough.
 
 ## Checking the proofs
 
-**In a browser.** Paste the whole of `QTS.lean` into the [Lean web editor](https://live.lean-lang.org). Use the file in this folder, not one from `QTSLib/`, and allow several minutes. If it hangs, delete the `#print axioms` lines at the end. `import QTS` does not work there, because the editor has no copy of this library (the error is `unknown module prefix 'QTS'`).
+**In a browser.** Open [`QTS.lean`](QTS.lean), copy the whole file, and paste it into the [Lean web editor](https://live.lean-lang.org). Allow several minutes. If it hangs, delete the `#print axioms` lines at the end. Files from `QTSLib/` do not work there: the editor has no copy of this library and reports `unknown module prefix 'QTS'`.
 
 **On your computer.** Install [elan](https://github.com/leanprover/elan), then:
 
@@ -110,7 +116,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2, the version the web editor uses.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 530 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 454 of them. GitHub rebuilds the library and checks the axioms of every theorem on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `ReggeModel`; the two-dimensional case is proved (`schlafli_2d`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 577 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 501 of them. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
 
 ## Feedback
 
