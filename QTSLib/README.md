@@ -1,5 +1,7 @@
 # QTS — Quantum Truss Spacetime in Lean 4
 
+The library version of [`QTS.lean`](../QTS.lean), split into one module per topic. The [main README](../README.md) explains the idea and the results.
+
 Every theorem is proved from its stated hypotheses, with no `sorry`. Physical content enters only as
 hypotheses or structure fields, all listed in `QTS.Assumptions.Assumptions`. Numerical and observational
 results are not claims of this library.
@@ -122,10 +124,18 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Targets.RoughTruss` — Reflection from an uneven node; momentum and equal struts (§75)
 - `QTS.Targets.EverydayEffects` — Zero-point jitter does not shrink with the struts (§76)
 
+### Origins
+- `QTS.Origins.LengthsToTensor` — Strut lengths of a braced cell are a symmetric tensor (§77)
+- `QTS.Origins.WhyRelabelling` — Moved nodes leave no misfit; conservation of matter (§78)
+- `QTS.Origins.WhyEnergy` — No free work from a closed cycle means there is an energy (§79)
+- `QTS.Origins.OneGeometry` — Any such rule carries one geometry; gravity waves follow light's wave rule (§80)
+- `QTS.Origins.SizeOfUniverse` — Distance measures speeds but does not equalise them; ordinary crystals (§81)
+- `QTS.Origins.LightStruts` — 45° members shared with light give gravity the speed of light (§82)
+
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 454 of the 530 theorems; every one
+`QTS.lean` imports every module and runs `#print axioms` on 501 of the 577 theorems; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.

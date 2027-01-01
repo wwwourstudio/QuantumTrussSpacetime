@@ -31,9 +31,12 @@ and light feels twice the pull, the bending of §37, now without taking the laps
 **What is assumed.** A tensor field on the truss; no effect of relabelling; an energy with two
 differences; and the same speed c in space and time directions (the signature η).
 
+§77–§81 trace each of these to something more basic.
+
 **What is missing.** The full equations are not linear. In the continuum, gravity's own energy must
-act as a source, and repeating that step is known to build up Einstein's theory. It is an open problem
-whether a truss does the same and has a smooth limit. This section does not claim it. -/
+act as a source, and repeating that step is known to build up Einstein's theory. Published studies of
+triangulated space (Regge calculus) conclude that it converges to that theory. This section does not
+prove it. -/
 
 section LinearGravity
 

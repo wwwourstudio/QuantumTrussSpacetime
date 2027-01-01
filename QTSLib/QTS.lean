@@ -1,11 +1,31 @@
 /-
-  Quantum Truss Spacetime (QTS) — single-file Lean 4 / Mathlib formalization.
+  Quantum Truss Spacetime (QTS) in Lean 4 — the library, one module per topic
 
-  Physics enters only as explicit hypotheses or structure fields. Every theorem is proved;
-  no `sorry`, no project axioms. One classical theorem not yet in Mathlib (Schläfli's identity)
-  is a structure field of `ReggeModel` (see `#print axioms` at the end). Lean checks that each
-  conclusion follows from its stated assumptions, not that the assumptions describe nature.
+  The idea. Space is a truss: nodes joined by struts, braced by diagonals into triangles. Time moves
+  in ticks. A member that covers as much time as distance stands at 45° and carries light.
 
+  What follows, from the bottom up.
+    Strut lengths are a tensor        braced cells fix exactly one (§77)
+    Moving nodes costs nothing        when energy sits only where members do not fit (§78)
+    There is an energy                when closed cycles give no free work (§79)
+    Gravity has one geometry          forced by the three lines above (§80)
+    It is the geometry of light       when both use the same 45° members (§82)
+    Einstein's linear equations       follow, and Newton's law solves them (§69)
+    One strut energy                  gives Poisson's law and the wave rule (§67)
+
+  What does not follow. The full, nonlinear equations of general relativity are not proved here. The
+  present rules cannot fix G, the particle masses or dark energy (§70). Whether space is a truss is
+  for observation to decide (§71).
+
+  How to read it. Physics enters only as explicit hypotheses or structure fields, listed in §43.
+  Every theorem is proved from them, with no `sorry` and no added axioms. Lean checks the
+  reasoning, not that the assumptions describe nature. One classical theorem not yet in Mathlib
+  (Schläfli's identity) is a field of `Regge4`.
+
+  This file needs the rest of the library, so it does not run in the Lean web editor. For that, use
+  the single file `QTS.lean` in the top folder.
+
+  Contents
   §1  Units and the Planck bridge   — ℓ_p² = ħG/c³, where geometry (G) meets quantum (ħ)
   §2  Regge geometry                — 2D Gauss–Bonnet; 3D N = 5 frustration; 4-simplex: N = 5 overshoots
   §3  Truss waves and light         — lattice dispersion, Planck cutoff, light sees smooth 3D
@@ -85,6 +105,12 @@
   §74 Extra species                 — at least eight on a cubic truss, for matter built axis by axis
   §75 Uneven struts                 — reflection from one odd node; momentum conserved iff struts equal
   §76 Everyday effects              — zero-point jitter does not shrink with the struts
+  §77 Lengths are a tensor          — strut lengths of a braced cell fix exactly one symmetric tensor
+  §78 Why relabelling               — same as energy only in misfit; for energy rules, same as conservation
+  §79 Why an energy                 — no free work round a closed cycle
+  §80 One geometry                  — any such rule has one 4×4 geometry; a cube leaves one gravity speed
+  §81 Size and crystals             — distance measures speeds but does not equalise them
+  §82 The 45° members               — shared by gravity and light, they give gravity the speed of light
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -175,6 +201,12 @@ import QTS.Targets.StrutPatterns
 import QTS.Targets.SpeciesDoubling
 import QTS.Targets.RoughTruss
 import QTS.Targets.EverydayEffects
+import QTS.Origins.LengthsToTensor
+import QTS.Origins.WhyRelabelling
+import QTS.Origins.WhyEnergy
+import QTS.Origins.OneGeometry
+import QTS.Origins.SizeOfUniverse
+import QTS.Origins.LightStruts
 
 open Real Filter Topology
 
@@ -636,5 +668,52 @@ namespace QTS
 #print axioms momentum_iff_even
 #print axioms jitter_any_spacing
 #print axioms tuning
+#print axioms stretch_axis
+#print axioms stretch_brace
+#print axioms lengths_fix_tensor
+#print axioms unbraced_shears
+#print axioms moving_nodes
+#print axioms moving_nodes_no_misfit
+#print axioms no_misfit_is_moving
+#print axioms blind_iff_misfit
+#print axioms rule_div
+#print axioms conserved_forces
+#print axioms einstein_from_conservation
+#print axioms einstein_from_energy_conservation
+#print axioms blind_iff_conserved
+#print axioms gravity_unlimited_range
+#print axioms work_eq
+#print axioms work_triangle
+#print axioms no_free_work_iff
+#print axioms energy_exists
+#print axioms einstein_no_free_work
+#print axioms TrussRule.blind3
+#print axioms TrussRule.push_eq_alt
+#print axioms volumes_suffice
+#print axioms TrussRule.alt_left
+#print axioms TrussRule.alt_right
+#print axioms one_geometry
+#print axioms space_is_even
+#print axioms cube_geometry
+#print axioms einstein_volumes
+#print axioms einstein_from_any_rule
+#print axioms gravity_wave_on_cone
+#print axioms gravity_wave_exists
+#print axioms gravity_wave_rule
+#print axioms same_waves_same_tick
+#print axioms long_wave_speed
+#print axioms arrival_gap
+#print axioms speed_from_arrival
+#print axioms size_shows_difference
+#print axioms crystal_even_iff
+#print axioms diagonal_is_light
+#print axioms light_strut_iff
+#print axioms light_fixes_geometry
+#print axioms light_fixes_gravity
+#print axioms light_from_diagonals
+#print axioms light_keeps_shape
+#print axioms mass_breaks_light
+#print axioms light_made_by_source
+#print axioms light_is_sum_of_sources
 
 end QTS
