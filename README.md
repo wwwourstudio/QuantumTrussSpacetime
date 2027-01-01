@@ -15,6 +15,7 @@ This repository works out what follows, in [Lean 4](https://lean-lang.org) with 
 | The best findings, and what was known before | [`docs/nuggets.md`](docs/nuggets.md) |
 | What is known about negative energy, and what we added | [`docs/negative-energy.md`](docs/negative-energy.md) |
 | What time is on a truss, taken apart and proved | [`docs/time.md`](docs/time.md) |
+| Time travel, and what minds and memory must obey | [`docs/time-travel.md`](docs/time-travel.md) |
 | Everything about stars, audited | [`docs/stars.md`](docs/stars.md) |
 | The argument as pictures, from the bottom up | [`docs/dependency-graphs.md`](docs/dependency-graphs.md) |
 | The testable predictions and what measurements say | [`paper/truss-dispersion.pdf`](paper/truss-dispersion.pdf) |
@@ -73,6 +74,19 @@ So the preferred frame comes from the struts, not the nodes, and no linear rule 
 - All observers agree that one event comes before another exactly when light steps lead from one to the other. "Now" is not shared: `before_iff_light_steps`, `same_time_for_someone`.
 - A finite truss with no loops in time has a first moment: `first_moment`.
 - Time can have a lasting direction on a finite truss only if something is forgotten: `returns_iff_remembers`, `arrow_needs_forgetting`.
+
+**Time travel (§95).** Travel to the future is open. Travel to the past runs into trouble. [Read more](docs/time-travel.md).
+
+- Any signal faster than light *for every observer* lets an answer arrive before its question: `any_faster_than_light_breaks_time`. If all observers share one count of ticks, it can't: `one_tick_count_no_loop`.
+- A loop in time and a real choice don't go together: `free_choice_needs_no_loop`. Counted over all rules, a loop has exactly one history on average: `one_history_on_average`.
+- Memory forbids loops, and two kinds of matter at rest whose beats don't match can't share one: `memory_breaks_loops`, `two_clocks_close_the_door`.
+- A truss predicts that heavy clocks run slightly fast: `heavy_clock_gains`. For atoms the effect is far too small to see.
+
+**Minds and memory (§96).** This doesn't explain consciousness. It proves what any mind made of parts must obey.
+
+- A moment has width, because news from both ends must meet: `moment_has_width`.
+- Whatever can always remember must also forget, and so lives in a time that runs one way: `remembering_forgets`, `memory_makes_an_arrow`.
+- No mind holds a full picture of itself, and a forecast of your choice can be broken once you hear it: `no_complete_self_portrait`, `forecast_can_be_broken`.
 
 **The price of negative energy (§93).** Negative energy exists on a truss (§57). This is what it costs:
 
@@ -164,7 +178,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 757 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 657 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 784 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 684 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
 
 ## Feedback
 

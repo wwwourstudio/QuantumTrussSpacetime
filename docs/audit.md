@@ -1,6 +1,6 @@
 # What is missing from QTS: an audit
 
-Carried out on 1 January 2027 over §1–§94. It has three parts: a mechanical check in Lean, gaps now filled, and gaps that remain.
+Carried out on 1 January 2027 over §1–§96. It has three parts: a mechanical check in Lean, gaps now filled, and gaps that remain.
 
 ## What was checked mechanically
 

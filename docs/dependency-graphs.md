@@ -404,6 +404,75 @@ flowchart BT
   classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
 ```
 
+### Time travel (§95)
+
+**Proved** what a loop in time would demand. Nothing here shows that one exists.
+
+```mermaid
+flowchart BT
+  n0(["Special relativity"]):::assumed
+  n1(["Finitely many states,<br/>one rule round the loop"]):::assumed
+  n2(["The rule of matter"]):::assumed
+  n3["The future is open<br/><i>future_is_open</i>"]:::proved
+  n4["Faster than light for all:<br/>the answer comes first<br/><i>any_faster_than_light_breaks_time</i>"]:::proved
+  n5["One count of ticks:<br/>no time machine<br/><i>one_tick_count_no_loop</i>"]:::proved
+  n6["A loop leaves no choice<br/><i>free_choice_needs_no_loop</i>"]:::proved
+  n7["One history<br/>on average<br/><i>one_history_on_average</i>"]:::proved
+  n8["About 37% of loops<br/>are paradoxes<br/><i>count_paradoxes</i><br/><i>share_of_paradoxes</i>"]:::proved
+  n9["Chance heals every loop<br/><i>chance_heals_loops</i>"]:::proved
+  n10["Memory breaks loops<br/><i>memory_breaks_loops</i>"]:::proved
+  n11["A loop keeps<br/>whole beats<br/><i>loop_keeps_whole_beats</i>"]:::proved
+  n12["Two clocks<br/>close the door<br/><i>two_clocks_close_the_door</i>"]:::proved
+  n13["Heavy clocks gain<br/><i>heavy_clock_gains</i>"]:::proved
+  n14{{"Does any loop in time exist?"}}:::open
+  n0 --> n3
+  n0 --> n4
+  n1 --> n6
+  n1 --> n7
+  n1 --> n8
+  n1 --> n9
+  n2 --> n11
+  n11 --> n12
+  n2 --> n13
+  n10 -.-> n14
+  n12 -.-> n14
+  n5 -.-> n14
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### Minds and memory (§96)
+
+**Proved** what any mind made of parts must obey. Consciousness itself stays open.
+
+```mermaid
+flowchart BT
+  n0(["Signals have a top speed"]):::assumed
+  n1(["A mind has finitely many<br/>states and a rule"]):::assumed
+  n2["A moment has width<br/><i>moment_has_width</i><br/><i>meeting_point</i>"]:::proved
+  n3["Remembering costs forgetting<br/><i>remembering_forgets</i>"]:::proved
+  n4["Memory makes an arrow<br/><i>memory_makes_an_arrow</i>"]:::proved
+  n5["No mind holds itself<br/><i>no_complete_self_portrait</i>"]:::proved
+  n6["A forecast can be broken<br/><i>forecast_can_be_broken</i><br/><i>forecast_is_a_loop</i>"]:::proved
+  n7{{"Why does it feel like<br/>something to be someone?"}}:::open
+  n0 --> n2
+  n1 --> n3
+  n3 --> n4
+  n2 -.-> n7
+  n4 -.-> n7
+  n5 -.-> n7
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
 ### Crystal stars (§90)
 
 **Proved**, as ordinary physics. It does not test QTS.

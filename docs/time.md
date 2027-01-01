@@ -68,6 +68,8 @@ This doesn't say that our universe is finite, or why it began.
 
 The full rule of waves forgets nothing. The arrow appears when we stop keeping track of the details, as we do with heat.
 
+For time travel, and for minds and memory, see [time-travel.md](time-travel.md).
+
 ## What is still open
 
 - **Why there is time at all.** The tick is put in. §94 doesn't derive it.
