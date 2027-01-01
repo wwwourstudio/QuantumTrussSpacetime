@@ -91,6 +91,8 @@ What the theorems rest on, in groups.
   for the trip round. Loops in time are not claimed to exist.
 * Minds (§96): a mind is described by finitely many states and a rule, and its signals have a top speed. Whether
   that is all there is to a mind is not decided.
+* Coupled sources (§97): the linear gravity rule and matter source of §85. Whether a correction that restores the
+  balance exists is not decided, and the interaction c·h·q² is only a prototype.
 * Crystal stars (§90): nuclei on a ring, tunnelling at a fixed decay length, freezing near Γ = 175, and
   measured densities and temperatures. This is ordinary physics and does not use the truss.
 * Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
