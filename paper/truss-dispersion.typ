@@ -128,7 +128,7 @@ Above $E_pi = 2 chi^(-1 slash 4) sqrt(m_pi E_"P") = 2.6 times 10^18 chi^(-1 slas
 
 = Formal verification
 
-The statements below are proved in Lean 4 with Mathlib, using no axioms beyond Lean's standard three. The proofs establish the mathematics from the stated assumptions, not the assumptions themselves. The expansion @approx is standard Taylor algebra; it was checked numerically and is not formalized. Source: #link("https://github.com/wwwourstudio/QuantumTrussSpacetime")[github.com/wwwourstudio/QuantumTrussSpacetime], sections 59, 60 and 66.
+The statements below are proved in Lean 4 with Mathlib, using no axioms beyond Lean's standard three. The proofs establish the mathematics from the stated assumptions, not the assumptions themselves. For light, the expansion @approx is proved with an error bound: $E^2$ equals $k^2 (1 - chi (k a)^2 slash 12)$ to within $k^2 (k a)^4 slash 30$ for every stable tick and direction. The mass term in @approx was checked numerically only. Source: #link("https://github.com/wwwourstudio/QuantumTrussSpacetime")[github.com/wwwourstudio/QuantumTrussSpacetime], sections 59, 60, 66 and 68.
 
 #set par(justify: false)
 #table(
@@ -138,6 +138,7 @@ The statements below are proved in Lean 4 with Mathlib, using no axioms beyond L
   table.hline(stroke: 0.4pt),
   [@rule from the phase; light at most $c$], [`tickPhase_rule`, `light_at_most_c`],
   [$chi >= 0$; small $chi$ is near a diagonal], [`lagFactor_nonneg`, `near_diagonal`],
+  [@approx for light, with its error], [`energy_lag`, `cubic_lag`],
   [Result 1], [`no_radiation_ticks`; smooth time: `no_radiation`],
   [Result 2], [`wilson_matches_iff`, `wilson_mismatch`],
   [Half-step Dirac matter], [`half_step_dirac`],

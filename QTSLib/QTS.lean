@@ -76,6 +76,15 @@
   §65 Why three dimensions?         — stable orbits and escape together iff d = 3
   §66 Cosmic rays with ticks        — §59, §60 for every stable tick; direction; nuclei; neutral pions
   §67 One principle                 — wave rule, Poisson and leak all from one strut energy
+  §68 The lag of light              — χ = Σnᵢ⁴ − λ proved with an error bound, any strut pattern
+  §69 Weak gravity                  — relabelling and an energy force Einstein's linear equations
+  §70 Free constants                — G, mass ratios and vacuum energy cannot follow from the rules
+  §71 Can it be tested?             — a strut length can be refuted; the idea alone cannot
+  §72 Bell test                     — a truss of definite states with local rules stays at or below 2
+  §73 Strut patterns                — which pattern slows light equally in every direction
+  §74 Extra species                 — at least eight on a cubic truss, for matter built axis by axis
+  §75 Uneven struts                 — reflection from one odd node; momentum conserved iff struts equal
+  §76 Everyday effects              — zero-point jitter does not shrink with the struts
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -157,6 +166,15 @@ import QTS.Algorithms.CausalityChecker
 import QTS.Algorithms.WhyThree
 import QTS.Algorithms.TicksAndCosmicRays
 import QTS.Algorithms.OnePrinciple
+import QTS.Targets.LagOfLight
+import QTS.Targets.LinearGravity
+import QTS.Targets.FreeConstants
+import QTS.Targets.Testability
+import QTS.Targets.BellTest
+import QTS.Targets.StrutPatterns
+import QTS.Targets.SpeciesDoubling
+import QTS.Targets.RoughTruss
+import QTS.Targets.EverydayEffects
 
 open Real Filter Topology
 
@@ -571,5 +589,52 @@ namespace QTS
 #print axioms poisson_from_energy
 #print axioms gauss_from_energy
 #print axioms stationary_iff_tick
+#print axioms nonneg_of_slope
+#print axioms cos_between
+#print axioms lag_arith
+#print axioms strutPhase_cubic
+#print axioms strut_lag
+#print axioms cubic_lag
+#print axioms energy_lag
+#print axioms relabelling_forces
+#print axioms energy_symmetric
+#print axioms einstein_forced
+#print axioms einstein_relabel
+#print axioms source_conserved
+#print axioms newton_from_einstein
+#print axioms light_feels_double
+#print axioms same_truss_any_gravity
+#print axioms no_formula_for_gravity
+#print axioms any_mass_ratio
+#print axioms vacuum_energy_unfelt
+#print axioms vacuum_energy_unfelt_motion
+#print axioms gravity_from_strut
+#print axioms lag_is_visible
+#print axioms lag_bounds_spacing
+#print axioms short_struts_pass
+#print axioms far_switch
+#print axioms far_switch'
+#print axioms classical_truss_bell
+#print axioms bell_escape
+#print axioms quartic_eq
+#print axioms even_lag_iff
+#print axioms cubic_uneven
+#print axioms even_lag
+#print axioms even_still_lags
+#print axioms second_species
+#print axioms eight_species
+#print axioms no_exact_match
+#print axioms defect_left
+#print axioms defect_right
+#print axioms one_sub_ne
+#print axioms defect_wave
+#print axioms reflected_share
+#print axioms reflected_small
+#print axioms shares_add_up
+#print axioms ring_shift
+#print axioms momentum_rate
+#print axioms momentum_iff_even
+#print axioms jitter_any_spacing
+#print axioms tuning
 
 end QTS
