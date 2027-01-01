@@ -11,7 +11,7 @@
 #align(center)[
   #text(16pt, weight: "bold")[Cosmic-ray tests of a universal\ lattice dispersion relation]
   #v(0.4em)
-  [Author name and affiliation]
+  Uncle Ted
   #v(0.2em)
   Draft for comment, January 2027
 ]
@@ -114,7 +114,7 @@ Above $E_pi = 2 chi^(-1 slash 4) sqrt(m_pi E_"P") = 2.6 times 10^18 chi^(-1 slas
 
 *Showers.* Auger has used fluctuations in the number of muons to bound negative pion coefficients, independently of composition @augermuon. That analysis is for violation of first order in $E slash E_"P"$, and leaves the second order, which is the one needed here, to future work. @pizero gives the energy from which to look.
 
-*Light and gravity at lower energies.* These tests are passed by wide margins and so say little. Arrival times of TeV photons from GRB 221009A require a quadratic scale above $6 times 10^(-8) E_"P"$ @lhaaso, where @approx gives $sqrt(12 slash chi) E_"P"$. Rotating resonators find no anisotropy in the speed of light at $10^(-18)$ @nagel, where the lattice predicts about $10^(-57)$ for light of 1 eV. Gravitational waves and gamma rays from GW170817 kept pace to between $-3 times 10^(-15)$ and $7 times 10^(-16)$ @gw, as expected if both obey @rule.
+*Light and gravity at lower energies.* These tests are passed by wide margins and so say little. Arrival times of TeV photons from GRB 221009A require a quadratic scale above $6 times 10^(-8) E_"P"$ @lhaaso, where @approx gives $sqrt(12 slash chi) E_"P"$. Rotating resonators find no anisotropy in the speed of light at $10^(-18)$ @nagel, where the lattice predicts about $10^(-58)$ for light of 1 eV. Gravitational waves and gamma rays from GW170817 kept pace to between $-3 times 10^(-15)$ and $7 times 10^(-16)$ @gw, as expected if both obey @rule.
 
 *What would decide it.* #h(0.2em) (a) Photopion losses, or the neutrinos or photons they produce, tied to protons above $5 times 10^19$ eV arriving from ordinary directions would exclude Planck-length $a$ in this model. (b) Protons at those energies with no such losses would favour a rule of this kind over standard propagation, though not a lattice in particular. (c) A second-order analysis of muon fluctuations would test @pizero without needing protons from cosmological distances.
 

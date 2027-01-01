@@ -7,6 +7,8 @@ The source of [quantum-truss-spacetime-qts.vercel.app](https://quantum-truss-spa
 
 Two files are not here yet, so the page can't show or play them when run from this folder: `assets/qts-audio.mp3` (the narration) and `screens/author-car.jpg` (the author's photo). The live site has both. Copy them in before publishing from this folder.
 
+Pushing a change here does **not** update the live site, because the Vercel project is not linked to this repository. The site has to be deployed again after each change.
+
 To look at it on your computer, run this in this folder and open http://localhost:8000:
 
 ```bash
