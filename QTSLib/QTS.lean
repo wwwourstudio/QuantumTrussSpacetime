@@ -235,6 +235,9 @@ import QTS.Origins.Stars
 import QTS.Origins.HiddenSymmetry
 import QTS.Origins.FadingStruts
 import QTS.Origins.PriceOfNegativeEnergy
+import QTS.Origins.Time
+import QTS.Origins.TimeTravel
+import QTS.Origins.Minds
 
 open Real Filter Topology
 
@@ -882,5 +885,49 @@ namespace QTS
 #print axioms free_strut_iff
 #print axioms wormhole_bill
 #print axioms bill_is_two_black_holes
+#print axioms time_is_turning
+#print axioms no_turn_no_time
+#print axioms there_and_back
+#print axioms full_time_iff
+#print axioms moving_clock_slow
+#print axioms twins
+#print axioms traveller_younger
+#print axioms matter_counts_time
+#print axioms before_iff_light_steps
+#print axioms same_time_for_someone
+#print axioms fastest_beat
+#print axioms lower_clock_slow
+#print axioms millimetre_of_time
+#print axioms first_moment
+#print axioms last_moment
+#print axioms returns_iff_remembers
+#print axioms arrow_needs_forgetting
+#print axioms future_is_open
+#print axioms reply_before_question
+#print axioms any_faster_than_light_breaks_time
+#print axioms light_keeps_order
+#print axioms one_tick_count_no_loop
+#print axioms grandfather
+#print axioms free_choice_needs_no_loop
+#print axioms count_paradoxes
+#print axioms one_history_on_average
+#print axioms chance_heals_loops
+#print axioms share_of_paradoxes
+#print axioms nothing_grows_on_a_loop
+#print axioms memory_breaks_loops
+#print axioms loop_keeps_whole_beats
+#print axioms two_clocks_close_the_door
+#print axioms rest_beat
+#print axioms clock_runs_fast
+#print axioms heavy_clock_gains
+#print axioms moment_has_width
+#print axioms meeting_point
+#print axioms moment_of_a_brain
+#print axioms remembering_forgets
+#print axioms memory_makes_an_arrow
+#print axioms blank_page_remembers
+#print axioms no_complete_self_portrait
+#print axioms forecast_can_be_broken
+#print axioms forecast_is_a_loop
 
 end QTS

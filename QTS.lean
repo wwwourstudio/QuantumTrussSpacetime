@@ -130,6 +130,9 @@ import Mathlib
   §91 The hidden symmetry           — nodes have no frame of rest; finitely many struts must pick one
   §92 Fading struts                 — struts that fade with distance pick a frame too
   §93 The price of negative energy  — how low it can go, who pays, and what entanglement changes
+  §94 Time                          — clocks, before and after, a beginning, and the arrow
+  §95 Time travel                   — the future, messages to the past, and what a loop in time demands
+  §96 Minds and memory              — how wide a moment is, what memory costs, and what no mind can know
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -2708,6 +2711,12 @@ What the theorems rest on, in groups.
 * Fading struts (§92): a linear rule with weights fixed in advance, on the nodes of §91.
 * The price of negative energy (§93): expectation values as averages over positions, and the estimate
   c⁴r/G of §6 for a wormhole.
+* Time (§94): the interval t² − x² of §11, observers slower than light, and tick struts shortened in a well as in
+  §86. That there are ticks at all is put in, not derived.
+* Time travel (§95): special relativity for messages and travellers. For loops, finitely many states and one rule
+  for the trip round. Loops in time are not claimed to exist.
+* Minds (§96): a mind is described by finitely many states and a rule, and its signals have a top speed. Whether
+  that is all there is to a mind is not decided.
 * Crystal stars (§90): nuclei on a ring, tunnelling at a fixed decay length, freezing near Γ = 175, and
   measured densities and temperatures. This is ordinary physics and does not use the truss.
 * Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
@@ -11463,6 +11472,740 @@ theorem bill_is_two_black_holes (K : Consts) (M r : ℝ) (hole : r = 2 * K.G * M
   have hc := K.c_pos.ne'; have hG := K.G_pos.ne'
   rw [hole]; field_simp
 
+/-! ## §94 Time
+
+Time does several jobs at once. Here they are taken apart, and each one is proved on its own.
+
+**What a clock counts: turns.** Every path on the truss can be built from 45° members, each covering as much
+time as distance. A path of such steps with lengths tᵢ and directions nᵢ shows a clock time τ with
+τ² = ½ Σᵢⱼ tᵢtⱼ|nᵢ − nⱼ|² (`time_is_turning`). Only pairs of steps in *different* directions count. Light never
+turns, so no time passes for it, and nothing else has that property (`no_turn_no_time`). On one line, R steps
+right and L steps left give τ = 2√(RL) (`there_and_back`). A clock that ends where it began shows all the time
+there is, and any other shows less (`full_time_iff`).
+
+**Moving clocks run slow**, by √(1 − v²) (`moving_clock_slow`), because more of their steps point one way. Two
+legs of a journey never show more time than the direct path between the same two events (`twins`), and a
+traveller who leaves and comes back is younger (`traveller_younger`).
+
+**Matter is a clock.** The phase of a wave of mass m, followed along with the wave, is m × clock time
+(`matter_counts_time`). Ticks set a limit: no wave on the truss beats faster than once in two ticks
+(`fastest_beat`).
+
+**What "before" means.** All observers agree that one event comes before another exactly when light steps lead
+from the first to the second (`before_iff_light_steps`). For other pairs some observer sees them at the same time
+(`same_time_for_someone`). So the order of events is a fact about struts, and "now" is not.
+
+**Gravity slows clocks.** The tick struts are shorter deeper in a well, by the potential. Two clocks at different
+heights drift apart by the difference in potential for each tick (`lower_clock_slow`). Near the Earth one
+millimetre of height makes about one part in 10¹⁹ (`millimetre_of_time`).
+
+**A beginning.** A finite truss with no loops in time has a first event, with nothing before it, and a last one
+(`first_moment`, `last_moment`). An endless past needs infinitely many events.
+
+**The direction of time.** A rule on finitely many states brings every state back, sooner or later, exactly
+when it never merges two states into one (`returns_iff_remembers`). So a lasting arrow needs lost information
+(`arrow_needs_forgetting`). That is why waves run backwards as well as forwards while heat does not (§62).
+
+**What is assumed.** The interval t² − x² of §11, with distances in units of light travel, and observers
+slower than light. The path of 45° steps is a straight-line count in flat spacetime. It does not say that
+particles really zigzag. The slowing in a well uses the stretched struts of §86. The tick itself, and the fact
+that there is time at all, are put in, not derived. -/
+
+section LightSteps
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- The time shown by a clock that moves evenly between two events, T apart in time and X in space. -/
+noncomputable def clockTime (T : ℝ) (X : E) : ℝ := √(T ^ 2 - ‖X‖ ^ 2)
+
+variable {ι : Type*} [Fintype ι]
+
+/-- **Time is light changing direction.** For a path of 45° steps, the square of the clock time is half the sum,
+    over all pairs of steps, of their lengths times the square of the gap between their directions. -/
+theorem time_is_turning (t : ι → ℝ) (n : ι → E) (hn : ∀ i, ‖n i‖ = 1) :
+    (∑ i, t i) ^ 2 - ‖∑ i, t i • n i‖ ^ 2 = (∑ i, ∑ j, t i * t j * ‖n i - n j‖ ^ 2) / 2 := by
+  have h1 : ‖∑ i, t i • n i‖ ^ 2 = ∑ i, ∑ j, t i * t j * inner ℝ (n i) (n j) := by
+    rw [← real_inner_self_eq_norm_sq, sum_inner]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [inner_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [real_inner_smul_left, real_inner_smul_right]; ring
+  have h2 : (∑ i, t i) ^ 2 = ∑ i, ∑ j, t i * t j := by rw [sq, Finset.sum_mul_sum]
+  rw [h1, h2, ← Finset.sum_sub_distrib, Finset.sum_div]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← Finset.sum_sub_distrib, Finset.sum_div]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [norm_sub_sq_real, hn, hn]; ring
+
+/-- **No turn, no time.** A path of 45° steps takes no clock time exactly when every step points the same way,
+    as light does. -/
+theorem no_turn_no_time (t : ι → ℝ) (n : ι → E) (ht : ∀ i, 0 < t i) (hn : ∀ i, ‖n i‖ = 1) :
+    clockTime (∑ i, t i) (∑ i, t i • n i) = 0 ↔ ∀ i j, n i = n j := by
+  have h0 : ∀ i j, 0 ≤ t i * t j * ‖n i - n j‖ ^ 2 := fun i j =>
+    mul_nonneg (mul_pos (ht i) (ht j)).le (sq_nonneg _)
+  have hs : 0 ≤ ∑ i, ∑ j, t i * t j * ‖n i - n j‖ ^ 2 :=
+    Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => h0 i j
+  unfold clockTime
+  rw [time_is_turning t n hn, Real.sqrt_eq_zero (by positivity)]
+  constructor
+  · intro h i j
+    have h' : ∑ i, ∑ j, t i * t j * ‖n i - n j‖ ^ 2 = 0 := by linarith
+    have a := (Finset.sum_eq_zero_iff_of_nonneg fun i _ =>
+      Finset.sum_nonneg fun j _ => h0 i j).mp h' i (Finset.mem_univ _)
+    have b := (Finset.sum_eq_zero_iff_of_nonneg fun j _ => h0 i j).mp a j (Finset.mem_univ _)
+    have c := (mul_eq_zero.mp b).resolve_left (mul_pos (ht i) (ht j)).ne'
+    exact sub_eq_zero.mp (norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp c))
+  · intro h
+    have : ∑ i, ∑ j, t i * t j * ‖n i - n j‖ ^ 2 = 0 :=
+      Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => by rw [h i j]; simp
+    rw [this, zero_div]
+
+/-- On one line: R steps right and L steps left show the clock time 2√(RL). -/
+theorem there_and_back (R L : ℝ) : clockTime (R + L) (R - L) = 2 * √(R * L) := by
+  unfold clockTime
+  rw [Real.norm_eq_abs, sq_abs, show (R + L) ^ 2 - (R - L) ^ 2 = 2 ^ 2 * (R * L) by ring,
+    Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
+
+omit [InnerProductSpace ℝ E] in
+/-- A clock shows the whole time T exactly when it ends where it began. -/
+theorem full_time_iff (T : ℝ) (X : E) (hT : 0 < T) : clockTime T X = T ↔ X = 0 := by
+  unfold clockTime
+  constructor
+  · intro h
+    have h1 : 0 < T ^ 2 - ‖X‖ ^ 2 := Real.sqrt_pos.mp (by rw [h]; exact hT)
+    have h2 := Real.sq_sqrt h1.le
+    rw [h] at h2
+    exact norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp (by linarith))
+  · rintro rfl
+    simp [Real.sqrt_sq hT.le]
+
+/-- **Moving clocks run slow.** At velocity v a clock shows T√(1 − v²). -/
+theorem moving_clock_slow (T : ℝ) (v : E) (hT : 0 ≤ T) :
+    clockTime T (T • v) = T * √(1 - ‖v‖ ^ 2) := by
+  unfold clockTime
+  rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs,
+    show T ^ 2 - T ^ 2 * ‖v‖ ^ 2 = T ^ 2 * (1 - ‖v‖ ^ 2) by ring,
+    Real.sqrt_mul (sq_nonneg T), Real.sqrt_sq hT]
+
+/-- **The straight path is the longest in time.** Two legs never show more time than the direct path, in any
+    number of dimensions. -/
+theorem twins (T₁ T₂ : ℝ) (X₁ X₂ : E) (h₁ : ‖X₁‖ ≤ T₁) (h₂ : ‖X₂‖ ≤ T₂) :
+    clockTime T₁ X₁ + clockTime T₂ X₂ ≤ clockTime (T₁ + T₂) (X₁ + X₂) := by
+  have n₁ := norm_nonneg X₁
+  have n₂ := norm_nonneg X₂
+  have a₁ : 0 ≤ T₁ ^ 2 - ‖X₁‖ ^ 2 := by nlinarith
+  have a₂ : 0 ≤ T₂ ^ 2 - ‖X₂‖ ^ 2 := by nlinarith
+  have hi := real_inner_le_norm X₁ X₂
+  have hp : ‖X₁‖ * ‖X₂‖ ≤ T₁ * T₂ := mul_le_mul h₁ h₂ n₂ (n₁.trans h₁)
+  have key : √(T₁ ^ 2 - ‖X₁‖ ^ 2) * √(T₂ ^ 2 - ‖X₂‖ ^ 2) ≤ T₁ * T₂ - ‖X₁‖ * ‖X₂‖ := by
+    rw [← Real.sqrt_mul a₁]
+    refine Real.sqrt_le_iff.mpr ⟨by linarith, ?_⟩
+    nlinarith [sq_nonneg (T₁ * ‖X₂‖ - T₂ * ‖X₁‖)]
+  unfold clockTime
+  refine Real.le_sqrt_of_sq_le ?_
+  rw [add_sq, Real.sq_sqrt a₁, Real.sq_sqrt a₂, norm_add_sq_real]
+  nlinarith
+
+omit [InnerProductSpace ℝ E] in
+/-- **The traveller comes back younger.** Out along X in time T and back again, a clock shows less than the 2T
+    of one that stayed. -/
+theorem traveller_younger (T : ℝ) (X : E) (hX : X ≠ 0) (h : ‖X‖ ≤ T) :
+    clockTime T X + clockTime T (-X) < clockTime (T + T) (X + -X) := by
+  have hn := norm_pos_iff.mpr hX
+  have hT : 0 < T := hn.trans_le h
+  have : clockTime T X < T := by
+    unfold clockTime
+    exact (Real.sqrt_lt' hT).mpr (by nlinarith)
+  have e : clockTime T (-X) = clockTime T X := by unfold clockTime; rw [norm_neg]
+  rw [e, add_neg_cancel, (full_time_iff (T + T) (0 : E) (by linarith)).mpr rfl]
+  linarith
+
+/-- **Matter is a clock.** A wave of mass m and momentum p, followed at its own velocity p/ω, turns through a
+    phase of m times the clock time. -/
+theorem matter_counts_time (m ω T : ℝ) (p : E) (hm : 0 ≤ m) (hω : 0 < ω) (hT : 0 ≤ T)
+    (h : ω ^ 2 = m ^ 2 + ‖p‖ ^ 2) :
+    ω * T - inner ℝ p ((T / ω) • p) = m * clockTime T ((T / ω) • p) := by
+  have e : clockTime T ((T / ω) • p) = T * (m / ω) := by
+    unfold clockTime
+    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs,
+      show T ^ 2 - (T / ω) ^ 2 * ‖p‖ ^ 2 = (T * (m / ω)) ^ 2 by
+        rw [show ‖p‖ ^ 2 = ω ^ 2 - m ^ 2 by linarith]; field_simp; ring]
+    exact Real.sqrt_sq (by positivity)
+  rw [e, real_inner_smul_right, real_inner_self_eq_norm_sq, show ‖p‖ ^ 2 = ω ^ 2 - m ^ 2 by linarith]
+  field_simp; ring
+
+/-- **"Before" means light can get there.** All observers slower than light agree that an event T later and X
+    away comes after this one exactly when two 45° steps, one each way, can lead to it. -/
+theorem before_iff_light_steps [Nontrivial E] (T : ℝ) (X : E) :
+    (∀ v : E, ‖v‖ < 1 → 0 < T - inner ℝ v X) ↔
+      0 < T ∧ ∃ (a b : ℝ) (n : E), 0 ≤ a ∧ 0 ≤ b ∧ ‖n‖ = 1 ∧ T = a + b ∧ X = a • n + b • (-n) := by
+  constructor
+  · intro h
+    have hT : 0 < T := by simpa using h 0 (by simp)
+    have hX : ‖X‖ ≤ T := by
+      by_contra hlt
+      push Not at hlt
+      have hp : 0 < ‖X‖ := hT.trans hlt
+      have := h ((T / ‖X‖ ^ 2) • X) (by
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity),
+          show T / ‖X‖ ^ 2 * ‖X‖ = T / ‖X‖ by field_simp]
+        exact (div_lt_one hp).mpr hlt)
+      rw [real_inner_smul_left, real_inner_self_eq_norm_sq, div_mul_cancel₀ _ (by positivity)] at this
+      linarith
+    refine ⟨hT, (T + ‖X‖) / 2, (T - ‖X‖) / 2, ?_⟩
+    have e (n : E) : ((T + ‖X‖) / 2) • n + ((T - ‖X‖) / 2) • (-n) = ‖X‖ • n := by
+      rw [smul_neg, ← sub_eq_add_neg, ← sub_smul]; congr 1; ring
+    have hn := norm_nonneg X
+    by_cases hX0 : X = 0
+    · obtain ⟨n, hn1⟩ := exists_norm_eq E zero_le_one
+      exact ⟨n, by linarith, by linarith, hn1, by ring, by rw [e, hX0]; simp⟩
+    · have hp := norm_pos_iff.mpr hX0
+      refine ⟨‖X‖⁻¹ • X, by linarith, by linarith, ?_, by ring, ?_⟩
+      · rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hp.ne']
+      · rw [e, smul_smul, mul_inv_cancel₀ hp.ne', one_smul]
+  · rintro ⟨hT, a, b, n, ha, hb, hn, rfl, rfl⟩ v hv
+    have h1 := abs_le.mp (abs_real_inner_le_norm v n)
+    rw [hn, mul_one] at h1
+    rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, inner_neg_right]
+    rcases ha.eq_or_lt with rfl | ha'
+    · nlinarith
+    · nlinarith [mul_pos ha' (show 0 < 1 - inner ℝ v n by linarith),
+        mul_nonneg hb (show 0 ≤ 1 + inner ℝ v n by linarith)]
+
+/-- **"Now" is not shared.** Two events too far apart for light have some observer, slower than light, who sees
+    them at the same time. -/
+theorem same_time_for_someone (T : ℝ) (X : E) (h : |T| < ‖X‖) :
+    ∃ v : E, ‖v‖ < 1 ∧ T - inner ℝ v X = 0 := by
+  have hp : 0 < ‖X‖ := (abs_nonneg T).trans_lt h
+  refine ⟨(T / ‖X‖ ^ 2) • X, ?_, ?_⟩
+  · rw [norm_smul, Real.norm_eq_abs, abs_div, abs_of_pos (show 0 < ‖X‖ ^ 2 by positivity),
+      show |T| / ‖X‖ ^ 2 * ‖X‖ = |T| / ‖X‖ by field_simp]
+    exact (div_lt_one hp).mpr h
+  · rw [real_inner_smul_left, real_inner_self_eq_norm_sq, div_mul_cancel₀ _ (by positivity), sub_self]
+
+end LightSteps
+
+/-- **The fastest beat.** No wave on a truss turns by more than half a cycle in a tick, so a full cycle takes at
+    least two ticks. -/
+theorem fastest_beat {ι : Type*} [Fintype ι] (lam mu : ℝ) (θ : ι → ℝ) (h : 0 < tickPhase lam mu θ) :
+    2 ≤ 2 * π / tickPhase lam mu θ := by
+  rw [le_div_iff₀ h]
+  have : tickPhase lam mu θ ≤ π := Real.arccos_le_pi _
+  linarith
+
+section Wells
+
+/-- Time shown after N ticks by a clock at rest where the potential is φ (in units of c²): each tick strut there
+    has length 1 + φ, to first order in φ (§86). -/
+def restingClock (φ N : ℝ) : ℝ := N * (1 + φ)
+
+/-- **Lower clocks run slow.** After the same N ticks two resting clocks differ by N times the difference in
+    potential, so the one deeper in the well is behind. -/
+theorem lower_clock_slow (φ₁ φ₂ N : ℝ) (hN : 0 < N) (h : φ₁ < φ₂) :
+    restingClock φ₂ N - restingClock φ₁ N = N * (φ₂ - φ₁) ∧ restingClock φ₁ N < restingClock φ₂ N := by
+  unfold restingClock
+  constructor
+  · ring
+  · nlinarith
+
+/-- Near the ground, one millimetre of height changes a clock's rate, g·h/c², by about 1.09 parts in 10¹⁹. -/
+theorem millimetre_of_time :
+    1.09e-19 < 9.80665 * 0.001 / SI.c ^ 2 ∧ 9.80665 * 0.001 / SI.c ^ 2 < 1.10e-19 := by
+  constructor <;> norm_num [SI]
+
+end Wells
+
+section Beginnings
+variable {V : Type*} [Fintype V] [Nonempty V]
+
+/-- **A finite past has a beginning.** On a finite truss with no loops in time some event has nothing before it. -/
+theorem first_moment (step : V → V → Prop) (h : ∀ x, ¬ Relation.TransGen step x x) :
+    ∃ x, ∀ y, ¬ step y x := by
+  obtain ⟨t, ht⟩ := time_of_acyclic step h
+  obtain ⟨x, hx⟩ := Finite.exists_min t
+  exact ⟨x, fun y hy => (ht y x hy).not_ge (hx y)⟩
+
+/-- …and some event has nothing after it. -/
+theorem last_moment (step : V → V → Prop) (h : ∀ x, ¬ Relation.TransGen step x x) :
+    ∃ x, ∀ y, ¬ step x y := by
+  obtain ⟨t, ht⟩ := time_of_acyclic step h
+  obtain ⟨x, hx⟩ := Finite.exists_max t
+  exact ⟨x, fun y hy => (ht x y hy).not_ge (hx y)⟩
+
+end Beginnings
+
+section Arrow
+variable {S : Type*}
+
+/-- **Time comes round again exactly when nothing is forgotten.** On finitely many states, a rule brings every
+    state back after some number of ticks if and only if it never merges two states into one. -/
+theorem returns_iff_remembers [Finite S] (F : S → S) :
+    (∀ s, ∃ n, 0 < n ∧ F^[n] s = s) ↔ Function.Injective F := by
+  constructor
+  · intro h s s' hs
+    obtain ⟨n, hn, e⟩ := h s
+    obtain ⟨m, hm, e'⟩ := h s'
+    have a : F^[m * n] s = s := by
+      rw [mul_comm, Function.iterate_mul]; exact Function.iterate_fixed e m
+    have b : F^[m * n] s' = s' := by
+      rw [Function.iterate_mul]; exact Function.iterate_fixed e' n
+    obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.mul_pos hm hn).ne'
+    rw [hk, Function.iterate_succ_apply] at a b
+    rw [← a, ← b, hs]
+  · intro h s
+    obtain ⟨n, hn, e⟩ := h.mem_periodicPts s
+    exact ⟨n, hn, e⟩
+
+/-- **A lasting arrow needs forgetting.** If some state of a finite truss never comes back, its rule sends two
+    different states to the same one, so the past cannot be worked out from the present. -/
+theorem arrow_needs_forgetting [Finite S] (F : S → S) (s : S) (h : ∀ n, 0 < n → F^[n] s ≠ s) :
+    ∃ a b, a ≠ b ∧ F a = F b := by
+  by_contra hc
+  push Not at hc
+  obtain ⟨n, hn, e⟩ := (returns_iff_remembers F).mpr (fun a b hab => by
+    by_contra hne; exact hc a b hne hab) s
+  exact h n hn e
+
+end Arrow
+
+/-! ## §95 Time travel
+
+**To the future: yes.** Any factor is allowed. For every k ≥ 1 there is a speed below light at which a
+traveller ages k times less than those at home (`future_is_open`). Only energy stands in the way.
+
+**To the past: first, a way to send a message there.** If anything can outrun light *for every observer alike*,
+then two friends moving apart can pass a note so that the answer comes before the question. The reply is early
+exactly when v > 2w/(1 + w²), with w the speed of the signal (`reply_before_question`), and some v below light
+always does it (`any_faster_than_light_breaks_time`). On a truss whose ticks all observers must obey, no signal,
+however fast, can do this (`one_tick_count_no_loop`). So the hidden frame of the truss, which is the strongest
+objection to QTS, is also what would make faster-than-light signals safe.
+
+**What a loop in time demands.** Follow the world once round the loop: the rule F must bring it back as it was.
+A history is a state s with F s = s.
+
+* The grandfather paradox is a rule with no such state (`grandfather`).
+* Every rule can be lived with exactly when there is at most one state to be in (`free_choice_needs_no_loop`).
+  A loop in time and a real choice do not go together.
+* Of the nⁿ rules on n states, (n − 1)ⁿ are paradoxes (`count_paradoxes`). For many states the share tends to
+  1/e, about 37% (`share_of_paradoxes`).
+* Added over all rules, the histories number exactly nⁿ (`one_history_on_average`). So a loop in time has
+  **exactly one history on average**, whatever the number of states.
+* If chances are allowed in place of certain states, every rule has a consistent history (`chance_heals_loops`).
+  This is David Deutsch's way out (1991), in its classical form.
+
+**What a loop forbids.** A quantity that never falls along time cannot change on a loop (`nothing_grows_on_a_loop`),
+so a traveller whose memory only grows can never meet their own past (`memory_breaks_loops`).
+
+**What others found first.** Lorenzo Gavassino (2024) showed, for a spaceship as a whole, that entropy must come
+back on a closed path in time, that memories are wiped, and that energy levels become discrete. The truss gives
+short proofs of the same facts for its own ticks. The count of histories and the theorem on two clocks are
+simple once seen. We found no earlier source that reads them this way.
+
+**Matter does not fit.** A wave on a loop of N ticks must come back in step, so N times its phase per tick is a
+whole number of turns (`loop_keeps_whole_beats`). Two kinds of matter at rest whose beats have an irrational
+ratio can therefore never share a loop, of any length (`two_clocks_close_the_door`).
+
+**Heavy clocks gain.** On a truss a particle at rest beats at 2·arcsin(M/2) per tick, with M = mc²h/ħ, and not at M
+(`rest_beat`). So it beats a little fast (`clock_runs_fast`), and one clock of mass a + b beats faster than the
+beats of a and b added together (`heavy_clock_gains`). In smooth time the two are equal. This is a prediction of
+the truss, by about M³/24 per tick. For atoms and a Planck-sized tick that is far too small to see.
+
+**What is assumed.** Special relativity for the messages and for the traveller. For loops: a finite number of
+states and one rule for the trip round. For the beats: the rule of matter of §66. Nothing here shows that loops in
+time exist, and §16 shows that a truss with a clock has none. -/
+
+/-- **Travel to the future is open.** For every k ≥ 1 some speed below light makes a traveller age k times less. -/
+theorem future_is_open (T k : ℝ) (hT : 0 ≤ T) (hk : 1 ≤ k) :
+    ∃ v : ℝ, 0 ≤ v ∧ v < 1 ∧ clockTime T (T • v) = T / k := by
+  have h0 : 0 < k := by linarith
+  have h1 : 0 ≤ 1 - (1 / k) ^ 2 := by
+    have : 1 / k ≤ 1 := (div_le_one h0).mpr hk
+    nlinarith [show 0 < 1 / k by positivity]
+  refine ⟨√(1 - (1 / k) ^ 2), Real.sqrt_nonneg _, ?_, ?_⟩
+  · rw [Real.sqrt_lt' one_pos]
+    nlinarith [show 0 < (1 / k) ^ 2 by positivity]
+  · rw [moving_clock_slow T _ hT, Real.norm_eq_abs, sq_abs, Real.sq_sqrt h1, sub_sub_cancel,
+      Real.sqrt_sq (by positivity)]
+    ring
+
+section Messages
+
+/-- When the answer arrives. A signal goes out at speed w to a friend L away who recedes at v, and the friend
+    answers at once with the same speed w *as the friend measures it*. -/
+noncomputable def replyTime (L w v : ℝ) : ℝ := L / w + L * (1 - w * v) / (w - v)
+
+/-- **The answer comes before the question** exactly when v > 2w/(1 + w²). -/
+theorem reply_before_question (L w v : ℝ) (hL : 0 < L) (hw : 0 < w) (hv : v < w) :
+    replyTime L w v < 0 ↔ 2 * w / (1 + w ^ 2) < v := by
+  have h1 : 0 < w - v := by linarith
+  have h2 : (0 : ℝ) < 1 + w ^ 2 := by positivity
+  have e : replyTime L w v = L * (2 * w - v * (1 + w ^ 2)) / (w * (w - v)) := by
+    unfold replyTime; field_simp; ring
+  rw [e, div_lt_iff₀ (by positivity), zero_mul, div_lt_iff₀ h2]
+  constructor
+  · intro h
+    by_contra hc
+    push Not at hc
+    nlinarith [mul_nonneg hL.le (show 0 ≤ 2 * w - v * (1 + w ^ 2) by linarith)]
+  · intro h
+    exact mul_neg_of_pos_of_neg hL (by linarith)
+
+/-- **Anything faster than light for every observer breaks time.** Some friend slower than light then answers
+    before the question is sent. -/
+theorem any_faster_than_light_breaks_time (L w : ℝ) (hL : 0 < L) (hw : 1 < w) :
+    ∃ v, 0 < v ∧ v < 1 ∧ replyTime L w v < 0 := by
+  have h2 : (0 : ℝ) < 1 + w ^ 2 := by positivity
+  have h3 : 2 * w / (1 + w ^ 2) < 1 := by rw [div_lt_one h2]; nlinarith [sq_pos_of_pos (sub_pos.mpr hw)]
+  have h4 : 0 < 2 * w / (1 + w ^ 2) := by positivity
+  obtain ⟨v, hv, hv1⟩ := exists_between h3
+  exact ⟨v, h4.trans hv, hv1, (reply_before_question L w v hL (by linarith) (by linarith)).mpr hv⟩
+
+/-- Light itself never does. -/
+theorem light_keeps_order (L v : ℝ) (hL : 0 < L) (hv : v < 1) : 0 < replyTime L 1 v := by
+  have : replyTime L 1 v = 2 * L := by
+    unfold replyTime
+    rw [one_mul, mul_div_assoc, div_self (by linarith : (1 : ℝ) - v ≠ 0)]; ring
+  linarith
+
+/-- **One count of ticks, no time machine.** If every signal, however fast, arrives later by a count of ticks that
+    all share, no chain of signals gets back to where and when it began. -/
+theorem one_tick_count_no_loop {V : Type*} (signal : V → V → Prop) (tick : V → ℝ)
+    (h : ∀ x y, signal x y → tick x < tick y) (x : V) : ¬ Relation.TransGen signal x x := by
+  intro hx
+  have : ∀ y, Relation.TransGen signal x y → tick x < tick y := by
+    intro y hy
+    induction hy with
+    | single h1 => exact h _ _ h1
+    | tail _ h2 ih => exact ih.trans (h _ _ h2)
+  exact lt_irrefl _ (this x hx)
+
+end Messages
+
+section Loops
+variable {S : Type*}
+
+/-- **The grandfather paradox.** A loop that undoes its own cause has no history. -/
+theorem grandfather : ¬ ∃ alive : Bool, (!alive) = alive := by
+  rintro ⟨b, h⟩; cases b <;> simp at h
+
+/-- **A loop in time leaves no room for choice.** Every rule round the loop has a consistent history exactly when
+    there is only one state to be in. -/
+theorem free_choice_needs_no_loop [Nonempty S] :
+    (∀ F : S → S, ∃ s, F s = s) ↔ Subsingleton S := by
+  classical
+  constructor
+  · intro h
+    by_contra hs
+    rw [not_subsingleton_iff_nontrivial] at hs
+    choose F hF using fun s : S => exists_ne s
+    obtain ⟨s, hs⟩ := h F
+    exact hF s hs
+  · intro _ F
+    obtain ⟨s⟩ := ‹Nonempty S›
+    exact ⟨s, Subsingleton.elim _ _⟩
+
+variable [Fintype S] [DecidableEq S]
+
+/-- Of the rules on n states, (n − 1)ⁿ have no consistent history. -/
+theorem count_paradoxes :
+    Fintype.card {F : S → S // ∀ s, F s ≠ s} = (Fintype.card S - 1) ^ Fintype.card S := by
+  rw [Fintype.card_congr (Equiv.subtypePiEquivPi (p := fun s y => y ≠ s)), Fintype.card_pi]
+  simp [Fintype.card_subtype_compl]
+
+/-- **A loop in time has one history on average.** Added over all rules, the consistent histories are exactly as
+    many as the rules. -/
+theorem one_history_on_average [Nonempty S] :
+    ∑ F : S → S, Fintype.card {s // F s = s} = Fintype.card (S → S) := by
+  have h1 : ∀ F : S → S, Fintype.card {s // F s = s} = ∑ s, if F s = s then 1 else 0 := fun F => by
+    rw [Fintype.card_subtype, Finset.card_filter]
+  have h2 : ∀ s : S, (∑ F : S → S, if F s = s then 1 else 0)
+      = Fintype.card S ^ (Fintype.card S - 1) := fun s => by
+    have hp : (Finset.univ.filter fun F : S → S => F s = s)
+        = Fintype.piFinset fun x => if x = s then {s} else Finset.univ := by
+      ext F
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fintype.mem_piFinset]
+      constructor
+      · intro h x
+        by_cases hx : x = s
+        · subst hx; simp [h]
+        · simp [hx]
+      · intro h; simpa using h s
+    rw [← Finset.card_filter, hp, Fintype.card_piFinset,
+      ← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ s)]
+    rw [Finset.prod_congr rfl fun x hx => by rw [ite_eq_right (Finset.ne_of_mem_erase hx)]]
+    simp
+  rw [Finset.sum_congr rfl fun F _ => h1 F, Finset.sum_comm, Finset.sum_congr rfl fun s _ => h2 s]
+  simp only [Finset.sum_const, Finset.card_univ, smul_eq_mul, Fintype.card_fun]
+  exact mul_pow_sub_one Fintype.card_ne_zero _
+
+omit [DecidableEq S] in
+/-- **Chance heals every loop.** If the traveller may meet a mixture of states in place of one certain state, every
+    rule has a mixture that comes back unchanged. -/
+theorem chance_heals_loops [Nonempty S] (F : S → S) :
+    ∃ p : S → ℝ, (∀ s, 0 ≤ p s) ∧ ∑ s, p s = 1 ∧ ∀ A : S → ℝ, ∑ s, p s * A (F s) = ∑ s, p s * A s := by
+  classical
+  obtain ⟨s₀⟩ := ‹Nonempty S›
+  obtain ⟨i, j, hij, e⟩ := Finite.exists_ne_map_eq_of_infinite fun n : ℕ => F^[n] s₀
+  wlog hlt : i < j generalizing i j
+  · exact this j i hij.symm e.symm (lt_of_le_of_ne (not_lt.mp hlt) hij.symm)
+  set a := F^[i] s₀
+  set n := j - i
+  have hn : 0 < n := Nat.sub_pos_of_lt hlt
+  have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+  have ha : F^[n] a = a := by
+    change F^[j - i] (F^[i] s₀) = F^[i] s₀
+    rw [← Function.iterate_add_apply, Nat.sub_add_cancel hlt.le]; exact e.symm
+  have key : ∀ B : S → ℝ, ∑ s, (∑ k ∈ Finset.range n, if F^[k] a = s then (1 : ℝ) / n else 0) * B s
+      = (∑ k ∈ Finset.range n, B (F^[k] a)) / n := fun B => by
+    simp_rw [Finset.sum_mul]
+    rw [Finset.sum_comm, Finset.sum_div]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    simp [ite_mul, div_eq_inv_mul]
+  refine ⟨fun s => ∑ k ∈ Finset.range n, if F^[k] a = s then (1 : ℝ) / n else 0, ?_, ?_, ?_⟩
+  · exact fun s => Finset.sum_nonneg fun k _ => by split_ifs <;> positivity
+  · have := key fun _ => 1
+    simpa [hn'] using this
+  · intro A
+    rw [key fun s => A (F s), key A]
+    congr 1
+    have h1 := Finset.sum_range_succ (fun k => A (F^[k] a)) n
+    have h2 := Finset.sum_range_succ' (fun k => A (F^[k] a)) n
+    simp only [Function.iterate_succ_apply', Function.iterate_zero, id] at h1 h2
+    rw [ha] at h1
+    linarith
+
+end Loops
+
+/-- **More than a third of all loops are paradoxes.** With many states the share without a history tends to 1/e. -/
+theorem share_of_paradoxes :
+    Tendsto (fun n : ℕ => ((n : ℝ) - 1) ^ n / (n : ℝ) ^ n) atTop (𝓝 (exp (-1))) := by
+  refine (Real.tendsto_one_add_div_pow_exp (-1)).congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with n hn
+  have : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+  rw [← div_pow]; congr 1; field_simp; ring
+
+section Growth
+variable {V : Type*}
+
+/-- **Nothing grows on a loop.** A quantity that never falls along time is the same all the way round. -/
+theorem nothing_grows_on_a_loop (step : V → V → Prop) (m : V → ℝ) (h : ∀ x y, step x y → m x ≤ m y)
+    {x y : V} (hxy : Relation.TransGen step x y) (hyx : Relation.TransGen step y x) : m x = m y := by
+  have : ∀ a b, Relation.TransGen step a b → m a ≤ m b := by
+    intro a b hab
+    induction hab with
+    | single h1 => exact h _ _ h1
+    | tail _ h2 ih => exact ih.trans (h _ _ h2)
+  exact le_antisymm (this x y hxy) (this y x hyx)
+
+/-- **Memory breaks loops.** If memory never fades along time and something new is learned on the way from x to y,
+    there is no way back from y to x. -/
+theorem memory_breaks_loops {M : Type*} (step : V → V → Prop) (knows : V → Set M)
+    (h : ∀ x y, step x y → knows x ⊆ knows y) {x y : V} (_ : Relation.TransGen step x y)
+    (new : ∃ f, f ∈ knows y ∧ f ∉ knows x) : ¬ Relation.TransGen step y x := by
+  intro hyx
+  obtain ⟨f, hf, hf'⟩ := new
+  have : ∀ a b, Relation.TransGen step a b → knows a ⊆ knows b := by
+    intro a b hab
+    induction hab with
+    | single h1 => exact h _ _ h1
+    | tail _ h2 ih => exact ih.trans (h _ _ h2)
+  exact hf' (this y x hyx hf)
+
+end Growth
+
+section Beats
+
+/-- **A loop keeps only whole beats.** A wave that turns by Ω each tick fits a loop of N ticks exactly when N·Ω is a
+    whole number of turns. -/
+theorem loop_keeps_whole_beats (N : ℕ) (Ω : ℝ) :
+    Complex.exp (Ω * Complex.I) ^ N = 1 ↔ ∃ k : ℤ, N * Ω = 2 * π * k := by
+  rw [← Complex.exp_natCast_mul, Complex.exp_eq_one_iff]
+  refine exists_congr fun k => ?_
+  constructor
+  · intro h
+    have := congrArg Complex.im h
+    simpa [mul_comm, mul_left_comm, mul_assoc] using this
+  · intro h
+    have h' : ((N : ℂ) * (Ω : ℂ)) = 2 * π * k := by exact_mod_cast h
+    rw [← mul_assoc, h']; ring
+
+/-- **Two clocks close the door.** If the beats of two kinds of matter have an irrational ratio, no loop in time, of
+    any length, can hold both at rest. -/
+theorem two_clocks_close_the_door (Ω₁ Ω₂ : ℝ) (h : Irrational (Ω₁ / Ω₂)) (N : ℕ) (hN : N ≠ 0) :
+    ¬ (Complex.exp (Ω₁ * Complex.I) ^ N = 1 ∧ Complex.exp (Ω₂ * Complex.I) ^ N = 1) := by
+  rw [loop_keeps_whole_beats, loop_keeps_whole_beats]
+  rintro ⟨⟨k, hk⟩, ⟨l, hl⟩⟩
+  have hN' : (N : ℝ) ≠ 0 := by exact_mod_cast hN
+  refine h ⟨(k : ℚ) / l, ?_⟩
+  have : Ω₁ / Ω₂ = (N * Ω₁) / (N * Ω₂) := by rw [mul_div_mul_left _ _ hN']
+  rw [this, hk, hl, mul_div_mul_left _ _ (by positivity : (2 * π : ℝ) ≠ 0)]
+  push_cast; rfl
+
+/-- The beat, per tick, of a particle at rest, with M = mc²h/ħ. -/
+noncomputable def restBeat (M : ℝ) : ℝ := 2 * arcsin (M / 2)
+
+/-- That is the beat the rule of matter of §66 gives at rest. -/
+theorem rest_beat {ι : Type*} [Fintype ι] (lam M : ℝ) (h0 : 0 ≤ M) (h2 : M ≤ 2) :
+    tickPhase lam (M ^ 2 / 2) (fun _ : ι => 0) = restBeat M := by
+  have a0 := Real.arcsin_nonneg.mpr (show 0 ≤ M / 2 by linarith)
+  have a1 := Real.arcsin_le_pi_div_two (M / 2)
+  have hs := Real.sin_arcsin (show -1 ≤ M / 2 by linarith) (by linarith)
+  have hc : 1 - M ^ 2 / 2 = cos (restBeat M) := by
+    unfold restBeat
+    rw [Real.cos_two_mul, Real.cos_sq', hs]; ring
+  unfold tickPhase
+  simp only [Real.cos_zero, sub_self, Finset.sum_const_zero, mul_zero, sub_zero]
+  rw [hc, Real.arccos_cos] <;> unfold restBeat <;> linarith
+
+/-- **Every clock on a truss runs a little fast**: a particle at rest beats faster than its mass alone would say. -/
+theorem clock_runs_fast (M : ℝ) (h0 : 0 < M) (h2 : M ≤ 2) : M < restBeat M := by
+  have a0 := Real.arcsin_pos.mpr (show 0 < M / 2 by linarith)
+  have hs := Real.sin_arcsin (show -1 ≤ M / 2 by linarith) (by linarith)
+  have := Real.sin_lt a0
+  unfold restBeat; linarith
+
+/-- **Heavy clocks gain.** One clock of mass a + b beats faster than the beats of a and b added together. In smooth
+    time the two would be equal. -/
+theorem heavy_clock_gains (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (h : a + b ≤ 2) :
+    restBeat a + restBeat b < restBeat (a + b) := by
+  have hu := Real.arcsin_pos.mpr (show 0 < a / 2 by linarith)
+  have hv := Real.arcsin_pos.mpr (show 0 < b / 2 by linarith)
+  have hu2 : arcsin (a / 2) < π / 2 := Real.arcsin_lt_pi_div_two.mpr (by linarith)
+  have hv2 : arcsin (b / 2) < π / 2 := Real.arcsin_lt_pi_div_two.mpr (by linarith)
+  have su := Real.sin_arcsin (show -1 ≤ a / 2 by linarith) (by linarith)
+  have sv := Real.sin_arcsin (show -1 ≤ b / 2 by linarith) (by linarith)
+  set u := arcsin (a / 2)
+  set v := arcsin (b / 2)
+  have cu : cos u < 1 := by
+    have := Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [Real.pi_pos]) hu
+    simpa using this
+  have cv : cos v < 1 := by
+    have := Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [Real.pi_pos]) hv
+    simpa using this
+  have cv0 : 0 < cos v := Real.cos_pos_of_mem_Ioo ⟨by linarith, hv2⟩
+  have hle : u + v ≤ π / 2 := by
+    by_contra hc
+    push Not at hc
+    have h1 : sin (π / 2 - v) < sin u :=
+      Real.sin_lt_sin_of_lt_of_le_pi_div_two (by linarith) hu2.le (by linarith)
+    rw [Real.sin_pi_div_two_sub] at h1
+    nlinarith [Real.sin_sq_add_cos_sq v, show 0 < sin v by rw [sv]; linarith]
+  have hsin : sin (u + v) < (a + b) / 2 := by
+    rw [Real.sin_add, su, sv]
+    nlinarith
+  have : u + v < arcsin ((a + b) / 2) := by
+    rw [← Real.arcsin_sin (by linarith : -(π / 2) ≤ u + v) hle]
+    refine Real.arcsin_lt_arcsin ?_ hsin (by linarith)
+    exact Real.neg_one_le_sin _
+  unfold restBeat; linarith
+
+end Beats
+
+/-! ## §96 Minds and memory
+
+**This section does not explain consciousness.** No theorem here says what it is like to be someone, or that a truss
+can feel. That is not a statement about struts and numbers, and nobody has a proof. What can be proved is what *any*
+mind must obey if it is made of parts, lives in time and remembers.
+
+**A moment has width.** News from both ends of something of size d cannot meet sooner than d/2 later, and exactly
+then only halfway (`moment_has_width`, `meeting_point`). So no mind with size has an instant "now": its present is a
+stretch of time. For a brain 15 cm across and nerve signals at 100 m/s that is at least 0.75 milliseconds
+(`moment_of_a_brain`).
+
+**Remembering costs forgetting.** A memory that can always take in what it sees, whatever it held before, must merge
+different pasts (`remembering_forgets`). So on a finite truss some state never comes back
+(`memory_makes_an_arrow`): **whatever can always remember lives in a time that runs one way.** A perfect copy that
+forgets nothing works only if the page was blank (`blank_page_remembers`).
+
+**No mind holds itself.** A mind cannot carry inside it a picture of each of its own possible yes-or-no answers
+(`no_complete_self_portrait`).
+
+**No fortune teller for the contrary.** Someone told the forecast of their own choice can make it false, whatever it
+was. That is possible for anyone with at least two options (`forecast_can_be_broken`), and it is the same theorem as
+the grandfather paradox of §95: news from your own future is a loop in time (`forecast_is_a_loop`).
+
+**What is known.** The cost of memory is due to Rolf Landauer (1961) and Charles Bennett. The self-portrait is Georg
+Cantor's diagonal argument. The forecast argument is old in philosophy. What QTS adds is where they come from: the
+same struts, ticks and loops as the rest of time.
+
+**What is assumed.** Signals no faster than light (or than the nerves), finitely many states, and that a mind can be
+described by states and a rule. Whether that is all there is to a mind is not assumed and not decided. -/
+
+section Width
+variable {E : Type*} [NormedAddCommGroup E]
+
+/-- **A moment has width.** If news from two places reaches one point within a time T, at speed c, the places are at
+    most 2cT apart. So parts a distance d apart share nothing sooner than d/(2c). -/
+theorem moment_has_width (a b p : E) (c T : ℝ) (ha : ‖p - a‖ ≤ c * T) (hb : ‖p - b‖ ≤ c * T) :
+    ‖a - b‖ ≤ 2 * (c * T) := by
+  have : a - b = (p - b) - (p - a) := by abel
+  rw [this]
+  linarith [norm_sub_le (p - b) (p - a)]
+
+/-- Halfway between, the two meet exactly that soon. -/
+theorem meeting_point [NormedSpace ℝ E] (a b : E) :
+    ‖midpoint ℝ a b - a‖ = ‖a - b‖ / 2 ∧ ‖midpoint ℝ a b - b‖ = ‖a - b‖ / 2 := by
+  rw [← dist_eq_norm, ← dist_eq_norm, ← dist_eq_norm, dist_midpoint_left, dist_midpoint_right]
+  norm_num
+  ring
+
+/-- For a brain 15 cm across with signals at 100 m/s, the shortest shared moment is 0.75 milliseconds. -/
+theorem moment_of_a_brain (T : ℝ) (h : (0.15 : ℝ) ≤ 2 * (100 * T)) : 0.00075 ≤ T := by linarith
+
+end Width
+
+section Memory
+variable {X M : Type*}
+
+/-- **Remembering costs forgetting.** A memory that always ends up holding what was seen, whatever it held before,
+    sends two different pasts to the same present. -/
+theorem remembering_forgets [Nonempty X] [Nontrivial M] (learn : X × M → X × M) (note : X → M)
+    (h : ∀ x m, learn (x, m) = (x, note x)) : ¬ Function.Injective learn := by
+  intro hi
+  obtain ⟨m, m', hm⟩ := exists_pair_ne M
+  obtain ⟨x⟩ := ‹Nonempty X›
+  exact hm (Prod.ext_iff.mp (hi ((h x m).trans (h x m').symm))).2
+
+/-- **Memory makes an arrow.** In a finite world with such a memory, some state never comes back. -/
+theorem memory_makes_an_arrow [Finite X] [Finite M] [Nonempty X] [Nontrivial M] (learn : X × M → X × M)
+    (note : X → M) (h : ∀ x m, learn (x, m) = (x, note x)) :
+    ∃ s, ∀ n, 0 < n → learn^[n] s ≠ s := by
+  by_contra hc
+  push Not at hc
+  exact remembering_forgets learn note h ((returns_iff_remembers learn).mp hc)
+
+/-- **A blank page remembers for free.** Adding the note to what is there forgets nothing, and gives the note itself
+    exactly when the page was blank. -/
+theorem blank_page_remembers [AddGroup M] (note : X → M) :
+    Function.Injective (fun s : X × M => (s.1, s.2 + note s.1)) ∧ ∀ x m, m + note x = note x ↔ m = 0 := by
+  refine ⟨?_, fun x m => by simp⟩
+  rintro ⟨x, m⟩ ⟨y, n⟩ h
+  simp only [Prod.mk.injEq] at h
+  obtain ⟨rfl, h⟩ := h
+  simpa using h
+
+end Memory
+
+section Limits
+variable {S : Type*}
+
+/-- **No mind holds itself.** If every inner state is a picture of a pattern of yes-or-no answers to all inner states,
+    some pattern is missing. -/
+theorem no_complete_self_portrait (picture : S → S → Bool) : ∃ answer : S → Bool, ∀ s, picture s ≠ answer :=
+  ⟨fun s => !picture s s, fun s h => by have := congrFun h s; simp at this⟩
+
+/-- **A forecast can be broken.** Anyone with at least two options has a way of acting that makes every forecast
+    told to them false. -/
+theorem forecast_can_be_broken [Nontrivial S] : ∃ act : S → S, ∀ told, act told ≠ told := by
+  choose act h using fun s : S => exists_ne s
+  exact ⟨act, h⟩
+
+/-- **A forecast is a loop in time.** Every way of acting leaves room for a true forecast, told in advance, exactly
+    when there is only one option. This is `free_choice_needs_no_loop` of §95, read for news in place of travellers. -/
+theorem forecast_is_a_loop [Nonempty S] :
+    (∀ act : S → S, ∃ told, act told = told) ↔ Subsingleton S := free_choice_needs_no_loop
+
+end Limits
+
 /-! ## Axiom audit -/
 
 #print axioms planck_bridge
@@ -12105,5 +12848,49 @@ theorem bill_is_two_black_holes (K : Consts) (M r : ℝ) (hole : r = 2 * K.G * M
 #print axioms free_strut_iff
 #print axioms wormhole_bill
 #print axioms bill_is_two_black_holes
+#print axioms time_is_turning
+#print axioms no_turn_no_time
+#print axioms there_and_back
+#print axioms full_time_iff
+#print axioms moving_clock_slow
+#print axioms twins
+#print axioms traveller_younger
+#print axioms matter_counts_time
+#print axioms before_iff_light_steps
+#print axioms same_time_for_someone
+#print axioms fastest_beat
+#print axioms lower_clock_slow
+#print axioms millimetre_of_time
+#print axioms first_moment
+#print axioms last_moment
+#print axioms returns_iff_remembers
+#print axioms arrow_needs_forgetting
+#print axioms future_is_open
+#print axioms reply_before_question
+#print axioms any_faster_than_light_breaks_time
+#print axioms light_keeps_order
+#print axioms one_tick_count_no_loop
+#print axioms grandfather
+#print axioms free_choice_needs_no_loop
+#print axioms count_paradoxes
+#print axioms one_history_on_average
+#print axioms chance_heals_loops
+#print axioms share_of_paradoxes
+#print axioms nothing_grows_on_a_loop
+#print axioms memory_breaks_loops
+#print axioms loop_keeps_whole_beats
+#print axioms two_clocks_close_the_door
+#print axioms rest_beat
+#print axioms clock_runs_fast
+#print axioms heavy_clock_gains
+#print axioms moment_has_width
+#print axioms meeting_point
+#print axioms moment_of_a_brain
+#print axioms remembering_forgets
+#print axioms memory_makes_an_arrow
+#print axioms blank_page_remembers
+#print axioms no_complete_self_portrait
+#print axioms forecast_can_be_broken
+#print axioms forecast_is_a_loop
 
 end QTS

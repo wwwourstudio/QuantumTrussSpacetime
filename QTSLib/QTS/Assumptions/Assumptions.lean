@@ -85,6 +85,12 @@ What the theorems rest on, in groups.
 * Fading struts (§92): a linear rule with weights fixed in advance, on the nodes of §91.
 * The price of negative energy (§93): expectation values as averages over positions, and the estimate
   c⁴r/G of §6 for a wormhole.
+* Time (§94): the interval t² − x² of §11, observers slower than light, and tick struts shortened in a well as in
+  §86. That there are ticks at all is put in, not derived.
+* Time travel (§95): special relativity for messages and travellers. For loops, finitely many states and one rule
+  for the trip round. Loops in time are not claimed to exist.
+* Minds (§96): a mind is described by finitely many states and a rule, and its signals have a top speed. Whether
+  that is all there is to a mind is not decided.
 * Crystal stars (§90): nuclei on a ring, tunnelling at a fixed decay length, freezing near Γ = 175, and
   measured densities and temperatures. This is ordinary physics and does not use the truss.
 * Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
