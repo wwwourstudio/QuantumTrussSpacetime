@@ -5,6 +5,12 @@ Preliminary coupled-action algebra; no claim of nonlinear Einstein recovery.
 import QTS.Origins.Falling
 
 namespace QTS
+
+/-! ## §97 Coupled sources
+
+What a correction to the matter source of §85 must do once matter no longer follows its free wave rule.
+Preliminary algebra: nothing here recovers the nonlinear equations of general relativity. -/
+
 namespace CoupledAction
 
 /-- The free matter equation residual controls the exact source divergence. -/
@@ -27,7 +33,7 @@ theorem correction_required (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0)
   have e := only_conserved_sources w hw κ hκ h
     (fun i j => matter q i j + C i j) law j
   simp only [map_add, smul_add, Finset.sum_add_distrib] at e
-  exact eq_neg_of_add_eq_zero_left e
+  exact eq_neg_of_add_eq_zero_right e
 
 /-- A scalar interaction prototype: exact mixed finite variation. -/
 noncomputable def interaction (c h q : ℝ) : ℝ := c * h * q ^ 2
@@ -38,10 +44,6 @@ theorem mixed_variation (c h q u v : ℝ) :
       c * u * (2 * q * v + v ^ 2) := by
   unfold interaction
   ring
-
-#print axioms residual_identity
-#print axioms correction_required
-#print axioms mixed_variation
 
 end CoupledAction
 end QTS

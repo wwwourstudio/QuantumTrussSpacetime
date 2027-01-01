@@ -59,6 +59,8 @@ These are the equations of weak gravity. The full equations of general relativit
 
 **Matter falls (§86).** Matter that runs its wave rule on stretched struts is pushed by the slope of gravity, exactly, node by node: `gravity_pushes`. A wide packet at rest then falls: `rest_matter_falls`. Its mass drops out, except for a correction of λM/4, where M is the squared mass in truss units. So QTS says heavier elementary waves fall very slightly faster: by less than 1 part in 10³⁸ for a proton's mass, if the struts are a Planck length long. That is far too small to measure. Light crossing the slope falls twice as much: `light_falls_double`. That packets follow the ray rule is assumed.
 
+**Coupled sources (§97).** When matter is pushed by something besides its free wave rule, its energy and momentum no longer balance alone. Any correction to the source must cancel the difference exactly: `residual_identity`, `correction_required`. Whether such a correction exists is open.
+
 **The hidden symmetry (§91).** The most serious objection to QTS is that a lattice should pick out a frame of rest, and nature shows none. This locates the problem:
 
 - The nodes, one tick per strut length of light travel, look exactly the same to a family of moving observers, at speeds as near to light as you like: `boost_bijective`, `boost_interval`, `no_fastest_boost`.
@@ -178,7 +180,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 784 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 684 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 787 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 687 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
 
 ## Feedback
 

@@ -238,6 +238,7 @@ import QTS.Origins.PriceOfNegativeEnergy
 import QTS.Origins.Time
 import QTS.Origins.TimeTravel
 import QTS.Origins.Minds
+import QTS.Origins.CoupledAction
 
 open Real Filter Topology
 
@@ -929,5 +930,8 @@ namespace QTS
 #print axioms no_complete_self_portrait
 #print axioms forecast_can_be_broken
 #print axioms forecast_is_a_loop
+#print axioms CoupledAction.residual_identity
+#print axioms CoupledAction.correction_required
+#print axioms CoupledAction.mixed_variation
 
 end QTS

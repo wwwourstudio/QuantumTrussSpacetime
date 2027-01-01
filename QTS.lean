@@ -133,6 +133,7 @@ import Mathlib
   §94 Time                          — clocks, before and after, a beginning, and the arrow
   §95 Time travel                   — the future, messages to the past, and what a loop in time demands
   §96 Minds and memory              — how wide a moment is, what memory costs, and what no mind can know
+  §97 Coupled sources               — what any correction to the matter source must cancel
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -2717,6 +2718,8 @@ What the theorems rest on, in groups.
   for the trip round. Loops in time are not claimed to exist.
 * Minds (§96): a mind is described by finitely many states and a rule, and its signals have a top speed. Whether
   that is all there is to a mind is not decided.
+* Coupled sources (§97): the linear gravity rule and matter source of §85. Whether a correction that restores the
+  balance exists is not decided, and the interaction c·h·q² is only a prototype.
 * Crystal stars (§90): nuclei on a ring, tunnelling at a fixed decay length, freezing near Γ = 175, and
   measured densities and temperatures. This is ordinary physics and does not use the truss.
 * Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
@@ -12206,6 +12209,47 @@ theorem forecast_is_a_loop [Nonempty S] :
 
 end Limits
 
+/-! ## §97 Coupled sources
+
+What a correction to the matter source of §85 must do once matter no longer follows its free wave rule.
+Preliminary algebra: nothing here recovers the nonlinear equations of general relativity. -/
+
+namespace CoupledAction
+
+/-- The free matter equation residual controls the exact source divergence. -/
+theorem residual_identity (w : Fin 4 → ℝ) (M : ℝ) (q r : Node → ℝ)
+    (rule : ∀ x, wave w q x = M * q x + r x) (j : Fin 4) (x : Node) :
+    ∑ i, w i * back i (matter q i j) x =
+      q (x + step j) * r x - q x * r (x + step j) := by
+  rw [push_law w (fun y => M * q y + r y) q rule j x]
+  ring
+
+/-- A correction to the matter source must carry the opposite divergence.
+    This is a necessary condition, not an existence theorem. -/
+theorem correction_required (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0)
+    (κ : ℝ) (hκ : κ ≠ 0) (h C : Fin 4 → Fin 4 → Node → ℝ)
+    (q : Node → ℝ)
+    (law : ∀ i j, bend w h i j = κ • (matter q i j + C i j))
+    (j : Fin 4) :
+    (∑ i, w i • backL i (C i j)) =
+      -(∑ i, w i • backL i (matter q i j)) := by
+  have e := only_conserved_sources w hw κ hκ h
+    (fun i j => matter q i j + C i j) law j
+  simp only [map_add, smul_add, Finset.sum_add_distrib] at e
+  exact eq_neg_of_add_eq_zero_right e
+
+/-- A scalar interaction prototype: exact mixed finite variation. -/
+noncomputable def interaction (c h q : ℝ) : ℝ := c * h * q ^ 2
+
+theorem mixed_variation (c h q u v : ℝ) :
+    interaction c (h + u) (q + v) - interaction c (h + u) q -
+      interaction c h (q + v) + interaction c h q =
+      c * u * (2 * q * v + v ^ 2) := by
+  unfold interaction
+  ring
+
+end CoupledAction
+
 /-! ## Axiom audit -/
 
 #print axioms planck_bridge
@@ -12892,5 +12936,8 @@ end Limits
 #print axioms no_complete_self_portrait
 #print axioms forecast_can_be_broken
 #print axioms forecast_is_a_loop
+#print axioms CoupledAction.residual_identity
+#print axioms CoupledAction.correction_required
+#print axioms CoupledAction.mixed_variation
 
 end QTS
