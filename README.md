@@ -14,6 +14,7 @@ This repository works out what follows, in [Lean 4](https://lean-lang.org) with 
 |---|---|
 | The best findings, and what was known before | [`docs/nuggets.md`](docs/nuggets.md) |
 | What is known about negative energy, and what we added | [`docs/negative-energy.md`](docs/negative-energy.md) |
+| What time is on a truss, taken apart and proved | [`docs/time.md`](docs/time.md) |
 | Everything about stars, audited | [`docs/stars.md`](docs/stars.md) |
 | The argument as pictures, from the bottom up | [`docs/dependency-graphs.md`](docs/dependency-graphs.md) |
 | The testable predictions and what measurements say | [`paper/truss-dispersion.pdf`](paper/truss-dispersion.pdf) |
@@ -64,6 +65,14 @@ These are the equations of weak gravity. The full equations of general relativit
 - Infinitely many struts do not help if they fade with distance. Whenever the weights can be added up, the struts pick a frame too: `fading_rule_picks_a_frame`, `symmetric_rule_diverges` (§92).
 
 So the preferred frame comes from the struts, not the nodes, and no linear rule with fixed weights that can be added up escapes it. An answer needs a different kind of rule, or a reason why the frame does not show. Whole-number boosts go back to [Schild 1949](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/discrete-spacetime-and-integral-lorentztransformations/27EE727F21012449B8A3B095B900CC72).
+
+**Time (§94).** Time does several jobs, and each is proved on its own. [Read more](docs/time.md).
+
+- A clock counts changes of direction. Build a path from 45° steps, and the time a clock shows comes only from pairs of steps that point different ways: `time_is_turning`. Light never turns, so it does not age: `no_turn_no_time`.
+- Moving clocks run slow, the straight path is the longest in time, and a traveller comes back younger: `moving_clock_slow`, `twins`, `traveller_younger`.
+- All observers agree that one event comes before another exactly when light steps lead from one to the other. "Now" is not shared: `before_iff_light_steps`, `same_time_for_someone`.
+- A finite truss with no loops in time has a first moment: `first_moment`.
+- Time can have a lasting direction on a finite truss only if something is forgotten: `returns_iff_remembers`, `arrow_needs_forgetting`.
 
 **The price of negative energy (§93).** Negative energy exists on a truss (§57). This is what it costs:
 
@@ -155,7 +164,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 740 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 640 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 757 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 657 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
 
 ## Feedback
 

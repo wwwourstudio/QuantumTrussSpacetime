@@ -358,6 +358,52 @@ flowchart BT
 
 **Drill down:** [`gap_floor`](subgraphs.md#gap_floor) · [`news_price`](subgraphs.md#news_price) · [`free_strut_iff`](subgraphs.md#free_strut_iff) · [`wormhole_bill`](subgraphs.md#wormhole_bill)
 
+### Time (§94)
+
+**Proved** what each part of time follows from. That there are ticks at all is put in.
+
+```mermaid
+flowchart BT
+  n0(["The interval t² − x²"]):::assumed
+  n1(["Observers slower<br/>than light"]):::assumed
+  n2(["Time moves in ticks"]):::assumed
+  n3(["No loops in time"]):::assumed
+  n4["Time is light<br/>changing direction<br/><i>time_is_turning</i>"]:::proved
+  n5["No turn, no time<br/><i>no_turn_no_time</i>"]:::proved
+  n6["Moving clocks run slow<br/><i>moving_clock_slow</i>"]:::proved
+  n7["The straight path is<br/>the longest in time<br/><i>twins</i><br/><i>traveller_younger</i>"]:::proved
+  n8["Matter is a clock<br/><i>matter_counts_time</i>"]:::proved
+  n9["No beat is faster<br/>than two ticks<br/><i>fastest_beat</i>"]:::proved
+  n10["Lower clocks run slow<br/><i>lower_clock_slow</i>"]:::proved
+  n11["Before means<br/>light can get there<br/><i>before_iff_light_steps</i>"]:::proved
+  n12["Now is not shared<br/><i>same_time_for_someone</i>"]:::proved
+  n13["A finite truss<br/>has a first moment<br/><i>first_moment</i>"]:::proved
+  n14["Finite time comes round again<br/>exactly when nothing is forgotten<br/><i>returns_iff_remembers</i>"]:::proved
+  n15["A lasting arrow<br/>needs forgetting<br/><i>arrow_needs_forgetting</i>"]:::proved
+  n16{{"Why there is time at all,<br/>and why it began so orderly"}}:::open
+  n0 --> n4
+  n4 --> n5
+  n0 --> n6
+  n0 --> n7
+  n0 --> n8
+  n2 --> n9
+  n2 -.-> n10
+  n1 --> n11
+  n0 -.-> n11
+  n1 --> n12
+  n3 --> n13
+  n2 -.-> n14
+  n14 --> n15
+  n15 -.-> n16
+  n13 -.-> n16
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
 ### Crystal stars (§90)
 
 **Proved**, as ordinary physics. It does not test QTS.

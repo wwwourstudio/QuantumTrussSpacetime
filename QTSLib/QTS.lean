@@ -235,6 +235,7 @@ import QTS.Origins.Stars
 import QTS.Origins.HiddenSymmetry
 import QTS.Origins.FadingStruts
 import QTS.Origins.PriceOfNegativeEnergy
+import QTS.Origins.Time
 
 open Real Filter Topology
 
@@ -882,5 +883,22 @@ namespace QTS
 #print axioms free_strut_iff
 #print axioms wormhole_bill
 #print axioms bill_is_two_black_holes
+#print axioms time_is_turning
+#print axioms no_turn_no_time
+#print axioms there_and_back
+#print axioms full_time_iff
+#print axioms moving_clock_slow
+#print axioms twins
+#print axioms traveller_younger
+#print axioms matter_counts_time
+#print axioms before_iff_light_steps
+#print axioms same_time_for_someone
+#print axioms fastest_beat
+#print axioms lower_clock_slow
+#print axioms millimetre_of_time
+#print axioms first_moment
+#print axioms last_moment
+#print axioms returns_iff_remembers
+#print axioms arrow_needs_forgetting
 
 end QTS

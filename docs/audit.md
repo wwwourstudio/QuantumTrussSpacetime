@@ -1,6 +1,6 @@
 # What is missing from QTS: an audit
 
-Carried out on 1 January 2027 over §1–§93. It has three parts: a mechanical check in Lean, gaps now filled, and gaps that remain.
+Carried out on 1 January 2027 over §1–§94. It has three parts: a mechanical check in Lean, gaps now filled, and gaps that remain.
 
 ## What was checked mechanically
 
@@ -20,6 +20,7 @@ Lean cannot check whether an assumption is true of nature, or whether a definiti
 | The Regge–Newton bridge (§28, §43) was listed as an assumption about nature | It holds on every truss by choice of curvature, so it is a definition, not a result: `bridge_exists` (§83) |
 | Escape (§48, §65) needed round shells | It holds for any shape with a corner of 3D space, and fails in flat space: `corner_frees`, `flat_traps` (§89) |
 | Action and reaction were not proved | Proved for masses at rest, on any shape: `action_reaction` (§88) |
+| Time was spread over six sections, with no account of what a clock counts or what "before" means | `time_is_turning`, `before_iff_light_steps`, `first_moment`, `returns_iff_remembers` (§94) |
 | The text of `star_heats_as_it_radiates` (§54) was too broad | It now says that white dwarfs cool; see the [star audit](stars.md) |
 | Matter did not feel gravity | On stretched struts it is pushed by the slope and falls, and light twice as much: `gravity_pushes`, `rest_matter_falls`, `light_falls_double` (§86) |
 | Gravity and matter were separate rules | The energy and momentum of any wave on the truss are conserved exactly and serve as the source: `matter_conserved`, `only_conserved_sources`, `energy_attracts` (§85) |

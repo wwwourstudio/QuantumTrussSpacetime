@@ -142,11 +142,12 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Origins.HiddenSymmetry` — The nodes share Einstein's symmetry; few struts cannot (§91)
 - `QTS.Origins.FadingStruts` — Struts that fade with distance pick a frame too (§92)
 - `QTS.Origins.PriceOfNegativeEnergy` — How low negative energy can go, and who pays (§93)
+- `QTS.Origins.Time` — What clocks count, before and after, a beginning, and the arrow (§94)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 640 results; every one
+`QTS.lean` imports every module and runs `#print axioms` on 657 results; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.
