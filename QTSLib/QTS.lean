@@ -11,6 +11,7 @@
     Gravity has one geometry          forced by the three lines above (§80)
     It is the geometry of light       when both use the same 45° members (§82)
     Einstein's linear equations       follow, and Newton's law solves them (§69)
+    Energy and momentum of matter     are conserved exactly, and are what gravity answers to (§85)
     Electric and magnetic fields      obey Maxwell's equations on the struts (§84)
     One strut energy                  gives Poisson's law and the wave rule (§67)
 
@@ -114,6 +115,7 @@
   §82 The 45° members               — shared by gravity and light, they give gravity the speed of light
   §83 Do such rules exist?          — one for every geometry, and examples for earlier structures
   §84 Electromagnetism              — Maxwell's equations, conserved charge, light as a wave of the field
+  §85 Matter makes gravity          — energy and momentum conserved on the truss, and what gravity answers to
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -212,6 +214,7 @@ import QTS.Origins.SizeOfUniverse
 import QTS.Origins.LightStruts
 import QTS.Origins.EveryGeometry
 import QTS.Origins.Electromagnetism
+import QTS.Origins.MatterGravity
 
 open Real Filter Topology
 
@@ -747,5 +750,25 @@ namespace QTS
 #print axioms gauge_invisible
 #print axioms charge_conserved
 #print axioms light_is_maxwell
+#print axioms aheadL_comm
+#print axioms backL_aheadL
+#print axioms backL_comm
+#print axioms backL_onward
+#print axioms backward_aheadL
+#print axioms backward_onward
+#print axioms wave_eq
+#print axioms wave_aheadL
+#print axioms wave_backL
+#print axioms matter_symm
+#print axioms matter_conserved
+#print axioms planeWave_step
+#print axioms matter_plane_wave
+#print axioms plane_wave_energy
+#print axioms matter_at_rest
+#print axioms relabelling_invisible
+#print axioms bend_conserved
+#print axioms only_conserved_sources
+#print axioms newton_on_truss
+#print axioms energy_attracts
 
 end QTS

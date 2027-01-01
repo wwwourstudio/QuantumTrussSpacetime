@@ -246,6 +246,43 @@ flowchart BT
 
 **Drill down:** [`one_geometry`](subgraphs.md#one_geometry) · [`light_fixes_gravity`](subgraphs.md#light_fixes_gravity) · [`gravity_wave_rule`](subgraphs.md#gravity_wave_rule)
 
+### Matter makes gravity (§85)
+
+**Proved** on a cubic truss in three dimensions, for weak gravity. Only the time part is compared with Newton's law.
+
+```mermaid
+flowchart BT
+  n0(["Matter follows the wave rule"]):::assumed
+  n1(["Gravity couples to energy<br/>and momentum, and nothing else"]):::assumed
+  n2["Energy and momentum are<br/>conserved exactly<br/><i>matter_conserved</i>"]:::proved
+  n3["A plane wave has no negative energy,<br/>and momentum along its motion<br/><i>matter_plane_wave</i><br/><i>plane_wave_energy</i>"]:::proved
+  n4["Moving nodes changes<br/>no curvature<br/><i>relabelling_invisible</i>"]:::proved
+  n5["Gravity's rule is conserved<br/>whatever the lengths do<br/><i>bend_conserved</i>"]:::proved
+  n6["Only conserved sources<br/>are possible<br/><i>only_conserved_sources</i>"]:::proved
+  n7["Newton's law on the struts<br/><i>newton_on_truss</i>"]:::proved
+  n8["The energy of matter<br/>at rest is what pulls<br/><i>energy_attracts</i>"]:::proved
+  n9{{"Gravity acting back<br/>on matter"}}:::open
+  n10{{"Gravity's own energy"}}:::open
+  n0 --> n2
+  n2 -.-> n3
+  n5 --> n6
+  n2 -.-> n8
+  n6 -.-> n8
+  n7 --> n8
+  n1 --> n8
+  n4 -.-> n5
+  n8 -.-> n9
+  n8 -.-> n10
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+**Drill down:** [`matter_conserved`](subgraphs.md#matter_conserved) · [`only_conserved_sources`](subgraphs.md#only_conserved_sources) · [`energy_attracts`](subgraphs.md#energy_attracts)
+
 ### Electric and magnetic fields (§84)
 
 **Proved** on a cubic truss in three dimensions. This is standard lattice gauge theory, checked in Lean.

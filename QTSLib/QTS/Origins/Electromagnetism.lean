@@ -71,19 +71,21 @@ theorem gauge_invisible (A : Fin 4 → Node → ℝ) (c : Node → ℝ) (i j : F
   simp only [field, ahead] at *
   linarith
 
-/-- Current at a node: the flow of the field out of it, time counted with the opposite sign. -/
-noncomputable def current (A : Fin 4 → Node → ℝ) (j : Fin 4) (x : Node) : ℝ := ∑ i, sgn i * back i (field A i j) x
+/-- Current at a node: the flow of the field out of it, direction i counted with
+    weight w i. Light has w = (−1/λ, 1, 1, 1), where λ is the tick number. -/
+def current (w : Fin 4 → ℝ) (A : Fin 4 → Node → ℝ) (j : Fin 4) (x : Node) : ℝ :=
+  ∑ i, w i * back i (field A i j) x
 
 /-- Charge is conserved. -/
-theorem charge_conserved (A : Fin 4 → Node → ℝ) (x : Node) :
-    ∑ j, sgn j * back j (current A j) x = 0 := by
-  have e : ∀ j, back j (current A j) x = ∑ i, sgn i * back j (back i (field A i j)) x := fun j => by
+theorem charge_conserved (w : Fin 4 → ℝ) (A : Fin 4 → Node → ℝ) (x : Node) :
+    ∑ j, w j * back j (current w A j) x = 0 := by
+  have e : ∀ j, back j (current w A j) x = ∑ i, w i * back j (back i (field A i j)) x := fun j => by
     simp only [current, back, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun i _ => by ring
   have anti : ∀ i j, back j (back i (field A i j)) x = -back i (back j (field A j i)) x :=
     fun i j => by
       rw [back_comm j i]; simp only [back, field]; ring
-  have h : ∑ j, sgn j * back j (current A j) x = -∑ j, sgn j * back j (current A j) x := by
+  have h : ∑ j, w j * back j (current w A j) x = -∑ j, w j * back j (current w A j) x := by
     simp only [e, Finset.mul_sum]
     conv_lhs => rw [Finset.sum_comm]
     rw [← Finset.sum_neg_distrib]
@@ -94,16 +96,16 @@ theorem charge_conserved (A : Fin 4 → Node → ℝ) (x : Node) :
 
 /-- With the usual choice of A, every part of it obeys the wave rule of light: in empty space the
     double difference in time equals the sum of the double differences in space. -/
-theorem light_is_maxwell (A : Fin 4 → Node → ℝ)
-    (choice : ∀ x, ∑ i, sgn i * back i (A i) x = 0) (j : Fin 4) (x : Node) :
-    current A j x = ∑ i, sgn i * back i (ahead i (A j)) x := by
-  have h : ∑ i, sgn i * back i (ahead j (A i)) x = 0 := by
-    have e : ∑ i, sgn i * back i (ahead j (A i)) x
-        = (∑ i, sgn i * back i (A i) (x + Pi.single j 1)) - ∑ i, sgn i * back i (A i) x := by
+theorem light_is_maxwell (w : Fin 4 → ℝ) (A : Fin 4 → Node → ℝ)
+    (choice : ∀ x, ∑ i, w i * back i (A i) x = 0) (j : Fin 4) (x : Node) :
+    current w A j x = ∑ i, w i * back i (ahead i (A j)) x := by
+  have h : ∑ i, w i * back i (ahead j (A i)) x = 0 := by
+    have e : ∑ i, w i * back i (ahead j (A i)) x
+        = (∑ i, w i * back i (A i) (x + Pi.single j 1)) - ∑ i, w i * back i (A i) x := by
       rw [← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl fun i _ => by rw [back_ahead, ahead]; ring
     rw [e, choice, choice, sub_zero]
-  rw [← sub_zero (∑ i, sgn i * back i (ahead i (A j)) x), ← h, ← Finset.sum_sub_distrib]
+  rw [← sub_zero (∑ i, w i * back i (ahead i (A j)) x), ← h, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun i _ => by simp only [back, field]; ring
 
 end Electromagnetism

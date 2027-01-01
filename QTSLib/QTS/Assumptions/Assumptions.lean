@@ -73,6 +73,8 @@ What the theorems rest on, in groups.
   predicts equal speeds, which GW170817 confirms to about 10⁻¹⁵.
 * Electromagnetism (§84): each strut carries one number, and the field equation is the simplest one
   that gauge changes leave alone. The strength of charge is not predicted.
+* Matter as the source of gravity (§85): gravity couples to the energy and momentum of the wave and to
+  nothing else. The strength is not predicted, and gravity does not act back on matter.
 * Everything obeys the same wave rule, matter and the parts of a proton included (§3, §59, §60,
   §66).
 * A strut's weight is its entanglement, and horizon area counts entangled pairs (§53). The first is
