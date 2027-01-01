@@ -20,4 +20,4 @@ The number of theorems is written in both pages by hand. Update it when `QTS.lea
 ## Two pages
 
 - `index.html` is the short version, with six interactive 3D models. It needs only three.js, fonts, the photo and the audio.
-- `full.html` is the earlier long version, with every formula. It also needs `support.js`.
+- `full.html` is the earlier long version, with every formula. The short version no longer links to it. It also needs `support.js`.
