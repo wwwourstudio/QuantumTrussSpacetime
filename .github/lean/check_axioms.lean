@@ -16,5 +16,5 @@ run_cmd do
     for a in ← collectAxioms n do
       unless a ∈ [``propext, ``Classical.choice, ``Quot.sound] do
         logError m!"{n} depends on the axiom {a}"
-  if theorems < 450 then logError m!"only {theorems} theorems found; expected at least 450"
+  if theorems < 500 then logError m!"only {theorems} theorems found; expected at least 500"
   logInfo m!"checked {theorems} theorems"

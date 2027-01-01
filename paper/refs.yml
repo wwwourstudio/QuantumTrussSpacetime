@@ -46,3 +46,51 @@ bj:
   page-range: 343-365
   parent: {type: periodical, title: Z. Phys. C, volume: 15}
   serial-number: {doi: 10.1007/BF01614426}
+augermass:
+  type: article
+  title: "Inference of the mass composition of cosmic rays with energies from 10¹⁸·⁵ to 10²⁰ eV using the Pierre Auger Observatory and deep learning"
+  author: ["Pierre Auger Collaboration"]
+  date: 2025
+  page-range: "021001"
+  parent: {type: periodical, title: "Phys. Rev. Lett.", volume: 134}
+  serial-number: {arxiv: "2406.06315"}
+augermuon:
+  type: article
+  title: "Bounds on Lorentz invariance violation from muon fluctuations at the Pierre Auger Observatory"
+  author: ["Pierre Auger Collaboration"]
+  date: 2026
+  page-range: "111001"
+  parent: {type: periodical, title: "Phys. Rev. Lett.", volume: 137}
+  serial-number: {arxiv: "2602.14720"}
+icecube:
+  type: article
+  title: "Search for extremely-high-energy neutrinos and first constraints on the ultrahigh-energy cosmic-ray proton fraction with IceCube"
+  author: ["IceCube Collaboration"]
+  date: 2025
+  page-range: "031001"
+  parent: {type: periodical, title: "Phys. Rev. Lett.", volume: 135}
+  serial-number: {arxiv: "2502.01963"}
+lhaaso:
+  type: article
+  title: "Stringent tests of Lorentz invariance violation from LHAASO observations of GRB 221009A"
+  author: ["LHAASO Collaboration"]
+  date: 2024
+  page-range: "071501"
+  parent: {type: periodical, title: "Phys. Rev. Lett.", volume: 133}
+  serial-number: {arxiv: "2402.06009"}
+nagel:
+  type: article
+  title: "Direct terrestrial test of Lorentz symmetry in electrodynamics to 10⁻¹⁸"
+  author: ["Nagel, M.", "Parker, S. R.", "Kovalchuk, E. V.", "Stanwix, P. L.", "Hartnett, J. G.", "Ivanov, E. N.", "Peters, A.", "Tobar, M. E."]
+  date: 2015
+  page-range: "8174"
+  parent: {type: periodical, title: "Nat. Commun.", volume: 6}
+  serial-number: {arxiv: "1412.6954"}
+gw:
+  type: article
+  title: "Gravitational waves and gamma-rays from a binary neutron star merger: GW170817 and GRB 170817A"
+  author: ["LIGO Scientific Collaboration", "Virgo Collaboration", "Fermi-GBM", "INTEGRAL"]
+  date: 2017
+  page-range: "L13"
+  parent: {type: periodical, title: "Astrophys. J. Lett.", volume: 848}
+  serial-number: {arxiv: "1710.05834"}

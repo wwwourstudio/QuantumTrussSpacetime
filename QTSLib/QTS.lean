@@ -74,6 +74,8 @@
   §63 Short-range forces            — a leak gives exponential decay and rest mass; solver error bound
   §64 Time-loop checker             — decides if a network has loops; dates its events
   §65 Why three dimensions?         — stable orbits and escape together iff d = 3
+  §66 Cosmic rays with ticks        — §59, §60 for every stable tick; direction; nuclei; neutral pions
+  §67 One principle                 — wave rule, Poisson and leak all from one strut energy
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -153,6 +155,8 @@ import QTS.Algorithms.ArrowOfTime
 import QTS.Algorithms.ShortRange
 import QTS.Algorithms.CausalityChecker
 import QTS.Algorithms.WhyThree
+import QTS.Algorithms.TicksAndCosmicRays
+import QTS.Algorithms.OnePrinciple
 
 open Real Filter Topology
 
@@ -542,5 +546,30 @@ namespace QTS
 #print axioms orbit_stable_iff
 #print axioms escape_iff_dimension
 #print axioms only_three
+#print axioms waveVec_inner
+#print axioms waveVec_norm
+#print axioms waveVec_angle
+#print axioms no_radiation_ticks
+#print axioms tickPhase_rule
+#print axioms light_at_most_c
+#print axioms lagFactor_nonneg
+#print axioms near_diagonal
+#print axioms leading_fragment_concave
+#print axioms axis_concave
+#print axioms leading_fragment_ticks
+#print axioms remodelling_ticks
+#print axioms remodelling_nucleus
+#print axioms pion_decay_shares
+#print axioms pion_no_equal_split
+#print axioms proton_remodelling_ticks
+#print axioms pion_shut_ticks
+#print axioms lap_add_smul
+#print axioms lap_selfadjoint
+#print axioms fieldEnergy_shift
+#print axioms vanishes_of_pushes
+#print axioms least_energy_iff
+#print axioms poisson_from_energy
+#print axioms gauss_from_energy
+#print axioms stationary_iff_tick
 
 end QTS

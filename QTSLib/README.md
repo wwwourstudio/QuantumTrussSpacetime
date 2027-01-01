@@ -108,11 +108,13 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Algorithms.ShortRange` — Leaking fields fall off exponentially; solver with an error bound (§63)
 - `QTS.Algorithms.CausalityChecker` — Decides whether a network has time loops; dates its events (§64)
 - `QTS.Algorithms.WhyThree` — Stable orbits and escape together only in three dimensions (§65)
+- `QTS.Algorithms.TicksAndCosmicRays` — The cosmic-ray tests for every stable tick; direction, nuclei, neutral pions (§66)
+- `QTS.Algorithms.OnePrinciple` — Wave rule, Poisson's law and the leaking field from one strut energy (§67)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 382 of the 458 theorems; every one
+`QTS.lean` imports every module and runs `#print axioms` on 407 of the 483 theorems; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.

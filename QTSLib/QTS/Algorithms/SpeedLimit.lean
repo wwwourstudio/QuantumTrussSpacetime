@@ -32,7 +32,7 @@ is sin²(Ω/2) = λ sin²(θ/2), where Ω is phase per tick, θ phase per strut,
 (`cubic_tick_limit`). In three dimensions light at the largest tick then keeps up exactly along the
 body diagonal (`diagonal_no_lag`) but still lags along a strut (`axis_lag`). So ticks change the
 size of the lag and its direction dependence but cannot remove it. The numbers in §59 and §60 are
-for smooth time. -/
+for smooth time; §66 gives them for every stable tick. -/
 
 section Running
 
