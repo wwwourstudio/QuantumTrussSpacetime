@@ -28,6 +28,8 @@ What the theorems rest on, in groups.
   (`time_iff_acyclic`), so only acyclicity is assumed.
 * Smooth time and motion along a strut in the radiation test (§59): `no_radiation_ticks` in §66
   holds for every stable tick and every direction.
+* The lag factor χ = Σnᵢ⁴ − λ used in §66 is proved in §68, with an error bound.
+* The double pull on light (the lapse in §37) follows in §69 from the assumptions listed there.
 
 **2. Known mathematics not yet in Mathlib.**
 * Schläfli's identity in 3D/4D (`Regge4.schlafli`), required only on admissible (nondegenerate) edge
@@ -46,10 +48,15 @@ What the theorems rest on, in groups.
 * Space travel (§58): special relativity, momentum conservation in the ship's frame, thrust 2P/c on
   a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
   say which waves could keep pace with a ship, not how strongly it couples to them.
+* Weak gravity (§69): small changes of strut lengths form a symmetric tensor field, relabelling
+  nodes has no effect, and space and time directions share one speed c. Only the linear equations
+  follow. The full theory and its smooth limit are open.
+* Bell test (§72): switch settings are independent of the truss's starting state.
 * Three dimensions (§65): pull spreads evenly over a surface growing as r^(d−1); Newtonian orbits.
 
 **4. Measured, not predicted.**
-* G, ħ, c and particle masses, and the value of Λ (`lambda_hierarchy`, Planck 2018).
+* G, ħ, c and particle masses, and the value of Λ (`lambda_hierarchy`, Planck 2018). §70 proves that
+  the present rules cannot fix G, mass ratios or a constant vacuum energy.
 
 **5. QTS's own hypotheses.** No proof can settle these; only observation can.
 * Space is a truss, here a cubic one, with a preferred frame and time advancing in equal ticks, and
@@ -75,7 +82,10 @@ What the theorems rest on, in groups.
 * Cosmic rays (§59, §66): stopping lengths rest on leading-order emission rates for a point
   particle, entered as formulas.
 * Proton test (§60, §66): a proton is N equal parts of mass M/N moving along a strut, with binding
-  energy neglected. Off the strut, §66 uses the leading lag factor χ, which is not derived in Lean.
+  energy neglected. Off the strut, §66 uses the leading lag factor χ; §68 bounds the error for
+  light, but the error is not carried through the proton energies.
+* Extra species (§74): matter rules of the form Σ γᵢ fᵢ(θᵢ), one function per axis.
+* Everyday effects (§76): one dimension, smooth time and the mean-field rule for a stiffened strut.
 * Arrow of time (§62): the leak rule `heat`, with equal exchange both ways along each strut. It has a
   direction of time built in and is not derived from the wave rule.
 * Short-range forces (§63): the leak m is an input, fixed by the measured pion mass. -/

@@ -35,6 +35,11 @@ jobs:
           { echo 'import QTS'; cat ../.github/lean/check_axioms.lean; } > "$RUNNER_TEMP/library.lean"
           lake env lean "$RUNNER_TEMP/library.lean"
 
+      - name: Check that the dependency graphs match the proofs
+        run: |
+          python3 docs/make_graphs.py
+          git diff --exit-code -- docs
+
       - name: Check the single file and its axioms
         working-directory: QTSLib
         run: |

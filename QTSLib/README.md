@@ -111,10 +111,21 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Algorithms.TicksAndCosmicRays` — The cosmic-ray tests for every stable tick; direction, nuclei, neutral pions (§66)
 - `QTS.Algorithms.OnePrinciple` — Wave rule, Poisson's law and the leaking field from one strut energy (§67)
 
+### Targets
+- `QTS.Targets.LagOfLight` — The lag of light with an error bound, for any strut pattern (§68)
+- `QTS.Targets.LinearGravity` — Einstein's linear equations forced by relabelling and an energy; Newton from them (§69)
+- `QTS.Targets.FreeConstants` — G, mass ratios and vacuum energy cannot follow from the present rules (§70)
+- `QTS.Targets.Testability` — Which claims observation can refute (§71)
+- `QTS.Targets.BellTest` — A truss of definite states with local rules stays within the Bell limit (§72)
+- `QTS.Targets.StrutPatterns` — Which pattern slows light equally in every direction (§73)
+- `QTS.Targets.SpeciesDoubling` — At least eight species for matter built axis by axis (§74)
+- `QTS.Targets.RoughTruss` — Reflection from an uneven node; momentum and equal struts (§75)
+- `QTS.Targets.EverydayEffects` — Zero-point jitter does not shrink with the struts (§76)
+
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 407 of the 483 theorems; every one
+`QTS.lean` imports every module and runs `#print axioms` on 454 of the 530 theorems; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.

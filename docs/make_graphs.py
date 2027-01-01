@@ -1,0 +1,283 @@
+"""Writes docs/dependency-graphs.md and docs/subgraphs.md.
+
+Run from the repository root after `lake build` in QTSLib:  python3 docs/make_graphs.py
+
+The subgraphs come from Lean itself (docs/dependencies.lean), so every arrow is a real dependency.
+The overviews are written by hand below; the script stops if one names a theorem that does not exist.
+"""
+import pathlib, re, subprocess, sys, tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def load():
+    with tempfile.TemporaryDirectory() as d:
+        src = pathlib.Path(d, "deps.lean")
+        out = pathlib.Path(d, "dependencies.txt")
+        code = (ROOT / "docs/dependencies.lean").read_text()
+        src.write_text("import QTS\n" + code.replace('"dependencies.txt"', f'"{out}"'))
+        subprocess.run(["lake", "env", "lean", str(src)], cwd=ROOT / "QTSLib", check=True)
+        text = out.read_text()
+    short = lambda n: n.removeprefix("QTS.")
+    graph = {}
+    for line in text.splitlines():
+        kind, name, deps, facts = line.split("|")
+        graph[short(name)] = (kind, sorted({short(x) for x in deps.split()}), sorted(facts.split()))
+    return graph
+
+
+G = load()
+
+# ---------------------------------------------------------------- drawing
+
+STYLE = """  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff"""
+
+SHAPE = {"proved": '["{}"]', "assumed": '(["{}"])', "measured": '[/"{}"/]', "open": '{{{{"{}"}}}}',
+         "definition": '("{}")', "base": '[("{}")]'}
+
+
+def draw(nodes, edges, direction="BT"):
+    """nodes: id -> (class, label); edges: (from, to) or (from, to, 'dashed')."""
+    ids = {n: f"n{i}" for i, n in enumerate(nodes)}
+    out = ["```mermaid", f"flowchart {direction}"]
+    for n, (cls, label) in nodes.items():
+        out.append(f"  {ids[n]}{SHAPE[cls].format(label)}:::{cls}")
+    for e in edges:
+        out.append(f"  {ids[e[0]]} {'-.->' if len(e) > 2 else '-->'} {ids[e[1]]}")
+    return "\n".join(out + [STYLE, "```"])
+
+
+def overview(spec, edges):
+    nodes = {}
+    for key, (cls, label, *thm) in spec.items():
+        for t in thm:
+            if G.get(t, ("",))[0] != "theorem":
+                sys.exit(f"{t} is not a theorem")
+        if cls == "proved" and not thm:
+            sys.exit(f"{key} is marked proved but names no theorem")
+        nodes[key] = (cls, "<br/>".join([label, *(f"<i>{t}</i>" for t in thm)]))
+    return draw(nodes, edges)
+
+
+# Mathlib names that only tell Lean which structure a type carries
+PLUMBING = re.compile(r"(^|\.)(inst|_|to[A-Z])|congr_simp$|^Is[A-Z]|Space|Topolog|Continuous(Add|Mul|SMul|Sub|Neg)")
+
+
+def below(top):
+    seen, todo = set(), [top]
+    while todo:
+        n = todo.pop()
+        if n not in seen:
+            seen.add(n)
+            todo += [d for d in G[n][1] if d in G]
+    return seen
+
+
+def subgraph(top):
+    """Everything `top` rests on, without arrows that longer paths already imply."""
+    names = below(top)
+    reach = {n: below(n) - {n} for n in names}
+    nodes, edges = {}, []
+    for n in sorted(names, key=lambda n: (len(reach[n]), n)):
+        nodes[n] = ("proved" if G[n][0] == "theorem" else "definition", n)
+    for n in nodes:
+        deps = [d for d in G[n][1] if d in names and d != n]
+        edges += [(d, n) for d in deps if not any(d in reach[e] for e in deps if e != d)]
+    extra, arrows = {}, []
+    for n in nodes:
+        kind, deps, facts = G[n]
+        if kind != "theorem":
+            continue
+        named = [f for f in facts if not PLUMBING.search(f)]
+        if named:
+            extra[f"facts:{n}"] = ("base", "<br/>".join(named[:6] + ([f"and {len(named) - 6} more"] if len(named) > 6 else [])))
+            arrows += [("axioms", f"facts:{n}"), (f"facts:{n}", n)]
+        elif not any(G[d][0] == "theorem" for d in deps if d in G):
+            extra["algebra"] = ("base", "Algebra and logic<br/>(Mathlib)")
+            arrows += [("algebra", n)]
+    if "algebra" in extra:
+        arrows.append(("axioms", "algebra"))
+    extra["axioms"] = ("base", "Lean's three axioms<br/>propext, Classical.choice, Quot.sound")
+    return draw({**extra, **nodes}, arrows + edges), sum(c == "proved" for c, _ in nodes.values())
+
+
+# ---------------------------------------------------------------- overviews
+
+P, A, M, O = "proved", "assumed", "measured", "open"
+
+gravity = overview({
+    "tensor": (A, "Small changes of strut lengths<br/>form a symmetric tensor field"),
+    "label": (A, "Relabelling nodes<br/>changes nothing physical"),
+    "energy": (A, "The rule comes from an energy<br/>with two differences"),
+    "speed": (A, "Space and time directions<br/>share one speed c"),
+    "quad": (A, "Struts store energy quadratically;<br/>mass loads them with strength 4πG"),
+    "forces": (P, "Five free numbers become two", "relabelling_forces"),
+    "sym": (P, "Two become one", "energy_symmetric"),
+    "einstein": (P, "Einstein's linear equations,<br/>up to one strength", "einstein_forced"),
+    "conserved": (P, "Matter must be conserved", "source_conserved"),
+    "poisson": (P, "Poisson's law on the truss", "poisson_from_energy"),
+    "newton": (P, "Newton's gravity solves them", "newton_from_einstein"),
+    "light": (P, "Light feels twice the pull", "light_feels_double"),
+    "G": (M, "Strength of gravity G"),
+    "self": (O, "Gravity's own energy acts as a source<br/>on the truss, at every order"),
+    "smooth": (O, "The truss has a smooth limit<br/>with no preferred direction"),
+    "gr": (O, "Full general relativity"),
+}, [("tensor", "forces"), ("label", "forces"), ("speed", "forces"), ("energy", "sym"),
+    ("forces", "einstein"), ("sym", "einstein"), ("einstein", "conserved"), ("einstein", "newton"),
+    ("quad", "poisson"), ("poisson", "newton", 1), ("newton", "light"), ("G", "newton"),
+    ("conserved", "self"), ("einstein", "self"), ("self", "gr"), ("smooth", "gr"), ("light", "gr", 1)])
+
+constants = overview({
+    "rules": (A, "The rules of QTS:<br/>strut energy, wave rule, 4πG loading"),
+    "area": (A, "Horizon area comes in units of a²,<br/>and the unit is the Planck area"),
+    "same": (P, "Same struts and field fit any G", "same_truss_any_gravity"),
+    "noG": (P, "No formula in struts and field gives G", "no_formula_for_gravity"),
+    "mass": (P, "Every mass ratio is allowed", "any_mass_ratio"),
+    "vac": (P, "Constant vacuum energy is never felt<br/>by the field", "vacuum_energy_unfelt", "vacuum_energy_unfelt_motion"),
+    "link": (P, "Strut length fixes G, and G fixes it", "gravity_from_strut"),
+    "a": (M, "Strut length, or G"),
+    "m": (M, "Particle masses"),
+    "L": (M, "Dark energy"),
+    "new": (O, "A further rule that picks the values"),
+    "pred": (O, "Masses, G and dark energy<br/>predicted rather than measured"),
+}, [("rules", "same"), ("same", "noG"), ("rules", "mass"), ("rules", "vac"), ("area", "link"),
+    ("a", "link"), ("noG", "a"), ("mass", "m"), ("vac", "L"), ("link", "new"), ("m", "new"), ("L", "new"),
+    ("new", "pred")])
+
+truss = overview({
+    "cubic": (A, "Space is a cubic truss;<br/>light follows the wave rule with ticks"),
+    "cos": (P, "Cosine lies between two Taylor sums", "cos_between"),
+    "lag": (P, "Lag of light with an error bound", "strut_lag", "energy_lag"),
+    "visible": (P, "For a given strut length<br/>the lag must show", "lag_is_visible"),
+    "bound": (P, "Light on time bounds the strut length", "lag_bounds_spacing"),
+    "pass": (P, "Short enough struts pass any test", "short_struts_pass"),
+    "even": (P, "The pattern of struts sets<br/>how lag varies over the sky", "even_lag_iff"),
+    "planck": (A, "Struts have the Planck length"),
+    "obs": (M, "Measurements so far:<br/>no lag seen, none reach Planck struts"),
+    "test": (O, "A test that reaches Planck struts:<br/>protons above 5 × 10¹⁹ eV,<br/>or neutral pions in air showers"),
+    "verdict": (O, "Is space a truss?"),
+}, [("cos", "lag"), ("cubic", "lag"), ("lag", "visible"), ("visible", "bound"), ("lag", "pass"),
+    ("lag", "even"), ("bound", "obs"), ("planck", "test"), ("visible", "test"), ("even", "test"),
+    ("obs", "verdict"), ("test", "verdict"), ("pass", "verdict")])
+
+tracks = {
+    "1. Can a classical truss explain entanglement?": overview({
+        "local": (A, "Nodes hold definite states<br/>and change by a local rule"),
+        "free": (A, "Switch settings are independent<br/>of the starting state"),
+        "sl": (P, "News travels one strut per tick", "speed_limit"),
+        "ch": (P, "Shared plans give at most 2", "chsh_classical"),
+        "bell": (P, "Such a truss gives at most 2", "classical_truss_bell"),
+        "exp": (M, "Experiments exceed 2"),
+        "esc": (P, "So a switch is in reach, or states<br/>are not definite", "bell_escape"),
+        "q": (P, "Quantum theory reaches 2√2", "chsh_quantum"),
+    }, [("local", "sl"), ("sl", "bell"), ("free", "ch"), ("ch", "bell"), ("bell", "esc"), ("exp", "esc"), ("q", "esc", 1)]),
+    "2. The lag of light": overview({
+        "rule": (A, "Wave rule with ticks"),
+        "cos": (P, "Cosine between Taylor sums", "cos_between"),
+        "any": (P, "Any strut pattern: χ = Σwp⁴ − λ", "strut_lag"),
+        "cub": (P, "Cubic truss: χ = Σn⁴ − λ,<br/>error at most λκ⁶/30", "cubic_lag"),
+        "en": (P, "E² = k²(1 − χ(ka)²/12)<br/>within k²(ka)⁴/30", "energy_lag"),
+    }, [("rule", "any"), ("cos", "any"), ("any", "cub"), ("cub", "en")]),
+    "3. Strut patterns that slow light equally in every direction": overview({
+        "fam": (A, "Axis struts plus face-diagonal struts"),
+        "iff": (P, "Equal lag exactly when axis struts<br/>weigh twice the diagonals", "even_lag_iff"),
+        "cub": (P, "The cubic truss never does", "cubic_uneven"),
+        "val": (P, "Then χ = 1 − λ everywhere", "even_lag"),
+        "stay": (P, "Stability keeps χ at least 1/4", "even_still_lags"),
+    }, [("fam", "iff"), ("iff", "cub"), ("iff", "val"), ("val", "stay", 1)]),
+    "4. Extra particle species": overview({
+        "axis": (A, "Matter rule built axis by axis,<br/>real, continuous, repeating every 2π"),
+        "two": (P, "A second species on each axis", "second_species"),
+        "eight": (P, "At least eight in three dimensions", "eight_species"),
+        "no": (P, "None matches the wave rule exactly", "no_exact_match"),
+        "full": (O, "Rules that mix directions<br/>(Nielsen and Ninomiya's theorem)"),
+    }, [("axis", "two"), ("two", "eight"), ("two", "no"), ("eight", "full")]),
+    "5. Waves through a rough truss": overview({
+        "one": (A, "A chain with one heavier node"),
+        "sol": (P, "Exact wave", "defect_wave"),
+        "share": (P, "Share reflected", "reflected_share"),
+        "small": (P, "At most ε²tan²(κ/2)", "reflected_small"),
+        "sum": (P, "Nothing is lost", "shares_add_up"),
+        "three": (O, "Many uneven nodes<br/>in three dimensions"),
+    }, [("one", "sol"), ("sol", "share", 1), ("share", "small"), ("share", "sum"), ("small", "three")]),
+    "6. Momentum": overview({
+        "ring": (A, "A ring of struts,<br/>smooth time"),
+        "rate": (P, "Uneven struts change momentum", "momentum_rate"),
+        "iff": (P, "Conserved exactly when<br/>all struts are equal", "momentum_iff_even"),
+    }, [("ring", "rate"), ("rate", "iff", 1)]),
+    "7. Everyday effects of a preferred frame": overview({
+        "mf": (A, "Mean-field rule<br/>for a stiffened strut"),
+        "jit": (P, "Zero-point jitter is 2/π<br/>at any strut length", "jitter_any_spacing"),
+        "tune": (P, "Equal speeds need<br/>equal couplings", "tuning"),
+        "sym": (O, "A reason why all matter and light<br/>share one coupling"),
+    }, [("jit", "tune"), ("mf", "tune"), ("tune", "sym")]),
+}
+
+LEGEND = ("Green boxes are proved, with the theorem name in italics. Yellow are assumed, blue are measured and "
+          "red are open. Arrows run upwards and show the line of argument; dotted ones are looser links. The "
+          "subgraphs show exactly what each proof uses.")
+
+doc = f"""# Dependency graphs
+
+What the hardest questions about QTS rest on, and how far the proofs go. {LEGEND}
+
+[Subgraphs](subgraphs.md) follow each result down to its base: Mathlib facts and Lean's three axioms.
+
+| Question | Answer so far |
+|---|---|
+| Does general relativity follow from the truss? | Its linear, weak-field equations do, given four assumptions. The full theory does not yet. |
+| Can QTS predict particle masses, the strength of gravity and dark energy? | No. It is proved that the present rules fit other values equally well. One measured number links strut length and G. |
+| Is space really a truss? | No proof can say. Any given strut length can be refuted by observation; no measurement so far reaches the Planck length. |
+
+## General relativity from the truss (§69)
+
+{gravity}
+
+**Still needed.** Gravity's own energy must act as a source at every order, and the truss must have a smooth limit. In smooth space the first step is known to lead to Einstein's theory. On a truss both are open.
+
+## Masses, the strength of gravity, dark energy (§70)
+
+{constants}
+
+**Still needed.** A new rule. No further proof from the present ones can supply these numbers.
+
+## Is space a truss? (§68, §71, §73)
+
+{truss}
+
+**Still needed.** An observation. A lag with the predicted pattern over the sky would be evidence for a truss; its absence in a test that reaches Planck struts would rule them out.
+
+## Seven supporting results (§68, §72–§76)
+
+"""
+doc += "\n\n".join(f"### {t}\n\n{g}" for t, g in tracks.items()) + "\n"
+
+# ---------------------------------------------------------------- subgraphs
+
+TOPS = {
+    "General relativity": ["einstein_forced", "source_conserved", "newton_from_einstein", "poisson_from_energy"],
+    "Free constants": ["no_formula_for_gravity", "any_mass_ratio", "vacuum_energy_unfelt_motion", "gravity_from_strut"],
+    "Is space a truss?": ["lag_bounds_spacing", "short_struts_pass"],
+    "Supporting results": ["bell_escape", "energy_lag", "even_lag", "eight_species", "no_exact_match",
+                           "defect_wave", "shares_add_up", "momentum_iff_even", "tuning"],
+}
+sub = """# Subgraphs
+
+Each graph shows everything one theorem rests on. They are generated from the Lean proofs by [`make_graphs.py`](make_graphs.py), so every arrow is a real dependency; arrows already implied by a longer path are left out.
+
+Green boxes are theorems of QTS and grey are its definitions. Purple are the base: facts of analysis from Mathlib, or plain algebra and logic (bookkeeping facts are left out), all resting on Lean's three axioms. Physical assumptions do not appear as boxes, because in Lean they are hypotheses inside each theorem's statement. The [overviews](dependency-graphs.md) show them.
+"""
+for title, tops in TOPS.items():
+    sub += f"\n## {title}\n"
+    for t in tops:
+        g, n = subgraph(t)
+        sub += f"\n### `{t}`\n\n{g}\n"
+
+(ROOT / "docs/dependency-graphs.md").write_text(doc)
+(ROOT / "docs/subgraphs.md").write_text(sub)
+print("wrote docs/dependency-graphs.md and docs/subgraphs.md")

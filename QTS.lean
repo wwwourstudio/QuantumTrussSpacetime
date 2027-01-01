@@ -76,6 +76,15 @@
   §65 Why three dimensions?         — stable orbits and escape together iff d = 3
   §66 Cosmic rays with ticks        — §59, §60 for every stable tick; direction; nuclei; neutral pions
   §67 One principle                 — wave rule, Poisson and leak all from one strut energy
+  §68 The lag of light              — χ = Σnᵢ⁴ − λ proved with an error bound, any strut pattern
+  §69 Weak gravity                  — relabelling and an energy force Einstein's linear equations
+  §70 Free constants                — G, mass ratios and vacuum energy cannot follow from the rules
+  §71 Can it be tested?             — a strut length can be refuted; the idea alone cannot
+  §72 Bell test                     — a truss of definite states with local rules stays at or below 2
+  §73 Strut patterns                — which pattern slows light equally in every direction
+  §74 Extra species                 — at least eight on a cubic truss, for matter built axis by axis
+  §75 Uneven struts                 — reflection from one odd node; momentum conserved iff struts equal
+  §76 Everyday effects              — zero-point jitter does not shrink with the struts
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -2598,6 +2607,8 @@ What the theorems rest on, in groups.
   (`time_iff_acyclic`), so only acyclicity is assumed.
 * Smooth time and motion along a strut in the radiation test (§59): `no_radiation_ticks` in §66
   holds for every stable tick and every direction.
+* The lag factor χ = Σnᵢ⁴ − λ used in §66 is proved in §68, with an error bound.
+* The double pull on light (the lapse in §37) follows in §69 from the assumptions listed there.
 
 **2. Known mathematics not yet in Mathlib.**
 * Schläfli's identity in 3D/4D (`Regge4.schlafli`), required only on admissible (nondegenerate) edge
@@ -2616,10 +2627,15 @@ What the theorems rest on, in groups.
 * Space travel (§58): special relativity, momentum conservation in the ship's frame, thrust 2P/c on
   a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
   say which waves could keep pace with a ship, not how strongly it couples to them.
+* Weak gravity (§69): small changes of strut lengths form a symmetric tensor field, relabelling
+  nodes has no effect, and space and time directions share one speed c. Only the linear equations
+  follow. The full theory and its smooth limit are open.
+* Bell test (§72): switch settings are independent of the truss's starting state.
 * Three dimensions (§65): pull spreads evenly over a surface growing as r^(d−1); Newtonian orbits.
 
 **4. Measured, not predicted.**
-* G, ħ, c and particle masses, and the value of Λ (`lambda_hierarchy`, Planck 2018).
+* G, ħ, c and particle masses, and the value of Λ (`lambda_hierarchy`, Planck 2018). §70 proves that
+  the present rules cannot fix G, mass ratios or a constant vacuum energy.
 
 **5. QTS's own hypotheses.** No proof can settle these; only observation can.
 * Space is a truss, here a cubic one, with a preferred frame and time advancing in equal ticks, and
@@ -2645,7 +2661,10 @@ What the theorems rest on, in groups.
 * Cosmic rays (§59, §66): stopping lengths rest on leading-order emission rates for a point
   particle, entered as formulas.
 * Proton test (§60, §66): a proton is N equal parts of mass M/N moving along a strut, with binding
-  energy neglected. Off the strut, §66 uses the leading lag factor χ, which is not derived in Lean.
+  energy neglected. Off the strut, §66 uses the leading lag factor χ; §68 bounds the error for
+  light, but the error is not carried through the proton energies.
+* Extra species (§74): matter rules of the form Σ γᵢ fᵢ(θᵢ), one function per axis.
+* Everyday effects (§76): one dimension, smooth time and the mean-field rule for a stiffened strut.
 * Arrow of time (§62): the leak rule `heat`, with equal exchange both ways along each strut. It has a
   direction of time built in and is not derived from the wave rule.
 * Short-range forces (§63): the leak m is an input, fixed by the measured pion mass. -/
@@ -6988,6 +7007,1055 @@ theorem stationary_iff_tick (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) 
 
 end Principle
 
+/-! ## §68 The lag of light, proved
+
+§66 used the expansion E² ≈ k²(1 − χ(ka)²/12) without proving it. Here it is proved with an error
+bound, for any pattern of struts. Strut j has weight w j and the wave advances by phase κ·p j along
+it. The weights are scaled so that Σ w p² = 1, which makes c the speed of long waves. With
+Q = Σ w p⁴, the lag factor is χ = Q − λ (`strut_lag`). On the cubic truss Q = Σ nᵢ⁴, the formula of
+the paper (`cubic_lag`, `energy_lag`). -/
+
+section Lag
+
+theorem nonneg_of_slope (f f' : ℝ → ℝ) (h : ∀ x, HasDerivAt f (f' x) x) (h0 : f 0 = 0)
+    (hp : ∀ x, 0 ≤ x → 0 ≤ f' x) (x : ℝ) (hx : 0 ≤ x) : 0 ≤ f x := by
+  have m : MonotoneOn f (Set.Ici 0) := monotoneOn_of_deriv_nonneg (convex_Ici 0)
+    (fun y _ => (h y).continuousAt.continuousWithinAt)
+    (fun y _ => (h y).differentiableAt.differentiableWithinAt)
+    (fun y hy => by
+      rw [(h y).deriv]
+      rw [interior_Ici] at hy
+      exact hp y (le_of_lt hy))
+  have := m (Set.self_mem_Ici) hx hx
+  rwa [h0] at this
+
+/-- Cosine lies between two Taylor sums. -/
+theorem cos_between (x : ℝ) : 1 - x ^ 2 / 2 + x ^ 4 / 24 - x ^ 6 / 720 ≤ Real.cos x ∧
+    Real.cos x ≤ 1 - x ^ 2 / 2 + x ^ 4 / 24 := by
+  have pw : ∀ (n : ℕ) (x : ℝ), HasDerivAt (fun y : ℝ => y ^ n) (n * x ^ (n - 1)) x :=
+    fun n x => hasDerivAt_pow n x
+  have s1 : ∀ x : ℝ, 0 ≤ x → 0 ≤ Real.sin x - x + x ^ 3 / 6 :=
+    nonneg_of_slope _ (fun x => Real.cos x - 1 + x ^ 2 / 2)
+      (fun x => (((Real.hasDerivAt_sin x).sub (hasDerivAt_id x)).add
+        ((pw 3 x).div_const 6)).congr_deriv (by norm_num; ring)) (by simp)
+      fun x _ => by linarith [Real.one_sub_sq_div_two_le_cos (x := x)]
+  have c1 : ∀ x : ℝ, 0 ≤ x → 0 ≤ x ^ 4 / 24 - x ^ 2 / 2 - Real.cos x + 1 :=
+    nonneg_of_slope _ (fun x => Real.sin x - x + x ^ 3 / 6)
+      (fun x => ((((pw 4 x).div_const 24).sub ((pw 2 x).div_const 2)).sub
+        (Real.hasDerivAt_cos x)).add_const 1 |>.congr_deriv (by norm_num; ring)) (by simp) s1
+  have s2 : ∀ x : ℝ, 0 ≤ x → 0 ≤ x ^ 5 / 120 - x ^ 3 / 6 + x - Real.sin x :=
+    nonneg_of_slope _ (fun x => x ^ 4 / 24 - x ^ 2 / 2 - Real.cos x + 1)
+      (fun x => ((((pw 5 x).div_const 120).sub ((pw 3 x).div_const 6)).add (hasDerivAt_id x)).sub
+        (Real.hasDerivAt_sin x) |>.congr_deriv (by norm_num; ring)) (by simp) c1
+  have c2 : ∀ x : ℝ, 0 ≤ x → 0 ≤ Real.cos x - 1 + x ^ 2 / 2 - x ^ 4 / 24 + x ^ 6 / 720 :=
+    nonneg_of_slope _ (fun x => x ^ 5 / 120 - x ^ 3 / 6 + x - Real.sin x)
+      (fun x => ((((Real.hasDerivAt_cos x).sub_const 1).add ((pw 2 x).div_const 2)).sub
+        ((pw 4 x).div_const 24)).add ((pw 6 x).div_const 720) |>.congr_deriv
+          (by norm_num; ring)) (by simp) s2
+  have a := c1 |x| (abs_nonneg x)
+  have b := c2 |x| (abs_nonneg x)
+  rw [Real.cos_abs, show |x| ^ 4 = (|x| ^ 2) ^ 2 by ring, sq_abs] at a
+  rw [Real.cos_abs, show |x| ^ 4 = (|x| ^ 2) ^ 2 by ring,
+    show |x| ^ 6 = (|x| ^ 2) ^ 3 by ring, sq_abs] at b
+  constructor <;> nlinarith
+
+/-- The arithmetic behind `strut_lag`: cos Ω = 1 − u and W = Ω² pin W down to third order. -/
+theorem lag_arith (u W L X Y : ℝ) (W0 : 0 ≤ W) (L0 : 0 ≤ L) (X0 : 0 ≤ X) (Y0 : 0 ≤ Y)
+    (rough : W ≤ 5 / 2 * L) (uL : u ≤ L / 2) (ulo : L / 2 - X / 2 ≤ u)
+    (uhi : u ≤ L / 2 - X / 2 + Y / 2) (c0 : u ≤ W / 2) (c1 : W / 2 - W ^ 2 / 24 ≤ u)
+    (c2 : u ≤ W / 2 - W ^ 2 / 24 + W ^ 3 / 720) :
+    |W - (L - X + L ^ 2 / 12)| ≤ Y + L * X / 6 + L ^ 3 / 6 := by
+  have L3 : 0 ≤ L ^ 3 := by positivity
+  have LX : 0 ≤ L * X := mul_nonneg L0 X0
+  have W2 : W ^ 2 ≤ 25 / 4 * L ^ 2 := by
+    calc W ^ 2 ≤ (5 / 2 * L) ^ 2 := pow_le_pow_left₀ W0 rough 2
+      _ = _ := by ring
+  have W3 : W ^ 3 ≤ 125 / 8 * L ^ 3 := by
+    calc W ^ 3 ≤ (5 / 2 * L) ^ 3 := pow_le_pow_left₀ W0 rough 3
+      _ = _ := by ring
+  have WL : W ≤ L + 25 / 48 * L ^ 2 := by linarith
+  have up : W ^ 2 ≤ L ^ 2 + 2 * L ^ 3 := by
+    rcases le_total W L with h | h
+    · linarith [pow_le_pow_left₀ W0 h 2]
+    · have q := mul_le_mul (show W - L ≤ 25 / 48 * L ^ 2 by linarith)
+        (show W + L ≤ 7 / 2 * L by linarith) (by linarith) (by positivity)
+      have e1 : (W - L) * (W + L) = W ^ 2 - L ^ 2 := by ring
+      have e2 : 25 / 48 * L ^ 2 * (7 / 2 * L) = 175 / 96 * L ^ 3 := by ring
+      rw [e1, e2] at q
+      linarith
+  have lo : L ^ 2 - 2 * (L * X) ≤ W ^ 2 := by
+    have h1 : L * (L - X) ≤ L * W := mul_le_mul_of_nonneg_left (by linarith) L0
+    have h2 := sq_nonneg (W - L)
+    have e1 : (W - L) ^ 2 = W ^ 2 - 2 * (L * W) + L ^ 2 := by ring
+    have e2 : L * (L - X) = L ^ 2 - L * X := by ring
+    linarith
+  rw [abs_le]
+  constructor <;> linarith
+
+variable {ι : Type*} [Fintype ι]
+
+/-- Phase per tick of light when strut j, of weight w j, sees phase θ j. -/
+noncomputable def strutPhase (lam : ℝ) (w θ : ι → ℝ) : ℝ :=
+  Real.arccos (1 - lam * ∑ j, w j * (1 - Real.cos (θ j)))
+
+theorem strutPhase_cubic (lam : ℝ) (θ : ι → ℝ) :
+    strutPhase lam (fun _ => 1) θ = tickPhase lam 0 θ := by
+  simp [strutPhase, tickPhase]
+
+/-- The lag of light on any pattern of struts, with its error. -/
+theorem strut_lag (lam κ : ℝ) (w p : ι → ℝ) (hl : 0 ≤ lam) (hw : ∀ j, 0 ≤ w j)
+    (stable : lam * ∑ j, w j ≤ 1) (unit : ∑ j, w j * p j ^ 2 = 1) :
+    |strutPhase lam w (fun j => κ * p j) ^ 2
+        - lam * κ ^ 2 * (1 - (∑ j, w j * p j ^ 4 - lam) * κ ^ 2 / 12)|
+      ≤ lam * κ ^ 6 * ((∑ j, w j * p j ^ 6) / 360 + lam * (∑ j, w j * p j ^ 4) / 72
+          + lam ^ 2 / 6) := by
+  set Q := ∑ j, w j * p j ^ 4 with hQ
+  set R := ∑ j, w j * p j ^ 6 with hR
+  set T := ∑ j, w j * (1 - Real.cos (κ * p j)) with hT
+  set Ω := strutPhase lam w (fun j => κ * p j) with hΩ
+  have Q0 : 0 ≤ Q := Finset.sum_nonneg fun j _ => mul_nonneg (hw j) (by positivity)
+  have R0 : 0 ≤ R := Finset.sum_nonneg fun j _ => mul_nonneg (hw j) (by positivity)
+  have T0 : 0 ≤ T := Finset.sum_nonneg fun j _ =>
+    mul_nonneg (hw j) (by linarith [Real.cos_le_one (κ * p j)])
+  have T2 : T ≤ 2 * ∑ j, w j := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun j _ => by nlinarith [Real.neg_one_le_cos (κ * p j), hw j]
+  have eT : ∑ j, w j * ((κ * p j) ^ 2 / 2 - (κ * p j) ^ 4 / 24) = κ ^ 2 / 2 - κ ^ 4 * Q / 24 := by
+    have : ∀ j, w j * ((κ * p j) ^ 2 / 2 - (κ * p j) ^ 4 / 24)
+        = κ ^ 2 / 2 * (w j * p j ^ 2) - κ ^ 4 / 24 * (w j * p j ^ 4) := fun j => by ring
+    simp only [this, Finset.sum_sub_distrib, ← Finset.mul_sum, unit, ← hQ]; ring
+  have eR : ∑ j, w j * ((κ * p j) ^ 6 / 720) = κ ^ 6 * R / 720 := by
+    have : ∀ j, w j * ((κ * p j) ^ 6 / 720) = κ ^ 6 / 720 * (w j * p j ^ 6) := fun j => by ring
+    simp only [this, ← Finset.mul_sum, ← hR]; ring
+  have Tlo : κ ^ 2 / 2 - κ ^ 4 * Q / 24 ≤ T := by
+    rw [← eT]
+    exact Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left
+      (by linarith [(cos_between (κ * p j)).2]) (hw j)
+  have Thi : T ≤ κ ^ 2 / 2 - κ ^ 4 * Q / 24 + κ ^ 6 * R / 720 := by
+    rw [← eT, ← eR, ← Finset.sum_add_distrib]
+    exact Finset.sum_le_sum fun j _ => by
+      rw [← mul_add]
+      exact mul_le_mul_of_nonneg_left (by linarith [(cos_between (κ * p j)).1]) (hw j)
+  have Thalf : T ≤ κ ^ 2 / 2 := by
+    have : ∑ j, w j * ((κ * p j) ^ 2 / 2) = κ ^ 2 / 2 := by
+      have : ∀ j, w j * ((κ * p j) ^ 2 / 2) = κ ^ 2 / 2 * (w j * p j ^ 2) := fun j => by ring
+      simp only [this, ← Finset.mul_sum, unit, mul_one]
+    rw [← this]
+    exact Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left
+      (by linarith [Real.one_sub_sq_div_two_le_cos (x := κ * p j)]) (hw j)
+  have cΩ : Real.cos Ω = 1 - lam * T :=
+    Real.cos_arccos (by nlinarith) (by nlinarith [mul_nonneg hl T0])
+  have Ω0 : 0 ≤ Ω := Real.arccos_nonneg _
+  have Ωπ : Ω ≤ π := Real.arccos_le_pi _
+  -- a first, rough bound on Ω²
+  set W := Ω ^ 2 with hW
+  have W0 : 0 ≤ W := sq_nonneg _
+  set L := lam * κ ^ 2 with hL
+  have L0 : 0 ≤ L := mul_nonneg hl (sq_nonneg _)
+  have TL : lam * T ≤ L / 2 := by rw [hL]; nlinarith
+  have rough : W ≤ 5 / 2 * L := by
+    have h := Real.cos_le_one_sub_mul_cos_sq (x := Ω) (by rw [abs_of_nonneg Ω0]; exact Ωπ)
+    rw [cΩ] at h
+    have pi2 : π ^ 2 ≤ 10 := by nlinarith [Real.pi_lt_d2, Real.pi_pos]
+    have : 2 / π ^ 2 * W ≤ L / 2 := by linarith
+    have e : W = π ^ 2 / 2 * (2 / π ^ 2 * W) := by field_simp
+    have : W ≤ π ^ 2 / 2 * (L / 2) := by
+      rw [e]; exact mul_le_mul_of_nonneg_left this (by positivity)
+    nlinarith
+  have hi := (cos_between Ω).1
+  have lo := (cos_between Ω).2
+  rw [cΩ, show Ω ^ 4 = W ^ 2 by rw [hW]; ring] at lo
+  rw [cΩ, show Ω ^ 4 = W ^ 2 by rw [hW]; ring, show Ω ^ 6 = W ^ 3 by rw [hW]; ring] at hi
+  have lT1 := mul_le_mul_of_nonneg_left Tlo hl
+  have lT2 := mul_le_mul_of_nonneg_left Thi hl
+  have t : lam * κ ^ 2 * (1 - (Q - lam) * κ ^ 2 / 12)
+      = L - lam * (κ ^ 4 * Q / 12) + L ^ 2 / 12 := by rw [hL]; ring
+  have g : lam * κ ^ 6 * (R / 360 + lam * Q / 72 + lam ^ 2 / 6)
+      = lam * (κ ^ 6 * R) / 360 + L * (lam * (κ ^ 4 * Q / 12)) / 6 + L ^ 3 / 6 := by
+    rw [hL]; ring
+  have low := Real.one_sub_sq_div_two_le_cos (x := Ω)
+  rw [cΩ] at low
+  rw [t, g]
+  exact lag_arith (lam * T) W L _ _ W0 L0 (by positivity) (by positivity) rough TL
+    (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+
+/-- The cubic truss in three dimensions: χ = Σ nᵢ⁴ − λ, with error at most λκ⁶/30. -/
+theorem cubic_lag (lam κ : ℝ) (n : Fin 3 → ℝ) (hl : 0 ≤ lam) (stable : lam ≤ 1 / 3)
+    (hn : ∑ i, n i ^ 2 = 1) :
+    |tickPhase lam 0 (fun i => κ * n i) ^ 2
+        - lam * κ ^ 2 * (1 - lagFactor lam n * κ ^ 2 / 12)| ≤ lam * κ ^ 6 / 30 := by
+  have h := strut_lag lam κ (fun _ => 1) n hl (fun _ => zero_le_one)
+    (by simp; linarith) (by simpa using hn)
+  rw [strutPhase_cubic] at h
+  simp only [one_mul] at h
+  have n1 : ∀ i, n i ^ 2 ≤ 1 := fun i => by
+    rw [← hn]; exact Finset.single_le_sum (f := fun i => n i ^ 2) (fun j _ => sq_nonneg _)
+      (Finset.mem_univ i)
+  have q1 : ∑ i, n i ^ 4 ≤ 1 := by
+    rw [← hn]; exact Finset.sum_le_sum fun i _ => by nlinarith [n1 i, sq_nonneg (n i)]
+  have r1 : ∑ i, n i ^ 6 ≤ 1 := by
+    rw [← hn]; exact Finset.sum_le_sum fun i _ => by
+      nlinarith [n1 i, sq_nonneg (n i), pow_le_one₀ (sq_nonneg (n i)) (n1 i) (n := 2),
+        mul_le_mul_of_nonneg_left (pow_le_one₀ (sq_nonneg (n i)) (n1 i) (n := 2)) (sq_nonneg (n i))]
+  have q0 : 0 ≤ ∑ i, n i ^ 4 := Finset.sum_nonneg fun i _ => by positivity
+  refine h.trans ?_
+  have k0 : 0 ≤ lam * κ ^ 6 := by positivity
+  have : (∑ i, n i ^ 6) / 360 + lam * (∑ i, n i ^ 4) / 72 + lam ^ 2 / 6 ≤ 1 / 30 := by nlinarith
+  calc _ ≤ lam * κ ^ 6 * (1 / 30) := mul_le_mul_of_nonneg_left this k0
+    _ = _ := by ring
+
+/-- Energy of light with wave number k along n: strut length a, tick √λ·a, units ħ = c = 1. -/
+noncomputable def lightEnergy (lam a k : ℝ) (n : Fin 3 → ℝ) : ℝ :=
+  tickPhase lam 0 (fun i => k * a * n i) / (Real.sqrt lam * a)
+
+/-- The formula used in §59–§66 and the paper: E² = k²(1 − χ(ka)²/12), to within k²(ka)⁴/30. -/
+theorem energy_lag (lam a k : ℝ) (n : Fin 3 → ℝ) (hl : 0 < lam) (stable : lam ≤ 1 / 3)
+    (ha : 0 < a) (hn : ∑ i, n i ^ 2 = 1) :
+    |lightEnergy lam a k n ^ 2 - k ^ 2 * (1 - lagFactor lam n * (k * a) ^ 2 / 12)|
+      ≤ k ^ 2 * (k * a) ^ 4 / 30 := by
+  have h := cubic_lag lam (k * a) n hl.le stable hn
+  have d : 0 < lam * a ^ 2 := by positivity
+  have e : lightEnergy lam a k n ^ 2 - k ^ 2 * (1 - lagFactor lam n * (k * a) ^ 2 / 12)
+      = (tickPhase lam 0 (fun i => k * a * n i) ^ 2
+        - lam * (k * a) ^ 2 * (1 - lagFactor lam n * (k * a) ^ 2 / 12)) / (lam * a ^ 2) := by
+    unfold lightEnergy
+    rw [div_pow, mul_pow, Real.sq_sqrt hl.le]; field_simp
+  rw [e, abs_div, abs_of_pos d, div_le_iff₀ d]
+  refine h.trans (le_of_eq ?_); ring
+
+end Lag
+
+/-! ## §69 Towards general relativity: the weak-field equations
+
+§67 gave one number per node, which is Newton's gravity. Suppose instead that small changes of
+strut lengths form a symmetric tensor h, as lengths do. Ask for the field rule of h. A wave has
+momentum vector p; on the truss its components are (2/a)sin(kᵢa/2), and the results hold for every p.
+The most general rule with two differences has five numbers a, b, c, d, e (`Rule`, `Rule.op`).
+
+* **Relabelling nodes changes nothing physical.** It alters h by pᵢξⱼ + pⱼξᵢ. If that is never
+  felt, then b = −a, d = a and e = −c (`relabelling_forces`).
+* **The rule comes from an energy**, so it is symmetric, which gives c = d (`energy_symmetric`).
+
+One number is left, the strength of gravity. What remains is exactly the linear Einstein equation
+(`einstein_forced`). Two results follow. Matter must be conserved, since the left side always is
+(`source_conserved`). For a body at rest the equation gives Newton's law (`newton_from_einstein`),
+and light feels twice the pull, the bending of §37, now without taking the lapse from relativity
+(`light_feels_double`).
+
+**What is assumed.** A tensor field on the truss; no effect of relabelling; an energy with two
+differences; and the same speed c in space and time directions (the signature η).
+
+**What is missing.** The full equations are not linear. In the continuum, gravity's own energy must
+act as a source, and repeating that step is known to build up Einstein's theory. It is an open problem
+whether a truss does the same and has a smooth limit. This section does not claim it. -/
+
+section LinearGravity
+
+/-- Signature: time −1, space +1. -/
+noncomputable def sgn : Fin 4 → ℝ := ![-1, 1, 1, 1]
+
+noncomputable def eta (i j : Fin 4) : ℝ := if i = j then sgn i else 0
+
+noncomputable def mdot (u v : Fin 4 → ℝ) : ℝ := ∑ i, sgn i * u i * v i
+
+noncomputable def mtrace (h : Fin 4 → Fin 4 → ℝ) : ℝ := ∑ i, sgn i * h i i
+
+noncomputable def mdiv (p : Fin 4 → ℝ) (h : Fin 4 → Fin 4 → ℝ) (j : Fin 4) : ℝ := ∑ i, sgn i * p i * h i j
+
+/-- Full contraction of two tensors. -/
+noncomputable def pair (h g : Fin 4 → Fin 4 → ℝ) : ℝ := ∑ i, ∑ j, sgn i * sgn j * h i j * g i j
+
+/-- The five numbers of the most general two-difference rule for a symmetric tensor. -/
+structure Rule where
+  a : ℝ
+  b : ℝ
+  c : ℝ
+  d : ℝ
+  e : ℝ
+
+noncomputable def Rule.op (r : Rule) (p : Fin 4 → ℝ) (h : Fin 4 → Fin 4 → ℝ) (i j : Fin 4) : ℝ :=
+  r.a * mdot p p * h i j + r.b * (p i * mdiv p h j + p j * mdiv p h i)
+    + r.c * eta i j * mdot p (mdiv p h) + r.d * (p i * p j) * mtrace h
+    + r.e * eta i j * mdot p p * mtrace h
+
+/-- The change of h when nodes are relabelled by ξ. -/
+def relabel (p ξ : Fin 4 → ℝ) (i j : Fin 4) : ℝ := p i * ξ j + p j * ξ i
+
+/-- Einstein's linear operator: a = 1/2, b = −1/2, c = d = 1/2, e = −1/2. -/
+noncomputable def einstein : Rule := ⟨1 / 2, -1 / 2, 1 / 2, 1 / 2, -1 / 2⟩
+
+theorem relabelling_forces (r : Rule) (h : ∀ p ξ i j, r.op p (relabel p ξ) i j = 0) :
+    r.b = -r.a ∧ r.d = r.a ∧ r.e = -r.c := by
+  have h1 := h ![0, 1, 0, 0] ![0, 0, 1, 0] 1 2
+  have h2 := h ![0, 1, 0, 0] ![0, 1, 0, 0] 2 2
+  have h3 := h ![0, 1, 0, 0] ![0, 1, 0, 0] 1 1
+  simp [Rule.op, relabel, mdot, mdiv, mtrace, eta, sgn, Fin.sum_univ_four] at h1 h2 h3
+  refine ⟨?_, ?_, ?_⟩ <;> linarith
+
+theorem energy_symmetric (r : Rule)
+    (h : ∀ p f g, (∀ i j, f i j = f j i) → (∀ i j, g i j = g j i) →
+      pair f (r.op p g) = pair g (r.op p f)) : r.c = r.d := by
+  have h1 := h ![0, 1, 0, 0] (fun i j => if i = 1 ∧ j = 1 then 1 else 0)
+    (fun i j => if i = 2 ∧ j = 2 then 1 else 0)
+    (fun i j => by simp only [and_comm]) (fun i j => by simp only [and_comm])
+  simp [pair, Rule.op, mdot, mdiv, mtrace, eta, sgn, Fin.sum_univ_four] at h1
+  linarith
+
+/-- Relabelling and energy leave one number free: the rule is Einstein's linear operator times a
+    strength. -/
+theorem einstein_forced (r : Rule) (h : ∀ p ξ i j, r.op p (relabel p ξ) i j = 0)
+    (s : ∀ p f g, (∀ i j, f i j = f j i) → (∀ i j, g i j = g j i) →
+      pair f (r.op p g) = pair g (r.op p f)) (p : Fin 4 → ℝ) (f : Fin 4 → Fin 4 → ℝ)
+    (i j : Fin 4) : r.op p f i j = 2 * r.a * einstein.op p f i j := by
+  obtain ⟨hb, hd, he⟩ := relabelling_forces r h
+  have hc := energy_symmetric r s
+  simp only [Rule.op, einstein, hb, hd, he, hc]
+  ring
+
+/-- The converse: Einstein's linear operator does not feel relabelling. -/
+theorem einstein_relabel (p ξ : Fin 4 → ℝ) (i j : Fin 4) :
+    einstein.op p (relabel p ξ) i j = 0 := by
+  have t : mtrace (relabel p ξ) = 2 * mdot p ξ := by
+    simp only [mtrace, relabel, mdot, Fin.sum_univ_four]; ring
+  have v : ∀ j, mdiv p (relabel p ξ) j = mdot p p * ξ j + p j * mdot p ξ := fun j => by
+    simp only [mdiv, relabel, mdot, Fin.sum_univ_four]; ring
+  have dd : mdot p (mdiv p (relabel p ξ)) = 2 * mdot p p * mdot p ξ := by
+    simp only [mdot, v, Fin.sum_univ_four]; ring
+  simp only [Rule.op, einstein, t, v, dd, relabel]
+  ring
+
+/-- Matter must be conserved: whatever h is, Einstein's operator has no divergence. -/
+theorem source_conserved (κ : ℝ) (p : Fin 4 → ℝ) (h T : Fin 4 → Fin 4 → ℝ) (hκ : κ ≠ 0)
+    (sym : ∀ i j, h i j = h j i) (field : ∀ i j, einstein.op p h i j = κ * T i j) (j : Fin 4) :
+    mdiv p T j = 0 := by
+  have e : κ * mdiv p T j = mdiv p (einstein.op p h) j := by
+    simp only [mdiv, field, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have z : mdiv p (einstein.op p h) j = 0 := by
+    have s1 := sym 0 1; have s2 := sym 0 2; have s3 := sym 0 3
+    have s4 := sym 1 2; have s5 := sym 1 3; have s6 := sym 2 3
+    fin_cases j <;>
+      simp [mdiv, Rule.op, einstein, mdot, mtrace, eta, sgn, Fin.sum_univ_four, s1, s2, s3, s4,
+        s5, s6] <;> ring
+  rw [z] at e
+  exact (mul_eq_zero.mp e).resolve_left hκ
+
+/-- The field of a body at rest: every diagonal entry is −2φ (units c = 1). -/
+def restField (φ : ℝ) (i j : Fin 4) : ℝ := if i = j then -2 * φ else 0
+
+/-- Newton's law from Einstein's linear equation: with −k²φ = 4πGρ, the rest field solves the
+    equation whose only source is the mass density ρ, in every component. -/
+theorem newton_from_einstein (G ρ φ k₁ k₂ k₃ : ℝ)
+    (poisson : -(k₁ ^ 2 + k₂ ^ 2 + k₃ ^ 2) * φ = 4 * π * G * ρ) (i j : Fin 4) :
+    einstein.op ![0, k₁, k₂, k₃] (restField φ) i j
+      = 8 * π * G * (if i = 0 ∧ j = 0 then ρ else 0) := by
+  have e : 8 * π * G * ρ = -2 * (k₁ ^ 2 + k₂ ^ 2 + k₃ ^ 2) * φ := by linarith
+  fin_cases i <;> fin_cases j <;>
+    simp [Rule.op, einstein, restField, mdot, mdiv, mtrace, eta, sgn, Fin.sum_univ_four] <;>
+    linarith
+
+/-- Slow matter feels h₀₀. Light moving along direction 3 feels h₀₀ + h₃₃, which is twice as
+    much. -/
+theorem light_feels_double (φ : ℝ) :
+    restField φ 0 0 + restField φ 3 3 = 2 * restField φ 0 0 := by
+  simp [restField]; ring
+
+end LinearGravity
+
+/-! ## §70 Which numbers can QTS predict?
+
+QTS takes the strength of gravity, the particle masses and the energy of empty space from
+measurement. Could a cleverer proof derive them? No: the rules hold equally well for other values.
+
+* The same struts carrying the same field fit any strength of gravity (`same_truss_any_gravity`), so
+  no formula in the struts and the field can give G (`no_formula_for_gravity`).
+* Every mass ratio occurs among waves that obey the rule (`any_mass_ratio`).
+* Adding a constant energy to empty space changes neither the field at rest nor its motion
+  (`vacuum_energy_unfelt`, `vacuum_energy_unfelt_motion`).
+
+What QTS does give is one link. If area comes in units of a² and that unit is the Planck area, then
+measuring the strut length fixes G, and measuring G fixes the strut length (`gravity_from_strut`).
+
+To predict more, QTS needs a further rule. These theorems show that none of the present ones can do
+it. -/
+
+section FreeConstants
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- The truss that carries a given field on given struts when gravity has strength G. -/
+noncomputable def trussWith (G : ℝ) (hG : 0 < G) (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x)
+    (hw : ∀ x y, 0 ≤ w x y) (φ : V → ℝ) : QTSTruss V where
+  G := G
+  G_pos := hG
+  w := w
+  w_symm := hs
+  w_nonneg := hw
+  φ := φ
+  ρ := fun x => lap w φ x / (4 * π * G)
+  poisson := fun x => by have := Real.pi_pos; field_simp
+
+/-- Same struts, same field, any two strengths of gravity. Only the inferred masses differ. -/
+theorem same_truss_any_gravity (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x)
+    (hw : ∀ x y, 0 ≤ w x y) (φ : V → ℝ) (G₁ G₂ : ℝ) (h₁ : 0 < G₁) (h₂ : 0 < G₂) :
+    ∃ T₁ T₂ : QTSTruss V, T₁.w = T₂.w ∧ T₁.φ = T₂.φ ∧ T₁.G = G₁ ∧ T₂.G = G₂ ∧
+      ∀ x, G₁ * T₁.ρ x = G₂ * T₂.ρ x :=
+  ⟨trussWith G₁ h₁ w hs hw φ, trussWith G₂ h₂ w hs hw φ, rfl, rfl, rfl, rfl, fun x => by
+    have := Real.pi_pos
+    simp only [trussWith]; field_simp⟩
+
+/-- No formula in the struts and the field gives the strength of gravity. -/
+theorem no_formula_for_gravity :
+    ¬ ∃ f : (V → V → ℝ) → (V → ℝ) → ℝ, ∀ T : QTSTruss V, T.G = f T.w T.φ := by
+  rintro ⟨f, hf⟩
+  have a := hf (trussWith 1 one_pos (fun _ _ => 0) (fun _ _ => rfl) (fun _ _ => le_rfl) fun _ => 0)
+  have b := hf (trussWith 2 two_pos (fun _ _ => 0) (fun _ _ => rfl) (fun _ _ => le_rfl) fun _ => 0)
+  simp only [trussWith] at a b
+  linarith
+
+/-- Any ratio r of squared masses occurs among two particles that both obey the wave rule in every
+    direction. -/
+theorem any_mass_ratio {ι : Type*} [Fintype ι] (lam r : ℝ) (hl : 0 ≤ lam)
+    (stable : lam * Fintype.card ι < 1) (hr : 0 < r) :
+    ∃ m₁ m₂ : ℝ, 0 < m₁ ∧ m₂ = r * m₁ ∧ ∀ m ∈ ({m₁, m₂} : Set ℝ), ∀ θ : ι → ℝ,
+      Real.sin (tickPhase lam m θ / 2) ^ 2 = m / 2 + lam * ∑ i, Real.sin (θ i / 2) ^ 2 := by
+  set D := 1 - lam * Fintype.card ι with hD
+  have D0 : 0 < D := by linarith
+  have b : 0 < D / (1 + r) := by positivity
+  have s : D / (1 + r) + r * (D / (1 + r)) = D := by field_simp
+  have b2 : 0 < r * (D / (1 + r)) := by positivity
+  refine ⟨D / (1 + r), r * (D / (1 + r)), b, rfl, ?_⟩
+  rintro m (rfl | rfl) θ
+  · exact tickPhase_rule lam _ hl b.le (by linarith) θ
+  · exact tickPhase_rule lam _ hl b2.le (by linarith) θ
+
+omit [DecidableEq V] in
+/-- A constant energy Λ added to empty space does not change which field is at rest. -/
+theorem vacuum_energy_unfelt (w : V → V → ℝ) (m Λ : ℝ) (b φ : V → ℝ) :
+    (∀ ψ, fieldEnergy w m b φ + Λ ≤ fieldEnergy w m b ψ + Λ) ↔
+      ∀ ψ, fieldEnergy w m b φ ≤ fieldEnergy w m b ψ := by
+  simp only [add_le_add_iff_right]
+
+/-- Nor does it change how fields move: the action is stationary for the same histories. -/
+theorem vacuum_energy_unfelt_motion (w : V → V → ℝ) (hs : ∀ x y, w x y = w y x) (m Λ : ℝ)
+    (b p q r : V → ℝ) :
+    (∀ η : V → ℝ, HasDerivAt
+      (fun t : ℝ => tickAction w m b p r (fun x => q x + t * η x) - Λ) 0 0) ↔
+      ∀ x, r x = 2 * q x - p x + lap w q x - m * q x - b x := by
+  rw [← stationary_iff_tick w hs m b p q r]
+  exact forall_congr' fun η => ⟨fun h => by simpa using h.add_const Λ, fun h => h.sub_const Λ⟩
+
+/-- The one link QTS does give: strut area is the Planck area iff G = a²c³/ħ. -/
+theorem gravity_from_strut (K : Consts) (a : ℝ) : a ^ 2 = lp2 K ↔ K.G = a ^ 2 * K.c ^ 3 / K.ħ := by
+  have h1 := K.ħ_pos
+  have h2 := K.c_pos
+  unfold lp2
+  constructor
+  · intro h; rw [h]; field_simp
+  · intro h; rw [h]; field_simp
+
+end FreeConstants
+
+/-! ## §71 Can observation show that space is a truss?
+
+**It can refute any given strut length.** Light on a truss of spacing a runs measurably slow in every
+direction with χ > 0 (`lag_is_visible`). A measurement that finds light on time to within δ therefore
+bounds the spacing (`lag_bounds_spacing`).
+
+**It cannot refute every strut length.** For any finite range of energies and any precision there
+are struts short enough to pass (`short_struts_pass`).
+
+**Nor can finding no lag confirm the truss**, since smooth space predicts the same. What would count as
+evidence is a lag with the pattern χ = Σ nᵢ⁴ − λ over the sky. So QTS becomes testable only once it
+commits to a strut length; the Planck length is that commitment. -/
+
+section Testability
+
+theorem lag_is_visible (lam a k : ℝ) (n : Fin 3 → ℝ) (hl : 0 < lam) (stable : lam ≤ 1 / 3)
+    (ha : 0 < a) (hn : ∑ i, n i ^ 2 = 1) (long : (k * a) ^ 2 ≤ 5 / 4 * lagFactor lam n) :
+    k ^ 2 * (lagFactor lam n * (k * a) ^ 2 / 24) ≤ k ^ 2 - lightEnergy lam a k n ^ 2 := by
+  have h := (abs_le.mp (energy_lag lam a k n hl stable ha hn)).2
+  have x0 := sq_nonneg (k * a)
+  have : k ^ 2 * (k * a) ^ 4 / 30 ≤ k ^ 2 * (lagFactor lam n * (k * a) ^ 2 / 24) := by
+    have : (k * a) ^ 2 * (k * a) ^ 2 ≤ 5 / 4 * lagFactor lam n * (k * a) ^ 2 :=
+      mul_le_mul_of_nonneg_right long x0
+    have := mul_le_mul_of_nonneg_left this (sq_nonneg k)
+    nlinarith
+  linarith
+
+/-- Light found on time to within δ bounds the strut length. -/
+theorem lag_bounds_spacing (lam a k δ : ℝ) (n : Fin 3 → ℝ) (hl : 0 < lam) (stable : lam ≤ 1 / 3)
+    (ha : 0 < a) (hk : 0 < k) (hn : ∑ i, n i ^ 2 = 1)
+    (long : (k * a) ^ 2 ≤ 5 / 4 * lagFactor lam n)
+    (onTime : k ^ 2 - lightEnergy lam a k n ^ 2 ≤ δ * k ^ 2) :
+    lagFactor lam n * (k * a) ^ 2 ≤ 24 * δ := by
+  have h := (lag_is_visible lam a k n hl stable ha hn long).trans onTime
+  have k2 : 0 < k ^ 2 := by positivity
+  have : lagFactor lam n * (k * a) ^ 2 / 24 ≤ δ :=
+    le_of_mul_le_mul_left (by linarith) k2
+  linarith
+
+/-- However far and however finely light is measured, short enough struts pass. -/
+theorem short_struts_pass (lam K ε : ℝ) (hl : 0 < lam) (stable : lam ≤ 1 / 3) (hε : 0 < ε) :
+    ∃ a₀ > 0, ∀ a, 0 < a → a ≤ a₀ → ∀ k, |k| ≤ K → ∀ n : Fin 3 → ℝ, ∑ i, n i ^ 2 = 1 →
+      |lightEnergy lam a k n ^ 2 - k ^ 2| ≤ ε := by
+  set M := 1 + K ^ 2 with hM
+  have M1 : 1 ≤ M := by nlinarith [sq_nonneg K]
+  refine ⟨min 1 ε / M, by positivity, fun a ha ha0 k hk n hn => ?_⟩
+  have kM : k ^ 2 ≤ M := by nlinarith [sq_abs k, abs_nonneg k]
+  have aM : a * M ≤ min 1 ε := by rwa [le_div_iff₀ (by positivity)] at ha0
+  have a1 : a * M ≤ 1 := aM.trans (min_le_left _ _)
+  have a2 : a * M ≤ ε := aM.trans (min_le_right _ _)
+  have h := energy_lag lam a k n hl stable ha hn
+  have χ0 : 0 ≤ lagFactor lam n := lagFactor_nonneg lam (by simp; linarith) n hn
+  have χ1 : lagFactor lam n ≤ 1 := by
+    have n1 : ∀ i, n i ^ 2 ≤ 1 := fun i => by
+      rw [← hn]; exact Finset.single_le_sum (f := fun i => n i ^ 2) (fun j _ => sq_nonneg _)
+        (Finset.mem_univ i)
+    have q1 : ∑ i, n i ^ 4 ≤ 1 := by
+      rw [← hn]; exact Finset.sum_le_sum fun i _ => by nlinarith [n1 i, sq_nonneg (n i)]
+    unfold lagFactor; linarith
+  set x := k ^ 2 * (k * a) ^ 2 with hx
+  have x0 : 0 ≤ x := by positivity
+  have xb : x ≤ (a * M) ^ 2 := by
+    have : x = a ^ 2 * (k ^ 2 * k ^ 2) := by rw [hx]; ring
+    rw [this, mul_pow]
+    exact mul_le_mul_of_nonneg_left (by nlinarith [sq_nonneg k]) (sq_nonneg a)
+  have xε : x ≤ ε := by nlinarith [mul_pos ha (by linarith : 0 < M)]
+  have y1 : (k * a) ^ 2 ≤ 1 := by
+    have : (k * a) ^ 2 ≤ (a * M) ^ 2 := by
+      rw [mul_pow, mul_pow, mul_comm]
+      exact mul_le_mul_of_nonneg_left (by nlinarith) (sq_nonneg a)
+    nlinarith [mul_pos ha (by linarith : 0 < M)]
+  have e4 : k ^ 2 * (k * a) ^ 4 = x * (k * a) ^ 2 := by rw [hx]; ring
+  have z1 : x * (k * a) ^ 2 ≤ x := by nlinarith
+  have z2 : lagFactor lam n * x ≤ x := by nlinarith
+  have z3 : 0 ≤ lagFactor lam n * x := by positivity
+  rw [e4] at h
+  rw [abs_le] at h ⊢
+  have t : k ^ 2 * (1 - lagFactor lam n * (k * a) ^ 2 / 12) = k ^ 2 - lagFactor lam n * x / 12 := by
+    rw [hx]; ring
+  rw [t] at h
+  constructor <;> linarith [h.1, h.2]
+
+end Testability
+
+/-! ## §72 Can a classical truss explain entanglement?
+
+No. Take any truss whose nodes hold ordinary, definite states and change by a local rule. Alice sets
+a switch at node u and reads node x; Bob sets v and reads y. If Bob's switch is more than n links
+from Alice's reading and Alice's from Bob's, then after n ticks the Bell–CHSH number is at most 2
+(`classical_truss_bell`). Quantum theory reaches 2√2 (`chsh_quantum`, §53), and experiments with
+distant detectors exceed 2.
+
+So at least one assumption fails (`bell_escape`). Either a short path of links joins each side's
+switch to the other's reading, or nodes do not hold definite states: the truss is quantum, as in §25
+and §44. QTS takes the second way. The first is the literal reading of "entangled struts are
+bridges", but a usable link would also let Alice signal to Bob, which quantum theory forbids.
+
+Also assumed: the switch settings are independent of the truss's starting state. -/
+
+section BellTest
+variable {V α Λ : Type*} [DecidableEq V] [Fintype Λ]
+
+/-- Reading x after n ticks, when switches u and v were set to a and b. -/
+def reading (F : (V → α) → V → α) (n : ℕ) (s : V → α) (u v x : V) (a b : α) : α :=
+  F^[n] (Function.update (Function.update s u a) v b) x
+
+/-- A switch more than n links away cannot affect the reading. -/
+theorem far_switch (link : V → V → Prop) (F : (V → α) → V → α) (hF : IsLocal link F) (n : ℕ)
+    (s : V → α) (u v x : V) (far : ¬ Within link n x v) (a b b' : α) :
+    reading F n s u v x a b = reading F n s u v x a b' := by
+  refine speed_limit link F hF n _ _ x fun y hy => ?_
+  have : y ≠ v := fun e => far (e ▸ hy)
+  simp [Function.update_of_ne this]
+
+theorem far_switch' (link : V → V → Prop) (F : (V → α) → V → α) (hF : IsLocal link F) (n : ℕ)
+    (s : V → α) (u v y : V) (far : ¬ Within link n y u) (a a' b : α) :
+    reading F n s u v y a b = reading F n s u v y a' b := by
+  refine speed_limit link F hF n _ _ y fun z hz => ?_
+  have : z ≠ u := fun e => far (e ▸ hz)
+  by_cases hv : z = v
+  · subst hv; simp
+  · simp [Function.update_of_ne hv, Function.update_of_ne this]
+
+/-- The Bell–CHSH number of a truss: starting state s l has probability p l; f and g turn a node's
+    state into an answer ±1. -/
+noncomputable def chshTruss (F : (V → α) → V → α) (n : ℕ) (p : Λ → ℝ) (s : Λ → V → α) (u v x y : V)
+    (a a' b b' : α) (f g : α → ℝ) : ℝ :=
+  let E := fun c d => ∑ l, p l * (f (reading F n (s l) u v x c d) * g (reading F n (s l) u v y c d))
+  E a b + E a b' + E a' b - E a' b'
+
+/-- Local rules and definite states keep the Bell–CHSH number at or below 2. -/
+theorem classical_truss_bell (link : V → V → Prop) (F : (V → α) → V → α) (hF : IsLocal link F)
+    (n : ℕ) (p : Λ → ℝ) (hp : ∀ l, 0 ≤ p l) (h1 : ∑ l, p l = 1) (s : Λ → V → α) (u v x y : V)
+    (a a' b b' : α) (f g : α → ℝ) (hf : ∀ c, f c = 1 ∨ f c = -1) (hg : ∀ c, g c = 1 ∨ g c = -1)
+    (farB : ¬ Within link n x v) (farA : ¬ Within link n y u) :
+    |chshTruss F n p s u v x y a a' b b' f g| ≤ 2 := by
+  have h := chsh_classical p (fun l => f (reading F n (s l) u v x a b))
+    (fun l => f (reading F n (s l) u v x a' b)) (fun l => g (reading F n (s l) u v y a b))
+    (fun l => g (reading F n (s l) u v y a b')) hp h1 (fun _ => hf _) (fun _ => hf _)
+    (fun _ => hg _) (fun _ => hg _)
+  refine le_of_eq_of_le (congrArg _ ?_) h
+  unfold chshTruss
+  simp only [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [far_switch link F hF n (s l) u v x farB a b' b, far_switch link F hF n (s l) u v x farB a' b' b,
+    far_switch' link F hF n (s l) u v y farA a' a b, far_switch' link F hF n (s l) u v y farA a' a b']
+  ring
+
+/-- If a truss of definite states with local rules beats 2, some switch is within reach. -/
+theorem bell_escape (link : V → V → Prop) (F : (V → α) → V → α) (hF : IsLocal link F)
+    (n : ℕ) (p : Λ → ℝ) (hp : ∀ l, 0 ≤ p l) (h1 : ∑ l, p l = 1) (s : Λ → V → α) (u v x y : V)
+    (a a' b b' : α) (f g : α → ℝ) (hf : ∀ c, f c = 1 ∨ f c = -1) (hg : ∀ c, g c = 1 ∨ g c = -1)
+    (beats : 2 < |chshTruss F n p s u v x y a a' b b' f g|) :
+    Within link n x v ∨ Within link n y u := by
+  by_contra h
+  push Not at h
+  exact absurd (classical_truss_bell link F hF n p hp h1 s u v x y a a' b b' f g hf hg h.1 h.2)
+    (not_le.mpr beats)
+
+end BellTest
+
+/-! ## §73 Does every truss slow light unevenly?
+
+No. The direction dependence belongs to the cubic pattern, not to trusses in general. Add struts
+along the face diagonals of each cube. The lag is then the same in every direction exactly when each
+axis strut has twice the weight of each diagonal one (`even_lag_iff`); the cubic truss alone never
+achieves it (`cubic_uneven`). With that pattern χ = 1 − λ everywhere (`even_lag`).
+
+The lag itself stays. Stability requires λ ≤ 3/4 for this pattern, so χ ≥ 1/4 (`even_still_lags`).
+
+So the eight spots on the sky (§66) test the cubic pattern, while the lag tests the truss idea more
+widely. In the even pattern no direction escapes, so by the leading-order formula the loss of pion
+production in §66 would hold over the whole sky. -/
+
+section StrutPatterns
+
+/-- Lag coefficient Σ w p⁴ for axis struts of weight u and face-diagonal struts of weight v. -/
+def quartic (u v : ℝ) (n : Fin 3 → ℝ) : ℝ :=
+  u * (n 0 ^ 4 + n 1 ^ 4 + n 2 ^ 4) + v * ((n 0 + n 1) ^ 4 + (n 0 - n 1) ^ 4 + (n 0 + n 2) ^ 4
+    + (n 0 - n 2) ^ 4 + (n 1 + n 2) ^ 4 + (n 1 - n 2) ^ 4)
+
+theorem quartic_eq (u v : ℝ) (n : Fin 3 → ℝ) (hn : ∑ i, n i ^ 2 = 1) :
+    quartic u v n = 6 * v + (u - 2 * v) * (n 0 ^ 4 + n 1 ^ 4 + n 2 ^ 4) := by
+  rw [Fin.sum_univ_three] at hn
+  have : n 2 ^ 2 = 1 - n 0 ^ 2 - n 1 ^ 2 := by linarith
+  have h4 : n 2 ^ 4 = (1 - n 0 ^ 2 - n 1 ^ 2) ^ 2 := by rw [← this]; ring
+  unfold quartic
+  linear_combination (12 * v * (n 0 ^ 2 + n 1 ^ 2)) * this + 6 * v * h4
+
+/-- The lag is the same in every direction iff axis struts weigh twice as much as diagonals. -/
+theorem even_lag_iff (u v : ℝ) :
+    (∀ n m : Fin 3 → ℝ, ∑ i, n i ^ 2 = 1 → ∑ i, m i ^ 2 = 1 → quartic u v n = quartic u v m) ↔
+      u = 2 * v := by
+  constructor
+  · intro h
+    have := h ![1, 0, 0] ![3 / 5, 4 / 5, 0] (by simp [Fin.sum_univ_three])
+      (by simp [Fin.sum_univ_three]; norm_num)
+    rw [quartic_eq _ _ _ (by simp [Fin.sum_univ_three]),
+      quartic_eq _ _ _ (by simp [Fin.sum_univ_three]; norm_num)] at this
+    norm_num at this
+    linarith
+  · intro h n m hn hm
+    rw [quartic_eq u v n hn, quartic_eq u v m hm, h]; ring
+
+/-- Axis struts alone never slow light evenly. -/
+theorem cubic_uneven (u : ℝ) (hu : u ≠ 0) :
+    ¬ ∀ n m : Fin 3 → ℝ, ∑ i, n i ^ 2 = 1 → ∑ i, m i ^ 2 = 1 → quartic u 0 n = quartic u 0 m := by
+  rw [even_lag_iff]; simpa using hu
+
+/-- The even pattern: three axis struts of weight 1/3 and six face diagonals of weight 1/6. -/
+noncomputable def evenWeight : Fin 9 → ℝ := ![1/3, 1/3, 1/3, 1/6, 1/6, 1/6, 1/6, 1/6, 1/6]
+
+def evenStruts (n : Fin 3 → ℝ) : Fin 9 → ℝ :=
+  ![n 0, n 1, n 2, n 0 + n 1, n 0 - n 1, n 0 + n 2, n 0 - n 2, n 1 + n 2, n 1 - n 2]
+
+/-- Light on the even pattern has lag factor 1 − λ in every direction. -/
+theorem even_lag (lam κ : ℝ) (n : Fin 3 → ℝ) (hl : 0 ≤ lam) (stable : lam ≤ 1 / 2)
+    (hn : ∑ i, n i ^ 2 = 1) :
+    |strutPhase lam evenWeight (fun j => κ * evenStruts n j) ^ 2
+        - lam * κ ^ 2 * (1 - (1 - lam) * κ ^ 2 / 12)| ≤ lam * κ ^ 6 / 16 := by
+  have hn' := hn
+  rw [Fin.sum_univ_three] at hn'
+  have w0 : ∀ j, 0 ≤ evenWeight j := by
+    intro j; fin_cases j <;> simp [evenWeight]
+  have sw : ∑ j, evenWeight j = 2 := by simp [evenWeight, Fin.sum_univ_succ]; norm_num
+  have s2 : ∑ j, evenWeight j * evenStruts n j ^ 2 = 1 := by
+    simp [evenWeight, evenStruts, Fin.sum_univ_succ]; linear_combination hn'
+  have s4 : ∑ j, evenWeight j * evenStruts n j ^ 4 = 1 := by
+    have : ∑ j, evenWeight j * evenStruts n j ^ 4 = quartic (1 / 3) (1 / 6) n := by
+      simp [evenWeight, evenStruts, quartic, Fin.sum_univ_succ]; ring
+    rw [this, quartic_eq _ _ n hn]; ring
+  have p2 : ∀ j, evenStruts n j ^ 2 ≤ 2 := by
+    have a0 := sq_nonneg (n 0); have a1 := sq_nonneg (n 1); have a2 := sq_nonneg (n 2)
+    intro j; fin_cases j <;> simp [evenStruts] <;>
+      nlinarith [sq_nonneg (n 0 + n 1), sq_nonneg (n 0 - n 1), sq_nonneg (n 0 + n 2),
+        sq_nonneg (n 0 - n 2), sq_nonneg (n 1 + n 2), sq_nonneg (n 1 - n 2)]
+  have s6 : ∑ j, evenWeight j * evenStruts n j ^ 6 ≤ 2 := by
+    calc _ ≤ ∑ j, 2 * (evenWeight j * evenStruts n j ^ 4) := Finset.sum_le_sum fun j _ => by
+          have : 0 ≤ evenWeight j * evenStruts n j ^ 4 := mul_nonneg (w0 j) (by positivity)
+          nlinarith [mul_le_mul_of_nonneg_left (p2 j) this]
+      _ = 2 := by rw [← Finset.mul_sum, s4, mul_one]
+  have h := strut_lag lam κ evenWeight (evenStruts n) hl w0 (by rw [sw]; linarith) s2
+  rw [s4] at h
+  refine h.trans ?_
+  have : (∑ j, evenWeight j * evenStruts n j ^ 6) / 360 + lam * 1 / 72 + lam ^ 2 / 6 ≤ 1 / 16 := by
+    nlinarith
+  calc _ ≤ lam * κ ^ 6 * (1 / 16) := mul_le_mul_of_nonneg_left this (by positivity)
+    _ = _ := by ring
+
+/-- Waves on the even pattern are all stable only if λ ≤ 3/4, so the lag factor 1 − λ is at least
+    1/4 and light lags in every direction. -/
+theorem even_still_lags (lam : ℝ)
+    (stable : ∀ θ : Fin 3 → ℝ, -1 ≤ 1 - lam * ∑ j, evenWeight j * (1 - Real.cos (evenStruts θ j))) :
+    1 / 4 ≤ 1 - lam := by
+  have h := stable ![π, π, 0]
+  have e : Real.cos (π + π) = 1 := by rw [← two_mul, Real.cos_two_pi]
+  simp [evenWeight, evenStruts, Fin.sum_univ_succ, e] at h
+  norm_num at h
+  linarith
+
+end StrutPatterns
+
+/-! ## §74 Do the extra species have to appear?
+
+For matter built axis by axis, yes. Let the matter rule along one axis be a real function f of the
+phase θ per strut. On a truss f repeats every 2π, and rules with a limited reach make it continuous.
+An ordinary particle is a zero of f that is crossed upwards.
+
+* f must then vanish again within the same period: a second particle appears (`second_species`).
+* With three axes there are at least eight (`eight_species`).
+* No such f satisfies the truss wave rule f² = 4sin²(θ/2) (`no_exact_match`). The half-step matter
+  of §59 avoids this only because 2sin(θ/2) repeats every 4π, not 2π. It lives on a truss with twice
+  as many nodes, and its extra copies come from there.
+
+**Scope.** This covers rules of the form Σ γᵢ fᵢ(θᵢ). The general theorem, for rules that mix
+directions, is due to Nielsen and Ninomiya and is not proved here. Wilson's term (§19) is outside
+it: it removes the copies by giving up the symmetry that keeps the particle massless. -/
+
+section SpeciesDoubling
+
+theorem second_species (f : ℝ → ℝ) (c : ℝ) (hc : 0 < c) (cont : Continuous f)
+    (per : Function.Periodic f (2 * π)) (zero : f 0 = 0) (up : HasDerivAt f c 0) :
+    ∃ θ ∈ Set.Ioo 0 (2 * π), f θ = 0 := by
+  have sl := hasDerivAt_iff_tendsto_slope.mp up
+  have ev : ∀ᶠ x in 𝓝[≠] (0 : ℝ), 0 < slope f 0 x := sl.eventually (lt_mem_nhds hc)
+  rw [eventually_nhdsWithin_iff, Metric.eventually_nhds_iff] at ev
+  obtain ⟨δ, δ0, hδ⟩ := ev
+  set e := min (δ / 2) 1 with he
+  have e0 : 0 < e := by positivity
+  have e1 : e ≤ 1 := min_le_right _ _
+  have eδ : e < δ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
+  have pos : 0 < f e := by
+    have := hδ (y := e) (by simpa [abs_of_pos e0] using eδ) (by simpa using e0.ne')
+    rw [slope_def_field, zero, sub_zero, sub_zero] at this
+    exact (div_pos_iff_of_pos_right e0).mp this
+  have neg : f (2 * π - e) < 0 := by
+    have := hδ (y := -e) (by simpa [abs_of_pos e0] using eδ) (by simpa using e0.ne')
+    rw [slope_def_field, zero, sub_zero, sub_zero] at this
+    have p : f (2 * π - e) = f (-e) := by rw [← per (-e)]; congr 1; ring
+    rw [p]
+    rcases div_pos_iff.mp this with h | h
+    · linarith [h.2]
+    · exact h.1
+  have pi3 := Real.pi_gt_three
+  obtain ⟨θ, hθ, h0⟩ := intermediate_value_Ioo' (by linarith : e ≤ 2 * π - e) cont.continuousOn
+    (show (0 : ℝ) ∈ Set.Ioo (f (2 * π - e)) (f e) from ⟨neg, pos⟩)
+  exact ⟨θ, ⟨by linarith [hθ.1], by linarith [hθ.2]⟩, h0⟩
+
+/-- Three axes: at least eight distinct zeros in one period. -/
+theorem eight_species (f : Fin 3 → ℝ → ℝ) (c : Fin 3 → ℝ) (hc : ∀ i, 0 < c i)
+    (cont : ∀ i, Continuous (f i)) (per : ∀ i, Function.Periodic (f i) (2 * π))
+    (zero : ∀ i, f i 0 = 0) (up : ∀ i, HasDerivAt (f i) (c i) 0) :
+    ∃ Z : (Fin 3 → Bool) → Fin 3 → ℝ, Function.Injective Z ∧
+      ∀ b i, Z b i ∈ Set.Ico 0 (2 * π) ∧ f i (Z b i) = 0 := by
+  choose θ hθ h0 using fun i => second_species (f i) (c i) (hc i) (cont i) (per i) (zero i) (up i)
+  refine ⟨fun b i => if b i then θ i else 0, fun b b' h => ?_, fun b i => ?_⟩
+  · funext i
+    have hi := congrFun h i
+    have := (hθ i).1.ne'
+    cases h1 : b i <;> cases h2 : b' i <;> simp_all
+  · have := Real.pi_pos
+    by_cases h : b i
+    · simpa [h] using ⟨⟨(hθ i).1.le, (hθ i).2⟩, h0 i⟩
+    · simp [h, zero i, this]
+
+/-- No rule that repeats every 2π matches the truss wave rule exactly. -/
+theorem no_exact_match : ¬ ∃ (f : ℝ → ℝ) (c : ℝ), 0 < c ∧ Continuous f ∧
+    Function.Periodic f (2 * π) ∧ HasDerivAt f c 0 ∧
+      ∀ θ, f θ ^ 2 = (2 * Real.sin (θ / 2)) ^ 2 := by
+  rintro ⟨f, c, hc, cont, per, up, h⟩
+  have z : f 0 = 0 := by simpa using h 0
+  obtain ⟨θ, hθ, h0⟩ := second_species f c hc cont per z up
+  have s : 0 < Real.sin (θ / 2) :=
+    Real.sin_pos_of_pos_of_lt_pi (by linarith [hθ.1]) (by linarith [hθ.2])
+  have := h θ
+  rw [h0] at this
+  have : 0 < (2 * Real.sin (θ / 2)) ^ 2 := by positivity
+  simp_all
+
+end SpeciesDoubling
+
+/-! ## §75 Waves and momentum on an uneven truss
+
+**One odd node.** On a chain let one node be heavier by a fraction ε. A wave of phase κ per strut is
+partly reflected. The exact solution is `defect_wave`, the reflected share is β²/(1 + β²) with
+β = ε tan(κ/2) (`reflected_share`), at most ε²tan²(κ/2), and nothing is lost (`shares_add_up`). Long
+waves barely notice, which is why space can look smooth.
+
+**Momentum.** On a ring of struts with stiffness wⱼ, momentum changes at the rate
+½ Σ (wⱼ₋₁ − wⱼ)dⱼdⱼ₋₁, where dⱼ is the stretch of strut j (`momentum_rate`). It is conserved for
+every motion exactly when all struts are equal (`momentum_iff_even`): the truss form of Noether's
+theorem. -/
+
+section Defect
+
+/-- Reflected amplitude. -/
+noncomputable def reflAmp (β : ℝ) : ℂ := Complex.I * β / (1 - Complex.I * β)
+
+/-- Wave arriving from the left, with its reflection, and the wave passed on. -/
+noncomputable def defectWave (β : ℝ) (z : ℂ) (j : ℤ) : ℂ :=
+  if j ≤ 0 then z ^ j + reflAmp β * z ^ (-j) else (1 + reflAmp β) * z ^ j
+
+theorem defect_left (β : ℝ) (z : ℂ) {j : ℤ} (h : j ≤ 0) :
+    defectWave β z j = z ^ j + reflAmp β * z ^ (-j) := by simp [defectWave, h]
+
+theorem defect_right (β : ℝ) (z : ℂ) {j : ℤ} (h : ¬ j ≤ 0) :
+    defectWave β z j = (1 + reflAmp β) * z ^ j := by simp only [defectWave, h, ite_false]
+
+theorem one_sub_ne (β : ℝ) : (1 : ℂ) - Complex.I * β ≠ 0 := by
+  intro h
+  have := congrArg Complex.re h
+  simp at this
+
+/-- The wave solves the chain's rule at every node, with node 0 heavier by a fraction ε. -/
+theorem defect_wave (ε κ : ℝ) (hc : Real.cos (κ / 2) ≠ 0) (j : ℤ) :
+    let u := defectWave (ε * Real.tan (κ / 2)) (Complex.exp (κ * Complex.I))
+    u (j + 1) + u (j - 1) - 2 * u j
+      = -(((2 * Real.sin (κ / 2)) ^ 2 * (1 + if j = 0 then ε else 0) : ℝ) : ℂ) * u j := by
+  intro u
+  set z := Complex.exp (κ * Complex.I) with hz
+  have z0 : z ≠ 0 := Complex.exp_ne_zero _
+  set s := Real.sin (κ / 2) with hs
+  set c := Real.cos (κ / 2) with hcd
+  have sc : (s : ℂ) ^ 2 + (c : ℂ) ^ 2 = 1 := by
+    exact_mod_cast Real.sin_sq_add_cos_sq (κ / 2)
+  have zh : z = ((c : ℂ) + s * Complex.I) ^ 2 := by
+    rw [hz, hs, hcd, Complex.ofReal_cos, Complex.ofReal_sin, ← Complex.exp_mul_I, ← Complex.exp_natCast_mul]
+    congr 1; push_cast; ring
+  have zi : z⁻¹ = ((c : ℂ) - s * Complex.I) ^ 2 := by
+    refine inv_eq_of_mul_eq_one_right ?_
+    rw [zh, ← mul_pow]
+    have : ((c : ℂ) + s * Complex.I) * (c - s * Complex.I) = 1 := by
+      linear_combination sc - (s : ℂ) ^ 2 * Complex.I_sq
+    rw [this, one_pow]
+  have sum : z + z⁻¹ = 2 - 4 * (s : ℂ) ^ 2 := by
+    rw [zi, zh]; linear_combination 2 * sc + 2 * (s : ℂ) ^ 2 * Complex.I_sq
+  have dif : z - z⁻¹ = 4 * s * c * Complex.I := by rw [zi, zh]; ring
+  have wave : ∀ k : ℤ, z ^ (k + 1) + z ^ (k - 1) - 2 * z ^ k = -(4 * (s : ℂ) ^ 2) * z ^ k := by
+    intro k
+    rw [zpow_add_one₀ z0, zpow_sub_one₀ z0]; linear_combination z ^ k * sum
+  rcases lt_trichotomy j 0 with h | h | h
+  · have e : u (j + 1) = z ^ (j + 1) + reflAmp (ε * Real.tan (κ / 2)) * z ^ (-(j + 1)) :=
+      defect_left _ _ (by omega)
+    have e1 : u (j - 1) = z ^ (j - 1) + reflAmp (ε * Real.tan (κ / 2)) * z ^ (-(j - 1)) :=
+      defect_left _ _ (by omega)
+    have e2 : u j = z ^ j + reflAmp (ε * Real.tan (κ / 2)) * z ^ (-j) :=
+      defect_left _ _ h.le
+    rw [e, e1, e2, show (if j = 0 then ε else 0) = 0 by simp [h.ne], show -(j + 1) = -j - 1 by ring, show -(j - 1) = -j + 1 by ring]
+    push_cast
+    linear_combination wave j + reflAmp (ε * Real.tan (κ / 2)) * wave (-j)
+  · subst h
+    have e : u (0 + 1) = (1 + reflAmp (ε * Real.tan (κ / 2))) * z :=
+      (defect_right _ _ (by omega)).trans (by simp [hz])
+    have e1 : u (0 - 1) = z⁻¹ + reflAmp (ε * Real.tan (κ / 2)) * z :=
+      (defect_left _ _ (by omega)).trans (by simp [hz])
+    have e2 : u 0 = 1 + reflAmp (ε * Real.tan (κ / 2)) :=
+      (defect_left _ _ le_rfl).trans (by simp)
+    rw [e, e1, e2, show (if (0 : ℤ) = 0 then ε else 0) = ε by simp]
+    have t : ((ε * Real.tan (κ / 2) : ℝ) : ℂ) * c = ε * s := by
+      have : (c : ℂ) ≠ 0 := by exact_mod_cast hc
+      rw [Real.tan_eq_sin_div_cos, ← hs, ← hcd]; push_cast; field_simp
+    set β := ε * Real.tan (κ / 2)
+    have nz := one_sub_ne β
+    have T : (1 + reflAmp β) * (1 - Complex.I * β) = 1 := by unfold reflAmp; field_simp; ring
+    have R : reflAmp β = (1 + reflAmp β) * (Complex.I * β) := by unfold reflAmp; field_simp; ring
+    have zz : z = 1 - 2 * (s : ℂ) ^ 2 + 2 * s * c * Complex.I := by linear_combination (sum + dif) / 2
+    have zz' : z⁻¹ = 1 - 2 * (s : ℂ) ^ 2 - 2 * s * c * Complex.I := by
+      linear_combination (sum - dif) / 2
+    rw [zz', zz]
+    push_cast
+    linear_combination (4 * (s : ℂ) * c * Complex.I) * R
+      + (4 * (s : ℂ) * (1 + reflAmp β) * Complex.I ^ 2) * t
+      + (4 * (ε : ℂ) * (s : ℂ) ^ 2 * (1 + reflAmp β)) * Complex.I_sq
+  · have e : u (j + 1) = (1 + reflAmp (ε * Real.tan (κ / 2))) * z ^ (j + 1) :=
+      defect_right _ _ (by omega)
+    have e2 : u j = (1 + reflAmp (ε * Real.tan (κ / 2))) * z ^ j :=
+      defect_right _ _ (by omega)
+    have e1 : u (j - 1) = (1 + reflAmp (ε * Real.tan (κ / 2))) * z ^ (j - 1) := by
+      rcases (show j = 1 ∨ 1 < j by omega) with h1 | h1
+      · subst h1; simp [u, defectWave]
+      · exact defect_right _ _ (by omega)
+    rw [e, e1, e2, show (if j = 0 then ε else 0) = 0 by simp [h.ne']]
+    push_cast
+    linear_combination (1 + reflAmp (ε * Real.tan (κ / 2))) * wave j
+
+/-- Share of the energy reflected by the odd node. -/
+theorem reflected_share (β : ℝ) : Complex.normSq (reflAmp β) = β ^ 2 / (1 + β ^ 2) := by
+  unfold reflAmp
+  rw [map_div₀, Complex.normSq_apply, Complex.normSq_apply]
+  simp
+  ring
+
+theorem reflected_small (ε κ : ℝ) :
+    Complex.normSq (reflAmp (ε * Real.tan (κ / 2))) ≤ ε ^ 2 * Real.tan (κ / 2) ^ 2 := by
+  rw [reflected_share, ← mul_pow, div_le_iff₀ (by positivity)]
+  nlinarith [sq_nonneg ((ε * Real.tan (κ / 2)) ^ 2), sq_nonneg (ε * Real.tan (κ / 2))]
+
+/-- Reflected and passed shares add up to one. -/
+theorem shares_add_up (β : ℝ) : Complex.normSq (reflAmp β) + Complex.normSq (1 + reflAmp β) = 1 := by
+  have e : 1 + reflAmp β = 1 / (1 - Complex.I * β) := by
+    have := one_sub_ne β
+    unfold reflAmp; field_simp; ring
+  rw [reflected_share, e, map_div₀, Complex.normSq_apply, Complex.normSq_apply]
+  simp
+  field_simp
+  ring
+
+end Defect
+
+section Momentum
+variable {N : ℕ} [NeZero N]
+
+/-- Acceleration of node j on a ring whose strut j joins j to j + 1 with stiffness w j. -/
+def ringForce (w q : ZMod N → ℝ) (j : ZMod N) : ℝ :=
+  w j * (q (j + 1) - q j) - w (j - 1) * (q j - q (j - 1))
+
+/-- Momentum carried by the field along the ring. -/
+noncomputable def ringMomentum (q v : ZMod N → ℝ) : ℝ := -∑ j, v j * ((q (j + 1) - q (j - 1)) / 2)
+
+theorem ring_shift (f : ZMod N → ℝ) : ∑ j, f (j - 1) = ∑ j, f j :=
+  Equiv.sum_comp (Equiv.subRight (1 : ZMod N)) f
+
+/-- The rate at which uneven struts change the momentum. -/
+noncomputable def unevenPush (w q : ZMod N → ℝ) : ℝ :=
+  ∑ j, (w (j - 1) - w j) * (q (j + 1) - q j) * (q j - q (j - 1)) / 2
+
+theorem momentum_rate (w : ZMod N → ℝ) (q v : ℝ → ZMod N → ℝ) (t : ℝ)
+    (hq : ∀ j, HasDerivAt (fun s => q s j) (v t j) t)
+    (hv : ∀ j, HasDerivAt (fun s => v s j) (ringForce w (q t) j) t) :
+    HasDerivAt (fun s => ringMomentum (q s) (v s)) (unevenPush w (q t)) t := by
+  have h : HasDerivAt (fun s => ringMomentum (q s) (v s))
+      (-∑ j, (ringForce w (q t) j * ((q t (j + 1) - q t (j - 1)) / 2)
+        + v t j * ((v t (j + 1) - v t (j - 1)) / 2))) t := by
+    unfold ringMomentum
+    exact (HasDerivAt.fun_sum fun j _ =>
+      (hv j).mul (((hq (j + 1)).sub (hq (j - 1))).div_const 2)).neg
+  refine h.congr_deriv ?_
+  have k1 : ∑ j, v t j * v t (j + 1) = ∑ j, v t j * v t (j - 1) := by
+    rw [← ring_shift fun j => v t j * v t (j + 1)]
+    exact Finset.sum_congr rfl fun j _ => by rw [sub_add_cancel]; ring
+  have k2 : ∑ j, w (j - 1) * (q t j - q t (j - 1)) ^ 2 = ∑ j, w j * (q t (j + 1) - q t j) ^ 2 := by
+    rw [← ring_shift fun j => w j * (q t (j + 1) - q t j) ^ 2]
+    exact Finset.sum_congr rfl fun j _ => by rw [sub_add_cancel]
+  have e : ∀ j, ringForce w (q t) j * ((q t (j + 1) - q t (j - 1)) / 2)
+        + v t j * ((v t (j + 1) - v t (j - 1)) / 2)
+      = (w j * (q t (j + 1) - q t j) ^ 2 - w (j - 1) * (q t j - q t (j - 1)) ^ 2) / 2
+        - (w (j - 1) - w j) * (q t (j + 1) - q t j) * (q t j - q t (j - 1)) / 2
+        + (v t j * v t (j + 1) - v t j * v t (j - 1)) / 2 := fun j => by
+    unfold ringForce; ring
+  simp only [e, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_div, k1, k2]
+  unfold unevenPush
+  rw [← Finset.sum_div]; ring
+
+/-- Momentum is conserved for every shape of the field exactly when all struts are equal. -/
+theorem momentum_iff_even (hN : 3 ≤ N) (w : ZMod N → ℝ) :
+    (∀ q, unevenPush w q = 0) ↔ ∀ j, w j = w (j - 1) := by
+  constructor
+  · intro h m
+    have : Fact (1 < N) := ⟨by omega⟩
+    have one0 : (1 : ZMod N) ≠ 0 := one_ne_zero
+    have two0 : (1 : ZMod N) + 1 ≠ 0 := by
+      intro e
+      have : ((2 : ℕ) : ZMod N) = 0 := by push_cast; rw [← e]; norm_num
+      rw [ZMod.natCast_eq_zero_iff] at this
+      exact absurd (Nat.le_of_dvd two_pos this) (by omega)
+    have hq := h (fun j => if j = m then 1 else 0)
+    unfold unevenPush at hq
+    rw [Finset.sum_eq_single m] at hq
+    · have a : m + 1 ≠ m := by simp
+      have b : m - 1 ≠ m := by simp
+      simp only [a, b, ite_false, ite_true] at hq
+      linarith
+    · intro j _ hj
+      by_cases h1 : j + 1 = m
+      · have : j - 1 ≠ m := by
+          intro e
+          apply two0
+          have : j + 1 = j - 1 := h1.trans e.symm
+          linear_combination this
+        simp [hj, this]
+      · simp [hj, h1]
+    · simp
+  · intro h q
+    unfold unevenPush
+    exact Finset.sum_eq_zero fun j _ => by rw [h j]; ring
+
+end Momentum
+
+/-! ## §76 The everyday-effects problem
+
+Real struts are never at rest: quantum theory gives each a zero-point stretch. If strut energy is not
+exactly quadratic, say d²/2 + g·d⁴/4, that jitter stiffens the strut and raises the speed of the
+waves on it.
+
+* On a chain the mean square stretch is 2/π in strut units, **whatever the strut length**
+  (`jitter_any_spacing`). Shorter struts do not make the effect smaller. That is the heart of the
+  objection by Collins and others.
+* In the simplest (mean-field) estimate the squared speed becomes 1 + 6g/π (`speedSq`).
+* Two kinds of wave whose speeds agree to within δ must have g equal to within πδ/6 (`tuning`). For
+  δ = 10⁻¹⁵ the couplings must match to about 5 parts in 10¹⁶.
+
+So the objection stands, in a sharper form: QTS needs a reason for all matter and light to share the
+same coupling, such as a symmetry. Nothing in the truss provides one yet.
+
+**Assumed:** one dimension, smooth time, and the mean-field rule stiffness = 1 + 3g⟨d²⟩. -/
+
+section EverydayEffects
+
+/-- Mean square zero-point stretch of a strut of length a (ħ = c = 1, in strut units): each wave of
+    frequency ω adds ω/2, with ω = 2 sin(ka/2), averaged over one period of k. -/
+noncomputable def jitter (a : ℝ) : ℝ := a / (2 * π) * ∫ k in (0 : ℝ)..(2 * π / a), Real.sin (k * a / 2)
+
+/-- The jitter is 2/π for every strut length. -/
+theorem jitter_any_spacing (a : ℝ) (ha : 0 < a) : jitter a = 2 / π := by
+  have pi0 := Real.pi_pos
+  have h : ∫ k in (0 : ℝ)..(2 * π / a), Real.sin (k * a / 2) = 4 / a := by
+    have e : (fun k : ℝ => Real.sin (k * a / 2)) = fun k => Real.sin (k * (a / 2)) := by
+      funext k; congr 1; ring
+    rw [e, intervalIntegral.integral_comp_mul_right (fun x => Real.sin x) (by positivity),
+      integral_sin, show 2 * π / a * (a / 2) = π by field_simp]
+    simp; field_simp; norm_num
+  unfold jitter
+  rw [h]; field_simp; norm_num
+
+/-- Squared wave speed when struts have a quartic term g, in the mean-field estimate. -/
+noncomputable def speedSq (a g : ℝ) : ℝ := 1 + 3 * g * jitter a
+
+/-- Equal speeds to within δ force equal couplings to within πδ/6, at any strut length. -/
+theorem tuning (a g₁ g₂ δ : ℝ) (ha : 0 < a) (h : |speedSq a g₁ - speedSq a g₂| ≤ δ) :
+    |g₁ - g₂| ≤ π * δ / 6 := by
+  have pi0 := Real.pi_pos
+  have e : speedSq a g₁ - speedSq a g₂ = 6 / π * (g₁ - g₂) := by
+    unfold speedSq; rw [jitter_any_spacing a ha]; field_simp; ring
+  rw [e, abs_mul, abs_of_pos (by positivity)] at h
+  rw [le_div_iff₀ (by norm_num)]
+  have := mul_le_mul_of_nonneg_left h pi0.le
+  have e2 : π * (6 / π * |g₁ - g₂|) = |g₁ - g₂| * 6 := by field_simp
+  linarith
+
+end EverydayEffects
+
 /-! ## Axiom audit -/
 
 #print axioms planck_bridge
@@ -7397,5 +8465,52 @@ end Principle
 #print axioms poisson_from_energy
 #print axioms gauss_from_energy
 #print axioms stationary_iff_tick
+#print axioms nonneg_of_slope
+#print axioms cos_between
+#print axioms lag_arith
+#print axioms strutPhase_cubic
+#print axioms strut_lag
+#print axioms cubic_lag
+#print axioms energy_lag
+#print axioms relabelling_forces
+#print axioms energy_symmetric
+#print axioms einstein_forced
+#print axioms einstein_relabel
+#print axioms source_conserved
+#print axioms newton_from_einstein
+#print axioms light_feels_double
+#print axioms same_truss_any_gravity
+#print axioms no_formula_for_gravity
+#print axioms any_mass_ratio
+#print axioms vacuum_energy_unfelt
+#print axioms vacuum_energy_unfelt_motion
+#print axioms gravity_from_strut
+#print axioms lag_is_visible
+#print axioms lag_bounds_spacing
+#print axioms short_struts_pass
+#print axioms far_switch
+#print axioms far_switch'
+#print axioms classical_truss_bell
+#print axioms bell_escape
+#print axioms quartic_eq
+#print axioms even_lag_iff
+#print axioms cubic_uneven
+#print axioms even_lag
+#print axioms even_still_lags
+#print axioms second_species
+#print axioms eight_species
+#print axioms no_exact_match
+#print axioms defect_left
+#print axioms defect_right
+#print axioms one_sub_ne
+#print axioms defect_wave
+#print axioms reflected_share
+#print axioms reflected_small
+#print axioms shares_add_up
+#print axioms ring_shift
+#print axioms momentum_rate
+#print axioms momentum_iff_even
+#print axioms jitter_any_spacing
+#print axioms tuning
 
 end QTS
