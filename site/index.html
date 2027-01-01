@@ -27,6 +27,7 @@
   h1,h2,h3 { font-family:var(--disp); color:var(--ink); margin:0; text-wrap:balance; }
   h2 { font-weight:500; font-size:clamp(34px,4.6vw,62px); line-height:1.04; letter-spacing:-0.03em; }
   em { font-style:normal; background:linear-gradient(92deg,#3ee0e0,#8fe9da 55%,#b89dff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .w { display:inline-block; transform-origin:0 100%; will-change:transform,opacity; padding-bottom:0.08em; margin-bottom:-0.08em; }
   .wrap { width:90%; max-width:1280px; margin:0 auto; }
 
   #bar { position:fixed; inset:0 0 auto; height:2px; z-index:60; transform-origin:0 0; transform:scaleX(0); background:linear-gradient(90deg,#3ee0e0,#b89dff); }
@@ -46,13 +47,13 @@
 
   .gl { position:absolute; inset:0; touch-action:pan-y; }
   #sky { position:fixed; top:0; left:0; width:100%; height:100vh; height:100lvh; z-index:0; pointer-events:none; }
-  main, footer { position:relative; z-index:1; }
+  main, footer { position:relative; z-index:1; } main { overflow-x:clip; }
   .stage { position:relative; }
   #top .pin { position:relative; min-height:100svh; display:flex; align-items:center; padding:96px 0 48px; }
   #top .gl, .pin { pointer-events:none; }
   #top .wrap, .story .wrap { position:relative; pointer-events:none; }
   #top .in > *, .story .txt > * { pointer-events:auto; }
-  #top .pin::before { content:''; position:absolute; inset:0; background:linear-gradient(95deg,rgba(6,8,12,0.72) 0%,rgba(6,8,12,0.2) 42%,transparent 62%); }
+  #top .pin::before { content:''; position:absolute; inset:0; opacity:var(--veil,1); background:linear-gradient(95deg,rgba(6,8,12,0.72) 0%,rgba(6,8,12,0.2) 42%,transparent 62%); }
   #top .wrap { z-index:1; max-width:1480px; }
   h1 { font-weight:600; line-height:0.9; letter-spacing:-0.04em; }
   h1 span { display:block; white-space:nowrap; font-size:clamp(44px,8.8vw,112px); }
@@ -64,7 +65,7 @@
   /* with 3D on, sections are taller and hold still while their model plays */
   .gl3 .story { min-height:215svh; } .gl3 .story .pin { position:sticky; top:var(--pin,96px); }
   .gl3 #top { height:150svh; } .gl3 #top .pin, .gl3 #history .pin { position:sticky; top:0; }
-  .gl3 #history { height:460svh; } .gl3 .pin, .gl3 .txt { will-change:transform,opacity; }
+  .gl3 #history { height:460svh; }
   .story .wrap { display:flex; }
   .story .txt { width:min(430px,38vw); }
   .story.r .wrap { justify-content:flex-end; }
@@ -138,7 +139,14 @@
   [data-audio][data-collapsed] [data-audio-card] { gap:0 !important; }
   [data-audio-toggle] { transition:transform .16s; } [data-audio-toggle]:hover { transform:scale(1.06); }
 
-  .js .rise { opacity:0; transform:translateY(44px) scale(.985); transition:opacity .7s, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .rise { opacity:0; transform:translateY(44px) scale(.985); transition:opacity .6s, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .rise.in { transition-delay:calc(var(--i,0)*60ms); }
+  .js .wr .w { opacity:0; transform:translateY(46px) rotate(5deg); transition:opacity .5s, transform .75s cubic-bezier(.2,.7,.2,1); }
+  .js .wr.up .w { transform:translateY(-34px); } .js .wr.in .w { opacity:1; transform:none; transition-delay:calc(var(--i,0)*55ms); }
+  #cue { position:absolute; left:50%; bottom:26px; width:24px; height:40px; margin-left:-12px; border:2px solid rgba(255,255,255,0.28); border-radius:14px; display:none; }
+  #cue i { position:absolute; left:50%; top:7px; width:4px; height:8px; margin-left:-2px; border-radius:3px; background:var(--cy); animation:cue 1.9s cubic-bezier(.6,0,.3,1) infinite; }
+  @keyframes cue { 0% { transform:none; opacity:0; } 25% { opacity:1; } 75%,100% { transform:translateY(14px); opacity:0; } }
+  @media (min-width:921px) and (min-height:640px) { .gl3 #cue { display:block; } }
   .js .rise.up { transform:translateY(-34px) scale(.985); }
   .js .rise.in { opacity:1; transform:none; }
   #links a:not(.pill)[aria-current] { color:var(--ink); box-shadow:0 2px 0 var(--cy); }
@@ -200,7 +208,7 @@
     <h1><span>Quantum Truss</span><span><em>Spacetime</em></span></h1>
     <p>What if space is built like a bridge? Points, joined by struts. And the struts are wormholes.</p>
     <div class="btns"><a class="pill" href="#strut">Explore it</a><a class="pill g" href="#proved">See what’s proved</a><a class="pill v" href="https://docs.google.com/document/d/1l05_1tlBWUI6Li81EtVpgLNuCWezdxt-DtTrelxtnnk/edit?tab=t.0" target="_blank" rel="noopener">Original paper</a></div>
-  </div></div></div>
+  </div></div><div id="cue" aria-hidden="true"><i></i></div></div>
 </header>
 
 <section id="strut" class="stage story">
@@ -276,8 +284,8 @@
 
 <section id="proved" class="plain">
   <div class="wrap">
-    <div class="top2 rise"><h2>784 theorems, <em>checked by computer</em></h2><p>A program called Lean checked every step. It proves what follows <em style="background:none;color:var(--ink)">if</em> space is a truss. Only measurement can say whether it is.</p></div>
-    <div class="boost rise" data-boost>
+    <div class="top2"><h2>784 theorems, <em>checked by computer</em></h2><p class="rise">A program called Lean checked every step. It proves what follows <em style="background:none;color:var(--ink)">if</em> space is a truss. Only measurement can say whether it is.</p></div>
+    <div class="boost" data-boost>
       <canvas role="img" aria-label="A grid of nodes and struts. At 94.3 percent of light speed every node lands in a ring of the original grid, while the struts stay slanted."></canvas>
       <div class="side">
         <h3>At 94.3% of light speed, the grid looks the same</h3>
@@ -302,13 +310,13 @@
       <details><summary>Are stars crystals?</summary><p>The Sun is far too hot. The cores of old white dwarf stars are crystals, of atoms.</p></details>
       <details><summary>Is there a prediction?</summary><p>Yes. On a truss, heavy particles beat a touch faster than their mass says. For one atom it’s far too small to see today.</p></details>
     </div>
-    <div class="btns"><a class="pill" href="https://live.lean-lang.org/#url=https://raw.githubusercontent.com/wwwourstudio/QuantumTrussSpacetime/main/QTS.lean" target="_blank" rel="noopener">Run the proofs yourself</a><a class="pill g" href="https://github.com/wwwourstudio/QuantumTrussSpacetime" target="_blank" rel="noopener">See the code</a><a class="pill g" href="full.html">Read the full theory</a></div>
+    <div class="btns"><a class="pill" href="https://live.lean-lang.org/#url=https://raw.githubusercontent.com/wwwourstudio/QuantumTrussSpacetime/main/QTS.lean" target="_blank" rel="noopener">Run the proofs yourself</a><a class="pill g" href="https://github.com/wwwourstudio/QuantumTrussSpacetime" target="_blank" rel="noopener">See the code</a></div>
   </div>
 </section>
 
 <section id="open" class="plain">
   <div class="wrap">
-    <div class="top2 rise"><h2>What could prove it wrong</h2></div>
+    <div class="top2"><h2>What could prove it wrong</h2></div>
     <div class="open3 rise">
       <div><h3>The grid still shows</h3><p>Nodes can hide your motion. Struts can’t. Nature shows no grid, and this is the strongest case against QTS.</p></div>
       <div><h3>Gravity’s strength</h3><p>QTS gives the shape of gravity but not its size. The same goes for the masses of particles.</p></div>
@@ -339,7 +347,7 @@
 </section>
 </main>
 
-<footer><div class="wrap"><a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="qmf" x1="5" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#3ee0e0"></stop><stop offset="1" stop-color="#b89dff"></stop></linearGradient></defs><path d="M16 3.2 L27 9.6 L27 22.4 L16 28.8 L5 22.4 L5 9.6 Z" stroke="url(#qmf)" stroke-width="1.5" stroke-linejoin="round"></path><g stroke="url(#qmf)" stroke-width="1" opacity="0.8"><path d="M16 3.2 L16 28.8"></path><path d="M5 9.6 L27 22.4"></path><path d="M27 9.6 L5 22.4"></path></g><g><circle cx="16" cy="3.2" r="2" fill="#3ee0e0"></circle><circle cx="27" cy="9.6" r="2" fill="#6fe6df"></circle><circle cx="27" cy="22.4" r="2" fill="#9db8ff"></circle><circle cx="16" cy="28.8" r="2" fill="#b89dff"></circle><circle cx="5" cy="22.4" r="2" fill="#7fc6ec"></circle><circle cx="5" cy="9.6" r="2" fill="#3ee0e0"></circle><circle cx="16" cy="16" r="2.7" fill="#eef3f8"></circle></g></svg> QTS</a><a href="full.html">Full theory</a><a href="https://github.com/wwwourstudio/QuantumTrussSpacetime" target="_blank" rel="noopener">GitHub</a><a href="https://docs.google.com/document/d/1l05_1tlBWUI6Li81EtVpgLNuCWezdxt-DtTrelxtnnk/edit?tab=t.0" target="_blank" rel="noopener">Original paper</a><a href="#feedback">Feedback</a></div></footer>
+<footer><div class="wrap"><a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="qmf" x1="5" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#3ee0e0"></stop><stop offset="1" stop-color="#b89dff"></stop></linearGradient></defs><path d="M16 3.2 L27 9.6 L27 22.4 L16 28.8 L5 22.4 L5 9.6 Z" stroke="url(#qmf)" stroke-width="1.5" stroke-linejoin="round"></path><g stroke="url(#qmf)" stroke-width="1" opacity="0.8"><path d="M16 3.2 L16 28.8"></path><path d="M5 9.6 L27 22.4"></path><path d="M27 9.6 L5 22.4"></path></g><g><circle cx="16" cy="3.2" r="2" fill="#3ee0e0"></circle><circle cx="27" cy="9.6" r="2" fill="#6fe6df"></circle><circle cx="27" cy="22.4" r="2" fill="#9db8ff"></circle><circle cx="16" cy="28.8" r="2" fill="#b89dff"></circle><circle cx="5" cy="22.4" r="2" fill="#7fc6ec"></circle><circle cx="5" cy="9.6" r="2" fill="#3ee0e0"></circle><circle cx="16" cy="16" r="2.7" fill="#eef3f8"></circle></g></svg> QTS</a><a href="https://github.com/wwwourstudio/QuantumTrussSpacetime" target="_blank" rel="noopener">GitHub</a><a href="https://docs.google.com/document/d/1l05_1tlBWUI6Li81EtVpgLNuCWezdxt-DtTrelxtnnk/edit?tab=t.0" target="_blank" rel="noopener">Original paper</a><a href="#feedback">Feedback</a></div></footer>
   <div data-audio="" data-collapsed="" aria-label="Audio narration" style="position:fixed; right:clamp(13px,3vw,26px); bottom:clamp(13px,3vw,26px); z-index:90;">
     <div data-audio-card="" style="display:flex; align-items:center; gap:11px; padding:8px; background:rgba(9,13,19,0.86); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(62,224,224,0.24); border-radius:100px; box-shadow:0 16px 44px rgba(0,0,0,0.55);">
       <button data-audio-toggle="" aria-label="Play narration" style="position:relative; flex:none; width:46px; height:46px; border-radius:50%; border:none; cursor:pointer; background:linear-gradient(145deg,#3ee0e0,#7fd6e6 45%,#b89dff); display:flex; align-items:center; justify-content:center; color:#06080c; box-shadow:0 0 18px rgba(62,224,224,0.4);">
@@ -383,8 +391,17 @@ const menu = o => { links.classList.toggle('open', o); burger.setAttribute('aria
 burger.onclick = () => menu(!links.classList.contains('open'));
 links.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+/* split a heading into words that can move one by one; a run of highlighted words keeps one sweep of colour */
+const words = (h, text) => {
+  if (text !== undefined) { if (h.dataset.t === text) return; h.dataset.t = text; h.textContent = text; }
+  [...h.childNodes].forEach(n => { const ws = n.textContent.trim().split(/\s+/).filter(Boolean), f = document.createDocumentFragment(), hi = n.nodeType === 1;
+    if (/^\s/.test(n.textContent)) f.append(' '); ws.forEach((w, i) => { const e = document.createElement(hi ? 'em' : 'span'); e.className = 'w'; e.textContent = w; if (hi && ws.length > 1) { e.style.backgroundSize = ws.length * 100 + '% 100%'; e.style.backgroundPosition = i / (ws.length - 1) * 100 + '% 0'; } f.append(e); if (i < ws.length - 1) f.append(' '); }); if (/\s$/.test(n.textContent)) f.append(' '); n.replaceWith(f); });
+};
+document.querySelectorAll('.story h2, .plain h2').forEach(h => words(h));
+document.querySelectorAll('.qa, .open3').forEach(g => { g.classList.remove('rise'); [...g.children].forEach((e, i) => { e.classList.add('rise'); e.style.setProperty('--i', g.className === 'qa' ? i % 6 : i); }); });
+document.querySelectorAll('.plain h2').forEach(h => { h.classList.add('wr'); h.querySelectorAll('.w').forEach((w, i) => w.style.setProperty('--i', i)); });
 const io = new IntersectionObserver(es => es.forEach(e => { const t = e.target; t.classList.toggle('in', e.isIntersecting); t.classList.toggle('up', !e.isIntersecting && e.boundingClientRect.top < 0); }), { threshold: 0, rootMargin: '-9% 0px -9% 0px' });
-document.querySelectorAll('.rise').forEach(e => io.observe(e));
+document.querySelectorAll('.rise, .wr').forEach(e => io.observe(e));
 $('fb').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target.elements;
   location.href = 'mailto:wwwourstudio@gmail.com?subject=' + encodeURIComponent('QTS Email') + '&body=' + encodeURIComponent([f.msg.value.trim(), '', 'From: ' + f.name.value.trim(), 'Reply to: ' + f.email.value.trim()].join('\n'));
@@ -409,17 +426,17 @@ if (T) try {
 const narrow = matchMedia('(max-width:920px) and (max-aspect-ratio:3/2), (max-width:600px)'), small = () => narrow.matches;
 /* One canvas sits behind the whole page. Each section's model is placed in the free space next to
    its text, builds itself as the section arrives, and flies apart as the section leaves. */
-const view = { W: 1, H: 1, d: 1, q: 1, y: scrollY, to: scrollY, dirty: true };
+const view = { W: 1, H: 1, d: 1, q: 1, y: scrollY, to: scrollY, v: 0, dirty: true };
 const ring = (r, y = 0) => Array.from({ length: 12 }, (_, i) => new T.Vector3(r * Math.cos(i * 0.5236), y, r * Math.sin(i * 0.5236)));
 const box = (x0, x1, y, z) => [x0, x1].flatMap(a => [-y, y].flatMap(b => [-z, z].map(c => new T.Vector3(a, b, c))));
 const ball = r => [0, 0.5, 0.85, 1].flatMap(h => [h, -h].flatMap(k => ring(r * Math.sqrt(1 - h * h), r * k)));
 let making = null;
-function stage(name, { fov = 38, dir = [0, 0.3, 1], turn = 0.4, tilt = 0.25, fits = [], fog = [2.5, 22], spin = 0.4, amp = 2.4 } = {}) {
+function stage(name, { fov = 38, dir = [0, 0.3, 1], turn = 0.4, tilt = 0.25, fits = [], fog = [2.5, 22], spin = 0.4, amp = 3, pull = 0, lean = 0.1, queue = null } = {}) {
   const el = document.querySelector('[data-gl="' + name + '"]'); if (!gl || !el) return null;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(fov, 1, 0.1, 200), root = new T.Group();
   scene.environment = env; scene.fog = new T.Fog(BG, 6, 30); scene.add(root);
   scene.add(new T.AmbientLight(0xffffff, 0.3)); const k = new T.DirectionalLight(0xffffff, 1.0); k.position.set(3, 6, 5); scene.add(k);
-  const s = { name, el, sec: el.closest('.stage'), scene, cam, root, dir: new T.Vector3(...dir).normalize(), tilt, turn, spin, fog, fits, fi: 0, u: { uIn: { value: 0 }, uOut: { value: 0 }, uAmp: { value: amp } }, on: false, a: 0, x: 0, p: 0, yaw: 0, pitch: 0, ty: 0, tp: 0, t: 0, tick: null, goal: null, now: null };
+  const s = { name, el, sec: el.closest('.stage'), scene, cam, root, dir: new T.Vector3(...dir).normalize(), tilt, turn, spin, lean, queue, fog, fits, fi: 0, u: { uIn: { value: 0 }, uOut: { value: 0 }, uAmp: { value: amp }, uPull: { value: pull }, uFrom: { value: new T.Vector3() }, uTo: { value: new T.Vector3() } }, on: false, a: 0, x: 0, p: 0, yaw: 0, pitch: 0, ty: 0, tp: 0, t: 0, tick: null, goal: null, now: null };
   s.pin = s.sec.querySelector('.pin'); s.txt = s.sec.querySelector('.txt'); making = s;
   if (turn) {
     let drag = null;
@@ -431,10 +448,10 @@ function stage(name, { fov = 38, dir = [0, 0.3, 1], turn = 0.4, tilt = 0.25, fit
   s.draw = () => {
     const c = calm(), g = s.goal[s.fi] || s.goal[0]; if (!s.now || c) s.now = Object.assign({}, g); else for (const n of ['d', 'x', 'y']) s.now[n] += (g[n] - s.now[n]) * 0.07;
     s.yaw += (s.ty - s.yaw) * (c ? 1 : 0.1); s.pitch += (s.tp - s.pitch) * (c ? 1 : 0.1);
-    root.rotation.set(tilt + s.pitch, s.yaw + (c ? turn * 0.4 : Math.sin(s.t * 0.16) * turn + (s.p - 0.5) * 2 * spin), 0);
-    const d = s.now.d * (name === 'hero' ? 1 - 0.5 * s.x : 1 + 0.25 * (1 - s.a)), { W, H } = view; s.u.uIn.value = s.a; s.u.uOut.value = s.x;
+    const sw = ease(s.p) - 0.5; root.rotation.set(tilt + s.pitch + (c ? 0 : sw * 2 * lean + clamp(view.v * 0.035, -0.12, 0.12)), s.yaw + (c ? turn * 0.4 : Math.sin(s.t * 0.16) * turn + sw * 2 * spin), 0);
+    const d = s.now.d * (name === 'hero' ? 1 - 0.3 * ease(s.x) + 0.35 * Math.pow(1 - s.a, 3) : 1 + 0.18 * Math.pow(1 - s.a, 3) + 0.12 * s.x * s.x), { W, H } = view; s.u.uIn.value = s.a; s.u.uOut.value = s.x;
     cam.position.copy(s.dir).multiplyScalar(d); cam.lookAt(0, 0, 0); scene.fog.near = d - fog[0]; scene.fog.far = d + fog[1];
-    cam.setViewOffset(W, H, -s.now.x, -(s.now.y + (1 - s.a) * 0.1 * H - s.x * 0.1 * H), W, H); cam.updateProjectionMatrix();
+    cam.setViewOffset(W, H, -s.now.x, -(s.now.y + Math.pow(1 - s.a, 3) * 0.06 * H - Math.pow(s.x, 3) * 0.06 * H), W, H); cam.updateProjectionMatrix();
     gl.clearDepth(); gl.render(scene, cam);
   };
   scenes.push(s); return s;
@@ -444,34 +461,48 @@ function frameUp(s, pts, z) {
   const { W, H } = view, c = s.cam, e = new T.Euler(), v = new T.Vector3(), w = Math.max(60, z[2] - z[0]), h = Math.max(60, z[3] - z[1]), far = Math.max(...pts.map(p => p.length()));
   const q = s.turn + s.spin, yaws = s.turn ? [-q, -q / 2, 0, q / 2, q] : [0]; c.clearViewOffset(); c.aspect = W / H; c.updateProjectionMatrix();
   const span = d => { c.position.copy(s.dir).multiplyScalar(d); c.lookAt(0, 0, 0); c.updateMatrixWorld(); let a = 1e9, b = -1e9, f = 1e9, g = -1e9;
-    yaws.forEach(y => { e.set(s.tilt, y, 0); pts.forEach(p => { v.copy(p).applyEuler(e).project(c); a = Math.min(a, v.x); b = Math.max(b, v.x); f = Math.min(f, -v.y); g = Math.max(g, -v.y); }); }); return [a * W / 2, b * W / 2, f * H / 2, g * H / 2]; };
+    yaws.forEach(y => { [-1, 1].forEach(n => { e.set(s.tilt + n * s.lean, y, 0); pts.forEach(p => { v.copy(p).applyEuler(e).project(c); a = Math.min(a, v.x); b = Math.max(b, v.x); f = Math.min(f, -v.y); g = Math.max(g, -v.y); }); }); }); return [a * W / 2, b * W / 2, f * H / 2, g * H / 2]; };
   let lo = far + 0.6, hi = 90; for (let i = 0; i < 26; i++) { const m = (lo + hi) / 2, r = span(m); if (r[1] - r[0] > w || r[3] - r[2] > h) lo = m; else hi = m; }
   const r = span(hi); return { d: hi, x: (z[0] + z[2]) / 2 - W / 2 - (r[0] + r[1]) / 2, y: (z[1] + z[3]) / 2 - H / 2 - (r[2] + r[3]) / 2 };
 }
-/* struts and nodes fly in, turn, and lock into place; the order comes from aSeed.x */
+/* struts and nodes stream in from where the last model stood, turn, flash and lock into place.
+   aSeed = (turn in the queue when arriving, a random number, turn in the queue when leaving) */
 function fly(mat, s = making) {
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, s.u);
-    sh.vertexShader = 'attribute vec2 aSeed;\nuniform float uIn, uOut, uAmp;\n' + sh.vertexShader.replace('#include <project_vertex>', `
+    sh.vertexShader = 'attribute vec3 aSeed;\nuniform float uIn, uOut, uAmp, uPull;\nuniform vec3 uFrom, uTo;\n' + sh.vertexShader.replace('#include <project_vertex>', `
       vec3 ic = instanceMatrix[3].xyz, ip = (instanceMatrix * vec4(transformed, 1.0)).xyz;
       vec3 rd = fract(sin(aSeed.y * vec3(127.1, 311.7, 74.7) + 1.7) * 437.58) - 0.5;
-      float o = aSeed.x * 0.6, ki = smoothstep(o, o + 0.4, uIn), ko = smoothstep(o, o + 0.4, uOut), a = 1.0 - ki;
-      ip = ic + (ip - ic) * ki * (1.0 - ko);
-      float an = a * a * 1.4 - ko * ko * 1.1, cs = cos(an), sn = sin(an); ip.xz = mat2(cs, sn, -sn, cs) * ip.xz;
-      ip += (rd * 2.2 + vec3(0.0, -0.7, 0.0)) * uAmp * a * a + (rd * 2.2 + vec3(0.0, 0.9, 0.0)) * uAmp * ko * ko;
-      vec4 mvPosition = modelViewMatrix * vec4(ip, 1.0); gl_Position = projectionMatrix * mvPosition;`);
+      float oi = aSeed.x * 0.52, oo = aSeed.z * 0.52, ki = clamp((uIn - oi) / 0.48, 0.0, 1.0), ko = clamp((uOut - oo) / 0.48, 0.0, 1.0);
+      float a = 1.0 - ki; a = a * a * a; float b = ko * ko * ko, lock = 1.0 + 0.55 * sin(3.1416 * smoothstep(0.55, 1.0, ki));
+      float size = smoothstep(0.0, 0.3, ki) * mix(lock, 1.0, step(1.0, ki)) * (1.0 - smoothstep(0.6, 1.0, ko));
+      ip = ic + (ip - ic) * size;
+      ip = mix(ip, ip * 0.06, b * uPull);
+      float an = a * 1.7 - b * 1.7, cs = cos(an), sn = sin(an); ip.xz = mat2(cs, sn, -sn, cs) * ip.xz;
+      ip += rd * uAmp * (a + b * (1.0 - 0.75 * uPull));
+      vec4 mvPosition = modelViewMatrix * vec4(ip, 1.0);
+      float arc = 1.0 + rd.y * 0.8; mvPosition.xyz += uFrom * a * arc + uTo * b * arc; mvPosition.z += (a * (1.0 - a) + b * (1.0 - b)) * (1.4 + rd.x * 3.0);
+      gl_Position = projectionMatrix * mvPosition;
+      #ifdef USE_INSTANCING_COLOR
+        vColor = mix(vColor, vec3(0.8, 0.97, 1.0), 0.6 * clamp(sin(3.1416 * smoothstep(0.35, 1.0, ki)) * step(ki, 0.999) + smoothstep(0.0, 0.4, ko) * (1.0 - ko), 0.0, 1.0));
+      #endif`);
   };
   return mat;
 }
-const seeds = (g, n) => { const a = new Float32Array(n * 2); for (let i = 0; i < n; i++) { a[2 * i] = clamp(i / n * 0.75 + Math.random() * 0.25, 0, 1); a[2 * i + 1] = Math.random(); } g.setAttribute('aSeed', new T.InstancedBufferAttribute(a, 2)); };
+const seeds = (g, n) => { const a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[3 * i] = a[3 * i + 2] = i / n; a[3 * i + 1] = Math.random(); } g.setAttribute('aSeed', new T.InstancedBufferAttribute(a, 3)); };
+/* put the pieces in a queue that means something: s.queue(place) gives [arrive, leave], each 0 to 1 */
+function queueUp(s) {
+  const m = new T.Matrix4(), v = new T.Vector3(); s.tick(0, 0);
+  s.root.traverse(o => { if (!o.isInstancedMesh || !s.queue) return; const q = o.geometry.attributes.aSeed; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m); v.setFromMatrixPosition(m); const r = s.queue(v), w = (q.getY(i) - 0.5) * 0.14; q.setX(i, clamp(r[0] * 0.9 + 0.05 + w, 0, 1)); q.setZ(i, clamp(r[1] * 0.9 + 0.05 + w, 0, 1)); } q.needsUpdate = true; });
+}
 /* lights only fade, except the history dots, which also scatter */
 function fade(mat, scatter, s = making) {
   if (!s) return mat;
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, s.u, { uSc: { value: scatter ? 1 : 0 } });
-    sh.vertexShader = 'uniform float uIn, uOut, uSc;\n' + sh.vertexShader.replace('#include <project_vertex>', `
+    sh.vertexShader = 'uniform float uIn, uOut, uSc;\nuniform vec3 uFrom, uTo;\n' + sh.vertexShader.replace('#include <project_vertex>', `
       float a = 1.0 - uIn; vec3 rd = fract(sin(dot(position.xy, vec2(12.9, 78.2)) + vec3(1.0, 2.0, 3.0)) * 43.7) - 0.5;
-      transformed += uSc * (transformed * 1.6 * a + vec3(rd.x * 9.0, rd.y * 4.0 + 4.0, rd.z * 9.0) * uOut * uOut + vec3(0.0, -2.0, 0.0) * a * a);\n#include <project_vertex>`);
+      transformed += uSc * (transformed * 1.4 * a * a + vec3(rd.x * 9.0, rd.y * 4.0 + 3.0, rd.z * 9.0) * uOut * uOut);\n#include <project_vertex>\nmvPosition.xyz += uSc * uFrom * a * a * a * (1.0 + rd.y); gl_Position = projectionMatrix * mvPosition;`);
     sh.fragmentShader = 'uniform float uIn, uOut;\n' + sh.fragmentShader.replace('#include <premultiplied_alpha_fragment>', 'gl_FragColor.a *= smoothstep(0.35, 1.0, uIn) * (1.0 - smoothstep(0.0, 0.7, uOut));\n#include <premultiplied_alpha_fragment>');
   };
   return mat;
@@ -509,7 +540,7 @@ const grad = t => cA.setHex(CY).lerp(new T.Color(VI), clamp(t, 0, 1));
 
 /* ---------- hero: a truss sphere held by wormhole struts ---------- */
 (() => {
-  const s = stage('hero', { dir: [0, 0.05, 1], turn: 0, tilt: 0.12, spin: 0, fits: gl ? [ball(2.06)] : [], fog: [2, 3.9], amp: 3 }); if (!s) return;
+  const s = stage('hero', { dir: [0, 0.05, 1], turn: 0, tilt: 0.12, spin: 0, fits: gl ? [ball(2.06)] : [], fog: [2, 3.9], amp: 4, lean: 0, queue: v => [0.5 + v.y * 0.25, 0.5 - v.y * 0.25] }); if (!s) return;
   const { v, e } = ico(2), R = 1.95, P = v.map(p => p.clone()), g = new T.Group(); s.root.add(g); 
   const tb = tubes(e.length, 0.0125, metal(0xffffff)), nd = balls(v.length, 0.036, metal(0xffffff, { roughness: 0.18 }), 12), halo = glow(v.length, 0.2, CY); halo.material.opacity = 0.5; g.add(tb, nd, halo);
   v.forEach((p, i) => nd.setColorAt(i, grad(0.5 - p.y * 0.6))); e.forEach(([a, b], i) => tb.setColorAt(i, grad(0.5 - (v[a].y + v[b].y) * 0.3)));
@@ -534,7 +565,7 @@ const grad = t => cA.setHex(CY).lerp(new T.Color(VI), clamp(t, 0, 1));
 /* ---------- the wormhole you hold open ---------- */
 (() => {
   const sl = $('k'), A = 0.6, M = 27, W = 36; let r = 1, k = +sl.value, shut = false, flash = 0, auto = 0;
-  const s = stage('worm', { dir: [0, 0.32, 1], turn: 0.5, tilt: 0.1, fits: gl ? [[...ring(3.46, 1.62), ...ring(3.46, -1.62)]] : [] });
+  const s = stage('worm', { pull: 1, queue: v => { const r = Math.hypot(v.x, v.z) / 3.46; return [r, 1 - r]; }, dir: [0, 0.32, 1], turn: 0.5, tilt: 0.1, fits: gl ? [[...ring(3.46, 1.62), ...ring(3.46, -1.62)]] : [] });
   const say = () => {
     set('kv', k < 4.05 ? 'too loose' : k < 5 ? 'only just' : 'firm');
     set('ks', shut ? 'Snapped shut. Holding harder won’t reopen it.' : k < 4.05 ? 'It’s closing…' : 'Open and steady.'); set('kb', shut ? 'Open it again' : 'Let go');
@@ -569,7 +600,7 @@ const grad = t => cA.setHex(CY).lerp(new T.Color(VI), clamp(t, 0, 1));
 /* ---------- gravity ---------- */
 (() => {
   const sl = $('g'), say = () => { const m = +sl.value; set('gs', m < 4 ? 'No mass. Everything goes straight.' : m < 40 ? 'A gentle pull.' : m < 80 ? 'The lattice crowds in.' : 'A deep well. Light swerves hard.'); };
-  const s = stage('grav', { dir: [0, 0.17, 1], turn: 0.35, tilt: 0.24, spin: 0.3, fits: gl ? [[...box(-3.35, 3.35, 2, 1.35), V(-3.5, 1.2, 0.35), V(3.5, -0.4, 0.35)]] : [] }); sl.oninput = () => { say(); if (s) s.dirty = true; }; say(); if (!s) return;
+  const s = stage('grav', { pull: 1, queue: v => { const r = Math.min(1, v.length() / 4); return [1 - r, r]; }, dir: [0, 0.17, 1], turn: 0.35, tilt: 0.24, spin: 0.3, fits: gl ? [[...box(-3.35, 3.35, 2, 1.35), V(-3.5, 1.2, 0.35), V(3.5, -0.4, 0.35)]] : [] }); sl.oninput = () => { say(); if (s) s.dirty = true; }; say(); if (!s) return;
   const X = 11, Y = 7, Z = 5, id = (i, j, k) => (i * Y + j) * Z + k, H = 0.66, P0 = [], E = [];
   for (let i = 0; i < X; i++) for (let j = 0; j < Y; j++) for (let k = 0; k < Z; k++) { P0.push(V((i - 5) * H, (j - 3) * H, (k - 2) * H)); if (i + 1 < X) E.push([id(i, j, k), id(i + 1, j, k)]); if (j + 1 < Y) E.push([id(i, j, k), id(i, j + 1, k)]); if (k + 1 < Z) E.push([id(i, j, k), id(i, j, k + 1)]); }
   const P = P0.map(p => p.clone()), tb = tubes(E.length, 0.0085, metal(0xffffff, { transparent: true, opacity: 0.6 }), 5), nd = balls(P.length, 0.024, metal(0xffffff), 6); s.root.add(tb, nd);
@@ -593,7 +624,7 @@ const grad = t => cA.setHex(CY).lerp(new T.Color(VI), clamp(t, 0, 1));
 (() => {
   const sl = $('v'), N = 20; let u = 0;
   const say = () => { const R = +sl.value, tau = 2 * Math.sqrt(R * (N - R)), v = (2 * R - N) / N; set('vv', Math.round(v * 100) + '% of light speed'); set('t0', N.toFixed(1)); set('t1', tau.toFixed(1)); set('vs', R === 10 ? 'Both stand still, so the clocks agree.' : R === N ? 'This is light. It never turns, so no time passes.' : 'The traveller is ' + (N - tau).toFixed(1) + ' years younger.'); return tau; };
-  const s = stage('time', { dir: [0.03, 0.04, 1], turn: 0.28, tilt: 0.05, spin: 0.22, fits: gl ? [box(-2.85, 3.28, 2.56, 0.56)] : [] }); sl.oninput = () => { say(); if (s) { build(); s.dirty = true; } }; say(); if (!s) return;
+  const s = stage('time', { queue: v => [0.5 + v.y / 5.2, 0.5 + v.y / 5.2], lean: 0.05, dir: [0.03, 0.04, 1], turn: 0.28, tilt: 0.05, spin: 0.22, fits: gl ? [box(-2.85, 3.28, 2.56, 0.56)] : [] }); sl.oninput = () => { say(); if (s) { build(); s.dirty = true; } }; say(); if (!s) return;
   const h = 0.25, at = (x, t, z = 0) => V((x - 5) * h * 0.86, (t - N / 2) * h, z), E = [], B = [];
   for (let t = 0; t <= N; t++) for (let x = -8; x <= 20; x++) if ((x + t) % 2 === 0) { B.push([x, t]); if (t < N) { if (x < 20) E.push([x, t, x + 1, t + 1]); if (x > -8) E.push([x, t, x - 1, t + 1]); } }
   const deep = [-0.55, 0, 0.55], tb = tubes(E.length * 3, 0.006, metal(0x7fa6c0, { transparent: true, opacity: 0.5 }), 4), nd = balls(B.length * 3, 0.016, metal(0x9fd6e4), 6);
@@ -612,7 +643,7 @@ const grad = t => cA.setHex(CY).lerp(new T.Color(VI), clamp(t, 0, 1));
   const hits = f => f.filter((y, x) => x === y).length, roll = () => Array.from({ length: n }, () => Math.floor(Math.random() * n));
   const say = () => { const h = hits(F); set('l0', String(h)); set('l1', (sum / cnt).toFixed(2)); set('ls', (h ? h === 1 ? 'One consistent story.' : h + ' consistent stories.' : 'A paradox. This loop can’t happen.') + ' ' + cnt + (cnt === 1 ? ' loop tried.' : ' loops tried.')); };
   const go = q => { for (let i = 0; i < q; i++) { F = roll(); sum += hits(F); cnt++; } pulse = 1; say(); if (s) { build(); s.dirty = true; } };
-  const s = stage('loop', { dir: [0, 0.44, 1], turn: 0.5, tilt: 0.2, fits: gl ? [[...ring(3.07), ...ring(2.3, 0.82), ...ring(2.3, -0.82)]] : [] });
+  const s = stage('loop', { queue: v => { const q = (Math.atan2(v.z, v.x) / 6.2832 + 1) % 1; return [q, q]; }, dir: [0, 0.44, 1], turn: 0.5, tilt: 0.2, fits: gl ? [[...ring(3.07), ...ring(2.3, 0.82), ...ring(2.3, -0.82)]] : [] });
   $('lb').onclick = () => go(1); $('lb2').onclick = () => go(100); sum = hits(F); cnt = 1; say(); if (!s) return;
   const Q = 96, R = 2.25, r = 0.52, st = Array.from({ length: n }, () => ({ pts: Array.from({ length: Q + 1 }, () => V(0, 0, 0)) })), tb = tubes(Q * n, 0.036, metal(0xffffff, { roughness: 0.2 }), 8); s.root.add(tb);
   const place = (a, b, o) => { const w = R + r * Math.cos(b); return o.set(w * Math.cos(a), r * Math.sin(b), w * Math.sin(a)); };
@@ -631,7 +662,7 @@ const grad = t => cA.setHex(CY).lerp(new T.Color(VI), clamp(t, 0, 1));
 
 /* ---------- ripples ---------- */
 (() => {
-  const s = stage('wave', { dir: [0, 0.6, 1], turn: 0.25, tilt: 0.14, spin: 0.25, fits: gl ? [box(-3.22, 3.22, 0.45, 3.22)] : [] }), N = 45; if (!s) { $('wb').disabled = true; return; }
+  const s = stage('wave', { queue: v => { const r = Math.hypot(v.x, v.z) / 4.5; return [r, r]; }, dir: [0, 0.6, 1], turn: 0.25, tilt: 0.14, spin: 0.25, fits: gl ? [box(-3.22, 3.22, 0.45, 3.22)] : [] }), N = 45; if (!s) { $('wb').disabled = true; return; }
   let a = new Float32Array(N * N), b = new Float32Array(N * N), c = new Float32Array(N * N), acc = 0, next = 0.6, fl = 0; const h = 0.145, P = Array.from({ length: N * N }, (_, i) => V((i % N - 22) * h, 0, (Math.floor(i / N) - 22) * h));
   const E = []; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x; if (x + 1 < N) E.push([i, i + 1]); if (y + 1 < N) E.push([i, i + N]); }
   const tb = tubes(E.length, 0.0085, metal(0xffffff), 4), nd = balls(N * N, 0.021, metal(0xffffff, { roughness: 0.2 }), 6), gw = glow(1, 3, 0xffffff); s.root.add(tb, nd, gw);
@@ -648,7 +679,7 @@ const grad = t => cA.setHex(CY).lerp(new T.Color(VI), clamp(t, 0, 1));
 (() => {
   const S = [['Spark', 'It starts as one point', 'Everything there is, packed into a single spark.'], ['Stretch', 'Then the truss unfolds', 'In a tiny fraction of a second, space stretches into a lattice.'], ['Galaxies', 'Matter gathers', 'Extra nodes pull in more, and galaxies light up.'], ['Worlds', 'Worlds form', 'Nine billion years in, dust around a young Sun becomes the Earth.'], ['Ripple', 'And space still rings', 'In 2015, we first felt a ripple in space pass through the Earth.']];
   const box = $('stops'), bs = S.map(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = n + '<i></i>'; b.onclick = () => { if (!s) { cur = i; show(); return; } const e = $('history'), y = e.getBoundingClientRect().top + scrollY; scrollTo({ top: y + (e.offsetHeight - innerHeight) * (i + 0.55) / 5, behavior: calm() ? 'auto' : 'smooth' }); }; box.appendChild(b); return b; });
-  let cur = 0; const show = () => { set('hh', S[cur][1]); set('hp', S[cur][2]); bs.forEach((b, i) => { b.setAttribute('aria-pressed', i === cur); }); };
+  let cur = 0; const show = up => { words($('hh'), S[cur][1]); set('hp', S[cur][2]); if (up !== undefined && !calm()) ['hh', 'hp'].forEach((id, k) => { const e = $(id), d = up ? 26 : -26; (k ? [e] : [...e.children]).forEach((w, j) => w.animate && w.animate([{ opacity: 0, transform: 'translateY(' + d + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: k ? 130 : j * 45, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); }); bs.forEach((b, i) => { b.setAttribute('aria-pressed', i === cur); }); };
   const s = stage('hist', { dir: [0, 0.18, 1], turn: 0.4, tilt: 0.16, spin: 0.2, fits: gl ? [ball(1.5), [...ring(2.75, 1.75), ...ring(2.75, -1.75)], ring(3.5), [...ring(3.0, 0.3), ...ring(3.0, -0.3), ...ball(1.47)], ring(3.7, 0.2)] : [] }); show(); if (!s) return;
   const N = small() ? 6000 : 12000, sh = S.map(() => new Float32Array(N * 3)), co = S.map(() => new Float32Array(N * 3)), rnd = () => Math.random(), ga = () => (rnd() + rnd() + rnd() - 1.5) / 1.5, tmp = new T.Color();
   const put = (q, i, x, y, z, c, k = 1) => { sh[q].set([x, y, z], i * 3); tmp.setHex(c).multiplyScalar(k); co[q].set([tmp.r, tmp.g, tmp.b], i * 3); };
@@ -661,11 +692,15 @@ const grad = t => cA.setHex(CY).lerp(new T.Color(VI), clamp(t, 0, 1));
   }
   const g = new T.BufferGeometry(), pos = new Float32Array(sh[0]), col = new Float32Array(co[0]); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3));
   const pt = new T.Points(g, fade(new T.PointsMaterial({ size: 0.055, map: dot, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false }), true)); pt.frustumCulled = false; s.root.add(pt);
-  s.scrub = p => { const q = clamp(p * 5, 0, 4.999), i = Math.floor(q); if (i !== cur) { cur = i; s.fi = i; show(); s.dirty = true; } bs.forEach((b, j) => { const v = j < i ? 1 : j > i ? 0 : q - i; if (b.v !== v) { b.v = v; b.lastChild.style.transform = 'scaleX(' + v.toFixed(3) + ')'; } }); };
+  let q5 = 0; const stag = Float32Array.from({ length: N }, () => rnd());
+  s.scrub = p => { q5 = clamp(p * 5, 0, 4.999); const i = Math.floor(q5); if (i !== cur) { const up = i > cur; cur = i; show(up); s.dirty = true; } bs.forEach((b, j) => { const v = j < i ? 1 : j > i ? 0 : q5 - i; if (b.v !== v) { b.v = v; b.lastChild.style.transform = 'scaleX(' + v.toFixed(3) + ')'; } }); };
   s.tick = (t, dt) => {
-    const a = sh[cur], c = co[cur], k = calm() ? 1 : 1 - Math.exp(-dt * 3.2);
-    for (let i = 0; i < N * 3; i += 3) { const f = calm() ? 1 : k * (0.5 + (i % 97) / 97); let ty = a[i + 1]; if (cur === 4) { const d = Math.hypot(a[i], a[i + 2]); ty = 0.42 * Math.cos(d * 3.6 - t * 3) * Math.exp(-d * 0.35); } pos[i] += (a[i] - pos[i]) * f; pos[i + 1] += (ty - pos[i + 1]) * f; pos[i + 2] += (a[i + 2] - pos[i + 2]) * f; col[i] += (c[i] - col[i]) * f; col[i + 1] += (c[i + 1] - col[i + 1]) * f; col[i + 2] += (c[i + 2] - col[i + 2]) * f; }
-    g.attributes.position.needsUpdate = g.attributes.color.needsUpdate = true; pt.rotation.y = calm() ? 0 : t * 0.13; pt.material.size = mix(pt.material.size, (cur === 1 ? 0.125 : cur === 0 || cur === 3 ? 0.1 : 0.08) * (small() ? 1.7 : 1), calm() ? 1 : 0.06);
+    // half-way between two steps the points swirl from one shape to the other; scroll back and they return
+    const n = clamp(Math.round(q5), 1, 4), h = calm() ? (q5 >= n ? 1 : 0) : clamp((q5 - n + 0.24) / 0.48, 0, 1), A = sh[n - 1], B = sh[n], Ca = co[n - 1], Cb = co[n], wave = (x, z) => { const d = Math.hypot(x, z); return 0.42 * Math.cos(d * 3.6 - t * 3) * Math.exp(-d * 0.35); };
+    s.fi = h < 0.04 ? n - 1 : h > 0.96 || s.goal[n].d > s.goal[n - 1].d ? n : n - 1;
+    for (let j = 0; j < N; j++) { const i = j * 3, f = ease(clamp(h * 1.6 - stag[j] * 0.6, 0, 1)), m = 4 * f * (1 - f), x = mix(A[i], B[i], f), z = mix(A[i + 2], B[i + 2], f), y = mix(A[i + 1], n === 4 ? wave(B[i], B[i + 2]) : B[i + 1], f), r = m * (0.5 + 0.9 * stag[j]), c = Math.cos(r), e = Math.sin(r), k = 1 + m * 0.12 * (stag[j] - 0.7);
+      pos[i] = (x * c - z * e) * k; pos[i + 1] = y * k + m * 0.3 * (stag[j] - 0.5); pos[i + 2] = (x * e + z * c) * k; for (let w = 0; w < 3; w++) col[i + w] = mix(Ca[i + w], Cb[i + w], f) * (1 + m * 0.5); }
+    g.attributes.position.needsUpdate = g.attributes.color.needsUpdate = true; pt.rotation.y = calm() ? 0 : t * 0.13; const sz = k => k === 1 ? 0.125 : k === 2 || k === 4 ? 0.08 : 0.1; pt.material.size = mix(sz(n - 1), sz(n), h) * (small() ? 1.7 : 1);
   };
 })();
 
@@ -675,6 +710,9 @@ const navs = [...links.querySelectorAll('a[href^="#"]')].map(a => ({ a, sec: doc
 if (gl && scenes.length) {
   doc.classList.add('gl3'); const cv = gl.domElement; cv.id = 'sky'; cv.setAttribute('aria-hidden', 'true'); document.body.prepend(cv); gl.autoClear = false;
   const bg = new T.Scene(), bc = new T.PerspectiveCamera(50, 1, 0.1, 200); making = null; const st = stars(900, 40); st.material.opacity = 0.6; bg.add(st);
+  const LN = 260, la = new Float32Array(LN * 6), le = new Float32Array(LN * 2), lg = new T.BufferGeometry(); for (let i = 0; i < LN; i++) { const z = -6 - Math.random() * 16, x = (Math.random() - 0.5) * -z * 2.4, y = (Math.random() - 0.5) * 44 - 6; la.set([x, y, z, x, y, z], i * 6); le[2 * i + 1] = 1; }
+  lg.setAttribute('position', new T.BufferAttribute(la, 3)); lg.setAttribute('e', new T.BufferAttribute(le, 1));
+  const lu = { v: { value: 0 } }, streak = new T.LineSegments(lg, new T.ShaderMaterial({ uniforms: lu, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'attribute float e; uniform float v; varying float q; void main() { q = e; vec3 p = position; p.y -= e * v; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }', fragmentShader: 'uniform float v; varying float q; void main() { gl_FragColor = vec4(0.45, 0.78, 0.9, (1.0 - q) * min(0.34, abs(v) * 0.3)); }' })); streak.frustumCulled = false; bg.add(streak);
   const zone = o => {
     const { W, H } = view, vh = innerHeight, p = o.pin.getBoundingClientRect(), id = o.sec.id;
     if (id === 'top') { const h = o.sec.querySelector('h1').getBoundingClientRect(); return small() ? [14, 70, W - 14, Math.max(vh * 0.3, h.top - p.top + 26)] : [W * 0.5, 84, W - Math.max(24, W * 0.035), vh - 30]; }
@@ -686,25 +724,41 @@ if (gl && scenes.length) {
     view.W = cv.clientWidth; view.H = cv.clientHeight; const { W, H } = view; if (!W || !H) return;
     view.d = Math.min(devicePixelRatio || 1, 2) * view.q; if (W * H * view.d * view.d > 4.2e6) view.d = Math.sqrt(4.2e6 / (W * H)); gl.setPixelRatio(view.d); gl.setSize(W, H, false); bc.aspect = W / H; bc.updateProjectionMatrix();
     stories.forEach(o => { if (!o.sec.classList.contains('story')) return; const h = o.txt.offsetHeight, vh = innerHeight; o.sec.style.setProperty('--pin', Math.round(h > vh - 130 ? vh - h - 28 : (vh - h) / 2 + 24) + 'px'); });
-    stories.forEach(o => { const r = o.sec.getBoundingClientRect(); o.top = r.top + scrollY; o.h = r.height; if (o.txt) o.tt = o.txt.getBoundingClientRect().top + scrollY - (o.ty || 0); if (o.s) { const z = zone(o); o.s.goal = o.s.fits.map(p => frameUp(o.s, p, z)); if (!o.s.on) o.s.now = null; } });
+    stories.forEach(o => { const r = o.sec.getBoundingClientRect(); o.top = r.top + scrollY; o.h = r.height; if (o.txt) o.tt = o.txt.getBoundingClientRect().top + scrollY; if (o.s) { const z = zone(o); o.s.goal = o.s.fits.map(p => frameUp(o.s, p, z)); if (!o.s.on) o.s.now = null; } });
+    // pieces travel between the places where neighbouring models stand
+    scenes.forEach((s, i) => { const g = s.goal[0], up = 2 * g.d * Math.tan(s.cam.fov * Math.PI / 360) / H, to = (o, e) => o ? clamp((o.goal[e ? 0 : o.goal.length - 1].x - g.x) * up * 0.8, -7, 7) : 0; s.u.uFrom.value.set(to(scenes[i - 1]), -H * up * (small() ? 0.34 : 0.2), 0); s.u.uTo.value.set(s.pull ? 0 : to(scenes[i + 1], 1), H * up * 0.16, 0); });
+    { const e = document.querySelector('[data-boost]').parentElement, k = document.querySelector('[data-boost]'); view.panel = e.getBoundingClientRect().top + scrollY + k.offsetTop - e.offsetTop; }
     navs.forEach(n => { const r = n.sec.getBoundingClientRect(); n.top = r.top + scrollY; n.end = n.top + r.height; }); view.dirty = true;
   };
   let wait = 0; const later = () => { clearTimeout(wait); wait = setTimeout(measure, 60); };
   let lw = innerWidth, lh = innerHeight; addEventListener('resize', () => { if (small() && innerWidth === lw && Math.abs(innerHeight - lh) < 130) return; lw = innerWidth; lh = innerHeight; later(); });
   const ro = new ResizeObserver(later); ro.observe(document.querySelector('main')); document.querySelectorAll('.txt').forEach(e => ro.observe(e)); document.fonts && document.fonts.ready.then(later);
-  measure();
+  measure(); scenes.forEach(queueUp);
+  // everything that moves with a section, in the order in which it moves
+  stories.forEach(o => { const t = o.txt; o.parts = t ? [...t.querySelectorAll('h2 .w'), ...[...t.children].slice(1)] : o.sec.id === 'top' ? [...o.sec.querySelectorAll('h1 > span, .in > :not(h1)')] : [o.pin]; });
+  const move = (o, i, q, hero) => {
+    const key = i.toFixed(3) + q.toFixed(3); if (o.key === key) return; o.key = key; const n = o.parts.length, st = Math.min(0.09, 0.5 / n), len = 1 - st * (n - 1);
+    o.parts.forEach((e, k) => {
+      const a = 1 - Math.pow(1 - clamp((i - k * st) / len, 0, 1), 3), b = Math.pow(clamp((q - k * st) / len, 0, 1), 2), w = e.className === 'w', op = a * (1 - b);
+      e.style.opacity = op > 0.999 ? '' : op.toFixed(3); const x = hero ? [-90, 70, 0, 0][k] * b * (small() ? 0.2 : 1) : 0, y = (1 - a) * (w ? 46 : 64) - b * (hero ? 40 : w ? 60 : 84), r = w ? (1 - a) * 5 : 0;
+      e.style.transform = Math.abs(x) + Math.abs(y) < 0.15 ? '' : 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)' + (r > 0.05 ? ' rotate(' + r.toFixed(2) + 'deg)' : '');
+    });
+  };
+  const panel = document.querySelector('[data-boost]'), cue = $('cue');
   const place = () => {
     const vh = innerHeight, y = view.y, c = calm(), sm = small();
     stories.forEach(o => {
       const top = (o.top - y) / vh, end = (o.top + o.h - y) / vh, s = o.s, first = o.sec.id === 'top';
-      const a = first ? 1 : clamp((0.78 - top) / 0.7, 0, 1), x = clamp((1.02 - end) / 0.6, 0, 1), p = clamp(-top / Math.max(0.01, o.h / vh - 1), 0, 1);
+      const a = first ? 1 : clamp((0.98 - top) / 0.8, 0, 1), x = clamp((1.08 - end) / 0.78, 0, 1), p = clamp(-top / Math.max(0.01, o.h / vh - 1), 0, 1);
       if (s) { const was = s.on; s.p = p; if (c) { s.on = top <= 0.5 && end > 0.5; s.a = 1; s.x = 0; } else { s.a = a * s.born; s.x = x; s.on = a > 0 && x < 1; } if (s.on !== was) view.dirty = true; if (s.scrub) s.scrub(p); }
-      const e = o.txt || o.pin; if (!e) return; if (c) { e.style.cssText = ''; o.ty = 0; return; }
-      if (sm && o.txt) { const cut = Math.round(vh * 0.47 - (o.tt - scrollY)); o.ty = 0; e.style.opacity = ''; e.style.transform = ''; const m = cut > 0 && end > 0 ? 'linear-gradient(transparent ' + (cut - 34) + 'px, #000 ' + cut + 'px)' : ''; if (o.m !== m) { o.m = m; e.style.webkitMaskImage = e.style.maskImage = m; } return; }
-      if (o.m) { o.m = ''; e.style.webkitMaskImage = e.style.maskImage = ''; }
-      const i = first ? 1 : ease(clamp((0.62 - top) / 0.5, 0, 1)), q = ease(clamp((1 - end) / 0.5, 0, 1)); o.ty = (1 - i) * 70 - q * 50;
-      e.style.opacity = (i * (1 - q)).toFixed(3); e.style.transform = Math.abs(o.ty) > 0.2 ? 'translateY(' + o.ty.toFixed(1) + 'px)' : '';
+      if (c) { if (o.key !== 'c') { o.key = 'c'; o.parts.forEach(e => { e.style.opacity = e.style.transform = ''; }); } return; }
+      if (first) { const f = (1 - ease(clamp(x * 2.2, 0, 1))).toFixed(3); if (o.veil !== f) { o.veil = f; o.pin.style.setProperty('--veil', f); } }
+      const near = top < 1.2 && end > -0.3; if (!near && o.key) { if (!o.off) { o.off = true; move(o, top > 0 && !first ? 0 : 1, top > 0 ? 0 : 1, first); } } else if (near) { o.off = false;
+        if (sm && o.txt) { const cut = Math.round(vh * 0.47 - (o.tt - scrollY)), m = cut > 0 ? 'linear-gradient(transparent ' + (cut - 34) + 'px, #000 ' + cut + 'px)' : ''; if (o.m !== m) { o.m = m; o.txt.style.webkitMaskImage = o.txt.style.maskImage = m; } move(o, clamp((0.5 - top) / 0.44, 0, 1), 0); }
+        else { if (o.m) { o.m = ''; o.txt.style.webkitMaskImage = o.txt.style.maskImage = ''; } move(o, first ? 1 : clamp((0.66 - top) / 0.6, 0, 1), clamp(((first ? 1.1 : 1.02) - end) / 0.6, 0, 1), first); } }
     });
+    if (panel) { const f = c ? 1 : ease(clamp((1.05 - (view.panel - y) / vh) / 0.62, 0, 1)); if (view.pf !== f) { view.pf = f; panel.style.transform = f > 0.999 ? '' : 'perspective(1400px) rotateX(' + ((1 - f) * 16).toFixed(2) + 'deg) scale(' + (0.9 + 0.1 * f).toFixed(4) + ') translateY(' + ((1 - f) * 60).toFixed(1) + 'px)'; panel.style.opacity = f > 0.999 ? '' : (0.15 + 0.85 * f).toFixed(3); } }
+    if (cue) { const f = clamp(1 - y / vh * 4, 0, 1); if (view.cf !== f) { view.cf = f; cue.style.opacity = f; } }
     const m = view.to + vh * 0.45; navs.forEach(n => { const on = m >= n.top && m < n.end; if (n.on !== on) { n.on = on; on ? n.a.setAttribute('aria-current', 'true') : n.a.removeAttribute('aria-current'); } });
   };
   scenes.forEach(s => { s.born = s.name === 'hero' && !calm() ? 0 : 1; });
@@ -712,10 +766,11 @@ if (gl && scenes.length) {
   const frame = now => {
     requestAnimationFrame(frame); if (document.hidden) { last = now; return; }
     const raw = (now - last) / 1000 || 0.016, dt = Math.min(0.05, raw), c = calm(); last = now; view.to = scrollY;
-    const gap = view.to - view.y, moved = Math.abs(gap) > 0.3; view.y = c || Math.abs(gap) > innerHeight * 2.5 || !moved ? view.to : view.y + gap * (1 - Math.exp(-dt * 11));
+    const gap = view.to - view.y, moved = Math.abs(gap) > 0.3; const was = view.y; if (c || Math.abs(gap) > innerHeight * 2.5 || (!moved && Math.abs(view.sp || 0) < 2)) { view.y = view.to; view.sp = 0; } else { const w = 15, k = Math.exp(-w * dt), j = -gap, u = ((view.sp || 0) + w * j) * dt; view.y = view.to + (j + u) * k; view.sp = ((view.sp || 0) - w * u) * k; }
+    view.v += (clamp((Math.abs(gap) > innerHeight * 2.5 ? 0 : view.y - was) / dt / innerHeight, -7, 7) - view.v) * (1 - Math.exp(-dt * 9));
     const hero = scenes[0]; if (hero.born < 1) hero.born = Math.min(1, hero.born + Math.min(0.12, raw) / 1.9);
     place(); if (c && !moved && !view.dirty && !scenes.some(s => s.on && s.dirty)) return; view.dirty = false;
-    gl.clear(); const k = view.y / innerHeight; bc.position.set(0, c ? 0 : -k * 0.5, 0); bc.rotation.set(0, c ? 0 : k * 0.05 + now * 4e-6, 0); gl.render(bg, bc);
+    gl.clear(); const k = view.y / innerHeight; bc.position.set(0, c ? 0 : -k * 0.5, 0); bc.rotation.set(0, c ? 0 : k * 0.05 + now * 4e-6, 0); lu.v.value = c ? 0 : view.v * 0.55; gl.render(bg, bc);
     for (const s of scenes) if (s.on && s.goal) { s.dirty = false; if (!c) s.t += dt; s.tick(s.t, c ? 0 : dt); s.draw(); }
     // a slow graphics card gets a softer picture rather than a jerky one
     if (++seen > 40 && raw < 0.4) { slow = slow * 0.96 + raw * 0.04; if (slow > 0.034 && view.q > 0.55) { view.q *= 0.8; slow = 0.016; seen = 0; measure(); } }
