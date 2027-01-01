@@ -839,6 +839,161 @@ flowchart BT
   classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
 ```
 
+### `symmetric_rule_diverges`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Filter.Tendsto.abs<br/>Summable.tendsto_cofinite_zero<br/>tendsto_order")]:::base
+  n2[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n3("Node"):::definition
+  n4("interval"):::definition
+  n5("boost"):::definition
+  n6("unboost"):::definition
+  n7["boost_unboost"]:::proved
+  n8["unboost_boost"]:::proved
+  n9["boost_bijective"]:::proved
+  n10["struts_pick_a_frame"]:::proved
+  n11["fading_rule_picks_a_frame"]:::proved
+  n12["symmetric_rule_diverges"]:::proved
+  n0 --> n7
+  n0 --> n8
+  n2 --> n1
+  n1 --> n11
+  n2 --> n0
+  n3 --> n4
+  n4 --> n5
+  n4 --> n6
+  n5 --> n7
+  n6 --> n7
+  n5 --> n8
+  n6 --> n8
+  n7 --> n9
+  n8 --> n9
+  n9 --> n10
+  n10 --> n11
+  n11 --> n12
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+## The price of negative energy
+
+### `gap_floor`
+
+```mermaid
+flowchart BT
+  n0[("Real.cos_add<br/>Real.cos_sub")]:::base
+  n1[("Real.cos_pi_div_two_sub<br/>Real.pi_pos<br/>Real.sin_pos_of_pos_of_lt_pi")]:::base
+  n2[("Real.pi_pos")]:::base
+  n3[("Real.one_sub_sq_div_two_le_cos<br/>Real.pi_gt_three<br/>Real.pi_lt_four<br/>Real.pi_pos<br/>Real.sin_le<br/>Real.sin_pos_of_pos_of_lt_pi<br/>and 1 more")]:::base
+  n4[("Real.pi_pos<br/>Real.sqrt_nonneg")]:::base
+  n5[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n6["sine_sum"]:::proved
+  n7("zeroPoint"):::definition
+  n8("casimirEnergy"):::definition
+  n9["zero_point_sum"]:::proved
+  n10["casimir_eq"]:::proved
+  n11["gap_price"]:::proved
+  n12["gap_floor"]:::proved
+  n5 --> n0
+  n0 --> n6
+  n5 --> n1
+  n1 --> n9
+  n5 --> n2
+  n2 --> n10
+  n5 --> n3
+  n3 --> n11
+  n5 --> n4
+  n4 --> n12
+  n7 --> n8
+  n6 --> n9
+  n7 --> n9
+  n8 --> n10
+  n9 --> n10
+  n10 --> n11
+  n11 --> n12
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `news_price`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("pull"):::definition
+  n3("stored"):::definition
+  n4["kick"]:::proved
+  n5["news_price"]:::proved
+  n0 --> n4
+  n1 --> n0
+  n2 --> n4
+  n3 --> n4
+  n4 --> n5
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `free_strut_iff`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("stored"):::definition
+  n3("strutCost"):::definition
+  n4["free_strut_iff"]:::proved
+  n0 --> n4
+  n1 --> n0
+  n2 --> n3
+  n3 --> n4
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `wormhole_bill`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("Consts"):::definition
+  n3("lp2"):::definition
+  n4("lp"):::definition
+  n5("Ep"):::definition
+  n6["wormhole_bill"]:::proved
+  n0 --> n6
+  n1 --> n0
+  n2 --> n3
+  n3 --> n4
+  n4 --> n5
+  n5 --> n6
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
 ## The four assumptions behind weak gravity
 
 ### `lengths_fix_tensor`
