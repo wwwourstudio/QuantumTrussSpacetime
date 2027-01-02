@@ -144,6 +144,7 @@
   §107 Black holes and the expanding universe— from Einstein's equations
   §108 Stationary histories win     — averages settle on the stationary one
   §109 Why extra species must appear— massless particles come in pairs of opposite hand
+  §110 Red and blue shift           — motion, gravity and stretching, from one definition
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -267,6 +268,7 @@ import QTS.Origins.NearFlat
 import QTS.Origins.HolesAndCosmos
 import QTS.Origins.StationaryCounts
 import QTS.Origins.HandsCancel
+import QTS.Origins.Shifts
 
 open Real Filter Topology
 
@@ -1491,5 +1493,29 @@ namespace QTS
 #print axioms HandsCancel.reachRule_no_go
 #print axioms HandsCancel.axis_rule_det
 #print axioms HandsCancel.plain_rule_qualifies
+#print axioms Shifts.shift_eq
+#print axioms Shifts.shift_is_ratio
+#print axioms Shifts.shifts_multiply
+#print axioms Shifts.motion_shift
+#print axioms Shifts.sideways_is_red
+#print axioms Shifts.away_eq
+#print axioms Shifts.lamp_moves
+#print axioms Shifts.eye_moves
+#print axioms Shifts.shift_hides_who_moves
+#print axioms Shifts.away_is_red
+#print axioms Shifts.there_and_back
+#print axioms Shifts.speeds_add
+#print axioms Shifts.same_beat_everywhere
+#print axioms Shifts.late_copy
+#print axioms Shifts.gravity_shift
+#print axioms Shifts.climbing_is_red
+#print axioms Shifts.gravity_shift_weak
+#print axioms Shifts.holeClock_eq
+#print axioms Shifts.horizon_shift
+#print axioms Shifts.tower_shift
+#print axioms Shifts.stretch_shift
+#print axioms Shifts.stretching_is_red
+#print axioms Shifts.never_arrives
+#print axioms Shifts.all_three
 
 end QTS

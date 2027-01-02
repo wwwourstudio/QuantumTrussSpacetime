@@ -94,6 +94,16 @@ Gravity far from weak, on a truss built from four-dimensional blocks.
 - **One history wins (§108).** For small ħ, averages over histories settle on the one whose action is stationary: `many_average_law`. This needs a single such history with no flat direction, so it does not yet cover a truss, whose nodes can move for free.
 - **Why extra species appear (§109).** In three dimensions, any smooth two-band rule has as many right-handed massless particles as left-handed ones, if each is simple: `two_band_no_go`. This is Nielsen and Ninomiya's theorem. Ways round it, and their price: `wilson_way_out`, `modified_hand_way_out`.
 
+### Red and blue shift (§110)
+
+Light is a train of crests. If more of your time passes between two crests than passed for the sender, the light looks redder. If less, bluer. All three causes follow from this one definition:
+
+- **Motion.** Away is red, closer is blue: `away_is_red`. Sideways motion is slightly red: `sideways_is_red`. The shift never shows who is moving: `shift_hides_who_moves`.
+- **Gravity.** No beat is lost on the way, `same_beat_everywhere`, but lower clocks run slow. So climbing light is red and falling light is blue: `climbing_is_red`. From the edge of a black hole the redshift has no limit: `horizon_shift`.
+- **Stretching space.** The shift is how much space grew on the way: `stretch_shift`.
+
+These shifts are the ones Einstein's theory gives, so measuring them does not favour QTS.
+
 **What this does not show.**
 
 - §101 uses the gravity rule of §85 and works point by point. That Regge's equations reduce to that rule on a fine truss is not proved. That whole solutions of Regge's nonlinear equations (§98, §100) close in on Einstein's is supported by published work ([Cheeger, Müller and Schrader 1984](https://projecteuclid.org/euclid.cmp/1103940867), [Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)), not by a proof here.
@@ -240,7 +250,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 1347 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 1217 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity, is not in Mathlib, so the general `Regge4` takes it as an explicit assumption. It is proved here in two dimensions (`schlafli_2d`) and in four (`FullGravity.schlafli_truss`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 1371 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 1241 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity, is not in Mathlib, so the general `Regge4` takes it as an explicit assumption. It is proved here in two dimensions (`schlafli_2d`) and in four (`FullGravity.schlafli_truss`).
 
 ## Feedback
 

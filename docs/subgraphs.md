@@ -4944,6 +4944,181 @@ flowchart BT
   classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
 ```
 
+## Red and blue shift
+
+### `Shifts.motion_shift`
+
+```mermaid
+flowchart BT
+  n0[("HasDerivAt.comp<br/>HasDerivAt.deriv")]:::base
+  n1[("HasDerivAt.const_add<br/>HasDerivAt.fun_add<br/>HasDerivAt.mul_const<br/>HasDerivAt.norm_sq<br/>HasDerivAt.smul_const<br/>HasDerivAt.sqrt<br/>and 4 more")]:::base
+  n2[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n3("Shifts.shift"):::definition
+  n4["Shifts.shift_eq"]:::proved
+  n5["Shifts.motion_shift"]:::proved
+  n2 --> n0
+  n0 --> n4
+  n2 --> n1
+  n1 --> n5
+  n3 --> n4
+  n4 --> n5
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `Shifts.shift_hides_who_moves`
+
+```mermaid
+flowchart BT
+  n0[("Real.mul_self_sqrt<br/>Real.sqrt_div<br/>Real.sqrt_mul<br/>Real.sqrt_pos<br/>Real.sqrt_pos_of_pos")]:::base
+  n1[("HasDerivAt.comp<br/>HasDerivAt.deriv")]:::base
+  n2[("HasDerivAt.div_const<br/>HasDerivAt.mul_const<br/>Real.mul_self_sqrt<br/>Real.sqrt_pos<br/>hasDerivAt_id")]:::base
+  n3[("HasDerivAt.const_mul<br/>HasDerivAt.fun_add<br/>HasDerivAt.mul_const<br/>hasDerivAt_id")]:::base
+  n4[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n5("Shifts.away"):::definition
+  n6("Shifts.shift"):::definition
+  n7["Shifts.away_eq"]:::proved
+  n8["Shifts.shift_eq"]:::proved
+  n9["Shifts.eye_moves"]:::proved
+  n10["Shifts.lamp_moves"]:::proved
+  n11["Shifts.shift_hides_who_moves"]:::proved
+  n4 --> n0
+  n0 --> n7
+  n4 --> n1
+  n1 --> n8
+  n4 --> n2
+  n2 --> n9
+  n4 --> n3
+  n3 --> n10
+  n5 --> n7
+  n6 --> n8
+  n7 --> n9
+  n8 --> n9
+  n7 --> n10
+  n8 --> n10
+  n9 --> n11
+  n10 --> n11
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `Shifts.same_beat_everywhere`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2["Shifts.same_beat_everywhere"]:::proved
+  n0 --> n2
+  n1 --> n0
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `Shifts.climbing_is_red`
+
+```mermaid
+flowchart BT
+  n0[("HasDerivAt.comp<br/>HasDerivAt.deriv")]:::base
+  n1[("HasDerivAt.add_const<br/>HasDerivAt.mul_const<br/>hasDerivAt_id")]:::base
+  n2[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n3("Shifts.shift"):::definition
+  n4("restingClock"):::definition
+  n5["Shifts.shift_eq"]:::proved
+  n6["Shifts.gravity_shift"]:::proved
+  n7["Shifts.climbing_is_red"]:::proved
+  n2 --> n0
+  n0 --> n5
+  n2 --> n1
+  n1 --> n6
+  n3 --> n5
+  n5 --> n6
+  n6 --> n7
+  n4 --> n7
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `Shifts.horizon_shift`
+
+```mermaid
+flowchart BT
+  n0[("HasDerivAt.comp<br/>HasDerivAt.deriv")]:::base
+  n1[("HasDerivAt.add_const<br/>HasDerivAt.mul_const<br/>hasDerivAt_id")]:::base
+  n2[("Algebra and logic<br/>(Mathlib)")]:::base
+  n3[("ContinuousAt.div<br/>ContinuousAt.sqrt<br/>ContinuousAt.sub<br/>ContinuousAt.tendsto<br/>Real.sqrt_pos<br/>Real.sqrt_zero<br/>and 6 more")]:::base
+  n4[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n5("Shifts.shift"):::definition
+  n6("SmoothLimit.HolesAndCosmos.bendAt"):::definition
+  n7["Shifts.shift_eq"]:::proved
+  n8("SmoothLimit.HolesAndCosmos.holeRate"):::definition
+  n9["Shifts.gravity_shift"]:::proved
+  n10("Shifts.holeClock"):::definition
+  n11["Shifts.holeClock_eq"]:::proved
+  n12["Shifts.horizon_shift"]:::proved
+  n4 --> n0
+  n0 --> n7
+  n4 --> n1
+  n1 --> n9
+  n2 --> n11
+  n4 --> n3
+  n3 --> n12
+  n4 --> n2
+  n5 --> n7
+  n6 --> n8
+  n7 --> n9
+  n8 --> n10
+  n10 --> n11
+  n9 --> n12
+  n11 --> n12
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `Shifts.stretch_shift`
+
+```mermaid
+flowchart BT
+  n0[("HasDerivAt.comp<br/>HasDerivAt.deriv")]:::base
+  n1[("ContinuousAt.continuousWithinAt<br/>ContinuousAt.div<br/>ContinuousAt.tendsto<br/>ContinuousLinearMap.ext_ring<br/>ContinuousOn.continuousAt<br/>Convex.is_const_of_fderivWithin_eq_zero<br/>and 22 more")]:::base
+  n2[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n3("Shifts.shift"):::definition
+  n4["Shifts.shift_eq"]:::proved
+  n5["Shifts.stretch_shift"]:::proved
+  n2 --> n0
+  n0 --> n4
+  n2 --> n1
+  n1 --> n5
+  n3 --> n4
+  n4 --> n5
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
 ## The hidden symmetry
 
 ### `no_fastest_boost`

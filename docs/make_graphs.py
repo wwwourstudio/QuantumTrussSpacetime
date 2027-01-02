@@ -447,6 +447,8 @@ TOPS = {
         "NearFlat.moving_nodes_invisible", "SmoothLimit.HolesAndCosmos.friedmann_iff_einstein",
         "SmoothLimit.HolesAndCosmos.birkhoff", "Histories.StationaryCounts.many_average_law",
         "HandsCancel.two_band_no_go"],
+    "Red and blue shift": ["Shifts.motion_shift", "Shifts.shift_hides_who_moves", "Shifts.same_beat_everywhere",
+        "Shifts.climbing_is_red", "Shifts.horizon_shift", "Shifts.stretch_shift"],
     "The hidden symmetry": ["no_fastest_boost", "finite_rule_picks_a_frame", "symmetric_rule_diverges"],
     "The price of negative energy": ["gap_floor", "news_price", "free_strut_iff", "wormhole_bill"],
     "The four assumptions behind weak gravity": [

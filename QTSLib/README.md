@@ -158,11 +158,12 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Origins.HolesAndCosmos` — Friedmann's equations, black holes and orbits, from Einstein's equations (§107)
 - `QTS.Origins.StationaryCounts` — Averages over histories settle on the one whose action is stationary (§108)
 - `QTS.Origins.HandsCancel` — Massless particles on a lattice come in pairs of opposite hand (§109)
+- `QTS.Origins.Shifts` — Red and blue shift from motion, gravity and stretching space (§110)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 1217 results; every one
+`QTS.lean` imports every module and runs `#print axioms` on 1241 results; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.
