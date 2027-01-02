@@ -4434,7 +4434,7 @@ flowchart BT
   n64[("FiniteDimensional.rclike_to_real<br/>HasCompactSupport.isCompact<br/>image_eq_zero_of_notMem_tsupport")]:::base
   n65[("Complex.continuous_ofReal<br/>Continuous.div<br/>Continuous.fun_sub<br/>Filter.Tendsto.mul<br/>FiniteDimensional.rclike_to_real<br/>Real.pi_ne_zero<br/>and 6 more")]:::base
   n66[("Complex.continuous_ofReal<br/>ContDiff.comp<br/>ContDiff.continuous<br/>ContDiff.fst<br/>ContDiff.fun_comp<br/>ContDiff.mul<br/>and 22 more")]:::base
-  n67[("Complex.continuous_ofReal<br/>Complex.exp_zero<br/>Continuous.comp'<br/>Continuous.const_mul<br/>Continuous.div_const<br/>Filter.Tendsto.const_mul<br/>and 13 more")]:::base
+  n67[("Complex.continuous_ofReal<br/>Complex.exp_zero<br/>Continuous.comp'<br/>Continuous.const_mul<br/>Continuous.div_const<br/>Filter.Tendsto.const_mul<br/>and 12 more")]:::base
   n68[("Complex.norm_I<br/>Complex.norm_real<br/>ContDiff.continuous<br/>HasCompactSupport.exists_bound_of_continuous<br/>Real.norm_of_nonneg<br/>norm_add_le<br/>and 2 more")]:::base
   n69[("FiniteDimensional.rclike_to_real<br/>Homeomorph.measurableEmbedding<br/>LinearIsometryEquiv.inner_map_map<br/>LinearIsometryEquiv.measurePreserving<br/>LinearIsometryEquiv.symm_apply_apply<br/>LinearMap.IsSymmetric.eigenvectorBasis_apply_self_apply<br/>and 4 more")]:::base
   n70[("Complex.norm_I<br/>Complex.norm_div<br/>Complex.norm_real<br/>ContDiff.add<br/>ContDiff.comp<br/>ContDiff.differentiable<br/>and 54 more")]:::base
@@ -4878,20 +4878,21 @@ flowchart BT
   n15("HandsCancel.slac"):::definition
   n16["HandsCancel.sum_sign_eq"]:::proved
   n17("HandsCancel.unitStep"):::definition
-  n18["HandsCancel.det_steps"]:::proved
-  n19["HandsCancel.exists_test"]:::proved
-  n20["HandsCancel.finitely_many_points"]:::proved
-  n21("HandsCancel.splitting"):::definition
-  n22["HandsCancel.sum_steps"]:::proved
-  n23("HandsCancel.testFlow"):::definition
-  n24["HandsCancel.bands_meet_iff"]:::proved
-  n25["HandsCancel.testFlow_differentiable"]:::proved
-  n26["HandsCancel.testFlow_out"]:::proved
-  n27["HandsCancel.period_total_zero"]:::proved
-  n28["HandsCancel.box_hands_cancel"]:::proved
-  n29["HandsCancel.hands_cancel"]:::proved
-  n30["HandsCancel.right_handed_eq_left_handed"]:::proved
-  n31["HandsCancel.two_band_no_go"]:::proved
+  n18["stays_above"]:::proved
+  n19["HandsCancel.det_steps"]:::proved
+  n20["HandsCancel.exists_test"]:::proved
+  n21["HandsCancel.finitely_many_points"]:::proved
+  n22("HandsCancel.splitting"):::definition
+  n23["HandsCancel.sum_steps"]:::proved
+  n24("HandsCancel.testFlow"):::definition
+  n25["HandsCancel.bands_meet_iff"]:::proved
+  n26["HandsCancel.testFlow_differentiable"]:::proved
+  n27["HandsCancel.testFlow_out"]:::proved
+  n28["HandsCancel.period_total_zero"]:::proved
+  n29["HandsCancel.box_hands_cancel"]:::proved
+  n30["HandsCancel.hands_cancel"]:::proved
+  n31["HandsCancel.right_handed_eq_left_handed"]:::proved
+  n32["HandsCancel.two_band_no_go"]:::proved
   n11 --> n0
   n0 --> n12
   n11 --> n1
@@ -4899,49 +4900,165 @@ flowchart BT
   n2 --> n14
   n2 --> n16
   n2 --> n18
+  n2 --> n19
   n11 --> n3
-  n3 --> n19
+  n3 --> n20
   n11 --> n4
-  n4 --> n20
-  n2 --> n22
-  n2 --> n24
+  n4 --> n21
+  n2 --> n23
+  n2 --> n25
   n11 --> n5
-  n5 --> n25
+  n5 --> n26
   n11 --> n6
-  n6 --> n26
+  n6 --> n27
   n11 --> n7
-  n7 --> n27
+  n7 --> n28
   n11 --> n8
-  n8 --> n28
+  n8 --> n29
   n11 --> n9
-  n9 --> n29
+  n9 --> n30
   n11 --> n10
-  n10 --> n31
+  n10 --> n32
   n11 --> n2
-  n17 --> n18
   n17 --> n19
-  n13 --> n20
-  n15 --> n21
-  n17 --> n22
+  n17 --> n20
+  n13 --> n21
+  n15 --> n22
   n17 --> n23
-  n21 --> n24
-  n23 --> n25
-  n18 --> n26
-  n22 --> n26
-  n23 --> n26
-  n12 --> n27
-  n25 --> n27
-  n26 --> n27
-  n19 --> n28
-  n13 --> n28
+  n17 --> n24
+  n22 --> n25
+  n24 --> n26
+  n19 --> n27
+  n23 --> n27
+  n24 --> n27
+  n12 --> n28
+  n26 --> n28
   n27 --> n28
+  n20 --> n29
+  n13 --> n29
   n28 --> n29
-  n14 --> n29
-  n20 --> n30
+  n18 --> n29
   n29 --> n30
-  n16 --> n30
-  n24 --> n31
+  n14 --> n30
+  n21 --> n31
   n30 --> n31
+  n16 --> n31
+  n25 --> n32
+  n31 --> n32
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+## Six bodies
+
+### `SixBodies.one_future`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("SixBodies.pull"):::definition
+  n3("SixBodies.Moves"):::definition
+  n4["SixBodies.one_future"]:::proved
+  n0 --> n4
+  n1 --> n0
+  n2 --> n3
+  n3 --> n4
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `SixBodies.momentum_kept`
+
+```mermaid
+flowchart BT
+  n0[("norm_sub_rev")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("SixBodies.pull"):::definition
+  n3("SixBodies.Moves"):::definition
+  n4["SixBodies.pulls_cancel"]:::proved
+  n5["SixBodies.momentum_kept"]:::proved
+  n1 --> n0
+  n0 --> n4
+  n2 --> n3
+  n2 --> n4
+  n3 --> n5
+  n4 --> n5
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `SixBodies.hexagon_turns`
+
+```mermaid
+flowchart BT
+  n0[("norm_mul")]:::base
+  n1[("Complex.normSq_eq_norm_sq<br/>Real.sq_sqrt<br/>norm_nonneg")]:::base
+  n2[("Complex.norm_real<br/>Real.mul_self_sqrt<br/>Real.norm_of_nonneg<br/>Real.sq_sqrt<br/>Real.sqrt_pos_of_pos<br/>norm_mul")]:::base
+  n3[("Complex.exp_ne_zero<br/>Complex.exp_neg<br/>Complex.norm_exp_ofReal_mul_I<br/>Complex.ofReal_cos<br/>NormedDivisionRing.to_normOneClass<br/>norm_pow")]:::base
+  n4[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n5("SixBodies.pull"):::definition
+  n6("SixBodies.Moves"):::definition
+  n7["SixBodies.pull_turns"]:::proved
+  n8("SixBodies.corner"):::definition
+  n9["SixBodies.corner_far"]:::proved
+  n10("SixBodies.grip"):::definition
+  n11["SixBodies.hexagon_pull"]:::proved
+  n12["SixBodies.hexagon_turns"]:::proved
+  n4 --> n0
+  n0 --> n7
+  n4 --> n1
+  n1 --> n9
+  n4 --> n2
+  n2 --> n11
+  n4 --> n3
+  n3 --> n12
+  n5 --> n6
+  n5 --> n7
+  n6 --> n8
+  n8 --> n9
+  n8 --> n10
+  n9 --> n11
+  n10 --> n11
+  n11 --> n12
+  n7 --> n12
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `SixBodies.hexagon_can_turn`
+
+```mermaid
+flowchart BT
+  n0[("Real.cos_arccos<br/>Real.sqrt_pos_of_pos")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("SixBodies.pull"):::definition
+  n3("SixBodies.Moves"):::definition
+  n4("SixBodies.corner"):::definition
+  n5("SixBodies.grip"):::definition
+  n6["SixBodies.hexagon_can_turn"]:::proved
+  n1 --> n0
+  n0 --> n6
+  n2 --> n3
+  n3 --> n4
+  n4 --> n5
+  n5 --> n6
   classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
   classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
   classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
