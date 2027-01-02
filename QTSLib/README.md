@@ -147,11 +147,16 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Origins.Minds` — How wide a moment is, what memory costs, and what no mind can know (§96)
 - `QTS.Origins.CoupledAction` — What any correction to the matter source must cancel (§97)
 - `QTS.Origins.FullGravity` — Full gravity on any truss: Schläfli's identity in 4D, Regge's nonlinear equations, light decides (§98)
+- `QTS.Origins.TetrahedralU1Cell` — Whole-number electric flux on one tetrahedron, and a lower bound on its energy (§99)
+- `QTS.Origins.SpacetimeGravity` — The nonlinear equations of gravity on blocks that contain time (§100)
+- `QTS.Origins.SmoothLimit` — From the truss rule to Einstein's equations on smooth spacetime (§101)
+- `QTS.Origins.Histories` — Two steps towards stationary action, from adding up histories (§102)
+- `QTS.Origins.HeavyPairs` — Lagging light finds it harder to turn into matter (§103)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 703 results; every one
+`QTS.lean` imports every module and runs `#print axioms` on 773 results; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.

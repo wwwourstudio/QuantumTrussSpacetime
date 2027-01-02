@@ -1551,6 +1551,839 @@ flowchart BT
   classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
 ```
 
+## Time, smooth space and the action
+
+### `SpacetimeGravity.full_gravity_in_time`
+
+```mermaid
+flowchart BT
+  n0[("Filter.Eventually.self_of_nhds<br/>HasDerivAt.congr_of_eventuallyEq<br/>HasDerivAt.fun_sum<br/>HasDerivAt.mul<br/>HasDerivAt.unique<br/>hasDerivAt_const")]:::base
+  n1[("AddGroup.continuousConstSMul_int<br/>Differentiable.const_smul<br/>Differentiable.fun_finsetProd<br/>Differentiable.fun_sum")]:::base
+  n2[("Algebra and logic<br/>(Mathlib)")]:::base
+  n3[("Differentiable.div_const<br/>Differentiable.neg<br/>differentiable_const")]:::base
+  n4[("Differentiable.const_add<br/>differentiable_const<br/>differentiable_id")]:::base
+  n5[("ContinuousAt.eventually_lt<br/>ContinuousAt.pow<br/>HasDerivAt.comp<br/>HasDerivAt.congr_deriv<br/>HasDerivAt.congr_of_eventuallyEq<br/>HasDerivAt.const_add<br/>and 8 more")]:::base
+  n6[("HasDerivAt.mul<br/>HasDerivAt.sum")]:::base
+  n7[("HasDerivAt.add<br/>HasDerivAt.div_const<br/>HasDerivAt.unique<br/>Real.pi_pos")]:::base
+  n8[("Differentiable.div_const<br/>Differentiable.fun_sum<br/>Differentiable.pow<br/>Differentiable.sub")]:::base
+  n9[("Continuous.div_const<br/>Continuous.matrix_adjugate<br/>Continuous.matrix_det<br/>Continuous.matrix_elem<br/>Continuous.mul<br/>Continuous.neg<br/>and 7 more")]:::base
+  n10[("DifferentiableAt.abs<br/>DifferentiableAt.continuousAt<br/>DifferentiableAt.div<br/>DifferentiableAt.hasDerivAt<br/>DifferentiableAt.mul<br/>DifferentiableAt.sqrt<br/>and 1 more")]:::base
+  n11[("Continuous.continuousAt<br/>ContinuousAt.eventually_lt<br/>ContinuousAt.eventually_ne<br/>Differentiable.continuous<br/>DifferentiableAt.abs<br/>DifferentiableAt.div<br/>and 10 more")]:::base
+  n12[("HasDerivAt.differentiableAt")]:::base
+  n13[("Real.sqrt_div'<br/>Real.sqrt_mul<br/>Real.sqrt_pos<br/>Real.sqrt_sq")]:::base
+  n14[("DifferentiableAt.abs<br/>DifferentiableAt.div_const<br/>DifferentiableAt.sqrt")]:::base
+  n15[("Continuous.continuousAt<br/>ContinuousAt.eventually_lt<br/>Differentiable.continuous<br/>DifferentiableAt.hasDerivAt<br/>HasDerivAt.congr_of_eventuallyEq<br/>HasDerivAt.div_const<br/>and 4 more")]:::base
+  n16[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n17["FullGravity.closing_costs_nothing"]:::proved
+  n18["FullGravity.det_smooth"]:::proved
+  n19["FullGravity.jacobi_last"]:::proved
+  n20("FullGravity.split"):::definition
+  n21("FullGravity.table"):::definition
+  n22("FullGravity.tri"):::definition
+  n23("Matrix.toBlocks₁₁"):::definition
+  n24("Regge4"):::definition
+  n25("SpacetimeGravity.SolidWith"):::definition
+  n26("SpacetimeGravity.gap"):::definition
+  n27("SpacetimeGravity.turn"):::definition
+  n28("FullGravity.Hinge"):::definition
+  n29("FullGravity.area16"):::definition
+  n30("FullGravity.heron3"):::definition
+  n31("FullGravity.room"):::definition
+  n32["FullGravity.split_inr"]:::proved
+  n33["FullGravity.table_smooth"]:::proved
+  n34["FullGravity.table_symm"]:::proved
+  n35("FullGravity.wall"):::definition
+  n36("Regge4.action"):::definition
+  n37("SpacetimeGravity.block"):::definition
+  n38["SpacetimeGravity.gap_smooth"]:::proved
+  n39["SpacetimeGravity.gap_symm"]:::proved
+  n40["SpacetimeGravity.turn_moves"]:::proved
+  n41["FullGravity.corner_det"]:::proved
+  n42["FullGravity.room_eq"]:::proved
+  n43["FullGravity.wall_perm"]:::proved
+  n44["FullGravity.walls_close"]:::proved
+  n45["SpacetimeGravity.block_diag"]:::proved
+  n46["regge_eom"]:::proved
+  n47["FullGravity.corner_table"]:::proved
+  n48["FullGravity.wall_symm"]:::proved
+  n49("SpacetimeGravity.angle"):::definition
+  n50["SpacetimeGravity.block_symm"]:::proved
+  n51("SpacetimeGravity.hingeArea"):::definition
+  n52["regge_einstein"]:::proved
+  n53["FullGravity.wall_smooth"]:::proved
+  n54("SpacetimeGravity.Solid"):::definition
+  n55["SpacetimeGravity.area_smooth"]:::proved
+  n56("SpacetimeGravity.whole"):::definition
+  n57["SpacetimeGravity.tri_area"]:::proved
+  n58("SpacetimeGravity.Real31"):::definition
+  n59["SpacetimeGravity.real31_open"]:::proved
+  n60("SpacetimeGravity.missing"):::definition
+  n61["FullGravity.area_last"]:::proved
+  n62["SpacetimeGravity.angle_moves"]:::proved
+  n63["FullGravity.hinge_area"]:::proved
+  n64["SpacetimeGravity.schlafli_block"]:::proved
+  n65["SpacetimeGravity.turn_changes"]:::proved
+  n66["SpacetimeGravity.tri_room"]:::proved
+  n67["SpacetimeGravity.tri_area_ne"]:::proved
+  n68["SpacetimeGravity.tri_hingeArea"]:::proved
+  n69["SpacetimeGravity.hingeArea_smooth"]:::proved
+  n70["SpacetimeGravity.missing_moves"]:::proved
+  n71["SpacetimeGravity.schlafli_truss"]:::proved
+  n72("SpacetimeGravity.trussSpacetime"):::definition
+  n73["SpacetimeGravity.full_gravity_in_time"]:::proved
+  n16 --> n0
+  n0 --> n17
+  n16 --> n1
+  n1 --> n18
+  n2 --> n19
+  n2 --> n32
+  n16 --> n3
+  n3 --> n33
+  n2 --> n34
+  n16 --> n4
+  n4 --> n38
+  n2 --> n39
+  n16 --> n5
+  n5 --> n40
+  n2 --> n41
+  n2 --> n42
+  n2 --> n43
+  n2 --> n44
+  n2 --> n45
+  n16 --> n6
+  n6 --> n46
+  n2 --> n47
+  n16 --> n7
+  n7 --> n52
+  n16 --> n8
+  n8 --> n55
+  n2 --> n57
+  n16 --> n9
+  n9 --> n59
+  n16 --> n10
+  n10 --> n62
+  n16 --> n11
+  n11 --> n64
+  n16 --> n12
+  n12 --> n65
+  n16 --> n13
+  n13 --> n68
+  n16 --> n14
+  n14 --> n69
+  n16 --> n15
+  n15 --> n70
+  n16 --> n2
+  n22 --> n28
+  n21 --> n29
+  n21 --> n30
+  n21 --> n31
+  n20 --> n32
+  n21 --> n33
+  n21 --> n34
+  n21 --> n35
+  n24 --> n36
+  n26 --> n37
+  n26 --> n38
+  n26 --> n39
+  n27 --> n40
+  n30 --> n41
+  n31 --> n42
+  n35 --> n43
+  n35 --> n44
+  n37 --> n45
+  n36 --> n46
+  n20 --> n47
+  n21 --> n47
+  n23 --> n47
+  n34 --> n48
+  n35 --> n48
+  n35 --> n49
+  n27 --> n49
+  n37 --> n50
+  n39 --> n50
+  n29 --> n51
+  n26 --> n51
+  n46 --> n52
+  n18 --> n53
+  n33 --> n53
+  n35 --> n53
+  n31 --> n54
+  n35 --> n54
+  n25 --> n54
+  n29 --> n55
+  n38 --> n55
+  n29 --> n56
+  n26 --> n56
+  n27 --> n56
+  n29 --> n57
+  n22 --> n57
+  n37 --> n57
+  n54 --> n58
+  n37 --> n58
+  n58 --> n59
+  n22 --> n60
+  n49 --> n60
+  n37 --> n60
+  n56 --> n60
+  n41 --> n61
+  n47 --> n61
+  n19 --> n61
+  n32 --> n61
+  n48 --> n61
+  n53 --> n62
+  n54 --> n62
+  n49 --> n62
+  n40 --> n62
+  n29 --> n63
+  n61 --> n63
+  n43 --> n63
+  n17 --> n64
+  n48 --> n64
+  n44 --> n64
+  n62 --> n64
+  n58 --> n65
+  n62 --> n65
+  n38 --> n65
+  n63 --> n66
+  n42 --> n66
+  n54 --> n66
+  n45 --> n66
+  n50 --> n66
+  n57 --> n66
+  n66 --> n67
+  n51 --> n68
+  n66 --> n68
+  n28 --> n69
+  n58 --> n69
+  n55 --> n69
+  n51 --> n69
+  n67 --> n69
+  n28 --> n70
+  n55 --> n70
+  n60 --> n70
+  n67 --> n70
+  n65 --> n70
+  n28 --> n71
+  n58 --> n71
+  n38 --> n71
+  n64 --> n71
+  n68 --> n71
+  n24 --> n72
+  n69 --> n72
+  n70 --> n72
+  n59 --> n72
+  n71 --> n72
+  n72 --> n73
+  n52 --> n73
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `SpacetimeGravity.boosts_close`
+
+```mermaid
+flowchart BT
+  n0[("Real.arcosh_cosh<br/>Real.arsinh_sinh<br/>Real.cosh_eq<br/>Real.cosh_neg<br/>Real.exp_log<br/>Real.exp_neg<br/>and 11 more")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("SpacetimeGravity.turn"):::definition
+  n3["SpacetimeGravity.boost_is_difference"]:::proved
+  n4["SpacetimeGravity.boosts_close"]:::proved
+  n1 --> n0
+  n0 --> n3
+  n2 --> n3
+  n3 --> n4
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `SpacetimeGravity.sliced_truss_exists`
+
+```mermaid
+flowchart BT
+  n0[("Filter.Eventually.self_of_nhds<br/>HasDerivAt.congr_of_eventuallyEq<br/>HasDerivAt.fun_sum<br/>HasDerivAt.mul<br/>HasDerivAt.unique<br/>hasDerivAt_const")]:::base
+  n1[("AddGroup.continuousConstSMul_int<br/>Differentiable.const_smul<br/>Differentiable.fun_finsetProd<br/>Differentiable.fun_sum")]:::base
+  n2[("Algebra and logic<br/>(Mathlib)")]:::base
+  n3[("Differentiable.div_const<br/>Differentiable.neg<br/>differentiable_const")]:::base
+  n4[("Differentiable.const_add<br/>differentiable_const<br/>differentiable_id")]:::base
+  n5[("ContinuousAt.eventually_lt<br/>ContinuousAt.pow<br/>HasDerivAt.comp<br/>HasDerivAt.congr_deriv<br/>HasDerivAt.congr_of_eventuallyEq<br/>HasDerivAt.const_add<br/>and 8 more")]:::base
+  n6[("Differentiable.div_const<br/>Differentiable.fun_sum<br/>Differentiable.pow<br/>Differentiable.sub")]:::base
+  n7[("Continuous.div_const<br/>Continuous.matrix_adjugate<br/>Continuous.matrix_det<br/>Continuous.matrix_elem<br/>Continuous.mul<br/>Continuous.neg<br/>and 7 more")]:::base
+  n8[("DifferentiableAt.abs<br/>DifferentiableAt.continuousAt<br/>DifferentiableAt.div<br/>DifferentiableAt.hasDerivAt<br/>DifferentiableAt.mul<br/>DifferentiableAt.sqrt<br/>and 1 more")]:::base
+  n9[("Continuous.continuousAt<br/>ContinuousAt.eventually_lt<br/>ContinuousAt.eventually_ne<br/>Differentiable.continuous<br/>DifferentiableAt.abs<br/>DifferentiableAt.div<br/>and 10 more")]:::base
+  n10[("HasDerivAt.differentiableAt")]:::base
+  n11[("Real.sqrt_div'<br/>Real.sqrt_mul<br/>Real.sqrt_pos<br/>Real.sqrt_sq")]:::base
+  n12[("DifferentiableAt.abs<br/>DifferentiableAt.div_const<br/>DifferentiableAt.sqrt")]:::base
+  n13[("Continuous.continuousAt<br/>ContinuousAt.eventually_lt<br/>Differentiable.continuous<br/>DifferentiableAt.hasDerivAt<br/>HasDerivAt.congr_of_eventuallyEq<br/>HasDerivAt.div_const<br/>and 4 more")]:::base
+  n14[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n15["FullGravity.closing_costs_nothing"]:::proved
+  n16["FullGravity.det_smooth"]:::proved
+  n17["FullGravity.jacobi_last"]:::proved
+  n18("FullGravity.split"):::definition
+  n19("FullGravity.table"):::definition
+  n20("FullGravity.tri"):::definition
+  n21("Matrix.toBlocks₁₁"):::definition
+  n22("Regge4"):::definition
+  n23("SpacetimeGravity.SolidWith"):::definition
+  n24["SpacetimeGravity.det_of_clear"]:::proved
+  n25("SpacetimeGravity.gap"):::definition
+  n26("SpacetimeGravity.mates"):::definition
+  n27("SpacetimeGravity.side"):::definition
+  n28("SpacetimeGravity.turn"):::definition
+  n29("SpacetimeGravity.twoSlices"):::definition
+  n30("FullGravity.Hinge"):::definition
+  n31("FullGravity.area16"):::definition
+  n32("FullGravity.heron3"):::definition
+  n33("FullGravity.room"):::definition
+  n34["FullGravity.split_inr"]:::proved
+  n35["FullGravity.table_smooth"]:::proved
+  n36["FullGravity.table_symm"]:::proved
+  n37("FullGravity.wall"):::definition
+  n38("SpacetimeGravity.block"):::definition
+  n39("SpacetimeGravity.clear"):::definition
+  n40("SpacetimeGravity.corners"):::definition
+  n41["SpacetimeGravity.gap_smooth"]:::proved
+  n42["SpacetimeGravity.gap_symm"]:::proved
+  n43["SpacetimeGravity.side_sq"]:::proved
+  n44["SpacetimeGravity.turn_moves"]:::proved
+  n45("SpacetimeGravity.twoWalls"):::definition
+  n46["FullGravity.corner_det"]:::proved
+  n47["FullGravity.room_eq"]:::proved
+  n48["FullGravity.wall_perm"]:::proved
+  n49["FullGravity.walls_close"]:::proved
+  n50["SpacetimeGravity.block_diag"]:::proved
+  n51["SpacetimeGravity.two_walls_solid"]:::proved
+  n52["FullGravity.corner_table"]:::proved
+  n53["FullGravity.wall_symm"]:::proved
+  n54("SpacetimeGravity.angle"):::definition
+  n55["SpacetimeGravity.block_symm"]:::proved
+  n56["SpacetimeGravity.corners_det"]:::proved
+  n57("SpacetimeGravity.hingeArea"):::definition
+  n58["FullGravity.wall_smooth"]:::proved
+  n59("SpacetimeGravity.Solid"):::definition
+  n60["SpacetimeGravity.area_smooth"]:::proved
+  n61["SpacetimeGravity.slices_corner"]:::proved
+  n62["SpacetimeGravity.two_slices_mul"]:::proved
+  n63("SpacetimeGravity.whole"):::definition
+  n64["SpacetimeGravity.tri_area"]:::proved
+  n65["SpacetimeGravity.clear_works"]:::proved
+  n66("SpacetimeGravity.Real31"):::definition
+  n67["SpacetimeGravity.real31_open"]:::proved
+  n68("SpacetimeGravity.missing"):::definition
+  n69["SpacetimeGravity.two_slices_det_eq"]:::proved
+  n70["FullGravity.area_last"]:::proved
+  n71["SpacetimeGravity.angle_moves"]:::proved
+  n72["SpacetimeGravity.two_slices_det"]:::proved
+  n73["FullGravity.hinge_area"]:::proved
+  n74["SpacetimeGravity.schlafli_block"]:::proved
+  n75["SpacetimeGravity.turn_changes"]:::proved
+  n76["SpacetimeGravity.two_slices_real"]:::proved
+  n77["SpacetimeGravity.tri_room"]:::proved
+  n78["SpacetimeGravity.tri_area_ne"]:::proved
+  n79["SpacetimeGravity.tri_hingeArea"]:::proved
+  n80["SpacetimeGravity.hingeArea_smooth"]:::proved
+  n81["SpacetimeGravity.missing_moves"]:::proved
+  n82["SpacetimeGravity.schlafli_truss"]:::proved
+  n83("SpacetimeGravity.trussSpacetime"):::definition
+  n84["SpacetimeGravity.sliced_truss_exists"]:::proved
+  n14 --> n0
+  n0 --> n15
+  n14 --> n1
+  n1 --> n16
+  n2 --> n17
+  n2 --> n24
+  n2 --> n34
+  n14 --> n3
+  n3 --> n35
+  n2 --> n36
+  n14 --> n4
+  n4 --> n41
+  n2 --> n42
+  n2 --> n43
+  n14 --> n5
+  n5 --> n44
+  n2 --> n46
+  n2 --> n47
+  n2 --> n48
+  n2 --> n49
+  n2 --> n50
+  n2 --> n51
+  n2 --> n52
+  n14 --> n6
+  n6 --> n60
+  n2 --> n62
+  n2 --> n64
+  n14 --> n7
+  n7 --> n67
+  n14 --> n8
+  n8 --> n71
+  n14 --> n9
+  n9 --> n74
+  n14 --> n10
+  n10 --> n75
+  n14 --> n11
+  n11 --> n79
+  n14 --> n12
+  n12 --> n80
+  n14 --> n13
+  n13 --> n81
+  n14 --> n2
+  n20 --> n30
+  n19 --> n31
+  n19 --> n32
+  n19 --> n33
+  n18 --> n34
+  n19 --> n35
+  n19 --> n36
+  n19 --> n37
+  n25 --> n38
+  n27 --> n39
+  n27 --> n40
+  n25 --> n41
+  n25 --> n42
+  n27 --> n43
+  n28 --> n44
+  n26 --> n45
+  n32 --> n46
+  n33 --> n47
+  n37 --> n48
+  n37 --> n49
+  n38 --> n50
+  n45 --> n51
+  n18 --> n52
+  n19 --> n52
+  n21 --> n52
+  n36 --> n53
+  n37 --> n53
+  n37 --> n54
+  n28 --> n54
+  n38 --> n55
+  n42 --> n55
+  n40 --> n56
+  n43 --> n56
+  n31 --> n57
+  n25 --> n57
+  n16 --> n58
+  n35 --> n58
+  n37 --> n58
+  n33 --> n59
+  n37 --> n59
+  n23 --> n59
+  n31 --> n60
+  n41 --> n60
+  n40 --> n61
+  n43 --> n61
+  n29 --> n61
+  n27 --> n62
+  n29 --> n62
+  n45 --> n62
+  n31 --> n63
+  n25 --> n63
+  n28 --> n63
+  n31 --> n64
+  n20 --> n64
+  n38 --> n64
+  n39 --> n65
+  n61 --> n65
+  n59 --> n66
+  n38 --> n66
+  n66 --> n67
+  n20 --> n68
+  n54 --> n68
+  n38 --> n68
+  n63 --> n68
+  n65 --> n69
+  n56 --> n69
+  n24 --> n69
+  n46 --> n70
+  n52 --> n70
+  n17 --> n70
+  n34 --> n70
+  n53 --> n70
+  n58 --> n71
+  n59 --> n71
+  n54 --> n71
+  n44 --> n71
+  n69 --> n72
+  n62 --> n72
+  n31 --> n73
+  n70 --> n73
+  n48 --> n73
+  n15 --> n74
+  n53 --> n74
+  n49 --> n74
+  n71 --> n74
+  n66 --> n75
+  n71 --> n75
+  n41 --> n75
+  n47 --> n76
+  n59 --> n76
+  n72 --> n76
+  n51 --> n76
+  n73 --> n77
+  n47 --> n77
+  n59 --> n77
+  n50 --> n77
+  n55 --> n77
+  n64 --> n77
+  n77 --> n78
+  n57 --> n79
+  n77 --> n79
+  n30 --> n80
+  n66 --> n80
+  n60 --> n80
+  n57 --> n80
+  n78 --> n80
+  n30 --> n81
+  n60 --> n81
+  n68 --> n81
+  n78 --> n81
+  n75 --> n81
+  n30 --> n82
+  n66 --> n82
+  n41 --> n82
+  n74 --> n82
+  n79 --> n82
+  n22 --> n83
+  n80 --> n83
+  n81 --> n83
+  n67 --> n83
+  n82 --> n83
+  n83 --> n84
+  n76 --> n84
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `SmoothLimit.full_einstein`
+
+```mermaid
+flowchart BT
+  n0[("Asymptotics.IsBigO.mul_isLittleO<br/>Asymptotics.IsBigO.norm_right<br/>Asymptotics.IsLittleO.add<br/>Asymptotics.IsLittleO.congr_left<br/>Asymptotics.IsLittleO.mul_isBigO<br/>Asymptotics.IsLittleO.norm_right<br/>and 10 more")]:::base
+  n1[("Filter.Tendsto.add")]:::base
+  n2[("Filter.Tendsto.const_mul")]:::base
+  n3[("Filter.Tendsto.sub")]:::base
+  n4[("tendsto_finsetSum")]:::base
+  n5[("ContDiff.contDiffAt<br/>ContDiffAt.isSymmSndFDerivAt<br/>minSmoothness_of_isRCLikeNormedField")]:::base
+  n6[("Algebra and logic<br/>(Mathlib)")]:::base
+  n7[("Asymptotics.IsLittleO.sub<br/>Asymptotics.IsLittleO.tendsto_div_nhds_zero<br/>ContDiff.differentiable<br/>ContDiff.fderiv_right<br/>ContinuousLinearMap.continuousSemilinearMapClass<br/>Convex.taylor_approx_two_segment<br/>and 7 more")]:::base
+  n8[("ContDiff.continuous<br/>ContDiff.differentiable<br/>ContDiff.fderiv_right<br/>Continuous.continuousAt<br/>Continuous.matrix_adjugate<br/>Continuous.matrix_det<br/>and 20 more")]:::base
+  n9[("Filter.Tendsto.add_const<br/>nhdsGT_neBot<br/>self_mem_nhdsWithin<br/>tendsto_nhds_unique")]:::base
+  n10[("Filter.Tendsto.sub_const<br/>self_mem_nhdsWithin")]:::base
+  n11[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n12("FullGravity.flat"):::definition
+  n13("Node"):::definition
+  n14("SmoothLimit.Smooth"):::definition
+  n15("SmoothLimit.Settles"):::definition
+  n16("SmoothLimit.d2"):::definition
+  n17("SmoothLimit.inverse"):::definition
+  n18("SmoothLimit.slope"):::definition
+  n19["SmoothLimit.slope_mul_zero"]:::proved
+  n20("ahead"):::definition
+  n21("back"):::definition
+  n22("step"):::definition
+  n23["SmoothLimit.Settles.add"]:::proved
+  n24["SmoothLimit.Settles.smul"]:::proved
+  n25["SmoothLimit.Settles.sub"]:::proved
+  n26["SmoothLimit.Settles.sum"]:::proved
+  n27["SmoothLimit.d2_symm"]:::proved
+  n28("SmoothLimit.place"):::definition
+  n29("SmoothLimit.smoothBend"):::definition
+  n30("aheadL"):::definition
+  n31["ahead_comm"]:::proved
+  n32("backL"):::definition
+  n33("backward"):::definition
+  n34("onward"):::definition
+  n35("SmoothLimit.Falling"):::definition
+  n36("SmoothLimit.christoffel"):::definition
+  n37("SmoothLimit.read"):::definition
+  n38["back_ahead"]:::proved
+  n39("netFlow"):::definition
+  n40("total"):::definition
+  n41["SmoothLimit.Settles.backward"]:::proved
+  n42["SmoothLimit.Settles.onward"]:::proved
+  n43("SmoothLimit.ricci"):::definition
+  n44["aheadL_comm"]:::proved
+  n45("SmoothLimit.einstein"):::definition
+  n46("wave"):::definition
+  n47["backL_aheadL"]:::proved
+  n48["wave_eq"]:::proved
+  n49["backward_aheadL"]:::proved
+  n50["SmoothLimit.differences_settle"]:::proved
+  n51("knot"):::definition
+  n52["SmoothLimit.einstein_falling"]:::proved
+  n53("bend"):::definition
+  n54["SmoothLimit.bend_settles"]:::proved
+  n55["SmoothLimit.einstein_on_truss"]:::proved
+  n56["SmoothLimit.smooth_einstein"]:::proved
+  n57["SmoothLimit.full_einstein"]:::proved
+  n11 --> n0
+  n0 --> n19
+  n11 --> n1
+  n1 --> n23
+  n11 --> n2
+  n2 --> n24
+  n11 --> n3
+  n3 --> n25
+  n11 --> n4
+  n4 --> n26
+  n11 --> n5
+  n5 --> n27
+  n6 --> n31
+  n6 --> n38
+  n6 --> n41
+  n6 --> n42
+  n6 --> n48
+  n6 --> n49
+  n11 --> n7
+  n7 --> n50
+  n11 --> n8
+  n8 --> n52
+  n11 --> n9
+  n9 --> n56
+  n11 --> n10
+  n10 --> n57
+  n11 --> n6
+  n13 --> n15
+  n14 --> n16
+  n14 --> n17
+  n14 --> n18
+  n14 --> n19
+  n13 --> n20
+  n13 --> n21
+  n13 --> n22
+  n15 --> n23
+  n15 --> n24
+  n15 --> n25
+  n15 --> n26
+  n16 --> n27
+  n13 --> n28
+  n14 --> n28
+  n16 --> n29
+  n20 --> n30
+  n20 --> n31
+  n21 --> n32
+  n22 --> n33
+  n22 --> n34
+  n12 --> n35
+  n18 --> n35
+  n17 --> n36
+  n18 --> n36
+  n28 --> n37
+  n20 --> n38
+  n21 --> n38
+  n32 --> n39
+  n33 --> n40
+  n15 --> n41
+  n33 --> n41
+  n15 --> n42
+  n34 --> n42
+  n36 --> n43
+  n30 --> n44
+  n31 --> n44
+  n43 --> n45
+  n30 --> n46
+  n32 --> n46
+  n30 --> n47
+  n32 --> n47
+  n38 --> n47
+  n46 --> n48
+  n30 --> n49
+  n32 --> n49
+  n33 --> n49
+  n15 --> n50
+  n16 --> n50
+  n37 --> n50
+  n30 --> n50
+  n22 --> n50
+  n39 --> n51
+  n40 --> n51
+  n46 --> n51
+  n35 --> n52
+  n27 --> n52
+  n45 --> n52
+  n19 --> n52
+  n29 --> n52
+  n51 --> n53
+  n34 --> n53
+  n23 --> n54
+  n41 --> n54
+  n42 --> n54
+  n24 --> n54
+  n25 --> n54
+  n26 --> n54
+  n50 --> n54
+  n29 --> n54
+  n44 --> n54
+  n47 --> n54
+  n49 --> n54
+  n53 --> n54
+  n48 --> n54
+  n54 --> n55
+  n54 --> n56
+  n52 --> n57
+  n55 --> n57
+  n56 --> n57
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `SmoothLimit.tidal_curved`
+
+```mermaid
+flowchart BT
+  n0[("Asymptotics.IsBigO.mul_isLittleO<br/>Asymptotics.IsBigO.norm_right<br/>Asymptotics.IsLittleO.add<br/>Asymptotics.IsLittleO.congr_left<br/>Asymptotics.IsLittleO.mul_isBigO<br/>Asymptotics.IsLittleO.norm_right<br/>and 10 more")]:::base
+  n1[("ContDiff.contDiffAt<br/>ContDiffAt.isSymmSndFDerivAt<br/>minSmoothness_of_isRCLikeNormedField")]:::base
+  n2[("ContDiff.continuous<br/>ContDiff.differentiable<br/>ContDiff.fderiv_right<br/>Continuous.continuousAt<br/>Continuous.matrix_adjugate<br/>Continuous.matrix_det<br/>and 20 more")]:::base
+  n3[("ContDiff.add<br/>ContDiff.pow<br/>ContinuousLinearMap.continuousSMul<br/>ContinuousLinearMap.ext<br/>ContinuousLinearMap.hasFDerivAt<br/>ContinuousLinearMap.isScalarTower<br/>and 15 more")]:::base
+  n4[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n5("FullGravity.flat"):::definition
+  n6("SmoothLimit.Smooth"):::definition
+  n7("SmoothLimit.d2"):::definition
+  n8("SmoothLimit.inverse"):::definition
+  n9("SmoothLimit.slope"):::definition
+  n10["SmoothLimit.slope_mul_zero"]:::proved
+  n11["SmoothLimit.d2_symm"]:::proved
+  n12("SmoothLimit.smoothBend"):::definition
+  n13("SmoothLimit.tidal"):::definition
+  n14("SmoothLimit.Falling"):::definition
+  n15("SmoothLimit.christoffel"):::definition
+  n16("SmoothLimit.ricci"):::definition
+  n17("SmoothLimit.einstein"):::definition
+  n18["SmoothLimit.einstein_falling"]:::proved
+  n19["SmoothLimit.tidal_curved"]:::proved
+  n4 --> n0
+  n0 --> n10
+  n4 --> n1
+  n1 --> n11
+  n4 --> n2
+  n2 --> n18
+  n4 --> n3
+  n3 --> n19
+  n6 --> n7
+  n6 --> n8
+  n6 --> n9
+  n6 --> n10
+  n7 --> n11
+  n7 --> n12
+  n5 --> n13
+  n6 --> n13
+  n5 --> n14
+  n9 --> n14
+  n8 --> n15
+  n9 --> n15
+  n15 --> n16
+  n16 --> n17
+  n14 --> n18
+  n11 --> n18
+  n17 --> n18
+  n10 --> n18
+  n12 --> n18
+  n18 --> n19
+  n13 --> n19
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `Histories.gravity_over_histories`
+
+```mermaid
+flowchart BT
+  n0[("HasDerivAt.cexp<br/>HasDerivAt.div_const<br/>HasDerivAt.mul_const<br/>HasDerivAt.ofReal_comp")]:::base
+  n1[("MeasureTheory.Integrable.add<br/>MeasureTheory.Integrable.const_mul<br/>MeasureTheory.integral_add<br/>MeasureTheory.integral_const_mul<br/>MeasureTheory.integral_eq_zero_of_hasDerivAt_of_integrable")]:::base
+  n2[("HasDerivAt.mul<br/>HasDerivAt.sum")]:::base
+  n3[("Filter.Eventually.self_of_nhds<br/>HasDerivAt.add<br/>HasDerivAt.comp_sub_const<br/>HasDerivAt.congr_deriv<br/>HasDerivAt.congr_of_eventuallyEq<br/>HasDerivAt.div_const<br/>and 5 more")]:::base
+  n4[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n5("Histories.arrow"):::definition
+  n6("Regge4"):::definition
+  n7["Histories.arrow_moves"]:::proved
+  n8["Histories.histories_core"]:::proved
+  n9("Regge4.action"):::definition
+  n10["regge_eom"]:::proved
+  n11["Histories.gravity_over_histories"]:::proved
+  n4 --> n0
+  n0 --> n7
+  n4 --> n1
+  n1 --> n8
+  n4 --> n2
+  n2 --> n10
+  n4 --> n3
+  n3 --> n11
+  n5 --> n7
+  n5 --> n8
+  n6 --> n9
+  n9 --> n10
+  n7 --> n11
+  n8 --> n11
+  n10 --> n11
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `Histories.others_cancel`
+
+```mermaid
+flowchart BT
+  n0[("HasDerivAt.cexp<br/>HasDerivAt.div_const<br/>HasDerivAt.mul_const<br/>HasDerivAt.ofReal_comp")]:::base
+  n1[("Complex.norm_exp_ofReal_mul_I")]:::base
+  n2[("MeasureTheory.Integrable.add<br/>MeasureTheory.Integrable.const_mul<br/>MeasureTheory.integral_add<br/>MeasureTheory.integral_const_mul<br/>MeasureTheory.integral_eq_zero_of_hasDerivAt_of_integrable")]:::base
+  n3[("Complex.continuous_ofReal<br/>Complex.norm_real<br/>Continuous.aestronglyMeasurable<br/>Continuous.cexp<br/>Continuous.comp'<br/>Continuous.div_const<br/>and 9 more")]:::base
+  n4[("Complex.norm_I<br/>Complex.norm_mul<br/>Complex.norm_real<br/>HasDerivAt.congr_deriv<br/>HasDerivAt.continuousAt<br/>HasDerivAt.mul<br/>and 6 more")]:::base
+  n5[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n6("Histories.arrow"):::definition
+  n7["Histories.arrow_moves"]:::proved
+  n8["Histories.arrow_norm"]:::proved
+  n9["Histories.histories_core"]:::proved
+  n10["Histories.arrow_integrable"]:::proved
+  n11["Histories.others_cancel"]:::proved
+  n5 --> n0
+  n0 --> n7
+  n5 --> n1
+  n1 --> n8
+  n5 --> n2
+  n2 --> n9
+  n5 --> n3
+  n3 --> n10
+  n5 --> n4
+  n4 --> n11
+  n6 --> n7
+  n6 --> n8
+  n6 --> n9
+  n8 --> n10
+  n10 --> n11
+  n7 --> n11
+  n9 --> n11
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
 ## The hidden symmetry
 
 ### `no_fastest_boost`

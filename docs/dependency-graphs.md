@@ -6,7 +6,7 @@ What the hardest questions about QTS rest on, and how far the proofs go. Green b
 
 | Question | Answer so far |
 |---|---|
-| Does general relativity follow from the truss? | Its linear, weak-field equations do, and the four assumptions behind them are now [traced to simpler ones](#the-four-assumptions-behind-weak-gravity). The full, nonlinear equations are proved on the truss, in Regge's form (§98). That they become Einstein's when struts are short is not proved here. |
+| Does general relativity follow from the truss? | Its linear, weak-field equations do, and the four assumptions behind them are now [traced to simpler ones](#the-four-assumptions-behind-weak-gravity). The full, nonlinear equations are proved on the truss, in Regge's form (§98). With time in every block they hold too (§100). With short struts, the rule of §85 gives Einstein's full equations at a point, in a falling frame (§101). That whole solutions close in on his is not proved here. |
 | Can QTS predict particle masses, the strength of gravity and dark energy? | No. It is proved that the present rules fit other values equally well. One measured number links strut length and G. |
 | Is space really a truss? | No proof can say. Any given strut length can be refuted by observation; no measurement so far reaches the Planck length. |
 
@@ -31,10 +31,14 @@ flowchart BT
   n14["Cosmic-ray predictions<br/><i>remodelling_ticks</i>"]:::proved
   n15[/"Gravity and light equally fast:<br/>GW170817"/]:::measured
   n16["Full gravity on a truss<br/>(Regge's equations)<br/><i>FullGravity.full_gravity</i>"]:::proved
-  n17{{"Smooth limit:<br/>Einstein's full equations"}}:::open
-  n18["Electric and magnetic fields<br/><i>light_is_maxwell</i>"]:::proved
-  n19{{"Photons"}}:::open
-  n20{{"Strength of gravity,<br/>masses, dark energy"}}:::open
+  n17["Full gravity on blocks<br/>with time<br/><i>SpacetimeGravity.full_gravity_in_time</i>"]:::proved
+  n18["Einstein's full equations,<br/>point by point<br/><i>SmoothLimit.full_einstein</i>"]:::proved
+  n19(["Every history counts<br/>(Feynman's rule)"]):::assumed
+  n20["Regge's equation, summed<br/>over histories<br/><i>Histories.gravity_over_histories</i>"]:::proved
+  n21{{"Whole solutions close in<br/>on Einstein's"}}:::open
+  n22["Electric and magnetic fields<br/><i>light_is_maxwell</i>"]:::proved
+  n23{{"Photons"}}:::open
+  n24{{"Strength of gravity,<br/>masses, dark energy"}}:::open
   n0 --> n5
   n5 --> n6
   n2 --> n6
@@ -50,10 +54,15 @@ flowchart BT
   n10 --> n11
   n11 --> n12
   n0 --> n16
-  n16 -.-> n17
-  n7 -.-> n18
-  n18 -.-> n19
-  n11 -.-> n20
+  n16 --> n17
+  n17 -.-> n21
+  n10 --> n18
+  n18 -.-> n21
+  n19 --> n20
+  n20 -.-> n17
+  n7 -.-> n22
+  n22 -.-> n23
+  n11 -.-> n24
   classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
   classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
   classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
@@ -62,7 +71,7 @@ flowchart BT
   classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
 ```
 
-**Drill down:** [`lengths_fix_tensor`](subgraphs.md#lengths_fix_tensor) · [`one_geometry`](subgraphs.md#one_geometry) · [`light_keeps_shape`](subgraphs.md#light_keeps_shape) · [`light_is_sum_of_sources`](subgraphs.md#light_is_sum_of_sources) · [`light_fixes_gravity`](subgraphs.md#light_fixes_gravity) · [`newton_from_einstein`](subgraphs.md#newton_from_einstein) · [`energy_lag`](subgraphs.md#energy_lag) · [`FullGravity.full_gravity`](subgraphs.md#fullgravityfull_gravity) · [`light_is_maxwell`](subgraphs.md#light_is_maxwell)
+**Drill down:** [`lengths_fix_tensor`](subgraphs.md#lengths_fix_tensor) · [`one_geometry`](subgraphs.md#one_geometry) · [`light_keeps_shape`](subgraphs.md#light_keeps_shape) · [`light_is_sum_of_sources`](subgraphs.md#light_is_sum_of_sources) · [`light_fixes_gravity`](subgraphs.md#light_fixes_gravity) · [`newton_from_einstein`](subgraphs.md#newton_from_einstein) · [`energy_lag`](subgraphs.md#energy_lag) · [`FullGravity.full_gravity`](subgraphs.md#fullgravityfull_gravity) · [`SpacetimeGravity.full_gravity_in_time`](subgraphs.md#spacetimegravityfull_gravity_in_time) · [`SmoothLimit.full_einstein`](subgraphs.md#smoothlimitfull_einstein) · [`Histories.gravity_over_histories`](subgraphs.md#historiesgravity_over_histories) · [`light_is_maxwell`](subgraphs.md#light_is_maxwell)
 
 **Level 2** is the rest of this page: one graph per question. **Level 3** is the [subgraphs](subgraphs.md): each theorem down to Mathlib and Lean's axioms.
 
@@ -112,7 +121,7 @@ flowchart BT
 
 **Drill down:** [`lengths_fix_tensor`](subgraphs.md#lengths_fix_tensor) · [`blind_iff_misfit`](subgraphs.md#blind_iff_misfit) · [`energy_exists`](subgraphs.md#energy_exists) · [`one_geometry`](subgraphs.md#one_geometry) · [`light_fixes_gravity`](subgraphs.md#light_fixes_gravity) · [`source_conserved`](subgraphs.md#source_conserved) · [`poisson_from_energy`](subgraphs.md#poisson_from_energy) · [`newton_from_einstein`](subgraphs.md#newton_from_einstein)
 
-**Still needed.** The smooth limit. The nonlinear equations are proved on a truss in Regge's form ([`full_gravity`](subgraphs.md#fullgravityfull_gravity), §98), for blocks with ordinary angles. Others have cut a lattice into simplices with diagonals and recovered the graviton of general relativity ([review, section on the lattice weak-field expansion](https://arxiv.org/abs/0901.0964)), and studies of triangulated space conclude that it converges to Einstein's theory ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)). That is not yet proved in Lean.
+**Still needed.** Convergence of whole solutions. The nonlinear equations are proved on a truss in Regge's form ([`full_gravity`](subgraphs.md#fullgravityfull_gravity), §98), and with time in every block ([`full_gravity_in_time`](subgraphs.md#spacetimegravityfull_gravity_in_time), §100). With short struts, the rule of §85 gives Einstein's full equations at a point, in a falling frame ([`full_einstein`](subgraphs.md#smoothlimitfull_einstein), §101). Others have cut a lattice into simplices with diagonals and recovered the graviton of general relativity ([review, section on the lattice weak-field expansion](https://arxiv.org/abs/0901.0964)), and studies of triangulated space conclude that it converges to Einstein's theory ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)). That is not yet proved in Lean.
 
 ## The four assumptions behind weak gravity
 
