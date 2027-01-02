@@ -97,7 +97,6 @@ Gravity far from weak, on a truss built from four-dimensional blocks.
 **What this does not show.**
 
 - §101 uses the gravity rule of §85 and works point by point. That Regge's equations reduce to that rule on a fine truss is not proved. That whole solutions of Regge's nonlinear equations (§98, §100) close in on Einstein's is supported by published work ([Cheeger, Müller and Schrader 1984](https://projecteuclid.org/euclid.cmp/1103940867), [Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)), not by a proof here.
-- That a falling frame exists at every point is a standard fact, taken as given.
 - Stationary action is still assumed in §98 and §100. G and Λ are not predicted.
 - Only measurement can show that nature obeys these equations. See [the tests of gravity](#tests-of-gravity).
 
