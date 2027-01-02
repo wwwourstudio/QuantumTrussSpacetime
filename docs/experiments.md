@@ -5,7 +5,7 @@ Cheapest first. "Could sink it" means a result could rule out a part of QTS. No 
 | | Experiment | Cost | What QTS says | Today | Could sink it? |
 |---|---|---|---|---|---|
 | 1 | Has the oldest light been turned? | Free: public data | Never turned: `light_is_not_twisted` (§112) | A disputed hint that it has | Yes, the light rule of §84 |
-| 2 | Do all directions look alike to atoms? | Free: results exist, the calculation is missing | Struts pick out directions: `struts_pick_a_frame` (§91) | No direction seen, to about 1 part in 10²⁹ | Yes, and this is the most dangerous one |
+| 2 | Do matter and light keep the same top speed? | Free: done, see the [atoms test](atoms-test.md) | About 1% apart, on a cubic truss, with smooth time or ticks | The same, to about 1 part in 10¹¹ | **Yes. The simplest form fails** |
 | 3 | Do dim showers line up with the sky in a cube pattern? | Free: public data, but too few events | Light lags along struts and hardly at all along a cube's long diagonals: `axis_lag`, `diagonal_no_lag` | Not looked for by us | Only with more events |
 | 4 | The [shower test](cosmic-ray-test.md) again, with more events | Needs Auger's full data | Showers look dimmer: `pair_cost` | Our first try was too weak | Struts of a few Planck lengths or more |
 | 5 | Muons in air showers | Needs shower simulations | Neutral pions above 2.6 × 10¹⁸ eV can't split evenly: `pion_no_equal_split` | Auger's 2026 limits leave this second-order effect for later | Perhaps, if the particles are protons |
@@ -24,13 +24,13 @@ QTS says zero, and so does ordinary physics. If the turn is real, both need a ne
 
 **What we can do now:** repeat the comparison of the two telescopes with the public maps. That is a real project, not an afternoon.
 
-## 2. Do all directions look alike to atoms?
+## 2. Do matter and light keep the same top speed?
 
-A truss has directions. Spinning atoms have been watched while the Earth turns, and nothing changes. For neutrons the limit is about 10⁻²⁹ ([2011](https://arxiv.org/abs/1106.0738)).
+We did the [calculation](atoms-test.md). On a cubic truss, with smooth time or real ticks, particles acting on each other pull the top speeds of matter and light about 1% apart, whatever the length of the struts. Electrons and light agree to about [one part in 10¹¹](https://arxiv.org/abs/0809.3442). So that form of QTS is ruled out, unless its speeds are finely tuned.
 
-On its own, a Planck-length truss gives an effect far too small to see. But once particles act on each other, [Collins and others](https://arxiv.org/abs/gr-qc/0403053) argue that it should normally grow to about a percent. That would be excluded many times over.
+The gap would be zero if time were just another direction of space. Real ticks do not work like that: they make the gap slightly bigger. QTS now needs a new idea, a symmetry that gives all matter and light one speed.
 
-**What we can do now:** no new measurement is needed. Work out the number for a truss with interacting matter. If it comes out near a percent, and no symmetry cancels it, this form of QTS is wrong.
+We used to say here that the effect would show as a *direction*. A cube is too even for that: the effect is in the speed.
 
 ## 3. A cube pattern in the sky
 

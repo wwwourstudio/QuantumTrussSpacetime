@@ -247,7 +247,7 @@ The [audit](docs/audit.md) lists the missing mathematics, ordered by how much de
 - **Is space a truss?** No proof can say. Observation can rule out any given strut length, `lag_bounds_spacing`, but short enough struts pass any test, `short_struts_pass` (§71).
 - **Gravity's strength, particle masses, dark energy.** The present rules fit other values equally well, so they cannot predict them: `no_formula_for_gravity`, `any_mass_ratio`, `vacuum_energy_unfelt` (§70). That takes a new rule.
 - **Solutions of full general relativity.** The full equations are proved on the truss in Regge's form (§98, §100). Einstein's smooth equations follow from the rule of §85, one point at a time (§101). Not proved: that the two rules agree on a fine truss, and that whole solutions close in on Einstein's.
-- **Everyday effects.** A preferred frame at the Planck scale generally causes effects far larger than observed, unless parameters are finely tuned ([Collins et al. 2004](https://arxiv.org/abs/gr-qc/0403053)). Shorter struts do not help in the simple model of §76: `jitter_any_spacing`. QTS has no answer yet.
+- **Everyday effects: the most serious problem.** We [worked it out](docs/atoms-test.md) for a cubic truss, with smooth time and with real ticks. Matter and light end up about 1% apart in top speed, however short the struts. Measurements allow about [one part in 10¹¹](https://arxiv.org/abs/0809.3442). So the simplest form of QTS fails, unless its speeds are finely tuned. Ticks make the gap slightly bigger. What is missing is a symmetry that gives all matter and light one speed.
 - **Dark matter.** QTS does not replace it. The extension tried in §56 adds a pull inside the solar system that conflicts with measurements: `debye_solar_excess`.
 - **Extra species of matter** on the truss are not dealt with (§74). §109 shows what any cure must give up.
 - **Off-axis protons.** Their energies use only the leading term of the lag, and the proton model is rough.
@@ -270,7 +270,7 @@ To check the single file against the same Mathlib, run this from `QTSLib` afterw
 lake env lean ../QTS.lean
 ```
 
-The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
+The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 2 January 2027, without errors or warnings.
 
 **Axioms.** There is no `sorry` and no added `axiom`. All 1396 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 1266 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity, is not in Mathlib, so the general `Regge4` takes it as an explicit assumption. It is proved here in two dimensions (`schlafli_2d`) and in four (`FullGravity.schlafli_truss`).
 
