@@ -141,6 +141,13 @@ import Mathlib
   §101 The smooth limit             — short struts give Einstein's equations, point by point
   §102 Towards stationary action    — two steps from adding up histories
   §103 Light, air and cosmic rays   — lagging light finds it harder to turn into matter
+  §104 Falling frames exist         — gravity vanishes at any point for whoever falls with it
+  §105 Flat space closes up         — blocks round a flat triangle leave nothing missing
+  §106 Gravity near a flat truss    — Regge's equations close to flat, down to ten numbers
+  §107 Black holes and the expanding universe— from Einstein's equations
+  §108 Stationary histories win     — averages settle on the stationary one
+  §109 Why extra species must appear— massless particles come in pairs of opposite hand
+  §110 Red and blue shift           — motion, gravity and stretching, from one definition
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -2675,8 +2682,7 @@ What the theorems rest on, in groups.
 
 **3. Taken from established physics, not derived from the truss.**
 * The Regge–Newton bridge (`ReggeNewtonBridge`) from weak-field GR. It can always be met by choice of
-  curvature (`bridge_exists`, §83), so its content is the meaning given to curvature. The lapse in §37; the
-  Schwarzschild effective potentials (`photonV`, `orbitV`, §47); light deflection, Hawking
+  curvature (`bridge_exists`, §83), so its content is the meaning given to curvature. The lapse in §37; light deflection, Hawking
   evaporation and gravitational-wave loss rates (§51); Schwarzschild's interior solution (§54).
 * Morris–Thorne / Ford–Roman scaling (`ThroatBounds`), with O(1) factors explicit.
 * Uniform background and linear gravity in the Jeans analysis (`jeansSq`, §50).
@@ -2688,8 +2694,9 @@ What the theorems rest on, in groups.
   a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
   say which waves could keep pace with a ship, not how strongly it couples to them.
 * Full gravity (§69, §98, §100): the nonlinear equations follow in Regge's form, with and without time in the blocks,
-  from stationary action. §102 proves two steps towards that from adding up histories; the step itself is assumed. §101 gets
-  Einstein's full equations from short struts point by point, in a freely falling frame. That whole solutions converge to
+  from stationary action. §102 proves two steps towards that from adding up histories; the step itself is assumed. §101 and §104
+  get Einstein's full equations from short struts point by point, in a freely falling frame. Friedmann's equations, the
+  horizon and the orbit potentials (§12, §17, §47) then follow from Einstein's (§107). That whole solutions converge to
   Einstein's is the conclusion of published studies, not proved here.
 * Bell test (§72): switch settings are independent of the truss's starting state.
 * Three dimensions (§65): pull spreads evenly over a surface growing as r^(d−1); Newtonian orbits.
@@ -7822,8 +7829,8 @@ An ordinary particle is a zero of f that is crossed upwards.
   of §59 avoids this only because 2sin(θ/2) repeats every 4π, not 2π. It lives on a truss with twice
   as many nodes, and its extra copies come from there.
 
-**Scope.** This covers rules of the form Σ γᵢ fᵢ(θᵢ). The general theorem, for rules that mix
-directions, is due to Nielsen and Ninomiya and is not proved here. Wilson's term (§19) is outside
+**Scope.** This covers rules of the form Σ γᵢ fᵢ(θᵢ). For rules that mix directions, §109 proves the
+theorem of Nielsen and Ninomiya for two bands in three dimensions. Wilson's term (§19) is outside
 it: it removes the copies by giving up the symmetry that keeps the particle massless. -/
 
 section SpeciesDoubling
@@ -13234,8 +13241,7 @@ end TetrahedralU1Cell
 What is assumed. No wall or triangle lies exactly along light. A block has one direction of time: `room` < 0 alone would
 also allow three, and `spatial` rules out every such block with an angle in it. Every triangle is compared with flat
 spacetime, so the truss has no edge. Around a triangle in space, `missing` does not count how many light cones meet.
-That angles around a triangle that contains time add up to a full turn in flat spacetime is the usual geometry of the
-plane, used to define `whole` and not proved here. Stationary action and G are assumed as before. -/
+That flat spacetime has nothing missing, so that `whole` is the right comparison, is proved in §105. Stationary action and G are assumed as before. -/
 
 namespace SpacetimeGravity
 open FullGravity
@@ -13823,9 +13829,12 @@ The truss rule for gravity (`bend`, §85) counts differences along struts. This 
   there the nonlinear terms of Einstein's curvature vanish: `einstein_falling`. So a truss laid in that frame counts
   Einstein's full curvature, and its law becomes G = 8πG·T exactly: `truss_counts_einstein`, `full_einstein`.
 
-What is not proved. That a falling frame exists at every point is a standard fact, taken as a hypothesis (`Falling`);
-`tidal_curved` gives a curved example. The rule used here is the one of §85, checked point by point.
-That Regge's nonlinear equations reduce to it on a fine truss is not proved, nor that whole solutions of Regge's nonlinear equations (§98, §100) close in on solutions of Einstein's is not proved. -/
+The falling frame is a hypothesis here (`Falling`); §104 proves that there is one at every point. `tidal_curved` gives a
+curved example.
+
+What is not proved. The rule used here is the one of §85, checked point by point. That
+Regge's nonlinear equations reduce to it on a fine truss is not proved (§106 goes part of the way), nor that whole
+solutions of Regge's nonlinear equations (§98, §100) close in on solutions of Einstein's. -/
 
 namespace SmoothLimit
 
@@ -14168,9 +14177,8 @@ every history counts, and each carries an arrow that turns with its action.
   times a sum over the slope of the weight φ: `gravity_over_histories`.
 * Where the action is never stationary, the whole sum is at most ħ times a fixed number: `others_cancel`.
 
-What is not proved. That only histories near a stationary action survive when ħ is small: this also needs them to add up
-to more than order ħ, which is the standard conclusion. The sums are not divided by the total weight, so they are not yet
-averages. That nature adds up histories is assumed, and G is not predicted. -/
+The sums here are not divided by the total weight. §108 does that, and shows that a stationary history wins when ħ is small,
+for actions with one such history and no flat direction. That nature adds up histories is assumed, and G is not predicted. -/
 
 namespace Histories
 open MeasureTheory
@@ -14326,6 +14334,8765 @@ theorem limit_bounds_struts (EP χ s M M₀ : ℝ) (hP : 0 < EP) (hχ : 0 < χ) 
   rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt hχ.le, Real.sq_sqrt (by norm_num)]
   linarith
 end HeavyPairs
+
+/-! ## §104 Falling frames exist
+
+* At every point of a smooth spacetime there are coordinates in which the geometry is flat and has no slope:
+  `falling_frame_exists`. §101 assumed this.
+* Curvature changes as a tensor: new coordinates only relabel it, `einstein_seen`.
+* So at every point Einstein's equations, in any coordinates, say the same as the truss law of §85 in a falling frame:
+  `full_einstein_everywhere`.
+
+What is not proved. All of this is at one point at a time. Nothing here says that whole solutions of Regge's equations close
+in on Einstein's. -/
+
+namespace SmoothLimit.FallingFrames
+open Filter Topology
+
+/-! ### Falling frames exist -/
+
+/-! Rules for slopes. -/
+
+theorem slope_add (i : Fin 4) {f h : Smooth → ℝ} {x : Smooth} (hf : DifferentiableAt ℝ f x)
+    (hh : DifferentiableAt ℝ h x) : slope i (fun y => f y + h y) x = slope i f x + slope i h x := by
+  rw [slope, (hf.hasFDerivAt.fun_add hh.hasFDerivAt).fderiv]; rfl
+theorem slope_mul (i : Fin 4) {f h : Smooth → ℝ} {x : Smooth} (hf : DifferentiableAt ℝ f x)
+    (hh : DifferentiableAt ℝ h x) :
+    slope i (fun y => f y * h y) x = slope i f x * h x + f x * slope i h x := by
+  rw [slope, (hf.hasFDerivAt.fun_mul hh.hasFDerivAt).fderiv]
+  simp only [add_apply, smul_apply, smul_eq_mul, slope]; ring
+theorem slope_sum {ι : Type*} [Fintype ι] (i : Fin 4) {f : ι → Smooth → ℝ} {x : Smooth}
+    (hf : ∀ k, DifferentiableAt ℝ (f k) x) : slope i (fun y => ∑ k, f k y) x = ∑ k, slope i (f k) x := by
+  rw [slope, (HasFDerivAt.fun_sum fun k _ => (hf k).hasFDerivAt).fderiv]
+  simp only [sum_apply, slope]
+theorem slope_const (i : Fin 4) (c : ℝ) (x : Smooth) : slope i (fun _ => c) x = 0 := by simp [slope]
+theorem slope_coord (i k : Fin 4) (x : Smooth) : slope i (fun y => y k) x = if k = i then 1 else 0 := by
+  rw [slope, (hasFDerivAt_apply k x).fderiv]; simp [Pi.single_apply]
+theorem slope_near (i : Fin 4) {f h : Smooth → ℝ} {x : Smooth} (e : f =ᶠ[𝓝 x] h) : slope i f x = slope i h x := by
+  rw [slope, slope, e.fderiv_eq]
+
+/-- A slope has one derivative less than the field. -/
+theorem slope_smooth (i : Fin 4) {g : Smooth → ℝ} {m n : WithTop ℕ∞} (hg : ContDiff ℝ n g) (h : m + 1 ≤ n) :
+    ContDiff ℝ m (slope i g) :=
+  (hg.fderiv_right h).clm_apply contDiff_const
+
+/-- Order of slopes does not matter. -/
+theorem slope_comm (i j : Fin 4) {g : Smooth → ℝ} (hg : ContDiff ℝ 2 g) (x : Smooth) :
+    slope i (slope j g) x = slope j (slope i g) x := by
+  have s : ∀ i j, slope i (slope j g) x = d2 i j g x := fun i j => by
+    have := ((hg.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num) x).hasFDerivAt.clm_apply
+      (hasFDerivAt_const (Pi.single j (1 : ℝ) : Smooth) x)
+    rw [slope, show slope j g = fun y => fderiv ℝ g y (Pi.single j 1) from rfl, this.fderiv]
+    simp [d2]
+  rw [s, s, d2_symm g hg]
+
+/-- Slopes of a change of coordinates: how place i moves when coordinate a moves. -/
+noncomputable def push (φ : Smooth → Smooth) (i a : Fin 4) (y : Smooth) : ℝ := slope a (fun z => φ z i) y
+
+/-- The same slopes as a matrix. -/
+noncomputable def pushM (φ : Smooth → Smooth) (y : Smooth) : Matrix (Fin 4) (Fin 4) ℝ := .of fun i a => push φ i a y
+
+/-- A table of fields at one point, as a matrix. -/
+noncomputable def tableM (g : Fin 4 → Fin 4 → Smooth → ℝ) (x : Smooth) : Matrix (Fin 4) (Fin 4) ℝ := .of fun i j => g i j x
+
+/-- **The metric seen in new coordinates**: lengths stay the same, only the labels change. -/
+noncomputable def seen (φ : Smooth → Smooth) (g : Fin 4 → Fin 4 → Smooth → ℝ) (a b : Fin 4) (y : Smooth) : ℝ :=
+  ∑ i, ∑ j, push φ i a y * push φ j b y * g i j (φ y)
+
+/-- The chain rule. -/
+theorem slope_comp (a : Fin 4) {φ : Smooth → Smooth} {f : Smooth → ℝ} {y : Smooth}
+    (hφ : ∀ i, DifferentiableAt ℝ (fun z => φ z i) y) (hf : DifferentiableAt ℝ f (φ y)) :
+    slope a (fun z => f (φ z)) y = ∑ i, push φ i a y * slope i f (φ y) := by
+  have h : HasFDerivAt φ (ContinuousLinearMap.pi fun i => fderiv ℝ (fun z => φ z i) y) y :=
+    hasFDerivAt_pi.mpr fun i => (hφ i).hasFDerivAt
+  have c := hf.hasFDerivAt.comp y h
+  rw [slope, show (fun z => f (φ z)) = f ∘ φ from rfl, c.fderiv, ContinuousLinearMap.comp_apply]
+  rw [show (ContinuousLinearMap.pi fun i => fderiv ℝ (fun z => φ z i) y) (Pi.single a 1)
+    = ∑ i, push φ i a y • (Pi.single i (1 : ℝ) : Smooth) from ?_, map_sum]
+  · simp only [map_smul, smul_eq_mul, slope]
+  · funext k; simp [push, slope, Pi.single_apply]
+
+theorem push_smooth {φ : Smooth → Smooth} {m n : WithTop ℕ∞} (hφ : ContDiff ℝ n φ) (h : m + 1 ≤ n) (i a : Fin 4) :
+    ContDiff ℝ m (push φ i a) := slope_smooth a (contDiff_pi.mp hφ i) h
+
+/-- The seen metric is as smooth as the old one. -/
+theorem seen_smooth {φ : Smooth → Smooth} (hφ : ContDiff ℝ 3 φ) {g : Fin 4 → Fin 4 → Smooth → ℝ}
+    (hg : ∀ i j, ContDiff ℝ 2 (g i j)) (a b : Fin 4) : ContDiff ℝ 2 (seen φ g a b) :=
+  ContDiff.sum fun i _ => ContDiff.sum fun j _ =>
+    ((push_smooth hφ (by norm_num) i a).mul (push_smooth hφ (by norm_num) j b)).mul
+      ((hg i j).comp (hφ.of_le (by norm_num)))
+
+/-- The seen metric is symmetric when the old one is. -/
+theorem seen_symm (φ : Smooth → Smooth) {g : Fin 4 → Fin 4 → Smooth → ℝ} (sym : ∀ i j, g i j = g j i)
+    (a b : Fin 4) : seen φ g a b = seen φ g b a := by
+  funext y
+  rw [seen, seen, Finset.sum_comm]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [sym j i]; ring
+
+/-- Seen fields, written with matrices. -/
+theorem seen_matrix (φ : Smooth → Smooth) (g : Fin 4 → Fin 4 → Smooth → ℝ) (y : Smooth) :
+    tableM (seen φ g) y = (pushM φ y).transpose * tableM g (φ y) * pushM φ y := by
+  ext a b
+  simp only [tableM, pushM, seen, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+
+/-- Christoffel's symbols before the index is raised. -/
+noncomputable def lowered (g : Fin 4 → Fin 4 → Smooth → ℝ) (l i j : Fin 4) (x : Smooth) : ℝ :=
+  (slope i (g l j) x + slope j (g l i) x - slope l (g i j) x) / 2
+
+theorem christoffel_symm {g : Fin 4 → Fin 4 → Smooth → ℝ} (sym : ∀ i j, g i j = g j i) (k i j : Fin 4) :
+    christoffel g k i j = christoffel g k j i := by
+  funext x; exact Finset.sum_congr rfl fun l _ => by rw [sym i j]; ring
+
+/-- The lowered symbols give back the slopes of the metric. -/
+theorem slope_lowered {g : Fin 4 → Fin 4 → Smooth → ℝ} (sym : ∀ i j, g i j = g j i) (c a b : Fin 4) (x : Smooth) :
+    slope c (g a b) x = lowered g a c b x + lowered g b c a x := by
+  simp only [lowered, sym b a, sym c a, sym c b]; ring
+
+/-- Slopes of the seen metric. -/
+theorem slope_seen {φ : Smooth → Smooth} (hφ : ContDiff ℝ 3 φ) {g : Fin 4 → Fin 4 → Smooth → ℝ}
+    (hg : ∀ i j, ContDiff ℝ 2 (g i j)) (c a b : Fin 4) (y : Smooth) :
+    slope c (seen φ g a b) y = ∑ i, ∑ j, ((slope c (push φ i a) y * push φ j b y
+      + push φ i a y * slope c (push φ j b) y) * g i j (φ y)
+      + push φ i a y * push φ j b y * ∑ m, push φ m c y * slope m (g i j) (φ y)) := by
+  have dp : ∀ i a, DifferentiableAt ℝ (push φ i a) y := fun i a =>
+    (push_smooth (m := 2) hφ (by norm_num) i a).differentiable (by norm_num) y
+  have d0 : ∀ i, DifferentiableAt ℝ (fun z => φ z i) y := fun i =>
+    (contDiff_pi.mp hφ i).differentiable (by norm_num) y
+  have dg : ∀ i j, DifferentiableAt ℝ (fun z => g i j (φ z)) y := fun i j =>
+    ((hg i j).comp (hφ.of_le (by norm_num) : ContDiff ℝ 2 φ)).differentiable (by norm_num) y
+  have t := fun i j => ((dp i a).fun_mul (dp j b)).fun_mul (dg i j)
+  rw [show seen φ g a b = fun y => ∑ i, ∑ j, push φ i a y * push φ j b y * g i j (φ y) from rfl,
+    slope_sum c fun i => DifferentiableAt.fun_sum fun j _ => t i j]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [slope_sum c (t i)]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [slope_mul c ((dp i a).fun_mul (dp j b)) (dg i j), slope_mul c (dp i a) (dp j b),
+    slope_comp c d0 ((hg i j).differentiable (by norm_num) _)]
+
+/-- Second slopes of a change of coordinates do not care about order. -/
+theorem push_comm {φ : Smooth → Smooth} (hφ : ContDiff ℝ 3 φ) (i a b : Fin 4) (y : Smooth) :
+    slope a (push φ i b) y = slope b (push φ i a) y :=
+  slope_comm a b ((contDiff_pi.mp hφ i).of_le (by norm_num)) y
+
+/-- How the lowered symbols change with the coordinates. -/
+theorem lowered_seen {φ : Smooth → Smooth} (hφ : ContDiff ℝ 3 φ) {g : Fin 4 → Fin 4 → Smooth → ℝ}
+    (hg : ∀ i j, ContDiff ℝ 2 (g i j)) (sym : ∀ i j, g i j = g j i) (d a b : Fin 4) (y : Smooth) :
+    lowered (seen φ g) d a b y = ∑ l, push φ l d y * (∑ j, g l j (φ y) * slope a (push φ j b) y
+      + ∑ i, ∑ j, lowered g l i j (φ y) * push φ i a y * push φ j b y) := by
+  let P : Fin 4 → Fin 4 → Fin 4 → ℝ := fun c a b => ∑ i, ∑ j, slope c (push φ i a) y * push φ j b y * g i j (φ y)
+  let Q : Fin 4 → Fin 4 → Fin 4 → ℝ := fun c a b =>
+    ∑ i, ∑ j, ∑ m, push φ i a y * push φ j b y * (push φ m c y * slope m (g i j) (φ y))
+  have pc : ∀ c a b, P c a b = P a c b := fun c a b => by simp only [P, push_comm hφ _ c a]
+  have s : ∀ c a b, slope c (seen φ g a b) y = P c a b + P c b a + Q c a b := fun c a b => by
+    have e : P c b a = ∑ i, ∑ j, push φ i a y * slope c (push φ j b) y * g i j (φ y) := by
+      simp only [P]; rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [sym j i]; ring
+    rw [slope_seen hφ hg, e]
+    simp only [P, Q, ← Finset.sum_add_distrib, Finset.mul_sum, add_mul]
+  have l : lowered (seen φ g) d a b y = P a b d + (Q a d b + Q b d a - Q d a b) / 2 := by
+    rw [lowered, s, s, s, pc a d b, pc b d a, pc b a d]; ring
+  have p : P a b d = ∑ l, push φ l d y * ∑ j, g l j (φ y) * slope a (push φ j b) y := by
+    simp only [P, Finset.mul_sum]; rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [sym j i]; ring
+  have q1 : Q a d b = ∑ l, ∑ i, ∑ j, push φ l d y * (slope i (g l j) (φ y) * push φ i a y * push φ j b y) := by
+    refine Finset.sum_congr rfl fun l _ => ?_
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  have q2 : Q b d a = ∑ l, ∑ i, ∑ j, push φ l d y * (slope j (g l i) (φ y) * push φ i a y * push φ j b y) := by
+    exact Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  have q3 : Q d a b = ∑ l, ∑ i, ∑ j, push φ l d y * (slope l (g i j) (φ y) * push φ i a y * push φ j b y) := by
+    refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) Finset.sum_comm
+    refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) Finset.sum_comm
+    exact Finset.sum_congr rfl fun l _ => by ring
+  rw [l, p, q1, q2, q3]
+  simp only [mul_add, Finset.sum_add_distrib]
+  congr 1
+  rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib, Finset.sum_div]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib, Finset.sum_div, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib, Finset.sum_div, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun j _ => by rw [lowered]; ring
+
+/-- The inverse of the seen metric. -/
+theorem inverse_seen {φ : Smooth → Smooth} {g : Fin 4 → Fin 4 → Smooth → ℝ} {y : Smooth}
+    (hJ : (pushM φ y).det ≠ 0) :
+    pushM φ y * (tableM (seen φ g) y)⁻¹ * (pushM φ y).transpose = (tableM g (φ y))⁻¹ := by
+  have u : IsUnit (pushM φ y).det := hJ.isUnit
+  have ut : IsUnit (pushM φ y).transpose.det := by rwa [Matrix.det_transpose]
+  rw [seen_matrix, Matrix.mul_inv_rev, Matrix.mul_inv_rev, ← mul_assoc, Matrix.mul_nonsing_inv _ u, one_mul,
+    mul_assoc, Matrix.nonsing_inv_mul _ ut, mul_one]
+
+/-- Raising an index in new coordinates, in terms of matrices. -/
+theorem raise_index {J S A : Matrix (Fin 4) (Fin 4) ℝ} (h : J * S * J.transpose = A⁻¹) (hA : A.det ≠ 0)
+    (K L : Fin 4 → ℝ) : J.mulVec (S.mulVec (J.transpose.mulVec (A.mulVec K + L))) = K + A⁻¹.mulVec L := by
+  rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, h, Matrix.mulVec_add, Matrix.mulVec_mulVec,
+    Matrix.nonsing_inv_mul _ hA.isUnit, Matrix.one_mulVec]
+
+/-- **How Christoffel's symbols change with the coordinates.** -/
+theorem christoffel_seen {φ : Smooth → Smooth} (hφ : ContDiff ℝ 3 φ) {g : Fin 4 → Fin 4 → Smooth → ℝ}
+    (hg : ∀ i j, ContDiff ℝ 2 (g i j)) (sym : ∀ i j, g i j = g j i) {y : Smooth}
+    (hJ : (pushM φ y).det ≠ 0) (hd : (tableM g (φ y)).det ≠ 0) (k a b : Fin 4) :
+    ∑ c, push φ k c y * christoffel (seen φ g) c a b y
+      = slope a (push φ k b) y + ∑ i, ∑ j, christoffel g k i j (φ y) * push φ i a y * push φ j b y := by
+  let K : Fin 4 → ℝ := fun j => slope a (push φ j b) y
+  let L : Fin 4 → ℝ := fun l => ∑ i, ∑ j, lowered g l i j (φ y) * push φ i a y * push φ j b y
+  have low : (fun d => lowered (seen φ g) d a b y)
+      = (pushM φ y).transpose.mulVec ((tableM g (φ y)).mulVec K + L) := by
+    funext d; rw [lowered_seen hφ hg sym]; rfl
+  have l : ∑ c, push φ k c y * christoffel (seen φ g) c a b y
+      = ((pushM φ y).mulVec ((tableM (seen φ g) y)⁻¹.mulVec fun d => lowered (seen φ g) d a b y)) k := rfl
+  rw [low] at l
+  have m := raise_index (inverse_seen (g := g) hJ) hd K L
+  refine l.trans ((congrFun m k).trans (congrArg (K k + ·) ?_))
+  change ∑ l, inverse g k l (φ y) * L l = _
+  simp only [L, christoffel, Finset.mul_sum, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun l _ => by rw [lowered]; ring
+
+/-- The falling observer's coordinates: a straight map E, corrected by the Christoffel symbols at x so that the
+    metric has no slope left. -/
+noncomputable def fallMap (g : Fin 4 → Fin 4 → Smooth → ℝ) (x : Smooth) (E : Matrix (Fin 4) (Fin 4) ℝ)
+    (y : Smooth) : Smooth := fun k =>
+  x k + E.mulVec y k - 1 / 2 * ∑ i, ∑ j, christoffel g k i j x * (E.mulVec y i * E.mulVec y j)
+
+theorem fallMap_smooth (g : Fin 4 → Fin 4 → Smooth → ℝ) (x : Smooth) (E : Matrix (Fin 4) (Fin 4) ℝ)
+    (n : WithTop ℕ∞) : ContDiff ℝ n (fallMap g x E) := by
+  refine contDiff_pi.mpr fun k => ?_
+  simp only [fallMap, Matrix.mulVec, dotProduct]
+  fun_prop
+
+theorem fallMap_zero (g : Fin 4 → Fin 4 → Smooth → ℝ) (x : Smooth) (E : Matrix (Fin 4) (Fin 4) ℝ) :
+    fallMap g x E 0 = x := by
+  funext k; simp [fallMap]
+
+/-- First slopes of the falling coordinates, everywhere. -/
+theorem push_fallMap {g : Fin 4 → Fin 4 → Smooth → ℝ} (sym : ∀ i j, g i j = g j i) (x : Smooth)
+    (E : Matrix (Fin 4) (Fin 4) ℝ) (k a : Fin 4) :
+    push (fallMap g x E) k a = fun y => E k a + ∑ j, (-∑ i, christoffel g k i j x * E i a) * E.mulVec y j := by
+  funext y
+  have m : ∀ i, HasFDerivAt (fun y : Smooth => E.mulVec y i)
+      (∑ b, E i b • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) b) y := fun i => by
+    change HasFDerivAt (fun y : Smooth => ∑ b, E i b * y b) _ _
+    exact HasFDerivAt.fun_sum fun b _ => (hasFDerivAt_apply b y).const_mul (E i b)
+  have h := ((m k).const_add (x k)).fun_sub ((HasFDerivAt.fun_sum (u := Finset.univ) fun i _ =>
+    HasFDerivAt.fun_sum (u := Finset.univ) fun j _ =>
+      ((m i).fun_mul (m j)).const_mul (christoffel g k i j x)).const_mul (1 / 2))
+  have v : ∀ i, (∑ b, E i b • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) b) (Pi.single a 1)
+      = E i a := fun i => by simp [Pi.single_apply]
+  rw [push, slope, show (fun z => fallMap g x E z k) = fun y => x k + E.mulVec y k - 1 / 2 *
+    ∑ i, ∑ j, christoffel g k i j x * (E.mulVec y i * E.mulVec y j) from rfl, h.fderiv]
+  simp only [sub_apply, smul_apply, sum_apply, add_apply, smul_eq_mul] at v ⊢
+  simp only [v, mul_add, Finset.sum_add_distrib]
+  have e : ∑ i, ∑ j, christoffel g k i j x * (E.mulVec y i * E j a)
+      = ∑ i, ∑ j, christoffel g k i j x * (E.mulVec y j * E i a) := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [christoffel_symm sym k j i]
+  have f : ∑ j, (-∑ i, christoffel g k i j x * E i a) * E.mulVec y j
+      = -∑ i, ∑ j, christoffel g k i j x * (E.mulVec y j * E i a) := by
+    rw [Finset.sum_comm, ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [neg_mul, Finset.sum_mul]
+    exact congrArg _ (Finset.sum_congr rfl fun i _ => by ring)
+  rw [e, f]; ring
+
+theorem pushM_fallMap {g : Fin 4 → Fin 4 → Smooth → ℝ} (sym : ∀ i j, g i j = g j i) (x : Smooth)
+    (E : Matrix (Fin 4) (Fin 4) ℝ) : pushM (fallMap g x E) 0 = E := by
+  ext k a; simp [pushM, push_fallMap sym]
+
+/-- At the observer, the falling coordinates move exactly as E. -/
+theorem fallMap_deriv {g : Fin 4 → Fin 4 → Smooth → ℝ} (sym : ∀ i j, g i j = g j i) (x : Smooth)
+    (E : Matrix (Fin 4) (Fin 4) ℝ) :
+    HasFDerivAt (fallMap g x E) (Matrix.toLin' E).toContinuousLinearMap 0 := by
+  have h := ((fallMap_smooth g x E 1).differentiable (by norm_num) 0).hasFDerivAt
+  convert h using 1
+  refine ContinuousLinearMap.coe_injective (LinearMap.pi_ext' fun a => LinearMap.ext_ring ?_)
+  funext k
+  have p : push (fallMap g x E) k a 0 = E k a := congrFun (congrFun (pushM_fallMap sym x E) k) a
+  have c := (hasFDerivAt_pi'.mp h k).fderiv
+  rw [push, slope, c] at p
+  refine Eq.trans ?_ p.symm
+  simp
+
+/-- Second slopes of the falling coordinates at the observer. -/
+theorem push2_fallMap {g : Fin 4 → Fin 4 → Smooth → ℝ} (sym : ∀ i j, g i j = g j i) (x : Smooth)
+    (E : Matrix (Fin 4) (Fin 4) ℝ) (k a b : Fin 4) :
+    slope a (push (fallMap g x E) k b) 0 = -∑ i, ∑ j, christoffel g k i j x * E i a * E j b := by
+  have m : ∀ i, HasFDerivAt (fun y : Smooth => E.mulVec y i)
+      (∑ b, E i b • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) b) 0 := fun i => by
+    change HasFDerivAt (fun y : Smooth => ∑ b, E i b * y b) _ _
+    exact HasFDerivAt.fun_sum fun b _ => (hasFDerivAt_apply b 0).const_mul (E i b)
+  have h := (HasFDerivAt.fun_sum (u := Finset.univ) fun j _ =>
+    (m j).const_mul (-∑ i, christoffel g k i j x * E i b)).const_add (E k b)
+  have v : ∀ i, (∑ b, E i b • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) b) (Pi.single a 1)
+      = E i a := fun i => by simp [Pi.single_apply]
+  rw [push_fallMap sym, slope, h.fderiv]
+  simp only [smul_apply, sum_apply, smul_eq_mul] at v ⊢
+  simp only [v]
+  rw [← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [neg_mul, Finset.sum_mul]
+  exact congrArg _ (Finset.sum_congr rfl fun j _ => by rw [christoffel_symm sym k i j]; ring)
+
+/-- **In the falling coordinates, gravity's pull vanishes at the observer.** -/
+theorem seen_level {g : Fin 4 → Fin 4 → Smooth → ℝ} (hg : ∀ i j, ContDiff ℝ 2 (g i j))
+    (sym : ∀ i j, g i j = g j i) (x : Smooth) (hd : (tableM g x).det ≠ 0) (E : Matrix (Fin 4) (Fin 4) ℝ)
+    (hE : E.det ≠ 0) (i j k : Fin 4) : slope k (seen (fallMap g x E) g i j) 0 = 0 := by
+  have hφ := fallMap_smooth g x E 3
+  have hJ : (pushM (fallMap g x E) 0).det ≠ 0 := by rwa [pushM_fallMap sym]
+  have hd' : (tableM g (fallMap g x E 0)).det ≠ 0 := by rwa [fallMap_zero]
+  have z : ∀ a b, (fun c => christoffel (seen (fallMap g x E) g) c a b 0) = 0 := fun a b => by
+    refine Matrix.eq_zero_of_mulVec_eq_zero hJ (funext fun k => ?_)
+    refine (christoffel_seen hφ hg sym hJ hd' k a b).trans ?_
+    have p : ∀ i a, push (fallMap g x E) i a 0 = E i a := fun i a =>
+      congrFun (congrFun (pushM_fallMap sym x E) i) a
+    rw [push2_fallMap sym, fallMap_zero]; simp only [p]; exact neg_add_cancel _
+  have dS : (tableM (seen (fallMap g x E) g) 0).det ≠ 0 := by
+    rw [seen_matrix, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
+    exact mul_ne_zero (mul_ne_zero hJ hd') hJ
+  have l : ∀ d a b, lowered (seen (fallMap g x E) g) d a b 0 = 0 := fun d a b => by
+    have q : (tableM (seen (fallMap g x E) g) 0)⁻¹.mulVec (fun d => lowered (seen (fallMap g x E) g) d a b 0) = 0 :=
+      z a b
+    have r := congrArg (tableM (seen (fallMap g x E) g) 0).mulVec q
+    rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ dS.isUnit, Matrix.one_mulVec, Matrix.mulVec_zero] at r
+    exact congrFun r d
+  rw [slope_lowered (seen_symm _ sym), l, l, add_zero]
+
+/-- **A falling frame exists.** Straighten the metric at x with a matrix E. Then the falling coordinates `fallMap` are
+    smooth, start at x, move as E there, and see flat geometry with no slope. -/
+theorem falling_frame_exists (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0) (g : Fin 4 → Fin 4 → Smooth → ℝ)
+    (hg : ∀ i j, ContDiff ℝ 2 (g i j)) (sym : ∀ i j, g i j = g j i) (x : Smooth) (E : Matrix (Fin 4) (Fin 4) ℝ)
+    (hE : E.transpose * tableM g x * E = Matrix.diagonal fun i => (w i)⁻¹) :
+    ∃ φ : Smooth → Smooth, φ = fallMap g x E ∧ (∀ n, ContDiff ℝ n φ) ∧ φ 0 = x ∧
+      HasFDerivAt φ (Matrix.toLin' E).toContinuousLinearMap 0 ∧ E.det ≠ 0 ∧
+      (∀ a b, ContDiff ℝ 2 (seen φ g a b)) ∧ (∀ a b, seen φ g a b = seen φ g b a) ∧ Falling w (seen φ g) 0 := by
+  have d : E.det * (tableM g x).det * E.det ≠ 0 := by
+    have := congrArg Matrix.det hE
+    rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, Matrix.det_diagonal] at this
+    rw [this]; exact Finset.prod_ne_zero_iff.mpr fun i _ => inv_ne_zero (hw i)
+  have dE : E.det ≠ 0 := right_ne_zero_of_mul d
+  have dg : (tableM g x).det ≠ 0 := right_ne_zero_of_mul (left_ne_zero_of_mul d)
+  refine ⟨_, rfl, fallMap_smooth g x E, fallMap_zero g x E, fallMap_deriv sym x E, dE,
+    seen_smooth (fallMap_smooth g x E 3) hg, seen_symm _ sym, fun i j => ?_, seen_level hg sym x dg E dE⟩
+  have s := seen_matrix (fallMap g x E) g 0
+  rw [pushM_fallMap sym, fallMap_zero, hE] at s
+  refine (congrFun (congrFun s i) j).trans ?_
+  rw [Matrix.diagonal_apply, FullGravity.flat]
+
+/-- **Every metric can be straightened at a point**, to +1 and −1 along four directions. -/
+theorem straighten (A : Matrix (Fin 4) (Fin 4) ℝ) (sym : A.transpose = A) (hd : A.det ≠ 0) :
+    ∃ (E : Matrix (Fin 4) (Fin 4) ℝ) (w : Fin 4 → ℝ), E.det ≠ 0 ∧ (∀ i, w i = 1 ∨ w i = -1) ∧
+      E.transpose * A * E = Matrix.diagonal fun i => (w i)⁻¹ := by
+  have hA : A.IsHermitian := by rw [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial, sym]
+  let U : Matrix (Fin 4) (Fin 4) ℝ := hA.eigenvectorUnitary
+  have l0 : ∀ i, hA.eigenvalues i ≠ 0 := fun i h => hd (by
+    rw [hA.det_eq_prod_eigenvalues]
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [h]))
+  have UU : U.transpose * U = 1 := by
+    have := Unitary.coe_star_mul_self hA.eigenvectorUnitary
+    rwa [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial] at this
+  have sp : U.transpose * A * U = Matrix.diagonal hA.eigenvalues := by
+    have s : A = U * Matrix.diagonal hA.eigenvalues * U.transpose := by
+      have := hA.spectral_theorem
+      rw [Unitary.conjStarAlgAut_apply, Matrix.star_eq_conjTranspose,
+        Matrix.conjTranspose_eq_transpose_of_trivial] at this
+      exact this
+    calc U.transpose * A * U = (U.transpose * U) * Matrix.diagonal hA.eigenvalues * (U.transpose * U) := by
+          conv_lhs => rw [s]
+          simp only [mul_assoc]
+      _ = _ := by rw [UU, one_mul, mul_one]
+  let r : Fin 4 → ℝ := fun i => (√|hA.eigenvalues i|)⁻¹
+  have r0 : ∀ i, r i ≠ 0 := fun i => inv_ne_zero (Real.sqrt_ne_zero'.mpr (abs_pos.mpr (l0 i)))
+  refine ⟨U * Matrix.diagonal r, fun i => hA.eigenvalues i / |hA.eigenvalues i|, ?_, fun i => ?_, ?_⟩
+  · have u : U.det ≠ 0 := fun h => by
+      have := congrArg Matrix.det UU
+      rw [Matrix.det_mul, h, mul_zero, Matrix.det_one] at this; exact zero_ne_one this
+    rw [Matrix.det_mul, Matrix.det_diagonal]
+    exact mul_ne_zero u (Finset.prod_ne_zero_iff.mpr fun i _ => r0 i)
+  · rcases lt_or_gt_of_ne (l0 i) with h | h
+    · right; simp only [abs_of_neg h]; rw [div_neg, div_self (l0 i)]
+    · left; simp only [abs_of_pos h]; exact div_self (l0 i)
+  · rw [Matrix.transpose_mul, Matrix.diagonal_transpose]
+    calc Matrix.diagonal r * U.transpose * A * (U * Matrix.diagonal r)
+        = Matrix.diagonal r * (U.transpose * A * U) * Matrix.diagonal r := by simp only [mul_assoc]
+      _ = _ := by
+        rw [sp, Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
+        congr 1; funext i
+        have q : √|hA.eigenvalues i| * √|hA.eigenvalues i| = |hA.eigenvalues i| := Real.mul_self_sqrt (abs_nonneg _)
+        have a0 : |hA.eigenvalues i| ≠ 0 := abs_ne_zero.mpr (l0 i)
+        have e : r i * r i = |hA.eigenvalues i|⁻¹ := by rw [← mul_inv, q]
+        rw [mul_right_comm, e, inv_div]
+        have a2 : |hA.eigenvalues i| * |hA.eigenvalues i| = hA.eigenvalues i * hA.eigenvalues i := abs_mul_abs_self _
+        have := l0 i
+        rw [inv_mul_eq_div, div_eq_div_iff a0 this, a2]
+
+/-! ### Curvature is the same in all coordinates -/
+
+theorem det_smooth {n : WithTop ℕ∞} {M : Smooth → Matrix (Fin 4) (Fin 4) ℝ}
+    (h : ∀ i j, ContDiff ℝ n fun y => M y i j) : ContDiff ℝ n fun y => (M y).det := by
+  simp only [Matrix.det_apply']
+  exact ContDiff.sum fun σ _ => contDiff_const.mul (contDiff_prod fun i _ => h _ _)
+
+/-- Christoffel's symbols have slopes wherever the metric can be inverted. -/
+theorem christoffel_diff {g : Fin 4 → Fin 4 → Smooth → ℝ} (hg : ∀ i j, ContDiff ℝ 2 (g i j)) {x : Smooth}
+    (hd : (tableM g x).det ≠ 0) (k i j : Fin 4) : DifferentiableAt ℝ (christoffel g k i j) x := by
+  have sd : ∀ i j k, DifferentiableAt ℝ (slope k (g i j)) x := fun i j k =>
+    (slope_smooth (m := 1) k (hg i j) (by norm_num)).differentiable (by norm_num) x
+  have iv : ∀ k l, DifferentiableAt ℝ (inverse g k l) x := fun k l => by
+    have e : inverse g k l = fun y => ((tableM g y).det)⁻¹ * (tableM g y).adjugate k l := by
+      funext y; rw [inverse, ← tableM, Matrix.inv_def]; simp
+    have d : ContDiff ℝ 2 fun y => (tableM g y).det := det_smooth hg
+    have a : ContDiff ℝ 2 fun y => (tableM g y).adjugate k l := by
+      simp only [Matrix.adjugate_apply]
+      refine det_smooth fun i j => ?_
+      by_cases h : i = l
+      · subst h; simp only [Matrix.updateRow_self]; exact contDiff_const
+      · simp only [Matrix.updateRow_ne h]; exact hg i j
+    rw [e]
+    exact ((d.differentiable (by norm_num) x).fun_inv hd).fun_mul (a.differentiable (by norm_num) x)
+  refine DifferentiableAt.fun_sum fun l _ => (iv k l).fun_mul ?_
+  have := (((sd l j i).fun_add (sd l i j)).fun_sub (sd i j l)).fun_mul (differentiableAt_const (2⁻¹ : ℝ))
+  simpa only [div_eq_mul_inv] using this
+
+/-- Christoffel's symbols for a step along a, as a matrix. -/
+noncomputable def turnM (g : Fin 4 → Fin 4 → Smooth → ℝ) (a : Fin 4) (x : Smooth) : Matrix (Fin 4) (Fin 4) ℝ :=
+  .of fun k b => christoffel g k a b x
+
+/-- Their slopes along e. -/
+noncomputable def dturnM (g : Fin 4 → Fin 4 → Smooth → ℝ) (e a : Fin 4) (x : Smooth) : Matrix (Fin 4) (Fin 4) ℝ :=
+  .of fun k b => slope e (christoffel g k a b) x
+
+/-- Riemann's curvature: how much a direction turns when carried around a small loop in the plane of e and a. -/
+noncomputable def loopM (g : Fin 4 → Fin 4 → Smooth → ℝ) (e a : Fin 4) (x : Smooth) : Matrix (Fin 4) (Fin 4) ℝ :=
+  dturnM g e a x - dturnM g a e x + turnM g e x * turnM g a x - turnM g a x * turnM g e x
+
+/-- Ricci's curvature adds up the loops. -/
+theorem ricci_loop {g : Fin 4 → Fin 4 → Smooth → ℝ} (sym : ∀ i j, g i j = g j i) (i j : Fin 4) (x : Smooth) :
+    ricci g i j x = ∑ k, loopM g k j x k i := by
+  simp only [ricci, loopM, dturnM, turnM, Matrix.sub_apply, Matrix.add_apply, Matrix.mul_apply, Matrix.of_apply,
+    Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  simp only [christoffel_symm sym _ i j, christoffel_symm sym _ i _]
+  ring
+
+/-- How the directions of new coordinates twist for a step along a. -/
+noncomputable def twistM (φ : Smooth → Smooth) (a : Fin 4) (y : Smooth) : Matrix (Fin 4) (Fin 4) ℝ :=
+  .of fun k b => slope a (push φ k b) y
+
+/-- The slope of the twist along e. -/
+noncomputable def twist2M (φ : Smooth → Smooth) (e a : Fin 4) (y : Smooth) : Matrix (Fin 4) (Fin 4) ℝ :=
+  .of fun k b => slope e (slope a (push φ k b)) y
+
+/-- The old Christoffel symbols, for a step along the new direction a. -/
+noncomputable def carryM (φ : Smooth → Smooth) (g : Fin 4 → Fin 4 → Smooth → ℝ) (a : Fin 4) (y : Smooth) :
+    Matrix (Fin 4) (Fin 4) ℝ := ∑ i, push φ i a y • turnM g i (φ y)
+
+/-- Their slope along the new direction e. -/
+noncomputable def dcarryM (φ : Smooth → Smooth) (g : Fin 4 → Fin 4 → Smooth → ℝ) (e a : Fin 4) (y : Smooth) :
+    Matrix (Fin 4) (Fin 4) ℝ :=
+  ∑ i, (slope e (push φ i a) y • turnM g i (φ y) + ∑ m, (push φ m e y * push φ i a y) • dturnM g m i (φ y))
+
+/-- The change of Christoffel's symbols, written with matrices. -/
+theorem turn_seen {φ : Smooth → Smooth} (hφ : ContDiff ℝ 3 φ) {g : Fin 4 → Fin 4 → Smooth → ℝ}
+    (hg : ∀ i j, ContDiff ℝ 2 (g i j)) (sym : ∀ i j, g i j = g j i) {y : Smooth}
+    (hJ : (pushM φ y).det ≠ 0) (hd : (tableM g (φ y)).det ≠ 0) (a : Fin 4) :
+    pushM φ y * turnM (seen φ g) a y = twistM φ a y + carryM φ g a y * pushM φ y := by
+  ext k b
+  have h := christoffel_seen hφ hg sym hJ hd k a b
+  simp only [Matrix.mul_apply, Matrix.add_apply, pushM, turnM, twistM, carryM, Matrix.of_apply, Matrix.sum_apply,
+    Matrix.smul_apply, smul_eq_mul, Finset.sum_mul]
+  refine h.trans (congrArg (_ + ·) ?_)
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+
+/-- The change of Christoffel's symbols, after one more slope along e. -/
+theorem christoffel_seen_slope {φ : Smooth → Smooth} (hφ : ContDiff ℝ 3 φ) {g : Fin 4 → Fin 4 → Smooth → ℝ}
+    (hg : ∀ i j, ContDiff ℝ 2 (g i j)) (sym : ∀ i j, g i j = g j i) {y : Smooth}
+    (hJ : (pushM φ y).det ≠ 0) (hd : (tableM g (φ y)).det ≠ 0) (e k a b : Fin 4) :
+    ∑ c, (slope e (push φ k c) y * christoffel (seen φ g) c a b y
+      + push φ k c y * slope e (christoffel (seen φ g) c a b) y)
+    = slope e (slope a (push φ k b)) y + ∑ i, ∑ j,
+      (((∑ m, push φ m e y * slope m (christoffel g k i j) (φ y)) * push φ i a y
+        + christoffel g k i j (φ y) * slope e (push φ i a) y) * push φ j b y
+        + christoffel g k i j (φ y) * push φ i a y * slope e (push φ j b) y) := by
+  have p2 : ∀ i a, ContDiff ℝ 2 (push φ i a) := fun i a => push_smooth hφ (by norm_num) i a
+  have c0 : ∀ i, DifferentiableAt ℝ (fun z => φ z i) y := fun i =>
+    (contDiff_pi.mp hφ i).differentiable (by norm_num) y
+  have dp : ∀ i a, DifferentiableAt ℝ (push φ i a) y := fun i a => (p2 i a).differentiable (by norm_num) y
+  have hS := seen_smooth hφ hg
+  have dS : (tableM (seen φ g) y).det ≠ 0 := by
+    rw [seen_matrix, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
+    exact mul_ne_zero (mul_ne_zero hJ hd) hJ
+  have near : ∀ᶠ z in 𝓝 y, (pushM φ z).det ≠ 0 ∧ (tableM g (φ z)).det ≠ 0 := by
+    have a1 : ContDiff ℝ 2 fun z => (pushM φ z).det := det_smooth p2
+    have a2 : ContDiff ℝ 2 fun z => (tableM g (φ z)).det := (det_smooth hg).comp (hφ.of_le (by norm_num))
+    exact (a1.continuous.continuousAt.eventually_ne hJ).and (a2.continuous.continuousAt.eventually_ne hd)
+  have dG : ∀ i j, DifferentiableAt ℝ (christoffel g k i j) (φ y) := christoffel_diff hg hd k
+  have dGc : ∀ i j, DifferentiableAt ℝ (fun z => christoffel g k i j (φ z)) y := fun i j =>
+    (dG i j).comp y (hφ.differentiable (by norm_num) y)
+  have dS' : ∀ c, DifferentiableAt ℝ (christoffel (seen φ g) c a b) y := fun c => christoffel_diff hS dS c a b
+  have ev : (fun z => ∑ c, push φ k c z * christoffel (seen φ g) c a b z) =ᶠ[𝓝 y]
+      fun z => slope a (push φ k b) z
+        + ∑ i, ∑ j, christoffel g k i j (φ z) * push φ i a z * push φ j b z := by
+    filter_upwards [near] with z hz
+    exact christoffel_seen hφ hg sym hz.1 hz.2 k a b
+  have t := fun i j => ((dGc i j).fun_mul (dp i a)).fun_mul (dp j b)
+  have h := slope_near e ev
+  rw [slope_sum e fun c => (dp k c).fun_mul (dS' c),
+    slope_add e ((slope_smooth (m := 1) a (p2 k b) (by norm_num)).differentiable (by norm_num) y)
+      (DifferentiableAt.fun_sum fun i _ => DifferentiableAt.fun_sum fun j _ => t i j),
+    slope_sum e fun i => DifferentiableAt.fun_sum fun j _ => t i j] at h
+  simp only [slope_sum e (t _), slope_mul e (dp k _) (dS' _),
+    slope_mul e ((dGc _ _).fun_mul (dp _ a)) (dp _ b), slope_mul e (dGc _ _) (dp _ a),
+    slope_comp e c0 (dG _ _)] at h
+  exact h
+
+theorem dcarryM_apply (φ : Smooth → Smooth) (g : Fin 4 → Fin 4 → Smooth → ℝ) (e a k j : Fin 4) (y : Smooth) :
+    dcarryM φ g e a y k j = ∑ i, (slope e (push φ i a) y * christoffel g k i j (φ y)
+      + ∑ m, push φ m e y * push φ i a y * slope m (christoffel g k i j) (φ y)) := by
+  simp only [dcarryM, turnM, dturnM, Matrix.sum_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.of_apply,
+    smul_eq_mul]
+
+theorem carryM_apply (φ : Smooth → Smooth) (g : Fin 4 → Fin 4 → Smooth → ℝ) (a k j : Fin 4) (y : Smooth) :
+    carryM φ g a y k j = ∑ i, push φ i a y * christoffel g k i j (φ y) := by
+  simp only [carryM, turnM, Matrix.sum_apply, Matrix.smul_apply, Matrix.of_apply, smul_eq_mul]
+
+/-- Its slope along e. -/
+theorem dturn_seen {φ : Smooth → Smooth} (hφ : ContDiff ℝ 3 φ) {g : Fin 4 → Fin 4 → Smooth → ℝ}
+    (hg : ∀ i j, ContDiff ℝ 2 (g i j)) (sym : ∀ i j, g i j = g j i) {y : Smooth}
+    (hJ : (pushM φ y).det ≠ 0) (hd : (tableM g (φ y)).det ≠ 0) (e a : Fin 4) :
+    twistM φ e y * turnM (seen φ g) a y + pushM φ y * dturnM (seen φ g) e a y
+      = twist2M φ e a y + dcarryM φ g e a y * pushM φ y + carryM φ g a y * twistM φ e y := by
+  ext k b
+  have h := christoffel_seen_slope hφ hg sym hJ hd e k a b
+  rw [Finset.sum_add_distrib] at h
+  simp only [Matrix.add_apply, Matrix.mul_apply, dcarryM_apply, carryM_apply]
+  simp only [twist2M, twistM, pushM, turnM, dturnM, Matrix.of_apply]
+  refine h.trans ?_
+  rw [add_assoc]
+  refine congrArg (_ + ·) ?_
+  refine Finset.sum_comm.trans ?_
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have q : ∑ m, push φ m e y * push φ i a y * slope m (christoffel g k i j) (φ y)
+      = (∑ m, push φ m e y * slope m (christoffel g k i j) (φ y)) * push φ i a y := by
+    rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun m _ => by ring
+  rw [q]; ring
+
+/-- The step from symbols to loops: the twists cancel. -/
+theorem loop_algebra {J A A' dA dA' K K' T D D' B B' : Matrix (Fin 4) (Fin 4) ℝ} (o : J * A = K + B * J)
+    (o' : J * A' = K' + B' * J) (t : K * A' + J * dA = T + D * J + B' * K)
+    (t' : K' * A + J * dA' = T + D' * J + B * K') :
+    J * (dA - dA' + A * A' - A' * A) = (D - D' + B * B' - B' * B) * J := by
+  have k : K = J * A - B * J := by rw [o]; abel
+  have k' : K' = J * A' - B' * J := by rw [o']; abel
+  have s : J * dA = T + D * J + B' * K - K * A' := by rw [← t]; abel
+  have s' : J * dA' = T + D' * J + B * K' - K' * A := by rw [← t']; abel
+  rw [mul_sub, mul_add, mul_sub, s, s', k, k']
+  noncomm_ring
+
+/-- **Curvature changes as a tensor**: the loops seen in new coordinates are the old loops, relabelled. -/
+theorem loop_seen {φ : Smooth → Smooth} (hφ : ContDiff ℝ 3 φ) {g : Fin 4 → Fin 4 → Smooth → ℝ}
+    (hg : ∀ i j, ContDiff ℝ 2 (g i j)) (sym : ∀ i j, g i j = g j i) {y : Smooth}
+    (hJ : (pushM φ y).det ≠ 0) (hd : (tableM g (φ y)).det ≠ 0) (e a : Fin 4) :
+    pushM φ y * loopM (seen φ g) e a y
+      = (∑ i, ∑ j, (push φ i e y * push φ j a y) • loopM g i j (φ y)) * pushM φ y := by
+  have Ts : twist2M φ a e y = twist2M φ e a y := by
+    ext k b; exact slope_comm a e (push_smooth hφ (by norm_num) k b) y
+  have t' := dturn_seen hφ hg sym hJ hd a e
+  rw [Ts] at t'
+  refine (loop_algebra (turn_seen hφ hg sym hJ hd e) (turn_seen hφ hg sym hJ hd a)
+    (dturn_seen hφ hg sym hJ hd e a) t').trans (congrArg (· * pushM φ y) ?_)
+  have d1 : ∑ i, slope e (push φ i a) y • turnM g i (φ y) = ∑ i, slope a (push φ i e) y • turnM g i (φ y) :=
+    Finset.sum_congr rfl fun i _ => by rw [push_comm hφ]
+  have d2 : ∑ i, ∑ m, (push φ m e y * push φ i a y) • dturnM g m i (φ y)
+      = ∑ i, ∑ j, (push φ i e y * push φ j a y) • dturnM g i j (φ y) := Finset.sum_comm
+  have d3 : ∑ i, ∑ m, (push φ m a y * push φ i e y) • dturnM g m i (φ y)
+      = ∑ i, ∑ j, (push φ i e y * push φ j a y) • dturnM g j i (φ y) :=
+    Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [mul_comm]
+  have b1 : carryM φ g e y * carryM φ g a y = ∑ i, ∑ j, (push φ i e y * push φ j a y) • (turnM g i (φ y) * turnM g j (φ y)) := by
+    simp only [carryM, Finset.sum_mul_sum, smul_mul_smul_comm]
+  have b2 : carryM φ g a y * carryM φ g e y = ∑ i, ∑ j, (push φ i e y * push φ j a y) • (turnM g j (φ y) * turnM g i (φ y)) := by
+    simp only [carryM, Finset.sum_mul_sum, smul_mul_smul_comm]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [mul_comm (push φ j a y)]
+  rw [b1, b2]
+  simp only [dcarryM, Finset.sum_add_distrib, loopM, smul_sub, smul_add, Finset.sum_sub_distrib]
+  rw [d1, d2, d3]
+  abel
+
+/-- Ricci's curvature changes as a tensor. -/
+theorem ricci_seen {φ : Smooth → Smooth} (hφ : ContDiff ℝ 3 φ) {g : Fin 4 → Fin 4 → Smooth → ℝ}
+    (hg : ∀ i j, ContDiff ℝ 2 (g i j)) (sym : ∀ i j, g i j = g j i) {y : Smooth}
+    (hJ : (pushM φ y).det ≠ 0) (hd : (tableM g (φ y)).det ≠ 0) (a b : Fin 4) :
+    ricci (seen φ g) a b y = seen φ (ricci g) a b y := by
+  have u := hJ.isUnit
+  have inv1 : ∀ i k, ∑ c, push φ i c y * (pushM φ y)⁻¹ c k = if i = k then 1 else 0 := fun i k => by
+    have := congrFun (congrFun (Matrix.mul_nonsing_inv _ u) i) k
+    rwa [Matrix.mul_apply, Matrix.one_apply] at this
+  have L : ∀ c, loopM (seen φ g) c b y = (pushM φ y)⁻¹ *
+      ((∑ i, ∑ j, (push φ i c y * push φ j b y) • loopM g i j (φ y)) * pushM φ y) := fun c => by
+    rw [← loop_seen hφ hg sym hJ hd, ← mul_assoc, Matrix.nonsing_inv_mul _ u, one_mul]
+  rw [ricci_loop (seen_symm φ sym)]
+  have ex : ∀ c, loopM (seen φ g) c b y c a = ∑ k, ∑ q, ∑ i, ∑ j,
+      (push φ i c y * (pushM φ y)⁻¹ c k) * (push φ j b y * loopM g i j (φ y) k q * push φ q a y) := fun c => by
+    rw [L, Matrix.mul_apply]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [Matrix.mul_apply, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun q _ => ?_
+    simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, Finset.sum_mul, Finset.mul_sum, pushM, Matrix.of_apply]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  simp only [ex]
+  rw [Finset.sum_comm]
+  have st : ∀ k, ∑ c, ∑ q, ∑ i, ∑ j,
+      (push φ i c y * (pushM φ y)⁻¹ c k) * (push φ j b y * loopM g i j (φ y) k q * push φ q a y)
+      = ∑ q, ∑ j, push φ j b y * loopM g k j (φ y) k q * push φ q a y := fun k => by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun q _ => ?_
+    rw [Finset.sum_comm]
+    have : ∀ i, ∑ c, ∑ j, (push φ i c y * (pushM φ y)⁻¹ c k) *
+        (push φ j b y * loopM g i j (φ y) k q * push φ q a y)
+        = (if i = k then 1 else 0) * ∑ j, push φ j b y * loopM g i j (φ y) k q * push φ q a y := fun i => by
+      rw [← inv1, Finset.sum_mul]
+      exact Finset.sum_congr rfl fun c _ => by rw [Finset.mul_sum]
+    simp only [this]; simp
+  simp only [st, seen, ricci_loop sym, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun q _ => ?_
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => by ring
+
+/-- The sum that closes two open indices, as a trace. -/
+theorem contract_trace (A B : Matrix (Fin 4) (Fin 4) ℝ) : ∑ k, ∑ l, A k l * B k l = (A * B.transpose).trace := by
+  simp [Matrix.trace, Matrix.mul_apply]
+
+/-- **Einstein's curvature changes as a tensor.** Any smooth change of coordinates that can be undone only relabels
+    it. The metric may be curved in any way. -/
+theorem einstein_seen {φ : Smooth → Smooth} (hφ : ContDiff ℝ 3 φ) {g : Fin 4 → Fin 4 → Smooth → ℝ}
+    (hg : ∀ i j, ContDiff ℝ 2 (g i j)) (sym : ∀ i j, g i j = g j i) {y : Smooth}
+    (hJ : (pushM φ y).det ≠ 0) (hd : (tableM g (φ y)).det ≠ 0) (a b : Fin 4) :
+    einstein (seen φ g) a b y = ∑ i, ∑ j, push φ i a y * push φ j b y * einstein g i j (φ y) := by
+  have R : tableM (ricci (seen φ g)) y = (pushM φ y).transpose * tableM (ricci g) (φ y) * pushM φ y := by
+    rw [← seen_matrix]; ext a b; exact ricci_seen hφ hg sym hJ hd a b
+  have s : ∑ k, ∑ l, inverse (seen φ g) k l y * ricci (seen φ g) k l y
+      = ∑ k, ∑ l, inverse g k l (φ y) * ricci g k l (φ y) := by
+    have e1 := contract_trace (tableM (seen φ g) y)⁻¹ (tableM (ricci (seen φ g)) y)
+    have e2 := contract_trace (tableM g (φ y))⁻¹ (tableM (ricci g) (φ y))
+    refine e1.trans (Eq.trans ?_ e2.symm)
+    rw [R, ← inverse_seen hJ, Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose]
+    rw [← mul_assoc, ← mul_assoc, Matrix.trace_mul_comm]
+    simp only [mul_assoc]
+  rw [einstein, s, ricci_seen hφ hg sym hJ hd]
+  simp only [einstein]
+  generalize ∑ k, ∑ l, inverse g k l (φ y) * ricci g k l (φ y) = S
+  simp only [seen, Finset.sum_div, Finset.sum_mul, ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+
+/-! ### Any spacetime, any point -/
+
+/-- **Every point of every smooth spacetime has a falling frame**, and there the truss counts Einstein's full
+    curvature. The metric may be any symmetric one that can be inverted at x. The frame is a smooth map φ that starts
+    at x and moves there as an invertible matrix E. In it the metric is flat (+1 or −1 in each direction) with no
+    slope, and the truss rule gives −2 times Einstein's curvature, read along the directions of E. -/
+theorem truss_counts_everywhere (g : Fin 4 → Fin 4 → Smooth → ℝ) (hg : ∀ i j, ContDiff ℝ 2 (g i j))
+    (sym : ∀ i j, g i j = g j i) (x : Smooth) (hd : (Matrix.of fun i j => g i j x).det ≠ 0) :
+    ∃ (φ : Smooth → Smooth) (E : Matrix (Fin 4) (Fin 4) ℝ) (w : Fin 4 → ℝ),
+      (∀ n, ContDiff ℝ n φ) ∧ φ 0 = x ∧ HasFDerivAt φ (Matrix.toLin' E).toContinuousLinearMap 0 ∧ E.det ≠ 0 ∧
+      (∀ i, w i = 1 ∨ w i = -1) ∧ Falling w (seen φ g) 0 ∧
+      (∀ a b, einstein (seen φ g) a b 0 = ∑ i, ∑ j, E i a * E j b * einstein g i j x) ∧
+      ∀ a b, Settles (fun s => bend w (fun a b => read 0 s (seen φ g a b)) a b)
+        (-2 * ∑ i, ∑ j, E i a * E j b * einstein g i j x) := by
+  obtain ⟨E, w, hE, hw, st⟩ := straighten (tableM g x) (by ext i j; exact congrFun (sym j i) x) hd
+  have w0 : ∀ i, w i ≠ 0 := fun i => by rcases hw i with h | h <;> rw [h] <;> norm_num
+  obtain ⟨φ, rfl, cφ, φ0, dφ, _, sm, sy, fall⟩ := falling_frame_exists w w0 g hg sym x E st
+  have P := pushM_fallMap sym x E
+  have t : ∀ a b, einstein (seen (fallMap g x E) g) a b 0 = ∑ i, ∑ j, E i a * E j b * einstein g i j x :=
+    fun a b => by
+      rw [einstein_seen (cφ 3) hg sym (by rwa [P]) (by rw [φ0]; exact hd), φ0]
+      have p : ∀ i a, push (fallMap g x E) i a 0 = E i a := fun i a => congrFun (congrFun P i) a
+      simp only [p]
+  refine ⟨_, E, w, cφ, φ0, dφ, hE, hw, fall, t, fun a b => ?_⟩
+  rw [← t]; exact truss_counts_einstein w w0 _ sm sy 0 fall a b
+
+/-- A table relabelled by an invertible matrix keeps all its content. -/
+theorem relabel_inj {E : Matrix (Fin 4) (Fin 4) ℝ} (hE : E.det ≠ 0) (A B : Fin 4 → Fin 4 → ℝ) :
+    (∀ a b, ∑ i, ∑ j, E i a * E j b * A i j = ∑ i, ∑ j, E i a * E j b * B i j) ↔ ∀ i j, A i j = B i j := by
+  have m : ∀ (A : Fin 4 → Fin 4 → ℝ) a b,
+      ∑ i, ∑ j, E i a * E j b * A i j = (E.transpose * Matrix.of A * E) a b := fun A a b => by
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Finset.sum_mul]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  refine ⟨fun h i j => ?_, fun h a b => by simp only [h]⟩
+  have e : E.transpose * Matrix.of A * E = E.transpose * Matrix.of B * E := by
+    ext a b; rw [← m, ← m, h]
+  have ut : IsUnit E.transpose.det := by rw [Matrix.det_transpose]; exact hE.isUnit
+  have back : ∀ C : Matrix (Fin 4) (Fin 4) ℝ, E.transpose⁻¹ * (E.transpose * C * E) * E⁻¹ = C := fun C => by
+    rw [mul_assoc, mul_assoc, Matrix.mul_nonsing_inv _ hE.isUnit, mul_one, ← mul_assoc,
+      Matrix.nonsing_inv_mul _ ut, one_mul]
+  have q := back (Matrix.of A)
+  rw [e, back] at q
+  exact (congrFun (congrFun q i) j).symm
+
+/-- **Einstein's equations from any falling frame.** Let φ be any smooth change of coordinates that sees flat
+    geometry with no slope at y. The truss law holds there, up to an error that shrinks faster than s², exactly when
+    Einstein's equations G = 8πG·T hold at φ y in the coordinates first given. -/
+theorem full_einstein_any_frame (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0) (G : ℝ) (g T : Fin 4 → Fin 4 → Smooth → ℝ)
+    (hg : ∀ i j, ContDiff ℝ 2 (g i j)) (sym : ∀ i j, g i j = g j i) (φ : Smooth → Smooth) (hφ : ContDiff ℝ 3 φ)
+    (y : Smooth) (fall : Falling w (seen φ g) y) :
+    (∀ a b, Tendsto (fun s => (bend w (fun a b => read y s (seen φ g a b)) a b 0
+        - -(16 * π * G) * s ^ 2 * seen φ T a b y) / s ^ 2) (𝓝[>] 0) (𝓝 0))
+      ↔ ∀ i j, einstein g i j (φ y) = 8 * π * G * T i j (φ y) := by
+  have d : (pushM φ y).det * (tableM g (φ y)).det * (pushM φ y).det ≠ 0 := by
+    have f : tableM (seen φ g) y = Matrix.diagonal fun i => (w i)⁻¹ := by
+      ext i j; rw [Matrix.diagonal_apply]; exact fall.flat i j
+    have := congrArg Matrix.det (seen_matrix φ g y)
+    rw [f, Matrix.det_diagonal, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose] at this
+    rw [← this]; exact Finset.prod_ne_zero_iff.mpr fun i _ => inv_ne_zero (hw i)
+  have hJ : (pushM φ y).det ≠ 0 := right_ne_zero_of_mul d
+  have hd : (tableM g (φ y)).det ≠ 0 := right_ne_zero_of_mul (left_ne_zero_of_mul d)
+  rw [← relabel_inj hJ (fun i j => einstein g i j (φ y)) fun i j => 8 * π * G * T i j (φ y)]
+  refine forall_congr' fun a => forall_congr' fun b => ?_
+  rw [full_einstein w hw G _ (seen φ T) (seen_smooth hφ hg) (seen_symm φ sym) y fall a b,
+    einstein_seen hφ hg sym hJ hd]
+  have r : 8 * π * G * seen φ T a b y
+      = ∑ i, ∑ j, push φ i a y * push φ j b y * (8 * π * G * T i j (φ y)) := by
+    simp only [seen, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  rw [r]; rfl
+
+/-- **Einstein's equations, in any coordinates, at any point.** Take any smooth spacetime whose metric can be inverted
+    at x, and any matter T. There is a falling frame φ at x, and the truss law holds in it, up to an error that
+    shrinks faster than s², exactly when Einstein's equations G = 8πG·T hold at x in the coordinates first given. -/
+theorem full_einstein_everywhere (G : ℝ) (g T : Fin 4 → Fin 4 → Smooth → ℝ) (hg : ∀ i j, ContDiff ℝ 2 (g i j))
+    (sym : ∀ i j, g i j = g j i) (x : Smooth) (hd : (Matrix.of fun i j => g i j x).det ≠ 0) :
+    ∃ (φ : Smooth → Smooth) (w : Fin 4 → ℝ), (∀ n, ContDiff ℝ n φ) ∧ φ 0 = x ∧ (pushM φ 0).det ≠ 0 ∧
+      (∀ i, w i = 1 ∨ w i = -1) ∧ Falling w (seen φ g) 0 ∧
+      ((∀ a b, Tendsto (fun s => (bend w (fun a b => read 0 s (seen φ g a b)) a b 0
+          - -(16 * π * G) * s ^ 2 * seen φ T a b 0) / s ^ 2) (𝓝[>] 0) (𝓝 0))
+        ↔ ∀ i j, einstein g i j x = 8 * π * G * T i j x) := by
+  obtain ⟨E, w, hE, hw, st⟩ := straighten (tableM g x) (by ext i j; exact congrFun (sym j i) x) hd
+  have w0 : ∀ i, w i ≠ 0 := fun i => by rcases hw i with h | h <;> rw [h] <;> norm_num
+  obtain ⟨φ, rfl, cφ, φ0, _, _, _, _, fall⟩ := falling_frame_exists w w0 g hg sym x E st
+  have e := full_einstein_any_frame w w0 G g T hg sym _ (cφ 3) 0 fall
+  rw [φ0] at e
+  exact ⟨_, w, cφ, φ0, by rwa [pushM_fallMap sym], hw, fall, e⟩
+
+end SmoothLimit.FallingFrames
+
+/-! ## §105 Flat space closes up
+
+* Corners that go once round a point turn by 2π in an ordinary plane, and by 0 in a plane that holds time: `turns_close`,
+  `boosts_close_around`. Going round means only that they cover the plane and do not overlap.
+* A block's angle is the turn seen in the plane across the triangle: `angle_is_turn`.
+* So a flat truss has no curvature: `flat_truss_has_no_curvature` with time, `flat_space_has_no_curvature` without.
+  `flat_ring` is an example with nothing left to assume.
+
+What is assumed. The blocks around the triangle do not overlap and fill the space round a point of it (`Surrounds`), and each
+block is real. The converse, that nothing missing means flat, is not proved. -/
+
+namespace SpacetimeGravity.FlatSpace
+open FullGravity Filter Topology
+
+section Plane
+
+/-- The side of A on which B lies: positive when B is less than half a turn on from A. -/
+def side (A B : ℝ × ℝ) : ℝ := A.1 * B.2 - A.2 * B.1
+
+/-- How two directions of the plane meet. With σ = 1 the plane is ordinary, with σ = −1 it holds time. -/
+def meet (σ : ℝ) (A B : ℝ × ℝ) : ℝ := A.1 * B.1 + σ * (A.2 * B.2)
+
+/-- The open corner between two directions. -/
+def Inside (A B p : ℝ × ℝ) : Prop := ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ p = s • A + t • B
+
+/-- The closed corner between two directions. -/
+def Within (A B p : ℝ × ℝ) : Prop := ∃ s t : ℝ, 0 ≤ s ∧ 0 ≤ t ∧ p = s • A + t • B
+
+/-- Corners that go once round a point: each is thinner than half a turn and not flat, no two overlap, and together
+    they cover the plane. No order, and no sum of angles, is assumed. -/
+structure OnceRound {ι : Type*} (A B : ι → ℝ × ℝ) : Prop where
+  thick : ∀ i, side (A i) (B i) ≠ 0
+  apart : ∀ i j, i ≠ j → ∀ p, Inside (A i) (B i) p → ¬ Inside (A j) (B j) p
+  cover : ∀ p, ∃ i, Within (A i) (B i) p
+
+theorem inside_iff {A B : ℝ × ℝ} (h : 0 < side A B) (p : ℝ × ℝ) : Inside A B p ↔ 0 < side A p ∧ 0 < side p B := by
+  constructor
+  · rintro ⟨s, t, hs, ht, rfl⟩
+    have e1 : side A (s • A + t • B) = t * side A B := by simp [side]; ring
+    have e2 : side (s • A + t • B) B = s * side A B := by simp [side]; ring
+    rw [e1, e2]; exact ⟨mul_pos ht h, mul_pos hs h⟩
+  · rintro ⟨h1, h2⟩
+    refine ⟨side p B / side A B, side A p / side A B, div_pos h2 h, div_pos h1 h, ?_⟩
+    have := h.ne'
+    ext <;> simp <;> field_simp <;> simp [side] <;> ring
+
+theorem within_iff {A B : ℝ × ℝ} (h : 0 < side A B) (p : ℝ × ℝ) : Within A B p ↔ 0 ≤ side A p ∧ 0 ≤ side p B := by
+  constructor
+  · rintro ⟨s, t, hs, ht, rfl⟩
+    have e1 : side A (s • A + t • B) = t * side A B := by simp [side]; ring
+    have e2 : side (s • A + t • B) B = s * side A B := by simp [side]; ring
+    rw [e1, e2]; exact ⟨mul_nonneg ht h.le, mul_nonneg hs h.le⟩
+  · rintro ⟨h1, h2⟩
+    refine ⟨side p B / side A B, side A p / side A B, div_nonneg h2 h.le, div_nonneg h1 h.le, ?_⟩
+    have := h.ne'
+    ext <;> simp <;> field_simp <;> simp [side] <;> ring
+
+theorem side_swap (A B : ℝ × ℝ) : side B A = -side A B := by simp [side]; ring
+
+theorem meet_swap (σ : ℝ) (A B : ℝ × ℝ) : meet σ B A = meet σ A B := by simp [meet]; ring
+
+theorem inside_swap (A B p : ℝ × ℝ) : Inside B A p ↔ Inside A B p :=
+  ⟨fun ⟨s, t, hs, ht, e⟩ => ⟨t, s, ht, hs, by rw [e, add_comm]⟩,
+    fun ⟨s, t, hs, ht, e⟩ => ⟨t, s, ht, hs, by rw [e, add_comm]⟩⟩
+
+theorem within_swap (A B p : ℝ × ℝ) : Within B A p ↔ Within A B p :=
+  ⟨fun ⟨s, t, hs, ht, e⟩ => ⟨t, s, ht, hs, by rw [e, add_comm]⟩,
+    fun ⟨s, t, hs, ht, e⟩ => ⟨t, s, ht, hs, by rw [e, add_comm]⟩⟩
+
+/-- Corners once round a point can all be read the same way round. -/
+theorem OnceRound.oriented {ι : Type*} {A B : ι → ℝ × ℝ} (h : OnceRound A B) :
+    ∃ A' B' : ι → ℝ × ℝ, OnceRound A' B' ∧ (∀ i, 0 < side (A' i) (B' i)) ∧
+      ∀ i, (A' i = A i ∧ B' i = B i) ∨ (A' i = B i ∧ B' i = A i) := by
+  classical
+  let A' : ι → ℝ × ℝ := fun i => if 0 < side (A i) (B i) then A i else B i
+  let B' : ι → ℝ × ℝ := fun i => if 0 < side (A i) (B i) then B i else A i
+  have c : ∀ i, (A' i = A i ∧ B' i = B i) ∨ (A' i = B i ∧ B' i = A i) := fun i => by
+    by_cases p : 0 < side (A i) (B i) <;> simp [A', B', p]
+  have hi : ∀ i p, Inside (A' i) (B' i) p ↔ Inside (A i) (B i) p := fun i p => by
+    rcases c i with ⟨a, b⟩ | ⟨a, b⟩ <;> rw [a, b]
+    exact inside_swap _ _ _
+  have hw : ∀ i p, Within (A' i) (B' i) p ↔ Within (A i) (B i) p := fun i p => by
+    rcases c i with ⟨a, b⟩ | ⟨a, b⟩ <;> rw [a, b]
+    exact within_swap _ _ _
+  have pos : ∀ i, 0 < side (A' i) (B' i) := fun i => by
+    by_cases p : 0 < side (A i) (B i)
+    · simp [A', B', p]
+    · have := lt_of_le_of_ne (not_lt.mp p) (h.thick i)
+      simp only [A', B', p, ite_false]; rw [side_swap]; linarith
+  refine ⟨A', B', ⟨fun i => (pos i).ne', fun i j ij p => ?_, fun p => ?_⟩, pos, c⟩
+  · rw [hi, hi]; exact h.apart i j ij p
+  · obtain ⟨i, e⟩ := h.cover p
+    exact ⟨i, (hw i p).mpr e⟩
+
+/-- Every direction of the plane has an angle. -/
+theorem has_angle (A : ℝ × ℝ) (h : A ≠ 0) : ∃ r θ : ℝ, 0 < r ∧ A = (r * cos θ, r * sin θ) := by
+  refine ⟨‖(⟨A.1, A.2⟩ : ℂ)‖, Complex.arg ⟨A.1, A.2⟩, norm_pos_iff.mpr fun e => h ?_, ?_⟩
+  · have := Complex.ext_iff.mp e
+    exact Prod.ext this.1 this.2
+  · rw [Complex.norm_mul_cos_arg, Complex.norm_mul_sin_arg]
+
+/-- **The library's `turn` is the ordinary angle of the plane.** Two directions at angles α and β, less than half a
+    turn apart, turn by β − α. -/
+theorem turn_is_angle (r s α β : ℝ) (hr : 0 < r) (hs : 0 < s) (h0 : α < β) (h1 : β < α + π) :
+    turn (meet 1 (r * cos α, r * sin α) (r * cos α, r * sin α) * meet 1 (s * cos β, s * sin β) (s * cos β, s * sin β))
+      (-meet 1 (r * cos α, r * sin α) (s * cos β, s * sin β)) = β - α := by
+  have e1 : meet 1 (r * cos α, r * sin α) (r * cos α, r * sin α) *
+      meet 1 (s * cos β, s * sin β) (s * cos β, s * sin β) = (r * s) ^ 2 := by
+    have a := Real.sin_sq_add_cos_sq α
+    have b := Real.sin_sq_add_cos_sq β
+    have : ∀ t x : ℝ, t * cos x * (t * cos x) + 1 * (t * sin x * (t * sin x)) = t ^ 2 * (sin x ^ 2 + cos x ^ 2) :=
+      fun t x => by ring
+    simp only [meet, this, a, b]; ring
+  have e2 : meet 1 (r * cos α, r * sin α) (s * cos β, s * sin β) = r * s * cos (β - α) := by
+    simp only [meet, Real.cos_sub]; ring
+  have rs := mul_pos hr hs
+  have sp : 0 < sin (β - α) := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+  have lt : (-(r * s * cos (β - α))) ^ 2 < (r * s) ^ 2 := by
+    have := Real.sin_sq_add_cos_sq (β - α)
+    have : cos (β - α) ^ 2 < 1 := by nlinarith
+    have := mul_lt_mul_of_pos_left this (pow_pos rs 2)
+    linarith [this, mul_pow (r * s) (cos (β - α)) 2, neg_sq (r * s * cos (β - α))]
+  rw [e1, e2, turn, ite_eq_right (not_lt.mpr (sq_nonneg _)), ite_eq_left lt, abs_of_nonneg (sq_nonneg _),
+    Real.sqrt_sq rs.le, neg_div, mul_div_cancel_left₀ _ rs.ne', Real.arcsin_neg, ← sub_eq_add_neg,
+    ← Real.arccos_eq_pi_div_two_sub_arcsin, Real.arccos_cos (by linarith) (by linarith)]
+
+/-- **Turns in order.** Directions at angles θ₀ < θ₁ < … < θₙ = θ₀ + 2π, each less than half a turn from the next,
+    turn by a full turn in all. -/
+theorem turns_close_in_order (n : ℕ) (θ r : ℕ → ℝ) (hr : ∀ i, 0 < r i) (up : ∀ i < n, θ i < θ (i + 1))
+    (half : ∀ i < n, θ (i + 1) < θ i + π) (round : θ n = θ 0 + 2 * π) :
+    let P : ℕ → ℝ × ℝ := fun i => (r i * cos (θ i), r i * sin (θ i))
+    ∑ i ∈ Finset.range n, turn (meet 1 (P i) (P i) * meet 1 (P (i + 1)) (P (i + 1))) (-meet 1 (P i) (P (i + 1)))
+      = 2 * π := by
+  intro P
+  rw [Finset.sum_congr rfl fun i hi => turn_is_angle (r i) (r (i + 1)) (θ i) (θ (i + 1)) (hr _) (hr _)
+    (up i (Finset.mem_range.mp hi)) (half i (Finset.mem_range.mp hi)), Finset.sum_range_sub, round]
+  ring
+
+/-- How much of the circle a corner covers: its angle. The open corner and the closed one cover the same. -/
+theorem corner_covers (A B : ℝ × ℝ) (h : 0 < side A B) (S : ℝ × ℝ → Prop) [DecidablePred S]
+    (h1 : ∀ p, Inside A B p → S p) (h2 : ∀ p, S p → Within A B p) :
+    IntervalIntegrable (fun t => if S (cos t, sin t) then (1 : ℝ) else 0) MeasureTheory.volume (-π) π ∧
+    ∫ t in (-π)..π, (if S (cos t, sin t) then (1 : ℝ) else 0)
+      = turn (meet 1 A A * meet 1 B B) (-meet 1 A B) := by
+  have A0 : A ≠ 0 := fun e => by simp [e, side] at h
+  have B0 : B ≠ 0 := fun e => by simp [e, side] at h
+  obtain ⟨r, α, hr, rfl⟩ := has_angle A A0
+  obtain ⟨s, β₀, hs, rfl⟩ := has_angle B B0
+  obtain ⟨β, hβ, e1, e2⟩ : ∃ β ∈ Set.Ico α (α + 2 * π), cos β = cos β₀ ∧ sin β = sin β₀ := by
+    refine ⟨toIcoMod Real.two_pi_pos α β₀, toIcoMod_mem_Ico _ _ _, ?_, ?_⟩ <;>
+      rw [toIcoMod, zsmul_eq_mul]
+    · exact Real.cos_sub_int_mul_two_pi _ _
+    · exact Real.sin_sub_int_mul_two_pi _ _
+  clear A0 B0
+  rw [← e1, ← e2] at h ⊢
+  rw [← e1, ← e2] at h1 h2
+  have rs := mul_pos hr hs
+  have e : ∀ r s α β : ℝ, side (r * cos α, r * sin α) (s * cos β, s * sin β) = r * s * sin (β - α) := fun _ _ _ _ => by
+    simp only [side, Real.sin_sub]; ring
+  have sp : 0 < sin (β - α) := by rw [e] at h; exact pos_of_mul_pos_right h rs.le
+  have up : α < β := by
+    rcases hβ.1.eq_or_lt with q | q
+    · rw [q] at sp; simp at sp
+    · exact q
+  have lt : β < α + π := by
+    by_contra q
+    have := Real.sin_nonneg_of_nonneg_of_le_pi (x := β - α - π) (by linarith) (by linarith [hβ.2])
+    rw [Real.sin_sub_pi] at this; linarith
+  rw [turn_is_angle r s α β hr hs up lt]
+  set f : ℝ → ℝ := fun t => if S (cos t, sin t) then (1 : ℝ) else 0 with hf
+  have per : Function.Periodic f (2 * π) := fun t => by simp only [hf, Real.cos_add_two_pi, Real.sin_add_two_pi]
+  have e3 : ∀ t, side (r * cos α, r * sin α) (cos t, sin t) = r * sin (t - α) := fun t => by
+    simpa using e r 1 α t
+  have e4 : ∀ t, side (cos t, sin t) (s * cos β, s * sin β) = s * sin (β - t) := fun t => by
+    simpa using e 1 s t β
+  have one : ∀ t ∈ Set.Ioo α β, f t = 1 := fun t ht => by
+    refine ite_eq_left (h1 _ ((inside_iff h _).mpr ?_))
+    rw [e3, e4]
+    exact ⟨mul_pos hr (Real.sin_pos_of_pos_of_lt_pi (by linarith [ht.1]) (by linarith [ht.2])),
+      mul_pos hs (Real.sin_pos_of_pos_of_lt_pi (by linarith [ht.2]) (by linarith [ht.1]))⟩
+  have zero : ∀ t ∈ Set.Ioo β (α + 2 * π), f t = 0 := fun t ht => by
+    refine ite_eq_right fun q => ?_
+    have q := (within_iff h _).mp (h2 _ q)
+    rw [e3, e4] at q
+    have q1 := nonneg_of_mul_nonneg_right q.1 hr
+    have q2 := nonneg_of_mul_nonneg_right q.2 hs
+    have t1 : t ≤ α + π := by
+      by_contra c
+      have := Real.sin_pos_of_pos_of_lt_pi (x := t - α - π) (by linarith) (by linarith [ht.2])
+      rw [Real.sin_sub_pi] at this; linarith
+    have := Real.sin_pos_of_pos_of_lt_pi (x := t - β) (by linarith [ht.1]) (by linarith [ht.1])
+    have n : sin (β - t) = -sin (t - β) := by rw [← Real.sin_neg]; congr 1; ring
+    linarith
+  have i1 : IntervalIntegrable f MeasureTheory.volume α β :=
+    (intervalIntegrable_const (c := (1 : ℝ))).congr_uIoo fun t ht => by
+      rw [Set.uIoo_of_le up.le] at ht; exact (one t ht).symm
+  have up2 : β ≤ α + 2 * π := by linarith [hβ.2]
+  have i2 : IntervalIntegrable f MeasureTheory.volume β (α + 2 * π) :=
+    (intervalIntegrable_const (c := (0 : ℝ))).congr_uIoo fun t ht => by
+      rw [Set.uIoo_of_le up2] at ht; exact (zero t ht).symm
+  constructor
+  · exact per.intervalIntegrable Real.two_pi_pos.ne' (i1.trans i2) _ _
+  · have sh := per.intervalIntegral_add_eq (-π) α
+    rw [show -π + 2 * π = π by ring] at sh
+    have j1 : ∫ t in α..β, f t = ∫ _ in α..β, (1 : ℝ) := intervalIntegral.integral_congr_uIoo fun t ht => by
+      rw [Set.uIoo_of_le up.le] at ht; exact one t ht
+    have j2 : ∫ t in β..(α + 2 * π), f t = ∫ _ in β..(α + 2 * π), (0 : ℝ) :=
+      intervalIntegral.integral_congr_uIoo fun t ht => by rw [Set.uIoo_of_le up2] at ht; exact zero t ht
+    rw [sh, ← intervalIntegral.integral_add_adjacent_intervals i1 i2, j1, j2]
+    simp
+
+/-- **Angles once round a point add up to a full turn.** Corners that cover the plane without overlap have angles,
+    by the library's own formula, that add up to exactly 2π. -/
+theorem turns_close {ι : Type*} [Fintype ι] (A B : ι → ℝ × ℝ) (h : OnceRound A B) :
+    ∑ i, turn (meet 1 (A i) (A i) * meet 1 (B i) (B i)) (-meet 1 (A i) (B i)) = 2 * π := by
+  classical
+  obtain ⟨A', B', h', pos, c⟩ := h.oriented
+  have same : ∀ i, turn (meet 1 (A i) (A i) * meet 1 (B i) (B i)) (-meet 1 (A i) (B i))
+      = turn (meet 1 (A' i) (A' i) * meet 1 (B' i) (B' i)) (-meet 1 (A' i) (B' i)) := fun i => by
+    rcases c i with ⟨a, b⟩ | ⟨a, b⟩ <;> rw [a, b]
+    rw [mul_comm, meet_swap _ (A i) (B i)]
+  rw [Finset.sum_congr rfl fun i _ => same i]
+  have io : ∀ A B p, Inside A B p → Within A B p := fun _ _ _ ⟨s, t, hs, ht, e⟩ => ⟨s, t, hs.le, ht.le, e⟩
+  have o := fun i => corner_covers _ _ (pos i) (fun p => Inside (A' i) (B' i) p) (fun _ h => h) (io _ _)
+  have k := fun i => corner_covers _ _ (pos i) (fun p => Within (A' i) (B' i) p) (io _ _) (fun _ h => h)
+  have full : ∫ _ in (-π)..π, (1 : ℝ) = 2 * π := by simp; ring
+  have le : (-π) ≤ π := by linarith [Real.pi_pos]
+  apply le_antisymm
+  · rw [← Finset.sum_congr rfl fun i _ => (o i).2, ← intervalIntegral.integral_finsetSum fun i _ => (o i).1, ← full]
+    refine intervalIntegral.integral_mono_on le (by
+        have := IntervalIntegrable.sum Finset.univ fun i _ => (o i).1
+        rwa [Finset.sum_fn] at this)
+      intervalIntegrable_const fun t _ => ?_
+    by_cases e : ∃ i, Inside (A' i) (B' i) (cos t, sin t)
+    · obtain ⟨i, hi⟩ := e
+      rw [Finset.sum_eq_single i (fun j _ ne => ite_eq_right (h'.apart i j ne.symm _ hi)) (by simp)]
+      simp [hi]
+    · rw [Finset.sum_eq_zero fun i _ => ite_eq_right fun q => e ⟨i, q⟩]; norm_num
+  · rw [← Finset.sum_congr rfl fun i _ => (k i).2, ← intervalIntegral.integral_finsetSum fun i _ => (k i).1, ← full]
+    refine intervalIntegral.integral_mono_on le intervalIntegrable_const
+      (by
+        have := IntervalIntegrable.sum Finset.univ fun i _ => (k i).1
+        rwa [Finset.sum_fn] at this) fun t _ => ?_
+    obtain ⟨i, hi⟩ := h'.cover (cos t, sin t)
+    refine le_trans ?_ (Finset.single_le_sum (fun j _ => ?_) (Finset.mem_univ i))
+    · simp [hi]
+    · split_ifs <;> norm_num
+
+/-- Going once round, where one corner ends another starts. This is proved, not assumed. -/
+theorem next_corner {ι : Type*} [Finite ι] (A B : ι → ℝ × ℝ) (h : OnceRound A B) (pos : ∀ i, 0 < side (A i) (B i))
+    (i : ι) : ∃ j, ∃ c : ℝ, 0 < c ∧ B i = c • A j := by
+  obtain ⟨j, hj⟩ : ∃ j, ∃ᶠ t in 𝓝[>] (0 : ℝ), Within (A j) (B j) (B i - t • A i) := by
+    by_contra n
+    push Not at n
+    obtain ⟨t, ht⟩ := (eventually_all.mpr n).exists
+    obtain ⟨j, e⟩ := h.cover (B i - t • A i)
+    exact ht j e
+  have hj' : ∃ᶠ t in 𝓝[>] (0 : ℝ), 0 < t ∧ 0 ≤ side (A j) (B i - t • A i) ∧ 0 ≤ side (B i - t • A i) (B j) :=
+    (hj.and_eventually self_mem_nhdsWithin).mono fun t ht => ⟨ht.2, (within_iff (pos j) _).mp ht.1⟩
+  have lim : ∀ f : ℝ → ℝ, Continuous f → (∃ᶠ t in 𝓝[>] (0 : ℝ), 0 ≤ f t) → 0 ≤ f 0 := fun f cf fr => by
+    by_contra n
+    have ev : ∀ᶠ t in 𝓝[>] (0 : ℝ), f t < 0 :=
+      (cf.continuousAt.eventually_lt continuousAt_const (not_le.mp n)).filter_mono nhdsWithin_le_nhds
+    obtain ⟨t, a, b⟩ := (fr.and_eventually ev).exists
+    linarith
+  have a1 : 0 ≤ side (A j) (B i) := by
+    simpa using lim (fun t => side (A j) (B i - t • A i)) (by unfold side; fun_prop) (hj'.mono fun t ht => ht.2.1)
+  have a2 : 0 ≤ side (B i) (B j) := by
+    simpa using lim (fun t => side (B i - t • A i) (B j)) (by unfold side; fun_prop) (hj'.mono fun t ht => ht.2.2)
+  have pi := pos i
+  have pj := pos j
+  rcases a1.eq_or_lt with z | p
+  · -- the end of i lies on the start of j
+    obtain ⟨s, t, hs, ht, e⟩ := (within_iff pj (B i)).mpr ⟨a1, a2⟩
+    have t0 : t = 0 := by
+      have : side (A j) (B i) = t * side (A j) (B j) := by rw [e]; simp [side]; ring
+      rw [← z] at this
+      exact (mul_eq_zero.mp this.symm).resolve_right pj.ne'
+    rw [t0, zero_smul, add_zero] at e
+    refine ⟨j, s, hs.lt_of_ne fun q => ?_, e⟩
+    rw [e, ← q] at pi; simp [side] at pi
+  · exfalso
+    rcases a2.eq_or_lt with z | q
+    · obtain ⟨s, t, hs, ht, e⟩ := (within_iff pj (B i)).mpr ⟨a1, a2⟩
+      have s0 : s = 0 := by
+        have : side (B i) (B j) = s * side (A j) (B j) := by rw [e]; simp [side]; ring
+        rw [← z] at this
+        exact (mul_eq_zero.mp this.symm).resolve_right pj.ne'
+      rw [s0, zero_smul, zero_add] at e
+      obtain ⟨r, r0, _, r2⟩ := hj'.exists
+      have e1 : side (A i) (B i) = t * side (A i) (B j) := by rw [e]; simp [side]; ring
+      have e2 : side (B i - r • A i) (B j) = -(r * side (A i) (B j)) := by rw [e]; simp [side]; ring
+      have : 0 < side (A i) (B j) := pos_of_mul_pos_right (e1 ▸ pi) ht
+      have := mul_pos r0 this
+      linarith
+    · have ne : i ≠ j := fun e => by subst e; simp [side, mul_comm] at q
+      have ev : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t ∧ 0 < side (A j) (B i + t • A i) ∧ 0 < side (B i + t • A i) (B j) := by
+        refine (eventually_mem_nhdsWithin).and (Filter.Eventually.filter_mono nhdsWithin_le_nhds ?_)
+        have c1 : Continuous fun t : ℝ => side (A j) (B i + t • A i) := by unfold side; fun_prop
+        have c2 : Continuous fun t : ℝ => side (B i + t • A i) (B j) := by unfold side; fun_prop
+        exact (continuousAt_const.eventually_lt c1.continuousAt (by simpa using p)).and
+          (continuousAt_const.eventually_lt c2.continuousAt (by simpa using q))
+      obtain ⟨t, t0, h1, h2⟩ := ev.exists
+      exact h.apart i j ne _ ⟨t, 1, t0, one_pos, by rw [one_smul, add_comm]⟩ ((inside_iff pj _).mpr ⟨h1, h2⟩)
+
+/-- Two corners that end along the same direction are the same corner. -/
+theorem same_end {ι : Type*} (A B : ι → ℝ × ℝ) (h : OnceRound A B) (pos : ∀ i, 0 < side (A i) (B i))
+    (i j : ι) (c : ℝ) (hc : 0 < c) (e : B i = c • B j) : i = j := by
+  by_contra ne
+  have pj := pos j
+  have p1 : 0 < side (A j) (B i) := by
+    have : side (A j) (B i) = c * side (A j) (B j) := by rw [e]; simp [side]; ring
+    rw [this]; exact mul_pos hc pj
+  have p2 : 0 < side (A i) (B j) := by
+    have : side (A i) (B i) = c * side (A i) (B j) := by rw [e]; simp [side]; ring
+    exact pos_of_mul_pos_right (this ▸ pos i) hc.le
+  have c1 : Continuous fun t : ℝ => side (A j) (B i + t • A i) := by unfold side; fun_prop
+  have ev : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t ∧ 0 < side (A j) (B i + t • A i) :=
+    eventually_mem_nhdsWithin.and (Filter.Eventually.filter_mono nhdsWithin_le_nhds
+      (continuousAt_const.eventually_lt c1.continuousAt (by simpa using p1)))
+  obtain ⟨t, t0, h1⟩ := ev.exists
+  refine h.apart i j ne _ ⟨t, 1, t0, one_pos, by rw [one_smul, add_comm]⟩ ((inside_iff pj _).mpr ⟨h1, ?_⟩)
+  have : side (B i + t • A i) (B j) = t * side (A i) (B j) := by rw [e]; simp [side]; ring
+  rw [this]; exact mul_pos t0 p2
+
+/-- **Boosts once round a point add up to nothing.** The same corners in a plane that holds time: if they cover it
+    without overlap, and no edge lies along light, their boosts cancel. -/
+theorem boosts_close_around {ι : Type*} [Fintype ι] (A B : ι → ℝ × ℝ) (h : OnceRound A B)
+    (hA : ∀ i, meet (-1) (A i) (A i) ≠ 0) (hB : ∀ i, meet (-1) (B i) (B i) ≠ 0) :
+    ∑ i, turn (meet (-1) (A i) (A i) * meet (-1) (B i) (B i)) (meet (-1) (A i) (B i)) = 0 := by
+  obtain ⟨A', B', h', pos, c⟩ := h.oriented
+  have same : ∀ i, turn (meet (-1) (A i) (A i) * meet (-1) (B i) (B i)) (meet (-1) (A i) (B i))
+      = turn (meet (-1) (A' i) (A' i) * meet (-1) (B' i) (B' i)) (meet (-1) (A' i) (B' i)) := fun i => by
+    rcases c i with ⟨a, b⟩ | ⟨a, b⟩ <;> rw [a, b]
+    rw [mul_comm, meet_swap _ (A i) (B i)]
+  have hA' : ∀ i, meet (-1) (A' i) (A' i) ≠ 0 := fun i => by
+    rcases c i with ⟨a, b⟩ | ⟨a, b⟩ <;> rw [a]
+    exacts [hA i, hB i]
+  have hB' : ∀ i, meet (-1) (B' i) (B' i) ≠ 0 := fun i => by
+    rcases c i with ⟨a, b⟩ | ⟨a, b⟩ <;> rw [b]
+    exacts [hB i, hA i]
+  let L : ℝ × ℝ → ℝ := fun P => log |(P.1 + P.2) / (P.1 - P.2)| / 2
+  have split : ∀ P : ℝ × ℝ, meet (-1) P P = (P.1 + P.2) * (P.1 - P.2) := fun P => by simp only [meet]; ring
+  have each : ∀ i, turn (meet (-1) (A' i) (A' i) * meet (-1) (B' i) (B' i)) (meet (-1) (A' i) (B' i))
+      = L (B' i) - L (A' i) := fun i => by
+    have a := hA' i
+    have b := hB' i
+    rw [split] at a b
+    have w := pos i
+    simp only [side] at w
+    rw [← boost_is_difference _ _ _ _ (left_ne_zero_of_mul a) (right_ne_zero_of_mul a) (left_ne_zero_of_mul b)
+      (right_ne_zero_of_mul b) (by nlinarith), split, split]
+    congr 1
+    simp only [meet]; ring
+  choose σ r hr e using next_corner A' B' h' pos
+  have inj : Function.Injective σ := fun i j ij => by
+    refine same_end A' B' h' pos i j (r i / r j) (div_pos (hr i) (hr j)) ?_
+    rw [e i, e j, ij, smul_smul, div_mul_cancel₀ _ (hr j).ne']
+  have L_ray : ∀ i, L (B' i) = L (A' (σ i)) := fun i => by
+    simp only [L]
+    rw [e i, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, smul_eq_mul, ← mul_add, ← mul_sub,
+      mul_div_mul_left _ _ (hr i).ne']
+  rw [Finset.sum_congr rfl fun i _ => (same i).trans (each i), Finset.sum_sub_distrib,
+    Finset.sum_congr rfl fun i _ => L_ray i, sub_eq_zero]
+  exact Equiv.sum_comp (Equiv.ofBijective σ (Finite.injective_iff_bijective.mp inj)) fun i => L (A' i)
+
+end Plane
+
+section Shadow
+
+/-- The flat form of spacetime: `e` holds the sign of each direction. -/
+def form (e x y : Fin 4 → ℝ) : ℝ := ∑ i, e i * x i * y i
+
+/-- One direction of time and three of space. -/
+def oneTime : Fin 4 → ℝ := ![-1, 1, 1, 1]
+
+theorem form_symm (e x y : Fin 4 → ℝ) : form e x y = form e y x :=
+  Finset.sum_congr rfl fun _ _ => by ring
+
+theorem form_add (e x y z : Fin 4 → ℝ) : form e x (y + z) = form e x y + form e x z := by
+  simp only [form, ← Finset.sum_add_distrib, Pi.add_apply]; exact Finset.sum_congr rfl fun _ _ => by ring
+
+theorem form_sub (e x y z : Fin 4 → ℝ) : form e x (y - z) = form e x y - form e x z := by
+  simp only [form, ← Finset.sum_sub_distrib, Pi.sub_apply]; exact Finset.sum_congr rfl fun _ _ => by ring
+
+theorem form_smul (e x y : Fin 4 → ℝ) (r : ℝ) : form e x (r • y) = r * form e x y := by
+  simp only [form, Finset.mul_sum, Pi.smul_apply, smul_eq_mul]; exact Finset.sum_congr rfl fun _ _ => by ring
+
+theorem form_sum {ι : Type*} (S : Finset ι) (e x : Fin 4 → ℝ) (g : ι → ℝ) (y : ι → Fin 4 → ℝ) :
+    form e x (∑ c ∈ S, g c • y c) = ∑ c ∈ S, g c * form e x (y c) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp [form]
+  | insert a S h ih => rw [Finset.sum_insert h, Finset.sum_insert h, form_add, form_smul, ih]
+
+theorem form_gap (e x y : Fin 4 → ℝ) : form e (x - y) (x - y) = form e x x + form e y y - 2 * form e x y := by
+  rw [form_sub, form_symm e (x - y) x, form_symm e (x - y) y, form_sub, form_sub, form_symm e y x]; ring
+
+/-- The table of a block at positions x, applied to a list of weights. -/
+theorem table_weights (e : Fin 4 → ℝ) (x : Fin 5 → Fin 4 → ℝ) (s : Fin 5 → Fin 5 → ℝ)
+    (hs : ∀ a b, s a b = form e (x a - x b) (x a - x b)) (g : Fin 5 → ℝ) (g0 : ℝ) (z : ∑ c, g c = 0) :
+    (table s).mulVec (Fin.cons (g0 + ∑ c, g c * form e (x c) (x c) / 2) g) =
+      Fin.cons 0 (fun d => g0 + form e (x d) (∑ c, g c • x c)) := by
+  ext i
+  refine Fin.cases ?_ (fun d => ?_) i
+  · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_succ (n := 5), table, z]
+  · have : ∀ c, -s d c / 2 * g c = g c * form e (x d) (x c) - g c * form e (x c) (x c) / 2
+        - form e (x d) (x d) / 2 * g c := fun c => by rw [hs, form_gap]; ring
+    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ (n := 5), table, Matrix.of_apply, Fin.cases_zero,
+      Fin.cases_succ, Fin.cons_zero, Fin.cons_succ, this, Finset.sum_sub_distrib, ← Finset.mul_sum, z, form_sum]
+    ring
+
+/-- Weights on the corners: their sum and the point they give. -/
+def weigh (x : Fin 5 → Fin 4 → ℝ) : (Fin 5 → ℝ) →ₗ[ℝ] ℝ × (Fin 4 → ℝ) where
+  toFun g := (∑ c, g c, ∑ c, g c • x c)
+  map_add' g h := by simp [Finset.sum_add_distrib, add_smul]
+  map_smul' r g := by simp [Finset.mul_sum, Finset.smul_sum, mul_smul]
+
+/-- A block with volume has corners that reach everywhere, each point in one way. -/
+theorem weigh_bijective (e : Fin 4 → ℝ) (x : Fin 5 → Fin 4 → ℝ) (s : Fin 5 → Fin 5 → ℝ)
+    (hs : ∀ a b, s a b = form e (x a - x b) (x a - x b)) (hd : (table s).det ≠ 0) :
+    Function.Bijective (weigh x) := by
+  have inj : Function.Injective (weigh x) := by
+    rw [injective_iff_map_eq_zero]
+    intro g hg
+    have h1 : ∑ c, g c = 0 := congrArg Prod.fst hg
+    have h2 : ∑ c, g c • x c = 0 := congrArg Prod.snd hg
+    have t := table_weights e x s hs g 0 h1
+    rw [h2] at t
+    have z : (Fin.cons 0 (fun d => 0 + form e (x d) 0) : Fin 6 → ℝ) = 0 := by
+      ext i; refine Fin.cases ?_ (fun d => ?_) i <;> simp [form]
+    have := Matrix.eq_zero_of_mulVec_eq_zero hd (t.trans z)
+    ext c
+    simpa using congrFun this c.succ
+  exact ⟨inj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by simp)).mp inj⟩
+
+/-- A wall read from positions: weights that give the direction square to wall a are the wall's minors. -/
+theorem wall_from_normal (e : Fin 4 → ℝ) (x : Fin 5 → Fin 4 → ℝ) (s : Fin 5 → Fin 5 → ℝ)
+    (hs : ∀ a b, s a b = form e (x a - x b) (x a - x b)) (a : Fin 5) (g : Fin 5 → ℝ) (κ : ℝ) (z : ∑ c, g c = 0)
+    (hn : ∀ d, κ + form e (x d) (∑ c, g c • x c) = if d = a then 1 else 0) (c : Fin 5) :
+    wall s c a = (table s).det * g c := by
+  have t := table_weights e x s hs g κ z
+  have r : (Fin.cons 0 (fun d => κ + form e (x d) (∑ c, g c • x c)) : Fin 6 → ℝ) = Pi.single a.succ 1 := by
+    ext i
+    refine Fin.cases ?_ (fun d => ?_) i
+    · simp [(Fin.succ_ne_zero a).symm]
+    · simp [hn, Pi.single_apply]
+  rw [r] at t
+  have k := congrArg (fun v => (table s).adjugate.mulVec v c.succ) t
+  simp only [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec, Matrix.one_mulVec, Pi.smul_apply,
+    Fin.cons_succ, smul_eq_mul, Matrix.mulVec_single_one, Matrix.col_apply] at k
+  rw [wall, k]
+
+/-- Two unit directions of spacetime, square to each other. The second is in space (σ = 1) or in time (σ = −1). -/
+structure Frame (e : Fin 4 → ℝ) (σ : ℝ) (e₁ e₂ : Fin 4 → ℝ) : Prop where
+  first : form e e₁ e₁ = 1
+  second : form e e₂ e₂ = σ
+  square : form e e₁ e₂ = 0
+
+/-- The shadow of an arrow on the plane of two directions. -/
+def shadow (e : Fin 4 → ℝ) (σ : ℝ) (e₁ e₂ v : Fin 4 → ℝ) : ℝ × ℝ := (form e e₁ v, σ * form e e₂ v)
+
+theorem shadow_plane {e : Fin 4 → ℝ} {σ : ℝ} {e₁ e₂ : Fin 4 → ℝ} (f : Frame e σ e₁ e₂) (hσ : σ * σ = 1)
+    (p : ℝ × ℝ) : shadow e σ e₁ e₂ (p.1 • e₁ + p.2 • e₂) = p := by
+  ext
+  · simp [shadow, form_add, form_smul, f.first, f.square]
+  · simp only [shadow, form_add, form_smul, f.second, form_symm e e₂ e₁, f.square]
+    linear_combination p.2 * hσ
+
+theorem shadow_weights {ι : Type*} [Fintype ι] (e : Fin 4 → ℝ) (σ : ℝ) (e₁ e₂ : Fin 4 → ℝ) (x : ι → Fin 4 → ℝ)
+    (o : Fin 4 → ℝ) (g : ι → ℝ) :
+    shadow e σ e₁ e₂ (∑ c, g c • x c - (∑ c, g c) • o) = ∑ c, g c • shadow e σ e₁ e₂ (x c - o) := by
+  have : ∑ c, g c • x c - (∑ c, g c) • o = ∑ c, g c • (x c - o) := by
+    simp only [smul_sub, Finset.sum_sub_distrib, Finset.sum_smul]
+  rw [this]
+  ext
+  · simp [shadow, form_sum, Prod.fst_sum]
+  · simp only [shadow, form_sum, Prod.snd_sum, Prod.smul_snd, smul_eq_mul, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+
+/-- Corners a and b of a block stand off a triangle that the plane sees end on, as the single point o. -/
+def EndOn (e : Fin 4 → ℝ) (σ : ℝ) (e₁ e₂ : Fin 4 → ℝ) (x : Fin 5 → Fin 4 → ℝ) (o : Fin 4 → ℝ) (a b : Fin 5) : Prop :=
+  ∀ d, d ≠ a → d ≠ b → shadow e σ e₁ e₂ (x d - o) = 0
+
+theorem EndOn.sum {e : Fin 4 → ℝ} {σ : ℝ} {e₁ e₂ : Fin 4 → ℝ} {x : Fin 5 → Fin 4 → ℝ} {o : Fin 4 → ℝ} {a b : Fin 5}
+    (h : EndOn e σ e₁ e₂ x o a b) (hab : a ≠ b) (g : Fin 5 → ℝ) :
+    shadow e σ e₁ e₂ (∑ c, g c • x c - (∑ c, g c) • o) =
+      g a • shadow e σ e₁ e₂ (x a - o) + g b • shadow e σ e₁ e₂ (x b - o) := by
+  rw [shadow_weights]
+  exact Finset.sum_eq_add a b hab (fun d _ hd => by rw [h d hd.1 hd.2, smul_zero]) (by simp) (by simp)
+
+/-- Every direction of the plane is a mix of the two shadows. -/
+theorem reach {e : Fin 4 → ℝ} {σ : ℝ} {e₁ e₂ : Fin 4 → ℝ} (f : Frame e σ e₁ e₂) (hσ : σ * σ = 1)
+    {x : Fin 5 → Fin 4 → ℝ} {o : Fin 4 → ℝ} {a b : Fin 5} (h : EndOn e σ e₁ e₂ x o a b) (hab : a ≠ b)
+    (bi : Function.Bijective (weigh x)) (p : ℝ × ℝ) :
+    ∃ g : Fin 5 → ℝ, ∑ c, g c = 0 ∧ ∑ c, g c • x c = p.1 • e₁ + p.2 • e₂ ∧
+      p = g a • shadow e σ e₁ e₂ (x a - o) + g b • shadow e σ e₁ e₂ (x b - o) := by
+  obtain ⟨g, hg⟩ := bi.2 (0, p.1 • e₁ + p.2 • e₂)
+  have h1 : ∑ c, g c = 0 := congrArg Prod.fst hg
+  have h2 : ∑ c, g c • x c = p.1 • e₁ + p.2 • e₂ := congrArg Prod.snd hg
+  refine ⟨g, h1, h2, ?_⟩
+  rw [← h.sum hab g, h1, h2, zero_smul, sub_zero, shadow_plane f hσ]
+
+theorem shadows_thick {e : Fin 4 → ℝ} {σ : ℝ} {e₁ e₂ : Fin 4 → ℝ} (f : Frame e σ e₁ e₂) (hσ : σ * σ = 1)
+    {x : Fin 5 → Fin 4 → ℝ} {o : Fin 4 → ℝ} {a b : Fin 5} (h : EndOn e σ e₁ e₂ x o a b) (hab : a ≠ b)
+    (bi : Function.Bijective (weigh x)) :
+    side (shadow e σ e₁ e₂ (x a - o)) (shadow e σ e₁ e₂ (x b - o)) ≠ 0 := by
+  obtain ⟨g, -, -, hg⟩ := reach f hσ h hab bi (1, 0)
+  obtain ⟨k, -, -, hk⟩ := reach f hσ h hab bi (0, 1)
+  generalize shadow e σ e₁ e₂ (x a - o) = A at *
+  generalize shadow e σ e₁ e₂ (x b - o) = B at *
+  intro z
+  have h1 := congrArg Prod.fst hg
+  have h2 := congrArg Prod.snd hg
+  have h3 := congrArg Prod.fst hk
+  have h4 := congrArg Prod.snd hk
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at h1 h2 h3 h4
+  have : (1 : ℝ) = (g a * k b - g b * k a) * side A B := by
+    simp only [side]
+    linear_combination (k a * A.2 + k b * B.2) * h1 + h4 - (k a * A.1 + k b * B.1) * h2
+  rw [z, mul_zero] at this
+  exact one_ne_zero this
+
+/-- **Walls from shadows.** How two walls of a block meet is fixed by the shadows A and B of the two corners off the
+    triangle they share. -/
+theorem wall_shadow {e : Fin 4 → ℝ} {σ : ℝ} {e₁ e₂ : Fin 4 → ℝ} (f : Frame e σ e₁ e₂) (hσ : σ * σ = 1)
+    {x : Fin 5 → Fin 4 → ℝ} {o : Fin 4 → ℝ} {a b : Fin 5} (h : EndOn e σ e₁ e₂ x o a b) (hab : a ≠ b)
+    (s : Fin 5 → Fin 5 → ℝ) (hs : ∀ a b, s a b = form e (x a - x b) (x a - x b)) (hd : (table s).det ≠ 0) :
+    let A := shadow e σ e₁ e₂ (x a - o)
+    let B := shadow e σ e₁ e₂ (x b - o)
+    wall s a a = (table s).det / side A B ^ 2 * (σ * meet σ B B) ∧
+      wall s b a = (table s).det / side A B ^ 2 * (-σ * meet σ A B) := by
+  intro A B
+  have bi := weigh_bijective e x s hs hd
+  have X : side A B ≠ 0 := shadows_thick f hσ h hab bi
+  obtain ⟨g, h1, h2, h3⟩ := reach f hσ h hab bi (B.2 / side A B, -(σ * B.1) / side A B)
+  have key : ∀ d, form e (x d - o) ((B.2 / side A B) • e₁ + (-(σ * B.1) / side A B) • e₂) =
+      side (shadow e σ e₁ e₂ (x d - o)) B / side A B := fun d => by
+    rw [form_add, form_smul, form_smul, form_symm e _ e₁, form_symm e _ e₂]
+    simp only [side, shadow]; field_simp; ring
+  have w := wall_from_normal e x s hs a g (-form e o (∑ c, g c • x c)) h1 fun d => by
+    have : -form e o (∑ c, g c • x c) + form e (x d) (∑ c, g c • x c) = form e (x d - o) (∑ c, g c • x c) := by
+      rw [form_symm e (x d - o), form_sub, form_symm e _ o, form_symm e _ (x d)]; ring
+    rw [this, h2, key]
+    by_cases da : d = a
+    · subst da; simp only [ite_true]; exact div_self X
+    · rw [ite_eq_right da]
+      by_cases db : d = b
+      · subst db
+        have : side B B = 0 := by simp only [side]; ring
+        rw [show shadow e σ e₁ e₂ (x d - o) = B from rfl, this, zero_div]
+      · rw [h d da db]; simp [side]
+  have g1 := congrArg Prod.fst h3
+  have g2 := congrArg Prod.snd h3
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at g1 g2
+  change B.2 / side A B = g a * A.1 + g b * B.1 at g1
+  change -(σ * B.1) / side A B = g a * A.2 + g b * B.2 at g2
+  rw [div_eq_iff X] at g1 g2
+  have ga : g a = σ * meet σ B B / side A B ^ 2 := by
+    rw [eq_div_iff (pow_ne_zero 2 X)]
+    simp only [meet]
+    rw [show g a * side A B ^ 2 = (g a * A.1 + g b * B.1) * side A B * B.2 - (g a * A.2 + g b * B.2) * side A B * B.1
+      by simp only [side]; ring, ← g1, ← g2]
+    linear_combination (-B.2 * B.2) * hσ
+  have gb : g b = -σ * meet σ A B / side A B ^ 2 := by
+    rw [eq_div_iff (pow_ne_zero 2 X)]
+    simp only [meet]
+    rw [show g b * side A B ^ 2 = (g a * A.2 + g b * B.2) * side A B * A.1 - (g a * A.1 + g b * B.1) * side A B * A.2
+      by simp only [side]; ring, ← g1, ← g2]
+    linear_combination (A.2 * B.2) * hσ
+  rw [w, w, ga, gb]
+  exact ⟨by ring, by ring⟩
+
+/-- Both walls and how they meet, from the two shadows. -/
+theorem walls_shadow {e : Fin 4 → ℝ} {σ : ℝ} {e₁ e₂ : Fin 4 → ℝ} (f : Frame e σ e₁ e₂) (hσ : σ * σ = 1)
+    {x : Fin 5 → Fin 4 → ℝ} {o : Fin 4 → ℝ} {a b : Fin 5} (h : EndOn e σ e₁ e₂ x o a b) (hab : a ≠ b)
+    (s : Fin 5 → Fin 5 → ℝ) (hs : ∀ a b, s a b = form e (x a - x b) (x a - x b)) (hd : (table s).det ≠ 0) :
+    let A := shadow e σ e₁ e₂ (x a - o)
+    let B := shadow e σ e₁ e₂ (x b - o)
+    wall s a a = (table s).det / side A B ^ 2 * (σ * meet σ B B) ∧
+      wall s b b = (table s).det / side A B ^ 2 * (σ * meet σ A A) ∧
+      wall s a b = (table s).det / side A B ^ 2 * (-σ * meet σ A B) := by
+  intro A B
+  obtain ⟨h1, -⟩ := wall_shadow f hσ h hab s hs hd
+  obtain ⟨h2, h3⟩ := wall_shadow f hσ (fun d db da => h d da db : EndOn e σ e₁ e₂ x o b a) hab.symm s hs hd
+  rw [side_swap, neg_sq] at h2 h3
+  rw [meet_swap] at h3
+  exact ⟨h1, h2, h3⟩
+
+theorem turn_scale (k p w : ℝ) (hk : 0 < k) : turn (k ^ 2 * p) (k * w) = turn p w := by
+  have k2 := pow_pos hk 2
+  have r : k * w / √|k ^ 2 * p| = w / √|p| := by
+    rw [abs_mul, abs_of_pos k2, Real.sqrt_mul k2.le, Real.sqrt_sq hk.le, mul_div_mul_left _ _ hk.ne']
+  have c1 : k ^ 2 * p < 0 ↔ p < 0 := by
+    rw [← neg_pos, ← neg_pos (a := p), ← mul_neg, mul_pos_iff_of_pos_left k2]
+  have c2 : (k * w) ^ 2 < k ^ 2 * p ↔ w ^ 2 < p := by rw [mul_pow, mul_lt_mul_iff_right₀ k2]
+  have c3 : 0 < k * w ↔ 0 < w := mul_pos_iff_of_pos_left hk
+  simp only [turn, r, c1, c2, c3]
+
+theorem turn_walls (d X a b m σ : ℝ) (hd : 0 < d) (hX : X ≠ 0) (hσ : σ * σ = 1) :
+    turn (d / X ^ 2 * (σ * b) * (d / X ^ 2 * (σ * a))) (d / X ^ 2 * (-σ * m)) = turn (a * b) (-σ * m) := by
+  rw [← turn_scale (d / X ^ 2) (a * b) _ (div_pos hd (by positivity))]
+  congr 1
+  linear_combination (d / X ^ 2) ^ 2 * (a * b) * hσ
+
+theorem det_of_room (s : Fin 5 → Fin 5 → ℝ) (hv : room s < 0) : ∃ d : ℝ, 0 < d ∧ (table s).det = d :=
+  ⟨-room s, neg_pos.mpr hv, by rw [room_eq, neg_neg]⟩
+
+/-- **The angle of a block is the turn of its shadow.** Look at a block of flat spacetime along the triangle that two
+    of its walls share. The walls are then two rays from a point, A and B, and the block's `angle` is the turn from
+    one to the other: an ordinary angle when the plane holds no time (σ = 1), a boost when it does (σ = −1). -/
+theorem angle_is_turn {e : Fin 4 → ℝ} {σ : ℝ} {e₁ e₂ : Fin 4 → ℝ} (f : Frame e σ e₁ e₂) (hσ : σ * σ = 1)
+    {x : Fin 5 → Fin 4 → ℝ} {o : Fin 4 → ℝ} {a b : Fin 5} (h : EndOn e σ e₁ e₂ x o a b) (hab : a ≠ b)
+    (s : Fin 5 → Fin 5 → ℝ) (hs : ∀ a b, s a b = form e (x a - x b) (x a - x b)) (hv : room s < 0) :
+    let A := shadow e σ e₁ e₂ (x a - o)
+    let B := shadow e σ e₁ e₂ (x b - o)
+    angle s a b = turn (meet σ A A * meet σ B B) (-σ * meet σ A B) := by
+  obtain ⟨d, hd, e0⟩ := det_of_room s hv
+  have ne : (table s).det ≠ 0 := by rw [e0]; exact hd.ne'
+  have X := shadows_thick f hσ h hab (weigh_bijective e x s hs ne)
+  obtain ⟨h1, h2, h3⟩ := walls_shadow f hσ h hab s hs ne
+  refine Eq.trans ?_ (turn_walls _ _ _ _ _ σ hd X hσ)
+  rw [angle, h1, h2, h3, e0]
+end Shadow
+
+section Flat
+set_option linter.unusedSectionVars false
+variable {V C : Type*} [Fintype V] [DecidableEq V] [Fintype C]
+
+/-- The strut numbers of nodes placed at positions X in flat spacetime. -/
+def flatStruts (e : Fin 4 → ℝ) (X : V → Fin 4 → ℝ) : Sym2 V → ℝ :=
+  Sym2.lift ⟨fun x y => form e (X x - X y) (X x - X y), fun x y => by
+    show form e (X x - X y) (X x - X y) = form e (X y - X x) (X y - X x)
+    rw [form_gap, form_gap, form_symm e (X y) (X x)]; ring⟩
+
+theorem flat_gap (e : Fin 4 → ℝ) (X : V → Fin 4 → ℝ) (x y : V) :
+    gap (flatStruts e X) x y = form e (X x - X y) (X x - X y) := by
+  by_cases h : x = y
+  · subst h; simp [gap, form]
+  · simp [gap, h, flatStruts]
+
+/-- The room one block fills. -/
+def fills (B : C → Fin 5 ↪ V) (X : V → Fin 4 → ℝ) (c : C) : Set (Fin 4 → ℝ) :=
+  convexHull ℝ (Set.range fun a => X (B c a))
+
+/-- The blocks that have the triangle T go once round it: no two of them overlap, and near some point within the
+    triangle they fill all of spacetime. Nothing is said about angles. -/
+structure Surrounds (B : C → Fin 5 ↪ V) (X : V → Fin 4 → ℝ) (T : Finset V) : Prop where
+  apart : ∀ c c', c ≠ c' → T ⊆ Finset.univ.map (B c) → T ⊆ Finset.univ.map (B c') →
+    Disjoint (interior (fills B X c)) (interior (fills B X c'))
+  cover : ∃ w : V → ℝ, (∀ v ∈ T, 0 < w v) ∧ ∑ v ∈ T, w v = 1 ∧
+    (⋃ c ∈ {c | T ⊆ Finset.univ.map (B c)}, fills B X c) ∈ 𝓝 (∑ v ∈ T, w v • X v)
+
+/-- A point that gives weight to every corner of a block lies inside it. -/
+theorem weights_inside (x : Fin 5 → Fin 4 → ℝ) (bi : Function.Bijective (weigh x)) (w : Fin 5 → ℝ)
+    (pos : ∀ a, 0 < w a) (one : ∑ a, w a = 1) :
+    ∑ a, w a • x a ∈ interior (convexHull ℝ (Set.range x)) := by
+  let E := LinearEquiv.ofBijective (weigh x) bi
+  have cE : Continuous fun y : Fin 4 → ℝ => E.symm (1, y) :=
+    (LinearMap.continuous_of_finiteDimensional E.symm.toLinearMap).comp (by fun_prop)
+  have at0 : E.symm (1, ∑ a, w a • x a) = w := by
+    rw [LinearEquiv.symm_apply_eq]
+    exact Prod.ext one.symm rfl
+  rw [mem_interior_iff_mem_nhds]
+  have ev : ∀ᶠ y in 𝓝 (∑ a, w a • x a), ∀ a, 0 < E.symm (1, y) a := eventually_all.mpr fun a =>
+    continuousAt_const.eventually_lt ((continuous_apply a).comp cE).continuousAt (by simpa [at0] using pos a)
+  filter_upwards [ev] with y hy
+  have k : weigh x (E.symm (1, y)) = (1, y) := E.apply_symm_apply _
+  have k1 : ∑ a, E.symm (1, y) a = 1 := congrArg Prod.fst k
+  have k2 : ∑ a, E.symm (1, y) a • x a = y := congrArg Prod.snd k
+  rw [← k2]
+  exact (convex_convexHull ℝ _).sum_mem (fun a _ => (hy a).le) k1 fun a _ => subset_convexHull ℝ _ ⟨a, rfl⟩
+
+/-- A block that has all three corners of a triangle has two corners over. -/
+theorem two_over (B : C → Fin 5 ↪ V) (T : Finset V) (three : T.card = 3) (c : C) (h : T ⊆ Finset.univ.map (B c)) :
+    ∃ a b, a ≠ b ∧ tri B c a b = T := by
+  classical
+  let S : Finset (Fin 5) := Finset.univ.filter fun a => B c a ∈ T
+  have hS : S.map (B c) = T := by
+    ext v
+    simp only [S, Finset.mem_map, Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨a, ha, rfl⟩; exact ha
+    · intro hv
+      obtain ⟨a, -, rfl⟩ := Finset.mem_map.mp (h hv)
+      exact ⟨a, hv, rfl⟩
+  have cS : Sᶜ.card = 2 := by
+    rw [Finset.card_compl, ← Finset.card_map (B c), hS, three]; rfl
+  obtain ⟨a, b, hab, e⟩ := Finset.card_eq_two.mp cS
+  refine ⟨a, b, hab, ?_⟩
+  rw [tri, ← e, ← hS]
+  congr 1
+  ext; simp
+
+theorem tri_mem (B : C → Fin 5 ↪ V) (c : C) (a b d : Fin 5) : B c d ∈ tri B c a b ↔ d ≠ a ∧ d ≠ b := by
+  simp [tri]
+
+theorem tri_has {B : C → Fin 5 ↪ V} {c : C} {a b : Fin 5} {T : Finset V} (h : tri B c a b = T) {d : Fin 5}
+    (h1 : d ≠ a) (h2 : d ≠ b) : B c d ∈ T := by
+  rw [← h]; exact (tri_mem B c a b d).mpr ⟨h1, h2⟩
+
+theorem tri_sub (B : C → Fin 5 ↪ V) (c : C) (a b : Fin 5) : tri B c a b ⊆ Finset.univ.map (B c) :=
+  Finset.map_subset_map.mpr (Finset.subset_univ _)
+
+/-- The angles around a triangle, one for each block that has it. -/
+theorem angles_around (B : C → Fin 5 ↪ V) (T : Finset V) (F : C → Fin 5 → Fin 5 → ℝ)
+    (sym : ∀ c a b, F c a b = F c b a) [Fintype {c // T ⊆ Finset.univ.map (B c)}]
+    (α β : {c // T ⊆ Finset.univ.map (B c)} → Fin 5)
+    (h : ∀ c, α c ≠ β c ∧ tri B c.1 (α c) (β c) = T) :
+    (∑ c, ∑ a, ∑ b, if a ≠ b ∧ tri B c a b = T then F c a b else 0) / 2 = ∑ c, F c.1 (α c) (β c) := by
+  classical
+  have out : ∀ c, ¬ T ⊆ Finset.univ.map (B c) →
+      ∑ a, ∑ b, (if a ≠ b ∧ tri B c a b = T then F c a b else 0) = 0 := fun c hc =>
+    Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun b _ => ite_eq_right fun q =>
+      hc (by rw [← q.2]; exact tri_sub B c a b)
+  have inn : ∀ c : {c // T ⊆ Finset.univ.map (B c)},
+      ∑ a, ∑ b, (if a ≠ b ∧ tri B c.1 a b = T then F c.1 a b else 0) = 2 * F c.1 (α c) (β c) := fun c => by
+    obtain ⟨ne, e⟩ := h c
+    have iff : ∀ a b, (a ≠ b ∧ tri B c.1 a b = T) ↔ (a = α c ∧ b = β c) ∨ (a = β c ∧ b = α c) := fun a b => by
+      constructor
+      · rintro ⟨ab, q⟩
+        have m : ∀ d, (d ≠ a ∧ d ≠ b) ↔ (d ≠ α c ∧ d ≠ β c) := fun d => by
+          rw [← tri_mem B c.1, ← tri_mem B c.1, q, e]
+        have ma := m a
+        have mb := m b
+        simp only [ne_eq, not_true_eq_false, false_and, and_false, false_iff, not_and_or, not_not] at ma mb
+        rcases ma with x | x <;> rcases mb with y | y
+        · exact absurd (x.trans y.symm) ab
+        · exact Or.inl ⟨x, y⟩
+        · exact Or.inr ⟨x, y⟩
+        · exact absurd (x.trans y.symm) ab
+      · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
+        · exact ⟨ne, e⟩
+        · refine ⟨ne.symm, ?_⟩
+          refine Eq.trans ?_ e
+          rw [tri, tri, Finset.pair_comm]
+    simp only [iff]
+    rw [Finset.sum_eq_add (α c) (β c) ne]
+    · rw [Finset.sum_eq_single (β c), Finset.sum_eq_single (α c)]
+      · simp [sym c.1 (β c) (α c)]; ring
+      · intro b _ hb; simp [hb, ne.symm]
+      · simp
+      · intro b _ hb; simp [hb, ne]
+      · simp
+    · intro a _ ha; simp [ha.1, ha.2]
+    · simp
+    · simp
+  rw [← Finset.sum_subset (Finset.subset_univ (Finset.univ.filter fun c => T ⊆ Finset.univ.map (B c)))
+    (fun c _ hc => out c (by simpa using hc)),
+    Finset.sum_subtype (p := fun c => T ⊆ Finset.univ.map (B c)) _ (by simp)
+      (fun c => ∑ a, ∑ b, (if a ≠ b ∧ tri B c a b = T then F c a b else 0)),
+    Finset.sum_congr rfl fun c _ => inn c, ← Finset.mul_sum]
+  ring
+
+/-- **Blocks around a triangle cast shadows once round a point.** Seen along the triangle, blocks that surround it
+    become corners that cover the plane without overlap. -/
+theorem shadows_go_round {e : Fin 4 → ℝ} {σ : ℝ} {e₁ e₂ : Fin 4 → ℝ} (f : Frame e σ e₁ e₂) (hσ : σ * σ = 1)
+    (B : C → Fin 5 ↪ V) (X : V → Fin 4 → ℝ) (T : Finset V) (h : Surrounds B X T) (o : Fin 4 → ℝ)
+    (flat : ∀ v ∈ T, shadow e σ e₁ e₂ (X v - o) = 0)
+    (bi : ∀ c, T ⊆ Finset.univ.map (B c) → Function.Bijective (weigh fun a => X (B c a)))
+    (α β : {c // T ⊆ Finset.univ.map (B c)} → Fin 5)
+    (ht : ∀ c, α c ≠ β c ∧ tri B c.1 (α c) (β c) = T) :
+    OnceRound (fun c => shadow e σ e₁ e₂ (X (B c.1 (α c)) - o)) (fun c => shadow e σ e₁ e₂ (X (B c.1 (β c)) - o)) := by
+  obtain ⟨w, wp, w1, near⟩ := h.cover
+  have eo : ∀ c, EndOn e σ e₁ e₂ (fun a => X (B c.1 a)) o (α c) (β c) := fun c d h1 h2 =>
+    flat _ (tri_has (ht c).2 h1 h2)
+  have thick := fun c => shadows_thick f hσ (eo c) (ht c).1 (bi c.1 c.2)
+  -- a small step from the triangle into the corner of a block goes inside that block
+  have enters : ∀ c p, Inside (shadow e σ e₁ e₂ (X (B c.1 (α c)) - o)) (shadow e σ e₁ e₂ (X (B c.1 (β c)) - o)) p →
+      ∀ᶠ t in 𝓝[>] (0 : ℝ), ∑ v ∈ T, w v • X v + t • (p.1 • e₁ + p.2 • e₂) ∈ interior (fills B X c.1) := by
+    rintro c p ⟨s, r, hs, hr, hp⟩
+    obtain ⟨g, g0, g1, g2⟩ := reach f hσ (eo c) (ht c).1 (bi c.1 c.2) p
+    have th := thick c
+    have ga : g (α c) = s := by
+      have k := congrArg (fun q => side q (shadow e σ e₁ e₂ (X (B c.1 (β c)) - o))) (g2.symm.trans hp)
+      refine mul_right_cancel₀ th ?_
+      simp only [side, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at k ⊢
+      linear_combination k
+    have gb : g (β c) = r := by
+      have k := congrArg (fun q => side (shadow e σ e₁ e₂ (X (B c.1 (α c)) - o)) q) (g2.symm.trans hp)
+      refine mul_right_cancel₀ th ?_
+      simp only [side, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at k ⊢
+      linear_combination k
+    let μ : Fin 5 → ℝ := fun a => if a ≠ α c ∧ a ≠ β c then w (B c.1 a) else 0
+    have sumT : ∀ {M : Type} [AddCommMonoid M] (F : V → M),
+        ∑ v ∈ T, F v = ∑ a, if a ≠ α c ∧ a ≠ β c then F (B c.1 a) else 0 := fun F => by
+      have k : ∑ v ∈ T, F v = ∑ v ∈ tri B c.1 (α c) (β c), F v := Finset.sum_congr (ht c).2.symm fun _ _ => rfl
+      rw [k, tri, Finset.sum_map]
+      rw [← Finset.sum_filter]
+      refine Finset.sum_congr ?_ fun _ _ => rfl
+      ext; simp
+    have μ1 : ∑ a, μ a = 1 := by rw [← w1, sumT]
+    have μx : ∑ a, μ a • X (B c.1 a) = ∑ v ∈ T, w v • X v := by
+      rw [sumT]; exact Finset.sum_congr rfl fun a _ => by simp only [μ, ite_smul, zero_smul]
+    have pos : ∀ a, ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < μ a + t * g a := fun a => by
+      by_cases q : a ≠ α c ∧ a ≠ β c
+      · have : 0 < μ a := by
+          simp only [μ]; rw [ite_eq_left q]
+          exact wp _ (tri_has (ht c).2 q.1 q.2)
+        exact Filter.Eventually.filter_mono nhdsWithin_le_nhds (continuousAt_const.eventually_lt
+          (f := fun _ => (0 : ℝ)) (g := fun t => μ a + t * g a) (by fun_prop) (by simpa using this))
+      · have z : μ a = 0 := ite_eq_right q
+        have : 0 < g a := by
+          rw [not_and_or, not_not, not_not] at q
+          rcases q with q | q
+          · rw [q, ga]; exact hs
+          · rw [q, gb]; exact hr
+        filter_upwards [self_mem_nhdsWithin] with t ht
+        rw [z, zero_add]; exact mul_pos ht this
+    filter_upwards [eventually_all.mpr pos] with t hpos
+    have k := weights_inside _ (bi c.1 c.2) (fun a => μ a + t * g a) hpos
+      (by rw [Finset.sum_add_distrib, ← Finset.mul_sum, μ1, g0, mul_zero, add_zero])
+    have e1 : ∑ a, (μ a + t * g a) • X (B c.1 a) = ∑ v ∈ T, w v • X v + t • (p.1 • e₁ + p.2 • e₂) := by
+      rw [← μx, ← g1, Finset.smul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun a _ => by rw [add_smul, mul_smul]
+    rw [← e1]; exact k
+  refine ⟨thick, fun c c' ne p h1 h2 => ?_, fun p => ?_⟩
+  · obtain ⟨t, a, b⟩ := ((enters c p h1).and (enters c' p h2)).exists
+    exact Set.disjoint_left.mp (h.apart c.1 c'.1 (fun q => ne (Subtype.ext q)) c.2 c'.2) a b
+  · have cont : Tendsto (fun t : ℝ => ∑ v ∈ T, w v • X v + t • (p.1 • e₁ + p.2 • e₂)) (𝓝[>] 0)
+        (𝓝 (∑ v ∈ T, w v • X v)) := by
+      have : Continuous fun t : ℝ => ∑ v ∈ T, w v • X v + t • (p.1 • e₁ + p.2 • e₂) := by fun_prop
+      simpa using (this.tendsto 0).mono_left nhdsWithin_le_nhds
+    obtain ⟨t, ht1, t0⟩ := ((cont.eventually near).and self_mem_nhdsWithin).exists
+    obtain ⟨c, cT, hc⟩ := Set.mem_iUnion₂.mp ht1
+    refine ⟨⟨c, cT⟩, ?_⟩
+    set A := shadow e σ e₁ e₂ (X (B c (α ⟨c, cT⟩)) - o)
+    set D := shadow e σ e₁ e₂ (X (B c (β ⟨c, cT⟩)) - o)
+    have lin : ∀ (a b : ℝ) (y z : Fin 4 → ℝ), a + b = 1 →
+        shadow e σ e₁ e₂ (a • y + b • z - o) = a • shadow e σ e₁ e₂ (y - o) + b • shadow e σ e₁ e₂ (z - o) :=
+      fun a b y z ab => by
+        ext <;> simp only [shadow, form_sub, form_add, form_smul, Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+          Prod.smul_snd, smul_eq_mul]
+        · linear_combination form e e₁ o * ab
+        · linear_combination σ * form e e₂ o * ab
+    have sub : fills B X c ⊆ {y | Within A D (shadow e σ e₁ e₂ (y - o))} := by
+      refine convexHull_min ?_ ?_
+      · rintro _ ⟨d, rfl⟩
+        by_cases d1 : d = α ⟨c, cT⟩
+        · exact ⟨1, 0, zero_le_one, le_rfl, by rw [d1]; simp [A]⟩
+        · by_cases d2 : d = β ⟨c, cT⟩
+          · exact ⟨0, 1, le_rfl, zero_le_one, by rw [d2]; simp [D]⟩
+          · exact ⟨0, 0, le_rfl, le_rfl, by simpa using eo ⟨c, cT⟩ d d1 d2⟩
+      · rintro y ⟨s, r, hs, hr, hy⟩ z ⟨s', r', hs', hr', hz⟩ a b ha hb ab
+        refine ⟨a * s + b * s', a * r + b * r', by positivity, by positivity, ?_⟩
+        rw [lin a b y z ab, hy, hz]; module
+    obtain ⟨s, r, hs, hr, e1⟩ := sub hc
+    have zero : shadow e σ e₁ e₂ (∑ v ∈ T, w v • X v - o) = 0 := by
+      have k := shadow_weights e σ e₁ e₂ (fun v : T => X v) o (fun v => w v)
+      rw [Finset.sum_coe_sort T (fun v => w v • X v), Finset.sum_coe_sort T w, w1, one_smul] at k
+      rw [k]; exact Finset.sum_eq_zero fun v _ => by rw [flat _ v.2, smul_zero]
+    have e2 : shadow e σ e₁ e₂ (∑ v ∈ T, w v • X v + t • (p.1 • e₁ + p.2 • e₂) - o) = t • p := by
+      have : shadow e σ e₁ e₂ (∑ v ∈ T, w v • X v + t • (p.1 • e₁ + p.2 • e₂) - o)
+          = shadow e σ e₁ e₂ (∑ v ∈ T, w v • X v - o) + t • shadow e σ e₁ e₂ (p.1 • e₁ + p.2 • e₂) := by
+        ext <;> simp only [shadow, form_sub, form_add, form_smul, Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+          Prod.smul_snd, smul_eq_mul] <;> ring
+      rw [this, zero, zero_add, shadow_plane f hσ]
+    have tp : (0 : ℝ) < t := t0
+    refine ⟨t⁻¹ * s, t⁻¹ * r, by positivity, by positivity, ?_⟩
+    rw [mul_smul, mul_smul, ← smul_add, ← e1, e2, inv_smul_smul₀ tp.ne']
+
+/-! #### The plane square to a triangle -/
+
+/-- Some arrow is square to any three. -/
+theorem square_to_three (e u v w : Fin 4 → ℝ) : ∃ z, z ≠ 0 ∧ form e z u = 0 ∧ form e z v = 0 ∧ form e z w = 0 := by
+  let M : Matrix (Fin 4) (Fin 4) ℝ := Matrix.of ![fun i => e i * u i, fun i => e i * v i, fun i => e i * w i, 0]
+  have d : M.det = 0 := Matrix.det_eq_zero_of_row_eq_zero 3 fun j => by simp [M]
+  obtain ⟨z, z0, hz⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr d
+  have k : ∀ i, ∑ j, M i j * z j = 0 := fun i => congrFun hz i
+  have k0 := k 0
+  have k1 := k 1
+  have k2 := k 2
+  simp only [M, Fin.sum_univ_four, Matrix.of_apply, Matrix.cons_val] at k0 k1 k2
+  refine ⟨z, z0, ?_, ?_, ?_⟩ <;> simp only [form, Fin.sum_univ_four]
+  · linear_combination k0
+  · linear_combination k1
+  · linear_combination k2
+
+/-- An arrow square to one that runs in time lies in space. -/
+theorem square_to_time (t z : Fin 4 → ℝ) (ht : form oneTime t t < 0) (h : form oneTime z t = 0) (z0 : z ≠ 0) :
+    0 < form oneTime z z := by
+  simp only [form, oneTime, Fin.sum_univ_four, Matrix.cons_val] at ht h ⊢
+  by_contra n
+  push Not at n
+  have cs : (z 1 * t 1 + z 2 * t 2 + z 3 * t 3) ^ 2 ≤
+      (z 1 ^ 2 + z 2 ^ 2 + z 3 ^ 2) * (t 1 ^ 2 + t 2 ^ 2 + t 3 ^ 2) := by
+    nlinarith [sq_nonneg (z 1 * t 2 - z 2 * t 1), sq_nonneg (z 1 * t 3 - z 3 * t 1), sq_nonneg (z 2 * t 3 - z 3 * t 2)]
+  have e1 : z 1 * t 1 + z 2 * t 2 + z 3 * t 3 = z 0 * t 0 := by linarith
+  rw [e1, mul_pow] at cs
+  set Z := z 1 ^ 2 + z 2 ^ 2 + z 3 ^ 2 with hZ
+  set S := t 1 ^ 2 + t 2 ^ 2 + t 3 ^ 2 with hS
+  have h1 : S < t 0 ^ 2 := by rw [hS]; nlinarith
+  have h2 : Z ≤ z 0 ^ 2 := by rw [hZ]; nlinarith
+  have Z0 : 0 ≤ Z := by positivity
+  have S0 : 0 ≤ S := by positivity
+  have : z 0 ^ 2 = 0 := by
+    by_contra q
+    have q := lt_of_le_of_ne (sq_nonneg (z 0)) (Ne.symm q)
+    have a := mul_lt_mul_of_pos_left h1 q
+    have b := mul_le_mul_of_nonneg_right h2 S0
+    linarith
+  have ZZ : z 1 ^ 2 + z 2 ^ 2 + z 3 ^ 2 = 0 := by linarith
+  have a1 : z 1 = 0 := pow_eq_zero_iff two_ne_zero |>.mp (by linarith [sq_nonneg (z 1), sq_nonneg (z 2), sq_nonneg (z 3)])
+  have a2 : z 2 = 0 := pow_eq_zero_iff two_ne_zero |>.mp (by linarith [sq_nonneg (z 1), sq_nonneg (z 2), sq_nonneg (z 3)])
+  have a3 : z 3 = 0 := pow_eq_zero_iff two_ne_zero |>.mp (by linarith [sq_nonneg (z 1), sq_nonneg (z 2), sq_nonneg (z 3)])
+  have a0 : z 0 = 0 := pow_eq_zero_iff two_ne_zero |>.mp this
+  apply z0
+  ext i
+  fin_cases i
+  exacts [a0, a1, a2, a3]
+
+theorem form_smul_both (e z : Fin 4 → ℝ) (r : ℝ) : form e (r • z) (r • z) = r * r * form e z z := by
+  rw [form_smul, form_symm, form_smul]; ring
+
+theorem unit_of (e z : Fin 4 → ℝ) (h : 0 < form e z z) : form e ((√(form e z z))⁻¹ • z) ((√(form e z z))⁻¹ • z) = 1 := by
+  rw [form_smul_both, ← mul_inv, Real.mul_self_sqrt h.le, inv_mul_cancel₀ h.ne']
+
+/-- Around a triangle that contains time, the plane square to it lies in space. -/
+theorem plane_in_space (u v : Fin 4 → ℝ)
+    (h : form oneTime u u * form oneTime v v - form oneTime u v ^ 2 < 0) :
+    ∃ e₁ e₂, Frame oneTime 1 e₁ e₂ ∧ form oneTime e₁ u = 0 ∧ form oneTime e₁ v = 0 ∧
+      form oneTime e₂ u = 0 ∧ form oneTime e₂ v = 0 := by
+  obtain ⟨a, b, ht⟩ : ∃ a b : ℝ, form oneTime (a • u + b • v) (a • u + b • v) < 0 := by
+    have q : ∀ a b : ℝ, form oneTime (a • u + b • v) (a • u + b • v) =
+        a ^ 2 * form oneTime u u + 2 * a * b * form oneTime u v + b ^ 2 * form oneTime v v := fun a b => by
+      rw [form_add, form_smul, form_smul, form_symm _ _ u, form_symm _ _ v, form_add, form_add, form_smul, form_smul,
+        form_smul, form_smul, form_symm _ v u]; ring
+    simp only [q]
+    generalize form oneTime u u = P at *
+    generalize form oneTime v v = Q at *
+    generalize form oneTime u v = R at *
+    rcases lt_trichotomy P 0 with p | p | p
+    · exact ⟨1, 0, by simpa using p⟩
+    · subst p
+      have : 0 < R ^ 2 := by linarith
+      refine ⟨-(Q + 1), 2 * R, ?_⟩
+      nlinarith
+    · exact ⟨-R, P, by nlinarith⟩
+  have sq : ∀ z, form oneTime z u = 0 → form oneTime z v = 0 → z ≠ 0 → 0 < form oneTime z z := fun z h1 h2 h3 =>
+    square_to_time _ z ht (by rw [form_add, form_smul, form_smul, h1, h2]; ring) h3
+  obtain ⟨z, z0, z1, z2, -⟩ := square_to_three oneTime u v v
+  obtain ⟨y, y0, y1, y2, y3⟩ := square_to_three oneTime u v z
+  have left : ∀ (r : ℝ) (p q : Fin 4 → ℝ), form oneTime p q = 0 → form oneTime (r • p) q = 0 := fun r p q k => by
+    rw [form_symm, form_smul, form_symm, k, mul_zero]
+  exact ⟨_, _, ⟨unit_of _ z (sq z z1 z2 z0), unit_of _ y (sq y y1 y2 y0), left _ _ _ (by
+    rw [form_smul, form_symm oneTime z y, y3, mul_zero])⟩, left _ _ _ z1, left _ _ _ z2, left _ _ _ y1, left _ _ _ y2⟩
+
+/-- Around a triangle in space, the plane square to it holds time. -/
+theorem plane_with_time (u v : Fin 4 → ℝ)
+    (h : 0 < form oneTime u u * form oneTime v v - form oneTime u v ^ 2) :
+    ∃ e₁ e₂, Frame oneTime (-1) e₁ e₂ ∧ form oneTime e₁ u = 0 ∧ form oneTime e₁ v = 0 ∧
+      form oneTime e₂ u = 0 ∧ form oneTime e₂ v = 0 := by
+  have left : ∀ (r : ℝ) (p q : Fin 4 → ℝ), form oneTime p q = 0 → form oneTime (r • p) q = 0 := fun r p q k => by
+    rw [form_symm, form_smul, form_symm, k, mul_zero]
+  set P := form oneTime u u with hP
+  set Q := form oneTime v v with hQ
+  set R := form oneTime u v with hR
+  have P0 : P ≠ 0 := fun e => by rw [e] at h; nlinarith [sq_nonneg R]
+  have Pp : 0 < P := by
+    by_contra n
+    have neg := lt_of_le_of_ne (not_lt.mp n) P0
+    have s : form oneTime (P • v - R • u) u = 0 := by
+      rw [form_symm, form_sub, form_smul, form_smul, ← hR, ← hP]; ring
+    have val : form oneTime (P • v - R • u) (P • v - R • u) = P * (P * Q - R ^ 2) := by
+      rw [form_sub, form_smul, form_smul, s, form_symm, form_sub, form_smul, form_smul, form_symm _ v u, ← hQ, ← hR]
+      ring
+    have lt := mul_neg_of_neg_of_pos neg h
+    have := square_to_time u _ neg s fun e => by rw [e] at val; simp [form] at val; rcases val with z | z <;> linarith
+    linarith
+  -- time's own direction, less its part along the triangle
+  set D := P * Q - R ^ 2 with hD
+  set o : Fin 4 → ℝ := ![1, 0, 0, 0] with ho
+  set a := (Q * form oneTime o u - R * form oneTime o v) / D with ha
+  set b := (P * form oneTime o v - R * form oneTime o u) / D with hb
+  set t := o - (a • u + b • v) with ht
+  have D0 := h.ne'
+  have t1 : form oneTime t u = 0 := by
+    rw [form_symm, ht, form_sub, form_add, form_smul, form_smul, ← hP, ← hR, form_symm _ u o, ha, hb]
+    field_simp; rw [hD]; ring
+  have t2 : form oneTime t v = 0 := by
+    rw [form_symm, ht, form_sub, form_add, form_smul, form_smul, ← hQ, form_symm _ v u, ← hR, form_symm _ v o, ha, hb]
+    field_simp; rw [hD]; ring
+  have oo : form oneTime o o = -1 := by simp [form, oneTime, ho, Fin.sum_univ_four]
+  have part : 0 ≤ a * form oneTime o u + b * form oneTime o v := by
+    have : a * form oneTime o u + b * form oneTime o v =
+        ((P * form oneTime o v - R * form oneTime o u) ^ 2 + D * form oneTime o u ^ 2) / (P * D) := by
+      rw [ha, hb]; field_simp; rw [hD]; ring
+    rw [this]; positivity
+  have tt : form oneTime t t < 0 := by
+    have : form oneTime t t = form oneTime o o - (a * form oneTime o u + b * form oneTime o v) := by
+      conv_lhs => rw [ht, form_sub, ← ht, form_add, form_smul, form_smul, t1, t2, ht, form_symm, form_sub, form_add,
+        form_smul, form_smul]
+      ring
+    rw [this, oo]; linarith
+  obtain ⟨z, z0, z1, z2, z3⟩ := square_to_three oneTime u v t
+  have zz := square_to_time t z tt z3 z0
+  have n : 0 < -form oneTime t t := by linarith
+  have u2 : form oneTime ((√(-form oneTime t t))⁻¹ • t) ((√(-form oneTime t t))⁻¹ • t) = -1 := by
+    have i := inv_mul_cancel₀ n.ne'
+    rw [form_smul_both, ← mul_inv, Real.mul_self_sqrt n.le]
+    linarith
+  exact ⟨_, _, ⟨unit_of _ z zz, u2, left _ _ _ (by rw [form_smul, z3, mul_zero])⟩,
+    left _ _ _ z1, left _ _ _ z2, left _ _ _ t1, left _ _ _ t2⟩
+
+/-- The area of a triangle from two of its edges. -/
+theorem area_edges (e : Fin 4 → ℝ) (X : V → Fin 4 → ℝ) (x y z : V) (h1 : x ≠ y) (h2 : x ≠ z) (h3 : y ≠ z) :
+    area16 (fun a b => form e (X a - X b) (X a - X b)) {x, y, z} =
+      4 * (form e (X y - X x) (X y - X x) * form e (X z - X x) (X z - X x) - form e (X y - X x) (X z - X x) ^ 2) := by
+  have n : ∀ f : V → ℝ, ∑ v ∈ ({x, y, z} : Finset V), f v = f x + f y + f z := fun f => by
+    rw [Finset.sum_insert (by simp [h1, h2]), Finset.sum_insert (by simp [h3]), Finset.sum_singleton, add_assoc]
+  have m : form e (X y - X x) (X z - X x) =
+      form e (X y) (X z) - form e (X x) (X y) - form e (X x) (X z) + form e (X x) (X x) := by
+    rw [form_sub, form_symm e _ (X z), form_symm e _ (X x), form_sub, form_sub, form_symm e (X z) (X y),
+      form_symm e (X z) (X x)]; ring
+  simp only [area16, n, form_gap, m, form_symm e (X y) (X x), form_symm e (X z) (X x), form_symm e (X z) (X y)]
+  ring
+
+/-- **Flat spacetime has no curvature.** Put the nodes of a truss at positions in flat spacetime, with one direction of
+    time. If the blocks that have a triangle go once round it, nothing is missing there. This holds for a triangle that
+    contains time, where angles add to a full turn, and for one in space, where boosts add to nothing. -/
+theorem flat_truss_has_no_curvature (B : C → Fin 5 ↪ V) (X : V → Fin 4 → ℝ) (T : Finset V) (three : T.card = 3)
+    (real : flatStruts oneTime X ∈ Real31 B) (round : Surrounds B X T) : missing B (flatStruts oneTime X) T = 0 := by
+  classical
+  have rest := fun c : {c // T ⊆ Finset.univ.map (B c)} => two_over B T three c.1 c.2
+  choose α β ht using rest
+  have hs : ∀ c a b, block B (flatStruts oneTime X) c a b =
+      form oneTime (X (B c a) - X (B c b)) (X (B c a) - X (B c b)) := fun c a b => flat_gap _ _ _ _
+  have vol : ∀ c, room (block B (flatStruts oneTime X) c) < 0 := fun c => (real c).volume
+  have hd : ∀ c, (table (block B (flatStruts oneTime X) c)).det ≠ 0 := fun c e => by
+    have := vol c; rw [room_eq, e] at this; simp at this
+  have bi := fun c => weigh_bijective oneTime (fun a => X (B c a)) _ (hs c) (hd c)
+  -- some block has this triangle
+  obtain ⟨c₀⟩ : Nonempty {c // T ⊆ Finset.univ.map (B c)} := by
+    obtain ⟨w, -, -, near⟩ := round.cover
+    obtain ⟨c, cT, -⟩ := Set.mem_iUnion₂.mp (mem_of_mem_nhds near)
+    exact ⟨c, cT⟩
+  have area0 : area16 (gap (flatStruts oneTime X)) T ≠ 0 := by
+    have := tri_area_ne B _ c₀.1 (real c₀.1) _ _ (ht c₀).1
+    rwa [(ht c₀).2] at this
+  obtain ⟨x, y, z, h1, h2, h3, hT⟩ := Finset.card_eq_three.mp three
+  have ar : area16 (gap (flatStruts oneTime X)) T = 4 * (form oneTime (X y - X x) (X y - X x) *
+      form oneTime (X z - X x) (X z - X x) - form oneTime (X y - X x) (X z - X x) ^ 2) := by
+    rw [hT, ← area_edges oneTime X x y z h1 h2 h3]
+    congr 1; funext a b; exact flat_gap _ _ _ _
+  have sum := angles_around B T (fun c a b => angle (block B (flatStruts oneTime X) c) a b) (fun c a b => by
+    simp only [angle]; rw [mul_comm, wall_symm _ (block_symm B _ c) a b]) α β ht
+  have see : ∀ σ e₁ e₂, form oneTime e₁ (X y - X x) = 0 → form oneTime e₁ (X z - X x) = 0 →
+      form oneTime e₂ (X y - X x) = 0 → form oneTime e₂ (X z - X x) = 0 →
+      ∀ v ∈ T, shadow oneTime σ e₁ e₂ (X v - X x) = 0 := fun σ e₁ e₂ a1 a2 a3 a4 v hv => by
+    rw [hT] at hv
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hv
+    rcases hv with rfl | rfl | rfl
+    · simp [shadow, form]
+    · simp [shadow, a1, a3]
+    · simp [shadow, a2, a4]
+  have eo : ∀ σ e₁ e₂, (∀ v ∈ T, shadow oneTime σ e₁ e₂ (X v - X x) = 0) → ∀ c,
+      EndOn oneTime σ e₁ e₂ (fun a => X (B c.1 a)) (X x) (α c) (β c) := fun σ e₁ e₂ k c d d1 d2 =>
+    k _ (tri_has (ht c).2 d1 d2)
+  rw [missing, sum, whole]
+  rcases lt_or_gt_of_ne area0 with neg | pos
+  · obtain ⟨e₁, e₂, f, a1, a2, a3, a4⟩ := plane_in_space (X y - X x) (X z - X x) (by rw [ar] at neg; linarith)
+    have k := see 1 e₁ e₂ a1 a2 a3 a4
+    have g := shadows_go_round f (by norm_num) B X T round (X x) k (fun c _ => bi c) α β ht
+    have each := fun c => angle_is_turn f (by norm_num) (eo 1 e₁ e₂ k c) (ht c).1 _ (hs c.1) (vol c.1)
+    rw [ite_eq_left neg, sub_eq_zero, Finset.sum_congr rfl fun c _ => each c, ← turns_close _ _ g]
+    exact Finset.sum_congr rfl fun c _ => by rw [neg_one_mul]
+  · obtain ⟨e₁, e₂, f, a1, a2, a3, a4⟩ := plane_with_time (X y - X x) (X z - X x) (by rw [ar] at pos; linarith)
+    have k := see (-1) e₁ e₂ a1 a2 a3 a4
+    have g := shadows_go_round f (by norm_num) B X T round (X x) k (fun c _ => bi c) α β ht
+    have each := fun c => angle_is_turn f (by norm_num) (eo (-1) e₁ e₂ k c) (ht c).1 _ (hs c.1) (vol c.1)
+    have ws := fun c => walls_shadow f (by norm_num) (eo (-1) e₁ e₂ k c) (ht c).1 _ (hs c.1) (hd c.1)
+    have nA : ∀ c, meet (-1) (shadow oneTime (-1) e₁ e₂ (X (B c.1 (α c)) - X x))
+        (shadow oneTime (-1) e₁ e₂ (X (B c.1 (α c)) - X x)) ≠ 0 := fun c q => by
+      have w := (ws c).2.1
+      rw [q, mul_zero, mul_zero] at w
+      exact (real c.1).walls _ w
+    have nB : ∀ c, meet (-1) (shadow oneTime (-1) e₁ e₂ (X (B c.1 (β c)) - X x))
+        (shadow oneTime (-1) e₁ e₂ (X (B c.1 (β c)) - X x)) ≠ 0 := fun c q => by
+      have w := (ws c).1
+      rw [q, mul_zero, mul_zero] at w
+      exact (real c.1).walls _ w
+    rw [ite_eq_right (not_lt.mpr pos.le), zero_sub, neg_eq_zero, Finset.sum_congr rfl fun c _ => each c,
+      ← boosts_close_around _ _ g nA nB]
+    exact Finset.sum_congr rfl fun c _ => by rw [neg_neg, one_mul]
+end Flat
+
+section Ordinary
+set_option linter.unusedSectionVars false
+variable {V C : Type*} [Fintype V] [DecidableEq V] [Fintype C]
+
+/-- Four directions of space and none of time, as in §98. -/
+def noTime : Fin 4 → ℝ := fun _ => 1
+
+theorem noTime_pos (z : Fin 4 → ℝ) (h : z ≠ 0) : 0 < form noTime z z := by
+  obtain ⟨i, hi⟩ := Function.ne_iff.mp h
+  refine Finset.sum_pos' (fun j _ => ?_) ⟨i, Finset.mem_univ _, ?_⟩
+  · simpa [noTime] using mul_self_nonneg (z j)
+  · simpa [noTime] using hi
+
+/-- Strut lengths ℓ are those of nodes placed at positions X in flat space. -/
+def PlacedAt (ℓ : Sym2 V → ℝ) (X : V → Fin 4 → ℝ) : Prop :=
+  ∀ x y, x ≠ y → ℓ s(x, y) ^ 2 = form noTime (X x - X y) (X x - X y)
+
+theorem flat_sq (ℓ : Sym2 V → ℝ) (X : V → Fin 4 → ℝ) (h : PlacedAt ℓ X) (x y : V) :
+    FullGravity.sq ℓ x y = form noTime (X x - X y) (X x - X y) := by
+  by_cases e : x = y
+  · subst e; simp [FullGravity.sq, form]
+  · simp only [FullGravity.sq, e, ite_false]; exact h x y e
+
+/-- The angle of §98 is the same turn. -/
+theorem angle_is_ordinary_turn (s : Fin 5 → Fin 5 → ℝ) (h : FullGravity.Solid s) (a b : Fin 5) (hab : a ≠ b) :
+    FullGravity.angle s a b = turn (wall s a a * wall s b b) (-wall s a b) := by
+  have p : 0 < wall s a a * wall s b b := mul_pos_of_neg_of_neg (h.walls a) (h.walls b)
+  rw [FullGravity.angle, turn, ite_eq_right (not_lt.mpr p.le), ite_eq_left (by rw [neg_sq]; exact h.angles a b hab),
+    abs_of_pos p, neg_div, Real.arcsin_neg, ← sub_eq_add_neg, ← Real.arccos_eq_pi_div_two_sub_arcsin]
+
+theorem det_of_solid (s : Fin 5 → Fin 5 → ℝ) (h : FullGravity.Solid s) : ∃ d : ℝ, 0 < d ∧ (table s).det = -d :=
+  ⟨room s, h.volume, by rw [room_eq, neg_neg]⟩
+
+theorem turn_walls98 (d X a b m p q w : ℝ) (hd : 0 < d) (hX : X ≠ 0) (hp : p = -d / X ^ 2 * (1 * b))
+    (hq : q = -d / X ^ 2 * (1 * a)) (hw : w = -d / X ^ 2 * (-1 * m)) : turn (p * q) (-w) = turn (a * b) (-m) := by
+  have t := turn_walls d X a b m 1 hd hX (by norm_num)
+  rw [neg_one_mul] at t
+  rw [← t, hp, hq, hw]
+  congr 1 <;> ring
+
+/-- The angle of a block of §98 is the ordinary angle between the shadows of its two corners. -/
+theorem ordinary_angle_is_turn {e : Fin 4 → ℝ} {e₁ e₂ : Fin 4 → ℝ} (f : Frame e 1 e₁ e₂)
+    {x : Fin 5 → Fin 4 → ℝ} {o : Fin 4 → ℝ} {a b : Fin 5} (h : EndOn e 1 e₁ e₂ x o a b) (hab : a ≠ b)
+    (s : Fin 5 → Fin 5 → ℝ) (hs : ∀ a b, s a b = form e (x a - x b) (x a - x b)) (sol : FullGravity.Solid s) :
+    let A := shadow e 1 e₁ e₂ (x a - o)
+    let B := shadow e 1 e₁ e₂ (x b - o)
+    FullGravity.angle s a b = turn (meet 1 A A * meet 1 B B) (-meet 1 A B) := by
+  obtain ⟨d, hd, e0⟩ := det_of_solid s sol
+  have ne : (table s).det ≠ 0 := by rw [e0]; exact (neg_neg_of_pos hd).ne
+  have X := shadows_thick f (by norm_num) h hab (weigh_bijective e x s hs ne)
+  obtain ⟨h1, h2, h3⟩ := walls_shadow f (by norm_num) h hab s hs ne
+  rw [e0] at h1 h2 h3
+  exact (angle_is_ordinary_turn s sol a b hab).trans (turn_walls98 _ _ _ _ _ _ _ _ hd X h1 h2 h3)
+
+/-- **Flat space has no curvature**, for the blocks of §98 with ordinary angles. -/
+theorem flat_space_has_no_curvature (B : C → Fin 5 ↪ V) (X : V → Fin 4 → ℝ) (ℓ : Sym2 V → ℝ) (T : Finset V)
+    (three : T.card = 3) (place : PlacedAt ℓ X) (real : ℓ ∈ Real4 B) (round : Surrounds B X T) :
+    FullGravity.missing B ℓ T = 0 := by
+  classical
+  have rest := fun c : {c // T ⊆ Finset.univ.map (B c)} => two_over B T three c.1 c.2
+  choose α β ht using rest
+  have hs : ∀ c a b, FullGravity.block B ℓ c a b =
+      form noTime (X (B c a) - X (B c b)) (X (B c a) - X (B c b)) := fun c a b => flat_sq _ _ place _ _
+  have sol := real.2
+  have hd : ∀ c, (table (FullGravity.block B ℓ c)).det ≠ 0 := fun c e => by
+    have := (sol c).volume; rw [room_eq, e] at this; simp at this
+  have bi := fun c => weigh_bijective noTime (fun a => X (B c a)) _ (hs c) (hd c)
+  obtain ⟨x, y, z, -, -, -, hT⟩ := Finset.card_eq_three.mp three
+  have sum := angles_around B T (fun c a b => FullGravity.angle (FullGravity.block B ℓ c) a b)
+    (fun c a b => by
+      simp only [FullGravity.angle]
+      rw [mul_comm, wall_symm _ (FullGravity.block_symm B _ c) a b]) α β ht
+  obtain ⟨p, p0, p1, p2, -⟩ := square_to_three noTime (X y - X x) (X z - X x) 0
+  obtain ⟨r, r0, r1, r2, r3⟩ := square_to_three noTime (X y - X x) (X z - X x) p
+  have left : ∀ (r : ℝ) (p q : Fin 4 → ℝ), form noTime p q = 0 → form noTime (r • p) q = 0 := fun r p q k => by
+    rw [form_symm, form_smul, form_symm, k, mul_zero]
+  have f : Frame noTime 1 ((√(form noTime p p))⁻¹ • p) ((√(form noTime r r))⁻¹ • r) :=
+    ⟨unit_of _ p (noTime_pos p p0), unit_of _ r (noTime_pos r r0), left _ _ _ (by
+      rw [form_smul, form_symm noTime p r, r3, mul_zero])⟩
+  have a1 := left (√(form noTime p p))⁻¹ _ _ p1
+  have a2 := left (√(form noTime p p))⁻¹ _ _ p2
+  have a3 := left (√(form noTime r r))⁻¹ _ _ r1
+  have a4 := left (√(form noTime r r))⁻¹ _ _ r2
+  generalize (√(form noTime p p))⁻¹ • p = e₁ at *
+  generalize (√(form noTime r r))⁻¹ • r = e₂ at *
+  have k : ∀ v ∈ T, shadow noTime 1 e₁ e₂ (X v - X x) = 0 := fun v hv => by
+    rw [hT] at hv
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hv
+    rcases hv with rfl | rfl | rfl
+    · simp [shadow, form]
+    · simp [shadow, a1, a3]
+    · simp [shadow, a2, a4]
+  have eo : ∀ c, EndOn noTime 1 e₁ e₂ (fun a => X (B c.1 a)) (X x) (α c) (β c) := fun c d d1 d2 =>
+    k _ (tri_has (ht c).2 d1 d2)
+  have g := shadows_go_round f (by norm_num) B X T round (X x) k (fun c _ => bi c) α β ht
+  have each := fun c => ordinary_angle_is_turn f (eo c) (ht c).1 _ (hs c.1) (sol c.1)
+  rw [FullGravity.missing, sum, sub_eq_zero, Finset.sum_congr rfl fun c _ => each c, turns_close _ _ g]
+end Ordinary
+
+section Example
+
+/-- Six nodes: a triangle, and three nodes around it. -/
+def ringRow : Fin 6 → Fin 4 → ℚ :=
+  ![![0, 0, 0, 0], ![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1], ![0, 0, -1, -2]]
+
+/-- Time runs along the triangle (0), or square to it (1). -/
+def ringTurn : Fin 2 → Equiv.Perm (Fin 4) := ![1, Equiv.swap 0 2]
+
+/-- The six nodes in flat spacetime. -/
+def ringNodes (k : Fin 2) (v : Fin 6) (i : Fin 4) : ℝ := (ringRow v (ringTurn k i) : ℚ)
+
+/-- Three blocks around the triangle 0, 1, 2. -/
+def ringBlocks (c : Fin 3) : Fin 5 ↪ Fin 6 :=
+  ⟨![![0, 1, 2, 3, 4], ![0, 1, 2, 4, 5], ![0, 1, 2, 5, 3]] c, by revert c; decide⟩
+
+/-- Time has sign −1. -/
+def signs : Fin 4 → ℚ := ![-1, 1, 1, 1]
+
+/-- The rational table of one of the blocks, for directions with signs g. -/
+def ringTable (g : Fin 4 → ℚ) (k : Fin 2) (c : Fin 3) : Matrix (Fin 6) (Fin 6) ℚ := Matrix.of fun i j =>
+  Fin.cases (Fin.cases 0 (fun _ => 1) j) (fun a => Fin.cases 1 (fun b =>
+    -(∑ i, g i * (ringRow (ringBlocks c a) (ringTurn k i) - ringRow (ringBlocks c b) (ringTurn k i)) *
+      (ringRow (ringBlocks c a) (ringTurn k i) - ringRow (ringBlocks c b) (ringTurn k i))) / 2) j) i
+
+/-- Its minors. -/
+def ringWalls (k : Fin 2) (c : Fin 3) : Matrix (Fin 6) (Fin 6) ℚ := Matrix.of (
+    (![![![![1 / 2, -1, 1 / 2, 1 / 2, 1 / 2, 1 / 2],
+      ![-1, 2, 1, -1, -1, -1],
+      ![1 / 2, 1, -1, 0, 0, 0],
+      ![1 / 2, -1, 0, 1, 0, 0],
+      ![1 / 2, -1, 0, 0, 1, 0],
+      ![1 / 2, -1, 0, 0, 0, 1]],
+    ![![25 / 2, -11, 1 / 2, 1 / 2, 15 / 2, 7 / 2],
+      ![-11, 10, 1, -1, -7, -3],
+      ![1 / 2, 1, -1, 0, 0, 0],
+      ![1 / 2, -1, 0, 1, 0, 0],
+      ![15 / 2, -7, 0, 0, 5, 2],
+      ![7 / 2, -3, 0, 0, 2, 1]],
+    ![![10, -8, 2, 2, 3, 5],
+      ![-8, 8, 4, -4, -2, -6],
+      ![2, 4, -4, 0, 0, 0],
+      ![2, -4, 0, 4, 0, 0],
+      ![3, -2, 0, 0, 1, 1],
+      ![5, -6, 0, 0, 1, 5]]],
+  ![![![1 / 2, -1, 1 / 2, 1 / 2, 1 / 2, 1 / 2],
+      ![-1, 2, -1, -1, 1, -1],
+      ![1 / 2, -1, 1, 0, 0, 0],
+      ![1 / 2, -1, 0, 1, 0, 0],
+      ![1 / 2, 1, 0, 0, -1, 0],
+      ![1 / 2, -1, 0, 0, 0, 1]],
+    ![![-11 / 2, 7, 1 / 2, 1 / 2, -9 / 2, -5 / 2],
+      ![7, -6, -1, -1, 5, 3],
+      ![1 / 2, -1, 1, 0, 0, 0],
+      ![1 / 2, -1, 0, 1, 0, 0],
+      ![-9 / 2, 5, 0, 0, -3, -2],
+      ![-5 / 2, 3, 0, 0, -2, -1]],
+    ![![2, -4, 2, 2, 1, 3],
+      ![-4, 8, -4, -4, -2, 2],
+      ![2, -4, 4, 0, 0, 0],
+      ![2, -4, 0, 4, 0, 0],
+      ![1, -2, 0, 0, 1, 1],
+      ![3, 2, 0, 0, 1, -3]]]] : Fin 2 → Fin 3 → Fin 6 → Fin 6 → ℚ) k c)
+
+/-- Its minors when no direction is time. -/
+def ringWalls98 (c : Fin 3) : Matrix (Fin 6) (Fin 6) ℚ := Matrix.of (
+  (![![![-1, 1, -1 / 2, -1 / 2, -1 / 2, -1 / 2],
+      ![1, -4, 1, 1, 1, 1],
+      ![-1 / 2, 1, -1, 0, 0, 0],
+      ![-1 / 2, 1, 0, -1, 0, 0],
+      ![-1 / 2, 1, 0, 0, -1, 0],
+      ![-1 / 2, 1, 0, 0, 0, -1]],
+    ![![-13, 11, -1 / 2, -1 / 2, -15 / 2, -7 / 2],
+      ![11, -12, 1, 1, 7, 3],
+      ![-1 / 2, 1, -1, 0, 0, 0],
+      ![-1 / 2, 1, 0, -1, 0, 0],
+      ![-15 / 2, 7, 0, 0, -5, -2],
+      ![-7 / 2, 3, 0, 0, -2, -1]],
+    ![![-12, 8, -2, -2, -3, -5],
+      ![8, -16, 4, 4, 2, 6],
+      ![-2, 4, -4, 0, 0, 0],
+      ![-2, 4, 0, -4, 0, 0],
+      ![-3, 2, 0, 0, -1, -1],
+      ![-5, 6, 0, 0, -1, -5]]] : Fin 3 → Fin 6 → Fin 6 → ℚ) c)
+
+theorem ring_det : ∀ k c, 0 < (ringTable signs k c).det ∧
+    ringTable signs k c * ringWalls k c = (ringTable signs k c).det • 1 := by
+  decide +kernel
+
+theorem ring_walls : ∀ k c, (∀ a : Fin 5, ringWalls k c a.succ a.succ ≠ 0) ∧ ∀ a b : Fin 5, a ≠ b →
+    ringWalls k c a.succ b.succ ^ 2 ≠ ringWalls k c a.succ a.succ * ringWalls k c b.succ b.succ ∧
+    (ringWalls k c a.succ b.succ ^ 2 < ringWalls k c a.succ a.succ * ringWalls k c b.succ b.succ →
+      0 < ringWalls k c a.succ a.succ) := by
+  decide +kernel
+
+theorem ring_det98 : ∀ c, (ringTable (fun _ => 1) 0 c).det < 0 ∧
+    ringTable (fun _ => 1) 0 c * ringWalls98 c = (ringTable (fun _ => 1) 0 c).det • 1 := by
+  decide +kernel
+
+theorem ring_walls98 : ∀ c, (∀ a : Fin 5, ringWalls98 c a.succ a.succ < 0) ∧ ∀ a b : Fin 5, a ≠ b →
+    ringWalls98 c a.succ b.succ ^ 2 < ringWalls98 c a.succ a.succ * ringWalls98 c b.succ b.succ := by
+  decide +kernel
+
+/-- Volume and walls of a block of the example, from its rational table. -/
+theorem ring_minors (e : Fin 4 → ℝ) (g : Fin 4 → ℚ) (he : ∀ i, e i = (g i : ℝ)) (k : Fin 2) (c : Fin 3)
+    (s : Fin 5 → Fin 5 → ℝ) (hs : ∀ a b, s a b = form e (ringNodes k (ringBlocks c a) - ringNodes k (ringBlocks c b))
+      (ringNodes k (ringBlocks c a) - ringNodes k (ringBlocks c b))) (W : Matrix (Fin 6) (Fin 6) ℚ)
+    (d : (ringTable g k c).det ≠ 0) (m : ringTable g k c * W = (ringTable g k c).det • 1) :
+    room s = ((-(ringTable g k c).det : ℚ) : ℝ) ∧ ∀ a b, wall s a b = ((W a.succ b.succ : ℚ) : ℝ) := by
+  have hQ : table s = (ringTable g k c).map (Rat.castHom ℝ) := by
+    ext i j
+    refine Fin.cases ?_ (fun a => ?_) i <;> refine Fin.cases ?_ (fun b => ?_) j
+    · simp [table, ringTable]
+    · simp [table, ringTable]
+    · simp [table, ringTable]
+    · simp [table, ringTable, hs, form, he, ringNodes]
+  have aQ : (ringTable g k c).adjugate = W := by
+    have h1 : (ringTable g k c).adjugate * (ringTable g k c * W) = (ringTable g k c).det • W := by
+      rw [← Matrix.mul_assoc, Matrix.adjugate_mul, Matrix.smul_mul, one_mul]
+    rw [m, Matrix.mul_smul, mul_one] at h1
+    exact smul_right_injective _ d h1
+  constructor
+  · rw [room_eq, hQ, ← RingHom.mapMatrix_apply, ← RingHom.map_det]; simp
+  · intro a b
+    rw [wall, hQ, ← RingHom.mapMatrix_apply, ← RingHom.map_adjugate, aQ]; rfl
+
+/-- The three blocks are real blocks of spacetime. -/
+theorem ring_real (k : Fin 2) : flatStruts oneTime (ringNodes k) ∈ Real31 ringBlocks := by
+  intro c
+  obtain ⟨d, m⟩ := ring_det k c
+  obtain ⟨w1, w2⟩ := ring_walls k c
+  obtain ⟨r, w⟩ := ring_minors oneTime signs (fun i => by fin_cases i <;> simp [oneTime, signs]) k c
+    (block ringBlocks (flatStruts oneTime (ringNodes k)) c) (fun a b => flat_gap _ _ _ _) _ d.ne' m
+  refine ⟨?_, fun a => ?_, fun a b hab => ?_, fun a b hab => ?_⟩
+  · rw [r]; exact_mod_cast neg_neg_of_pos d
+  · rw [w]; exact_mod_cast w1 a
+  · rw [w, w, w]; exact_mod_cast (w2 a b hab).1
+  · rw [w, w, w]; exact_mod_cast (w2 a b hab).2
+
+/-- The strut lengths of the same six nodes when no direction is time. -/
+noncomputable def ringLengths (k : Sym2 (Fin 6)) : ℝ := if k.IsDiag then 1 else √(flatStruts noTime (ringNodes 0) k)
+
+theorem ring_placed : PlacedAt ringLengths (ringNodes 0) := fun x y h => by
+  have : 0 ≤ form noTime (ringNodes 0 x - ringNodes 0 y) (ringNodes 0 x - ringNodes 0 y) :=
+    Finset.sum_nonneg fun j _ => by simpa [noTime] using mul_self_nonneg ((ringNodes 0 x - ringNodes 0 y) j)
+  rw [ringLengths, ite_eq_right (by simpa using h)]
+  exact Real.sq_sqrt this
+
+/-- The three blocks are real blocks of §98. -/
+theorem ring_real98 : ringLengths ∈ Real4 ringBlocks := by
+  refine ⟨fun k => ?_, fun c => ?_⟩
+  · induction k using Sym2.ind with | _ x y
+    by_cases h : x = y
+    · subst h; simp [ringLengths]
+    · rw [ringLengths, ite_eq_right (by simpa using h)]
+      refine Real.sqrt_pos.mpr (noTime_pos _ fun e => h ?_)
+      have inj : ∀ x y : Fin 6, (∀ i, ringRow x i = ringRow y i) → x = y := by decide +kernel
+      refine inj x y fun i => ?_
+      have := congrFun e i
+      simp only [Pi.sub_apply, Pi.zero_apply, ringNodes, sub_eq_zero] at this
+      exact_mod_cast this
+  · obtain ⟨d, m⟩ := ring_det98 c
+    obtain ⟨w1, w2⟩ := ring_walls98 c
+    obtain ⟨r, w⟩ := ring_minors noTime (fun _ => 1) (fun i => by simp [noTime]) 0 c
+      (FullGravity.block ringBlocks ringLengths c) (fun a b => flat_sq _ _ ring_placed _ _) _ d.ne m
+    refine ⟨?_, fun a => ?_, fun a b hab => ?_⟩
+    · rw [r]; exact_mod_cast neg_pos_of_neg d
+    · rw [w]; exact_mod_cast w1 a
+    · rw [w, w, w]; exact_mod_cast w2 a b hab
+
+/-- Inside a region on one side of a plane, one is strictly on that side. -/
+theorem strictly_inside (S : Set (Fin 4 → ℝ)) (f : (Fin 4 → ℝ) →ₗ[ℝ] ℝ) (v : Fin 4 → ℝ) (hv : 0 < f v)
+    (hS : ∀ x ∈ S, 0 ≤ f x) (x : Fin 4 → ℝ) (hx : x ∈ interior S) : 0 < f x := by
+  have c : Continuous fun t : ℝ => x - t • v := by fun_prop
+  have ev : ∀ᶠ t in 𝓝[>] (0 : ℝ), x - t • v ∈ S :=
+    ((c.tendsto 0).eventually (by simpa using mem_interior_iff_mem_nhds.mp hx)).filter_mono nhdsWithin_le_nhds
+  obtain ⟨t, h1, t0⟩ := (ev.and self_mem_nhdsWithin).exists
+  have h := hS _ h1
+  rw [map_sub, map_smul, smul_eq_mul] at h
+  have := mul_pos (show (0 : ℝ) < t from t0) hv
+  linarith
+
+/-- The three blocks go once round the triangle. -/
+theorem ring_surrounds (k : Fin 2) : Surrounds ringBlocks (ringNodes k) {0, 1, 2} := by
+  -- read a point along the two edges of the triangle (0, 1) and square to it (2, 3)
+  let r : Fin 4 → (Fin 4 → ℝ) →ₗ[ℝ] ℝ := fun i => LinearMap.proj ((ringTurn k).symm i)
+  have rn : ∀ i v, r i (ringNodes k v) = ((ringRow v i : ℚ) : ℝ) := fun i v => by
+    simp [r, ringNodes]
+  have side : ∀ (f : (Fin 4 → ℝ) →ₗ[ℝ] ℝ) c, (∀ a, 0 ≤ f (ringNodes k (ringBlocks c a))) →
+      ∀ x ∈ fills ringBlocks (ringNodes k) c, 0 ≤ f x := fun f c h x hx =>
+    convexHull_min (s := Set.range fun a => ringNodes k (ringBlocks c a)) (t := {x | 0 ≤ f x})
+      (by rintro _ ⟨a, rfl⟩; exact h a) (convex_halfSpace_ge f.isLinear 0) hx
+  have cut : ∀ (f : (Fin 4 → ℝ) →ₗ[ℝ] ℝ) c c' v, 0 < f v → (∀ a, 0 ≤ f (ringNodes k (ringBlocks c a))) →
+      (∀ a, f (ringNodes k (ringBlocks c' a)) ≤ 0) →
+      Disjoint (interior (fills ringBlocks (ringNodes k) c)) (interior (fills ringBlocks (ringNodes k) c')) :=
+    fun f c c' v hv h h' => Set.disjoint_left.mpr fun x h1 h2 => by
+      have a := strictly_inside _ f v hv (side f c h) x h1
+      have b := strictly_inside _ (-f) (-v) (by simpa using hv)
+        (side (-f) c' fun a => by simpa using h' a) x h2
+      simp only [LinearMap.neg_apply] at b
+      linarith
+  have c01 := cut (r 2) 0 1 (ringNodes k 3) (by rw [rn]; norm_num [ringRow])
+    (fun a => by rw [rn]; fin_cases a <;> norm_num [ringRow, ringBlocks])
+    (fun a => by rw [rn]; fin_cases a <;> norm_num [ringRow, ringBlocks])
+  have c02 := cut (r 3) 0 2 (ringNodes k 4) (by rw [rn]; norm_num [ringRow])
+    (fun a => by rw [rn]; fin_cases a <;> norm_num [ringRow, ringBlocks])
+    (fun a => by rw [rn]; fin_cases a <;> norm_num [ringRow, ringBlocks])
+  have c12 := cut (r 3 - (2 : ℝ) • r 2) 1 2 (ringNodes k 4)
+    (by simp only [LinearMap.sub_apply, LinearMap.smul_apply, rn]; norm_num [ringRow])
+    (fun a => by
+      simp only [LinearMap.sub_apply, LinearMap.smul_apply, rn]
+      fin_cases a <;> norm_num [ringRow, ringBlocks])
+    (fun a => by
+      simp only [LinearMap.sub_apply, LinearMap.smul_apply, rn]
+      fin_cases a <;> norm_num [ringRow, ringBlocks])
+  have all : ∀ c, ({0, 1, 2} : Finset (Fin 6)) ⊆ Finset.univ.map (ringBlocks c) := by decide
+  refine ⟨fun c c' ne _ _ => ?_, fun _ => 1 / 3, fun _ _ => by norm_num, by norm_num, ?_⟩
+  · fin_cases c <;> fin_cases c'
+    exacts [absurd rfl ne, c01, c02, c01.symm, absurd rfl ne, c12, c02.symm, c12.symm, absurd rfl ne]
+  set m : Fin 4 → ℝ := ∑ v ∈ ({0, 1, 2} : Finset (Fin 6)), (1 / 3 : ℝ) • ringNodes k v with hm
+  have rm : ∀ i, r i m = (ringRow 0 i + ringRow 1 i + ringRow 2 i : ℚ) / 3 := fun i => by
+    rw [hm, map_sum, Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton]
+    simp only [map_smul, rn, smul_eq_mul]; push_cast; ring
+  have rc : ∀ i, Continuous (r i) := fun i => LinearMap.continuous_of_finiteDimensional _
+  have near : ∀ g : (Fin 4 → ℝ) → ℝ, Continuous g → 0 < g m → ∀ᶠ x in 𝓝 m, 0 < g x := fun g cg h =>
+    continuousAt_const.eventually_lt cg.continuousAt h
+  have m0 : r 0 m = 1 / 3 := by rw [rm]; norm_num [ringRow]
+  have m1 : r 1 m = 1 / 3 := by rw [rm]; norm_num [ringRow]
+  have m2 : r 2 m = 0 := by rw [rm]; norm_num [ringRow]
+  have m3 : r 3 m = 0 := by rw [rm]; norm_num [ringRow]
+  have c0 := rc 0
+  have c1 := rc 1
+  have c2 := rc 2
+  have c3 := rc 3
+  have mix : ∀ (c : Fin 3) (x : Fin 4 → ℝ) (w : Fin 5 → ℝ), (∀ a, 0 ≤ w a) → ∑ a, w a = 1 →
+      (∀ i, ∑ a, w a * ((ringRow (ringBlocks c a) i : ℚ) : ℝ) = r i x) →
+      x ∈ ⋃ c ∈ {c | ({0, 1, 2} : Finset (Fin 6)) ⊆ Finset.univ.map (ringBlocks c)},
+        fills ringBlocks (ringNodes k) c := fun c x w h0 h1 h => by
+    refine Set.mem_iUnion₂.mpr ⟨c, all c, ?_⟩
+    have e : ∑ a, w a • ringNodes k (ringBlocks c a) = x := by
+      ext i
+      have := h (ringTurn k i)
+      simpa [r, ringNodes, Finset.sum_apply] using this
+    rw [← e]
+    exact (convex_convexHull ℝ _).sum_mem (fun a _ => h0 a) h1 fun a _ => subset_convexHull ℝ _ ⟨a, rfl⟩
+  filter_upwards [near (r 0) c0 (by rw [m0]; norm_num), near (r 1) c1 (by rw [m1]; norm_num),
+    near (fun x => 1 - r 0 x - r 1 x - r 2 x - r 3 x) (by fun_prop) (by simp only [m0, m1, m2, m3]; norm_num),
+    near (fun x => 1 - r 0 x - r 1 x + r 2 x - (r 3 x - 2 * r 2 x)) (by fun_prop)
+      (by simp only [m0, m1, m2, m3]; norm_num),
+    near (fun x => 1 - r 0 x - r 1 x + r 3 x / 2 - (r 2 x - r 3 x / 2)) (by fun_prop)
+      (by simp only [m0, m1, m2, m3]; norm_num)] with x p0 p1 q0 q1 q2
+  by_cases s0 : 0 ≤ r 2 x ∧ 0 ≤ r 3 x
+  · refine mix 0 x ![1 - r 0 x - r 1 x - r 2 x - r 3 x, r 0 x, r 1 x, r 2 x, r 3 x] (fun a => ?_) ?_ fun i => ?_
+    · fin_cases a
+      exacts [q0.le, p0.le, p1.le, s0.1, s0.2]
+    · simp [Fin.sum_univ_five]; ring
+    · fin_cases i <;> simp [Fin.sum_univ_five, ringBlocks, ringRow]
+  by_cases s1 : r 2 x ≤ 0 ∧ 2 * r 2 x ≤ r 3 x
+  · refine mix 1 x ![1 - r 0 x - r 1 x + r 2 x - (r 3 x - 2 * r 2 x), r 0 x, r 1 x, r 3 x - 2 * r 2 x, -r 2 x]
+      (fun a => ?_) ?_ fun i => ?_
+    · fin_cases a
+      exacts [q1.le, p0.le, p1.le, by simpa using s1.2, by simpa using s1.1]
+    · simp [Fin.sum_univ_five]; ring
+    · fin_cases i <;> simp [Fin.sum_univ_five, ringBlocks, ringRow]; ring
+  · have s2 : r 3 x ≤ 0 ∧ r 3 x ≤ 2 * r 2 x := by
+      rw [not_and_or, not_le, not_le] at s0 s1
+      rcases s0 with a | a <;> rcases s1 with b | b <;> constructor <;> linarith
+    refine mix 2 x ![1 - r 0 x - r 1 x + r 3 x / 2 - (r 2 x - r 3 x / 2), r 0 x, r 1 x, -(r 3 x / 2),
+      r 2 x - r 3 x / 2] (fun a => ?_) ?_ fun i => ?_
+    · fin_cases a
+      exacts [q2.le, p0.le, p1.le, show 0 ≤ -(r 3 x / 2) by linarith, show 0 ≤ r 2 x - r 3 x / 2 by linarith]
+    · simp [Fin.sum_univ_five]; ring
+    · fin_cases i <;> simp [Fin.sum_univ_five, ringBlocks, ringRow]
+
+/-- **A flat truss, worked out.** Three blocks around one triangle in flat spacetime have nothing missing there, both
+    when the triangle contains time (k = 0) and when it lies in space (k = 1). -/
+theorem flat_ring (k : Fin 2) : missing ringBlocks (flatStruts oneTime (ringNodes k)) {0, 1, 2} = 0 :=
+  flat_truss_has_no_curvature _ _ _ (by decide) (ring_real k) (ring_surrounds k)
+
+/-- The same for the blocks of §98. -/
+theorem flat_ring98 : FullGravity.missing ringBlocks ringLengths {0, 1, 2} = 0 :=
+  flat_space_has_no_curvature _ _ _ _ (by decide) ring_placed ring_real98 (ring_surrounds 0)
+
+/-- The two triangles really are of the two kinds: one is compared with a full turn, the other with nothing. -/
+theorem flat_ring_kinds : whole (flatStruts oneTime (ringNodes 0)) {0, 1, 2} = 2 * π ∧
+    whole (flatStruts oneTime (ringNodes 1)) {0, 1, 2} = 0 := by
+  have h : ∀ k, area16 (gap (flatStruts oneTime (ringNodes k))) {0, 1, 2} = if k = 0 then -4 else 4 := fun k => by
+    have g : gap (flatStruts oneTime (ringNodes k)) = fun a b =>
+        form oneTime (ringNodes k a - ringNodes k b) (ringNodes k a - ringNodes k b) := by
+      funext a b; exact flat_gap _ _ _ _
+    rw [g, area_edges oneTime (ringNodes k) 0 1 2 (by decide) (by decide) (by decide)]
+    fin_cases k <;> simp [form, oneTime, ringNodes, ringRow, ringTurn, Fin.sum_univ_four, Equiv.swap_apply_def]
+  constructor
+  · rw [whole, h]; norm_num
+  · rw [whole, h]; norm_num
+end Example
+
+end SpacetimeGravity.FlatSpace
+
+/-! ## §106 Gravity near a flat truss
+
+§98 and §100 proved Regge's nonlinear equations. This section asks what they become when the truss is almost flat.
+
+* **They become linear.** Near a flat truss the left side changes only through the missing angles: `near_flat_law`.
+* **The linear law is symmetric** and comes from the action: `linear_symm`, `linear_is_hessian`.
+* **Moving nodes is invisible.** Lay a truss out in flat space and move its nodes: nothing goes missing around any
+  triangle, exactly and not only to first order: `moving_nodes_invisible`. So the linear law balances at every node,
+  and only matter that does the same can be its source: `balance_at_every_node`, `source_balances`.
+* **What is then left open is ten numbers.** A symmetric rule with two differences that does not feel relabelling is
+  Einstein's linear rule for some flat background, and ten entries of its table say which: `background_forced`,
+  `einstein_from_ten`.
+
+What is assumed. The truss has no edge: the blocks around each triangle form a closed ring (`Ring`) and do not fold back
+(`Ring.Onward`). No wall or triangle lies along light.
+
+That such a truss exists was checked by computer on one example, a
+lattice that closes on itself, and not in Lean.
+
+What is not proved. That the linear law of a real truss, for waves much longer than its struts, is a rule of the kind in
+the last point, and that its ten numbers are those of the truss itself. So this section does not derive the rule `bend`
+of §85 from Regge's equations. -/
+
+namespace NearFlat
+open Filter Topology
+
+/-! ### The law near a flat truss -/
+section General
+set_option linter.unusedSectionVars false
+variable {Ed H : Type*} [Fintype Ed] [Fintype H] [DecidableEq Ed]
+
+/-- Areas and missing angles can be differentiated twice in all struts at once. Proved below for real trusses. -/
+structure Smooth (R : Regge4 Ed H) : Prop where
+  area : ∀ h, ∀ q ∈ R.admissible, ContDiffAt ℝ 2 (R.area h) q
+  missing : ∀ h, ∀ q ∈ R.admissible, ContDiffAt ℝ 2 (R.δ h) q
+
+/-- The left side of Regge's equation for strut k. -/
+noncomputable def left (R : Regge4 Ed H) (k : Ed) (q : Ed → ℝ) : ℝ := ∑ h, R.dArea h k q * R.δ h q
+
+/-- The linear law near a flat truss: how the left side for strut k answers to strut l. -/
+noncomputable def linear (R : Regge4 Ed H) (q : Ed → ℝ) (k l : Ed) : ℝ := ∑ h, R.dArea h k q * R.dδ h l q
+
+theorem one_strut (q : Ed → ℝ) (k : Ed) :
+    HasDerivAt (fun t : ℝ => Function.update q k (q k + t)) (Pi.single k 1) 0 := by
+  rw [hasDerivAt_pi]
+  intro i
+  by_cases e : i = k
+  · subst e; simpa using (hasDerivAt_id (0 : ℝ)).const_add (q i)
+  · simpa [e] using hasDerivAt_const (0 : ℝ) (q i)
+
+/-- A rate along one strut is the slope in that direction. -/
+theorem slope (f : (Ed → ℝ) → ℝ) (q : Ed → ℝ) (hf : DifferentiableAt ℝ f q) (k : Ed) (d : ℝ)
+    (h : HasDerivAt (fun t => f (Function.update q k (q k + t))) d 0) : fderiv ℝ f q (Pi.single k 1) = d := by
+  have e : Function.update q k (q k + 0) = q := by simp
+  have := HasFDerivAt.comp_hasDerivAt (0 : ℝ) (by rw [e]; exact hf.hasFDerivAt) (one_strut q k)
+  exact this.unique h
+
+theorem area_slope (R : Regge4 Ed H) (S : Smooth R) (h : H) (k : Ed) (q : Ed → ℝ) (hq : q ∈ R.admissible) :
+    R.dArea h k q = fderiv ℝ (R.area h) q (Pi.single k 1) :=
+  (slope _ q ((S.area h q hq).differentiableAt two_ne_zero) k _ (R.hasDerivArea h k q hq)).symm
+
+theorem missing_slope (R : Regge4 Ed H) (S : Smooth R) (h : H) (k : Ed) (q : Ed → ℝ) (hq : q ∈ R.admissible) :
+    R.dδ h k q = fderiv ℝ (R.δ h) q (Pi.single k 1) :=
+  (slope _ q ((S.missing h q hq).differentiableAt two_ne_zero) k _ (R.hasDerivδ h k q hq)).symm
+
+/-- Any change of the struts is a sum of changes of single struts. -/
+theorem slope_sum (L : (Ed → ℝ) →L[ℝ] ℝ) (v : Ed → ℝ) : L v = ∑ l, L (Pi.single l 1) * v l := by
+  conv_lhs => rw [show v = ∑ l, v l • (Pi.single l 1 : Ed → ℝ) from by
+    funext i; simp [Finset.sum_apply, Pi.single_apply]]
+  simp [map_sum, mul_comm]
+
+theorem slope_smooth (f : (Ed → ℝ) → ℝ) (q : Ed → ℝ) (hf : ContDiffAt ℝ 2 f q) (k : Ed) :
+    DifferentiableAt ℝ (fun p => fderiv ℝ f p (Pi.single k 1)) q :=
+  ((hf.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero).clm_apply (differentiableAt_const _)
+
+/-- How fast an area changes with a strut is itself smooth. -/
+theorem dArea_smooth (R : Regge4 Ed H) (S : Smooth R) (h : H) (k : Ed) (q : Ed → ℝ) (hq : q ∈ R.admissible) :
+    DifferentiableAt ℝ (R.dArea h k) q :=
+  (slope_smooth _ q (S.area h q hq) k).congr_of_eventuallyEq <| by
+    filter_upwards [R.admissible_open.mem_nhds hq] with p hp using area_slope R S h k p hp
+
+theorem dmissing_smooth (R : Regge4 Ed H) (S : Smooth R) (h : H) (k : Ed) (q : Ed → ℝ) (hq : q ∈ R.admissible) :
+    DifferentiableAt ℝ (R.dδ h k) q :=
+  (slope_smooth _ q (S.missing h q hq) k).congr_of_eventuallyEq <| by
+    filter_upwards [R.admissible_open.mem_nhds hq] with p hp using missing_slope R S h k p hp
+
+/-- **Near a flat truss gravity is linear.** Start from a truss with nothing missing around any triangle and change
+    its struts in any way, at rate v. The left side of Regge's nonlinear equation then changes at the rate
+    `linear`·v. How areas bend (their second derivatives) drops out. -/
+theorem near_flat_law (R : Regge4 Ed H) (S : Smooth R) (q : Ed → ℝ) (hq : q ∈ R.admissible)
+    (flat : ∀ h, R.δ h q = 0) (path : ℝ → Ed → ℝ) (v : Ed → ℝ) (start : path 0 = q) (move : HasDerivAt path v 0)
+    (k : Ed) : HasDerivAt (fun t => left R k (path t)) (∑ l, linear R q k l * v l) 0 := by
+  subst start
+  have e : ∑ l, linear R (path 0) k l * v l = ∑ h, (fderiv ℝ (R.dArea h k) (path 0) v * R.δ h (path 0) +
+      R.dArea h k (path 0) * fderiv ℝ (R.δ h) (path 0) v) := by
+    simp only [flat, mul_zero, zero_add, linear, Finset.sum_mul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun h _ => ?_
+    rw [slope_sum _ v, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun l _ => by rw [missing_slope R S h l _ hq, mul_assoc]
+  rw [e]
+  exact HasDerivAt.fun_sum fun h _ =>
+    ((dArea_smooth R S h k _ hq).hasFDerivAt.comp_hasDerivAt (0 : ℝ) move).mul
+      (((S.missing h _ hq).differentiableAt two_ne_zero).hasFDerivAt.comp_hasDerivAt (0 : ℝ) move)
+
+/-- **The linear law is symmetric**: strut l acts on strut k as k acts on l. It follows from Schläfli's identity, and
+    the truss need not even be flat. -/
+theorem linear_symm (R : Regge4 Ed H) (S : Smooth R) (q : Ed → ℝ) (hq : q ∈ R.admissible) (k l : Ed) :
+    linear R q k l = linear R q l k := by
+  have second : ∀ k l, linear R q k l =
+      -∑ h, R.area h q * fderiv ℝ (fderiv ℝ (R.δ h)) q (Pi.single k 1) (Pi.single l 1) := fun k l => by
+    have z : (fun p => ∑ h, R.area h p * R.dδ h l p) =ᶠ[𝓝 q] fun _ => 0 := by
+      filter_upwards [R.admissible_open.mem_nhds hq] with p hp using R.schlafli l p hp
+    have d : HasFDerivAt (fun p => ∑ h, R.area h p * R.dδ h l p) (∑ h, (R.area h q • fderiv ℝ (R.dδ h l) q +
+        R.dδ h l q • fderiv ℝ (R.area h) q)) q := HasFDerivAt.fun_sum fun h _ =>
+      ((S.area h q hq).differentiableAt two_ne_zero).hasFDerivAt.mul (dmissing_smooth R S h l q hq).hasFDerivAt
+    have u := congrArg (fun L => L (Pi.single k (1 : ℝ))) (d.unique ((hasFDerivAt_const (0 : ℝ) q).congr_of_eventuallyEq z))
+    simp only [sum_apply, add_apply, smul_apply, smul_eq_mul, zero_apply, Finset.sum_add_distrib] at u
+    have s : ∀ h, fderiv ℝ (R.dδ h l) q (Pi.single k 1)
+        = fderiv ℝ (fderiv ℝ (R.δ h)) q (Pi.single k 1) (Pi.single l 1) := fun h => by
+      have ev : R.dδ h l =ᶠ[𝓝 q] fun p => fderiv ℝ (R.δ h) p (Pi.single l 1) := by
+        filter_upwards [R.admissible_open.mem_nhds hq] with p hp using missing_slope R S h l p hp
+      rw [ev.fderiv_eq, fderiv_clm_apply
+        (((S.missing h q hq).fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero)
+        (differentiableAt_const _)]
+      simp
+    simp only [s] at u
+    rw [linear]
+    have c : ∑ h, R.dArea h k q * R.dδ h l q = ∑ h, R.dδ h l q * fderiv ℝ (R.area h) q (Pi.single k 1) :=
+      Finset.sum_congr rfl fun h _ => by rw [area_slope R S h k q hq, mul_comm]
+    rw [c]; linarith
+  rw [second, second]
+  refine congrArg _ (Finset.sum_congr rfl fun h _ => ?_)
+  rw [((S.missing h q hq).isSymmSndFDerivAt (by simp)).eq]
+
+/-- **The linear law comes from the action**: at a flat truss it is how the slopes of the action change, for every
+    change of the struts. -/
+theorem linear_is_hessian (R : Regge4 Ed H) (S : Smooth R) (q : Ed → ℝ) (hq : q ∈ R.admissible)
+    (flat : ∀ h, R.δ h q = 0) (k l : Ed) :
+    linear R q k l = fderiv ℝ (fun p => fderiv ℝ R.action p (Pi.single k 1)) q (Pi.single l 1) := by
+  have ev : (fun p => fderiv ℝ R.action p (Pi.single k 1)) =ᶠ[𝓝 q] left R k := by
+    filter_upwards [R.admissible_open.mem_nhds hq] with p hp
+    have da : DifferentiableAt ℝ R.action p := by
+      unfold Regge4.action
+      exact DifferentiableAt.fun_sum fun h _ => ((S.area h p hp).differentiableAt two_ne_zero).mul
+        ((S.missing h p hp).differentiableAt two_ne_zero)
+    exact slope _ p da k _ (regge_eom R p hp k)
+  have dl : DifferentiableAt ℝ (left R k) q := by
+    unfold left
+    exact DifferentiableAt.fun_sum fun h _ => (dArea_smooth R S h k q hq).mul
+      ((S.missing h q hq).differentiableAt two_ne_zero)
+  rw [ev.fderiv_eq, slope _ q dl l]
+  have := near_flat_law R S q hq flat (fun t => Function.update q l (q l + t)) (Pi.single l 1) (by simp)
+    (one_strut q l) k
+  simpa [Pi.single_apply] using this
+
+/-- **What does not turn the truss costs nothing and obeys a law.** If a change v of the struts leaves every missing
+    angle unchanged, the linear law does not feel it, and what the linear law gives for any change u is conserved
+    along v. -/
+theorem unfelt_is_conserved (R : Regge4 Ed H) (S : Smooth R) (q : Ed → ℝ) (hq : q ∈ R.admissible) (v : Ed → ℝ)
+    (still : ∀ h, ∑ l, R.dδ h l q * v l = 0) :
+    (∀ k, ∑ l, linear R q k l * v l = 0) ∧ ∀ u : Ed → ℝ, ∑ k, v k * ∑ l, linear R q k l * u l = 0 := by
+  have a : ∀ k, ∑ l, linear R q k l * v l = 0 := fun k => by
+    simp only [linear, Finset.sum_mul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_eq_zero fun h _ => ?_
+    simp only [mul_assoc, ← Finset.mul_sum, still, mul_zero]
+  refine ⟨a, fun u => ?_⟩
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_eq_zero fun l _ => ?_
+  calc ∑ k, v k * (linear R q k l * u l) = (∑ k, linear R q l k * v k) * u l := by
+        rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun k _ => by rw [linear_symm R S q hq k l]; ring
+    _ = 0 := by rw [a, zero_mul]
+end General
+
+/-! ### Real trusses are smooth -/
+section Smoothness
+open FullGravity
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+theorem det_twice {n : Type*} [Fintype n] [DecidableEq n] (M : E → Matrix n n ℝ)
+    (h : ∀ i j, ContDiff ℝ 2 fun x => M x i j) : ContDiff ℝ 2 fun x => (M x).det := by
+  simp only [Matrix.det_apply]
+  exact ContDiff.sum fun σ _ => (contDiff_prod fun i _ => h _ _).const_smul _
+
+theorem table_twice (s : E → Fin 5 → Fin 5 → ℝ) (h : ∀ a b, ContDiff ℝ 2 fun x => s x a b) (i j : Fin 6) :
+    ContDiff ℝ 2 fun x => table (s x) i j := by
+  refine Fin.cases ?_ (fun a => ?_) i <;> refine Fin.cases ?_ (fun b => ?_) j
+  · exact contDiff_const
+  · exact contDiff_const
+  · exact contDiff_const
+  · exact (h a b).neg.div_const 2
+
+theorem wall_twice (s : E → Fin 5 → Fin 5 → ℝ) (h : ∀ a b, ContDiff ℝ 2 fun x => s x a b) (a b : Fin 5) :
+    ContDiff ℝ 2 fun x => wall (s x) a b := by
+  simp only [wall, Matrix.adjugate_apply]
+  refine det_twice _ fun i j => ?_
+  by_cases e : i = b.succ
+  · subst e; simp only [Matrix.updateRow_self]; exact contDiff_const
+  · simp only [Matrix.updateRow_ne e]; exact table_twice s h i j
+
+/-- Angles and boosts can be differentiated twice. -/
+theorem turn_twice (p w : E → ℝ) (x : E) (hp : ContDiffAt ℝ 2 p x) (hw : ContDiffAt ℝ 2 w x) (p0 : p x ≠ 0)
+    (pw : w x ^ 2 ≠ p x) : ContDiffAt ℝ 2 (fun y => SpacetimeGravity.turn (p y) (w y)) x := by
+  have a0 : 0 < |p x| := abs_pos.mpr p0
+  have r0 : 0 < √|p x| := Real.sqrt_pos.mpr a0
+  have hc : ContDiffAt ℝ 2 (fun y => w y / √|p y|) x := by
+    have ab : ContDiffAt ℝ 2 (fun y => |p y|) x := (contDiffAt_abs p0).comp x hp
+    exact hw.div (ab.sqrt a0.ne') r0.ne'
+  have cs : (w x / √|p x|) ^ 2 = w x ^ 2 / |p x| := by rw [div_pow, Real.sq_sqrt a0.le]
+  have cp := hp.continuousAt
+  have cw := hw.continuousAt
+  rcases lt_or_gt_of_ne p0 with neg | pos
+  · refine (Real.contDiff_arsinh.contDiffAt.comp x hc).congr_of_eventuallyEq ?_
+    filter_upwards [cp.eventually_lt continuousAt_const neg] with t ht
+    simp [SpacetimeGravity.turn, ht]
+  · have pa : |p x| = p x := abs_of_pos pos
+    have evp : ∀ᶠ t in 𝓝 x, 0 < p t := continuousAt_const.eventually_lt cp pos
+    rcases lt_or_gt_of_ne pw with lt | gt
+    · have q : (w x / √|p x|) ^ 2 < 1 := by rw [cs, pa, div_lt_one pos]; exact lt
+      have b := abs_lt.mp ((sq_lt_one_iff_abs_lt_one _).mp q)
+      refine (contDiffAt_const.add
+        ((Real.contDiffAt_arcsin b.1.ne' b.2.ne).comp x hc) : ContDiffAt ℝ 2 (fun y => π / 2 + _) x)
+        |>.congr_of_eventuallyEq ?_
+      filter_upwards [evp, (cw.pow 2).eventually_lt cp lt] with t h1 h2
+      simp only [SpacetimeGravity.turn, not_lt.mpr h1.le, ite_false]; exact ite_eq_left h2
+    · have big : 1 < (w x / √|p x|) ^ 2 := by rw [cs, pa, one_lt_div pos]; exact gt
+      have evw : ∀ᶠ t in 𝓝 x, p t < w t ^ 2 := cp.eventually_lt (cw.pow 2) gt
+      have w0 : w x ≠ 0 := fun h => by rw [h] at gt; simp at gt; linarith
+      rcases lt_or_gt_of_ne w0 with wn | wp
+      · have q : 1 < -(w x / √|p x|) := by
+          have : w x / √|p x| < 0 := div_neg_of_neg_of_pos wn r0
+          nlinarith
+        refine ((Real.contDiffAt_arcosh q).comp x hc.neg).neg.congr_of_eventuallyEq ?_
+        filter_upwards [evp, evw, cw.eventually_lt continuousAt_const wn] with t h1 h2 h3
+        simp [SpacetimeGravity.turn, not_lt.mpr h1.le, not_lt.mpr h2.le, not_lt.mpr h3.le]
+      · have q : 1 < w x / √|p x| := by
+          have : 0 < w x / √|p x| := div_pos wp r0
+          nlinarith
+        refine ((Real.contDiffAt_arcosh q).comp x hc).congr_of_eventuallyEq ?_
+        filter_upwards [evp, evw, continuousAt_const.eventually_lt cw wp] with t h1 h2 h3
+        simp [SpacetimeGravity.turn, not_lt.mpr h1.le, not_lt.mpr h2.le, h3]
+
+set_option linter.unusedSectionVars false
+variable {V C : Type*} [Fintype V] [DecidableEq V] [Fintype C]
+
+theorem gap_twice (x y : V) : ContDiff ℝ 2 fun q : Sym2 V → ℝ => SpacetimeGravity.gap q x y := by
+  by_cases h : x = y
+  · simp only [SpacetimeGravity.gap, h, ite_true]; exact contDiff_const
+  · simp only [SpacetimeGravity.gap, h, ite_false]; exact contDiff_apply ℝ _ _
+
+theorem area16_twice (g : E → V → V → ℝ) (h : ∀ x y, ContDiff ℝ 2 fun q => g q x y) (t : Finset V) :
+    ContDiff ℝ 2 fun q => area16 (g q) t := by
+  simp only [area16]
+  exact ((ContDiff.sum fun x _ => ContDiff.sum fun y _ => (h x y).div_const 2).pow 2).sub
+    (ContDiff.sum fun x _ => ContDiff.sum fun y _ => (h x y).pow 2)
+
+/-- **Trusses with time are smooth** wherever their blocks are real. -/
+theorem spacetime_smooth (B : C → Fin 5 ↪ V) : Smooth (SpacetimeGravity.trussSpacetime B) where
+  area := by
+    rintro ⟨t, c, a, b, hab, rfl⟩ q hq
+    have p := SpacetimeGravity.tri_area_ne B q c (hq c) a b hab
+    have ab : ContDiffAt ℝ 2 (fun q => |area16 (SpacetimeGravity.gap q) (tri B c a b)|) q :=
+      ContDiffAt.comp q (g := fun x : ℝ => |x|) (contDiffAt_abs p)
+        (area16_twice SpacetimeGravity.gap gap_twice (tri B c a b)).contDiffAt
+    exact (ab.sqrt (abs_pos.mpr p).ne').div_const 4
+  missing := by
+    intro h q hq
+    have p : area16 (SpacetimeGravity.gap q) h.1 ≠ 0 := by
+      obtain ⟨t, c, a, b, hab, rfl⟩ := h
+      exact SpacetimeGravity.tri_area_ne B q c (hq c) a b hab
+    have ca := (area16_twice _ gap_twice h.1).continuous.continuousAt (x := q)
+    have w : (fun r => SpacetimeGravity.whole r h.1) =ᶠ[𝓝 q] fun _ => SpacetimeGravity.whole q h.1 := by
+      rcases lt_or_gt_of_ne p with n | n
+      · filter_upwards [ca.eventually_lt continuousAt_const n] with r hr
+        simp only [SpacetimeGravity.whole, hr, n, ite_true]
+      · filter_upwards [continuousAt_const.eventually_lt ca n] with r hr
+        simp only [SpacetimeGravity.whole, not_lt.mpr hr.le, not_lt.mpr n.le, ite_false]
+    refine (contDiffAt_const.congr_of_eventuallyEq w).sub (ContDiffAt.div_const ?_ 2)
+    refine ContDiffAt.sum fun c _ => ContDiffAt.sum fun a _ => ContDiffAt.sum fun b _ => ?_
+    by_cases e : a ≠ b ∧ tri B c a b = h.1
+    · simp only [ite_eq_left e]
+      have W := fun a b => wall_twice (fun q : Sym2 V → ℝ => SpacetimeGravity.block B q c)
+        (fun _ _ => gap_twice _ _) a b
+      exact turn_twice _ _ q ((W a a).mul (W b b)).contDiffAt (W a b).contDiffAt
+        (mul_ne_zero ((hq c).walls a) ((hq c).walls b)) ((hq c).angles a b e.1)
+    · simp only [ite_eq_right e]; exact contDiffAt_const
+
+theorem sq_twice (x y : V) : ContDiff ℝ 2 fun q : Sym2 V → ℝ => FullGravity.sq q x y := by
+  by_cases h : x = y
+  · simp only [FullGravity.sq, h, ite_true]; exact contDiff_const
+  · simp only [FullGravity.sq, h, ite_false]; exact (contDiff_apply ℝ _ _).pow 2
+
+/-- **Trusses with ordinary angles are smooth** wherever their blocks are real. -/
+theorem euclidean_smooth (B : C → Fin 5 ↪ V) : Smooth (trussGravity B) where
+  area := by
+    rintro ⟨t, c, a, b, hab, rfl⟩ q hq
+    exact ((area16_twice _ sq_twice _).contDiffAt.sqrt (tri_area_pos B q c (hq.2 c) a b hab).ne').div_const 4
+  missing := by
+    intro h q hq
+    refine contDiffAt_const.sub (ContDiffAt.div_const ?_ 2)
+    refine ContDiffAt.sum fun c _ => ContDiffAt.sum fun a _ => ContDiffAt.sum fun b _ => ?_
+    by_cases e : a ≠ b ∧ tri B c a b = h.1
+    · simp only [ite_eq_left e]
+      have W := fun a b => wall_twice (fun q : Sym2 V → ℝ => block B q c) (fun _ _ => sq_twice _ _) a b
+      have pr := mul_pos_of_neg_of_neg ((hq.2 c).walls a) ((hq.2 c).walls b)
+      have bd := angle_bounds _ (hq.2 c) a b e.1
+      exact (Real.contDiffAt_arccos bd.1.ne' bd.2.ne).comp q ((W a b).contDiffAt.div
+        (((W a a).mul (W b b)).contDiffAt.sqrt pr.ne') (Real.sqrt_pos.mpr pr).ne')
+    · simp only [ite_eq_right e]; exact contDiffAt_const
+
+/-- **Gravity with time in it is linear near a flat truss.** -/
+theorem near_flat_law_in_time (B : C → Fin 5 ↪ V) (q : Sym2 V → ℝ) (hq : q ∈ SpacetimeGravity.Real31 B)
+    (flat : ∀ h : Hinge B, SpacetimeGravity.missing B q h.1 = 0) (path : ℝ → Sym2 V → ℝ) (v : Sym2 V → ℝ)
+    (start : path 0 = q) (move : HasDerivAt path v 0) (k : Sym2 V) :
+    HasDerivAt (fun t => left (SpacetimeGravity.trussSpacetime B) k (path t))
+      (∑ l, linear (SpacetimeGravity.trussSpacetime B) q k l * v l) 0 :=
+  near_flat_law _ (spacetime_smooth B) q hq flat path v start move k
+
+/-- **Gravity on blocks with ordinary angles is linear near a flat truss.** -/
+theorem near_flat_law_euclidean (B : C → Fin 5 ↪ V) (q : Sym2 V → ℝ) (hq : q ∈ Real4 B)
+    (flat : ∀ h : Hinge B, missing B q h.1 = 0) (path : ℝ → Sym2 V → ℝ) (v : Sym2 V → ℝ) (start : path 0 = q)
+    (move : HasDerivAt path v 0) (k : Sym2 V) :
+    HasDerivAt (fun t => left (trussGravity B) k (path t)) (∑ l, linear (trussGravity B) q k l * v l) 0 :=
+  near_flat_law _ (euclidean_smooth B) q hq flat path v start move k
+end Smoothness
+
+/-! ### Going once round a triangle -/
+section Plane
+open FullGravity
+
+/-- Turns depend only on shape, not on size. -/
+theorem turn_scale (c p w : ℝ) (hc : 0 < c) :
+    SpacetimeGravity.turn (c ^ 2 * p) (c * w) = SpacetimeGravity.turn p w := by
+  have c2 : 0 < c ^ 2 := by positivity
+  have e : c * w / √|c ^ 2 * p| = w / √|p| := by
+    rw [abs_mul, abs_of_pos c2, Real.sqrt_mul c2.le, Real.sqrt_sq hc.le, mul_div_mul_left _ _ hc.ne']
+  have h1 : c ^ 2 * p < 0 ↔ p < 0 := by rw [mul_neg_iff]; simp [c2, c2.not_gt]
+  have h2 : (c * w) ^ 2 < c ^ 2 * p ↔ w ^ 2 < p := by rw [mul_pow, mul_lt_mul_iff_right₀ c2]
+  have h3 : 0 < c * w ↔ 0 < w := by rw [mul_pos_iff_of_pos_left hc]
+  simp only [SpacetimeGravity.turn, h1, h2, h3, e]
+
+/-- The flat geometry of a plane: p(x,y)·q(x',y') for the form A, D, F. -/
+def dot2 (A D F : ℝ) (p q : ℝ × ℝ) : ℝ := A * p.1 * q.1 + D * (p.1 * q.2 + p.2 * q.1) + F * p.2 * q.2
+
+/-- The signed area between two directions. -/
+def cross (p q : ℝ × ℝ) : ℝ := p.1 * q.2 - p.2 * q.1
+
+/-- **Once round in a plane with time: the boosts cancel.** -/
+theorem round_boosts (n : ℕ) (A D F : ℝ) (hA : A ≠ 0) (hd : A * F - D ^ 2 < 0) (z : ZMod (n + 1) → ℝ × ℝ)
+    (long : ∀ i, dot2 A D F (z i) (z i) ≠ 0) (way : ∀ i, 0 < cross (z i) (z (i + 1))) :
+    ∑ i, SpacetimeGravity.turn (dot2 A D F (z i) (z i) * dot2 A D F (z (i + 1)) (z (i + 1)))
+      (-dot2 A D F (z i) (z (i + 1))) = 0 := by
+  obtain ⟨r, r0, hr⟩ : ∃ r : ℝ, 0 < r ∧ r ^ 2 = D ^ 2 - A * F :=
+    ⟨√(D ^ 2 - A * F), Real.sqrt_pos.mpr (by linarith), Real.sq_sqrt (by linarith)⟩
+  let u : ℝ × ℝ → ℝ := fun p => (A * p.1 + D * p.2 - r * p.2) / A
+  let v : ℝ × ℝ → ℝ := fun p => A * p.1 + D * p.2 + r * p.2
+  have uv : ∀ p q, (u p * v q + u q * v p) / 2 = dot2 A D F p q := fun p q => by
+    simp only [u, v, dot2]; field_simp; linear_combination (-2 * p.2 * q.2) * hr
+  have uu : ∀ p, u p * v p = dot2 A D F p p := fun p => by rw [← uv]; ring
+  have cr : ∀ p q, u p * v q - u q * v p = 2 * r * cross p q := fun p q => by
+    simp only [u, v, cross]; field_simp; ring
+  have hu : ∀ i, u (z i) ≠ 0 := fun i h => long i (by rw [← uu, h, zero_mul])
+  have hv : ∀ i, v (z i) ≠ 0 := fun i h => long i (by rw [← uu, h, mul_zero])
+  have one : ∀ i, SpacetimeGravity.turn (dot2 A D F (z i) (z i) * dot2 A D F (z (i + 1)) (z (i + 1)))
+      (-dot2 A D F (z i) (z (i + 1)))
+        = log |u (z (i + 1)) / v (z (i + 1))| / 2 - log |u (z i) / v (z i)| / 2 := fun i => by
+    have b := SpacetimeGravity.boost_is_difference (u (z i)) (v (z i)) (-u (z (i + 1))) (-v (z (i + 1)))
+      (hu i) (hv i) (neg_ne_zero.mpr (hu _)) (neg_ne_zero.mpr (hv _)) (by
+        have := cr (z i) (z (i + 1)); nlinarith [mul_pos r0 (way i)])
+    rw [neg_div_neg_eq] at b
+    rw [← b, ← uu, ← uu, ← uv]
+    congr 1 <;> ring
+  rw [Finset.sum_congr rfl fun i _ => one i, Finset.sum_sub_distrib, sub_eq_zero]
+  exact Equiv.sum_comp (Equiv.addRight (1 : ZMod (n + 1))) fun i => log |u (z i) / v (z i)| / 2
+
+/-- **Once round in a plane without time: a whole number of half turns.** -/
+theorem round_angles (n : ℕ) (A D F : ℝ) (hA : A ≠ 0) (hd : 0 < A * F - D ^ 2) (z : ZMod (n + 1) → ℝ × ℝ)
+    (long : ∀ i, dot2 A D F (z i) (z i) ≠ 0) (way : ∀ i, 0 < cross (z i) (z (i + 1))) :
+    ∃ m : ℤ, ∑ i, SpacetimeGravity.turn (dot2 A D F (z i) (z i) * dot2 A D F (z (i + 1)) (z (i + 1)))
+      (-dot2 A D F (z i) (z (i + 1))) = m * π := by
+  obtain ⟨r, r0, hr⟩ : ∃ r : ℝ, 0 < r ∧ r ^ 2 = A * F - D ^ 2 :=
+    ⟨√(A * F - D ^ 2), Real.sqrt_pos.mpr hd, Real.sq_sqrt hd.le⟩
+  let c : ℝ × ℝ → ℂ := fun p => ⟨A * p.1 + D * p.2, r * p.2⟩
+  have norm : ∀ p, (c p) * (starRingEnd ℂ) (c p) = ((A * dot2 A D F p p : ℝ) : ℂ) := fun p => by
+    apply Complex.ext
+    · simp only [c, Complex.mul_re, Complex.conj_re, Complex.conj_im, Complex.ofReal_re, dot2]
+      linear_combination p.2 ^ 2 * hr
+    · simp only [c, Complex.mul_im, Complex.conj_re, Complex.conj_im, Complex.ofReal_im]; ring
+  have c0 : ∀ i, c (z i) ≠ 0 := fun i h => by
+    have := norm (z i)
+    rw [h, zero_mul] at this
+    exact mul_ne_zero hA (long i) (by exact_mod_cast this.symm)
+  have cc0 : ∀ i, (starRingEnd ℂ) (c (z i)) ≠ 0 := fun i => (map_ne_zero _).mpr (c0 i)
+  -- twice the turn is the difference of the directions `c / conj c`
+  have one : ∀ i, Complex.exp ((2 * SpacetimeGravity.turn (dot2 A D F (z i) (z i) *
+      dot2 A D F (z (i + 1)) (z (i + 1))) (-dot2 A D F (z i) (z (i + 1))) : ℝ) * Complex.I)
+      = (c (z (i + 1)) / (starRingEnd ℂ) (c (z (i + 1)))) / (c (z i) / (starRingEnd ℂ) (c (z i))) := fun i => by
+    set p := z i with hp
+    set q := z (i + 1) with hq
+    set P := dot2 A D F p p * dot2 A D F q q with hP
+    set b := dot2 A D F p q with hb
+    have gap : P - b ^ 2 = (r * cross p q) ^ 2 := by
+      simp only [hP, hb, dot2, cross]; rw [mul_pow, hr]; ring
+    have way' : 0 < r * cross p q := mul_pos r0 (way i)
+    have P0 : 0 < P := by nlinarith [sq_nonneg b, pow_pos way' 2]
+    have lt : (-b) ^ 2 < P := by rw [neg_sq]; nlinarith [pow_pos way' 2]
+    have s0 : 0 < √P := Real.sqrt_pos.mpr P0
+    have ss : √P ^ 2 = P := Real.sq_sqrt P0.le
+    have t : SpacetimeGravity.turn P (-b) = arccos (b / √P) := by
+      rw [SpacetimeGravity.turn, ite_eq_right (not_lt.mpr P0.le), ite_eq_left lt, abs_of_pos P0, neg_div,
+        Real.arcsin_neg, Real.arccos]; ring
+    have bd : (b / √P) ^ 2 < 1 := by rw [div_pow, ss, div_lt_one P0]; simpa using lt
+    have bd' := abs_lt.mp ((sq_lt_one_iff_abs_lt_one _).mp bd)
+    have co : cos (arccos (b / √P)) = b / √P := Real.cos_arccos bd'.1.le bd'.2.le
+    have si : sin (arccos (b / √P)) = r * cross p q / √P := by
+      rw [Real.sin_arccos]
+      have : 1 - (b / √P) ^ 2 = (r * cross p q / √P) ^ 2 := by
+        rw [div_pow, div_pow, ss, ← gap]; field_simp
+      rw [this, Real.sqrt_sq (div_pos way' s0).le]
+    have ex : Complex.exp ((2 * SpacetimeGravity.turn P (-b) : ℝ) * Complex.I)
+        = (((b : ℝ) : ℂ) + ((r * cross p q : ℝ) : ℂ) * Complex.I) ^ 2 / ((P : ℝ) : ℂ) := by
+      have : ((2 * SpacetimeGravity.turn P (-b) : ℝ) : ℂ) * Complex.I
+          = (2 : ℕ) * ((SpacetimeGravity.turn P (-b) : ℝ) * Complex.I) := by push_cast; ring
+      rw [this, Complex.exp_natCast_mul, Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin, t, co, si]
+      have : ((√P : ℝ) : ℂ) ≠ 0 := by exact_mod_cast s0.ne'
+      have sP : ((P : ℝ) : ℂ) = ((√P : ℝ) : ℂ) ^ 2 := by rw [← Complex.ofReal_pow, ss]
+      rw [sP]
+      push_cast; field_simp
+    have mix : c q * (starRingEnd ℂ) (c p) = ((A : ℝ) : ℂ) * (((b : ℝ) : ℂ) + ((r * cross p q : ℝ) : ℂ) * Complex.I) := by
+      apply Complex.ext
+      · simp only [c, hb, dot2, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im, Complex.conj_re,
+          Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+        linear_combination p.2 * q.2 * hr
+      · simp only [c, hb, dot2, cross, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im, Complex.conj_re,
+          Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+        ring
+    have A0 : ((A : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hA
+    have P0' : ((P : ℝ) : ℂ) ≠ 0 := by exact_mod_cast P0.ne'
+    have h1 := norm p
+    have h2 := norm q
+    have cp := c0 i; have cq := c0 (i + 1); have cp' := cc0 i; have cq' := cc0 (i + 1)
+    rw [← hp] at cp cp'
+    rw [← hq] at cq cq'
+    rw [ex, div_div_div_eq, div_eq_div_iff P0' (mul_ne_zero cq' cp)]
+    have e : ((A : ℝ) : ℂ) ^ 2 * ((P : ℝ) : ℂ)
+        = (c p * (starRingEnd ℂ) (c p)) * (c q * (starRingEnd ℂ) (c q)) := by
+      rw [h1, h2, hP]; push_cast; ring
+    refine mul_left_cancel₀ (pow_ne_zero 2 A0) ?_
+    calc ((A : ℝ) : ℂ) ^ 2 * ((((b : ℝ) : ℂ) + ((r * cross p q : ℝ) : ℂ) * Complex.I) ^ 2 *
+          ((starRingEnd ℂ) (c q) * c p))
+        = (((A : ℝ) : ℂ) * (((b : ℝ) : ℂ) + ((r * cross p q : ℝ) : ℂ) * Complex.I)) ^ 2 *
+          ((starRingEnd ℂ) (c q) * c p) := by ring
+      _ = c q * (starRingEnd ℂ) (c p) * (((A : ℝ) : ℂ) ^ 2 * ((P : ℝ) : ℂ)) := by rw [← mix, e]; ring
+      _ = _ := by ring
+  have all : Complex.exp ((2 * ∑ i, SpacetimeGravity.turn (dot2 A D F (z i) (z i) *
+      dot2 A D F (z (i + 1)) (z (i + 1))) (-dot2 A D F (z i) (z (i + 1))) : ℝ) * Complex.I) = 1 := by
+    rw [Finset.mul_sum, Complex.ofReal_sum, Finset.sum_mul, Complex.exp_sum, Finset.prod_congr rfl fun i _ => one i,
+      Finset.prod_div_distrib, div_eq_one_iff_eq
+        (Finset.prod_ne_zero_iff.mpr fun i _ => div_ne_zero (c0 i) (cc0 i))]
+    exact Equiv.prod_comp (Equiv.addRight (1 : ZMod (n + 1))) fun i => c (z i) / (starRingEnd ℂ) (c (z i))
+  obtain ⟨m, hm⟩ := Complex.exp_eq_one_iff.mp all
+  refine ⟨m, ?_⟩
+  have h := congrArg Complex.im hm
+  simp at h
+  linarith
+end Plane
+
+section Corners
+open FullGravity
+
+/-- The volume spanned by four arrows. -/
+def vol (a b c d : Fin 4 → ℝ) : ℝ := Matrix.det !![a 0, a 1, a 2, a 3; b 0, b 1, b 2, b 3; c 0, c 1, c 2, c 3; d 0, d 1, d 2, d 3]
+
+/-- The direction across a, b and c, as a rule that gives the volume with one more arrow. -/
+def across (a b c : Fin 4 → ℝ) (i : Fin 4) : ℝ := vol a b c (Pi.single i 1)
+
+/-- The flat form on directions. -/
+noncomputable def co (w : Fin 4 → ℝ) (m n : Fin 4 → ℝ) : ℝ := ∑ i, (w i)⁻¹ * m i * n i
+
+theorem vol_across (a b c d : Fin 4 → ℝ) : vol a b c d = ∑ i, across a b c i * d i := by
+  simp [vol, across, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove]
+  ring
+
+theorem vol_swap (a b c d : Fin 4 → ℝ) : vol a b c d = -vol a b d c := by
+  simp [vol, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove]
+  ring
+
+theorem vol_flat (a b c : Fin 4 → ℝ) : vol a b c a = 0 ∧ vol a b c b = 0 ∧ vol a b c c = 0 ∧ vol a b c 0 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [vol, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove] <;> ring
+
+/-- Seen along a triangle, space is a plane: every direction across is a mixture of two. -/
+theorem across_mix (e f a b c : Fin 4 → ℝ) (i : Fin 4) :
+    vol e f a b * across e f c i = vol e f c b * across e f a i + vol e f a c * across e f b i := by
+  simp only [across, vol]
+  fin_cases i <;> simp [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove] <;> ring
+
+/-- Four arrows that span space reach every point. -/
+theorem reach (a b c d : Fin 4 → ℝ) (h : vol a b c d ≠ 0) (z : Fin 4 → ℝ) :
+    ∃ y : Fin 4 → ℝ, ∀ i, y 0 * a i + y 1 * b i + y 2 * c i + y 3 * d i = z i := by
+  set M : Matrix (Fin 4) (Fin 4) ℝ :=
+    !![a 0, a 1, a 2, a 3; b 0, b 1, b 2, b 3; c 0, c 1, c 2, c 3; d 0, d 1, d 2, d 3] with hM
+  have u : IsUnit M.transpose.det := by rw [Matrix.det_transpose]; exact isUnit_iff_ne_zero.mpr h
+  refine ⟨M.transpose⁻¹.mulVec z, fun i => ?_⟩
+  have e : M.transpose.mulVec (M.transpose⁻¹.mulVec z) = z := by
+    rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ u, Matrix.one_mulVec]
+  have := congrFun e i
+  rw [← this]
+  generalize M.transpose⁻¹.mulVec z = y
+  fin_cases i <;> simp [hM, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] <;> ring
+
+/-- One column of a flat block's walls, from the arrow that points straight away from a wall. -/
+theorem wall_column (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0) (s : Fin 5 → Fin 5 → ℝ) (P : Fin 5 → Fin 4 → ℝ)
+    (hs : ∀ a b, s a b = ∑ i, w i * (P a i - P b i) ^ 2) (b : Fin 5) (m : Fin 4 → ℝ)
+    (one : ∀ a, ∑ i, m i * P a i = if a = b then 1 else 0) (y : Fin 5 → ℝ) (y0 : ∑ a, y a = 0)
+    (ym : ∀ i, ∑ a, y a * P a i = (w i)⁻¹ * m i) (a : Fin 5) : wall s a b = (table s).det * y a := by
+  let Y : Fin 6 → ℝ := Fin.cons ((∑ k, y k * ∑ i, w i * P k i ^ 2) / 2) y
+  have e : (table s).mulVec Y = Pi.single b.succ 1 := by
+    funext j
+    refine Fin.cases ?_ (fun c => ?_) j
+    · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_succ (n := 5), table, Y, y0, (Fin.succ_ne_zero b).symm]
+    · have l : ∑ k, -s c k / 2 * y k = (∑ i, m i * P c i) - (∑ k, y k * ∑ i, w i * P k i ^ 2) / 2 := by
+        have x : ∀ k, -s c k / 2 * y k = -(∑ i, w i * P c i ^ 2) / 2 * y k + ∑ i, w i * P c i * (y k * P k i)
+            - (y k * ∑ i, w i * P k i ^ 2) / 2 := fun k => by
+          rw [hs]; simp only [Fin.sum_univ_four]; ring
+        rw [Finset.sum_congr rfl fun k _ => x k, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
+          y0, mul_zero, zero_add, Finset.sum_comm, ← Finset.sum_div]
+        congr 1
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [← Finset.mul_sum, ym]; have := hw i; field_simp
+      have r : (table s).mulVec Y c.succ = Y 0 + ∑ k, -s c k / 2 * y k := by
+        simp [Matrix.mulVec, dotProduct, Fin.sum_univ_succ (n := 5), table, Y]
+      rw [r, l, one]
+      simp [Y, Pi.single_apply]
+  have h := congrArg (fun v => (table s).adjugate.mulVec v a.succ) e
+  simp only [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec, Matrix.one_mulVec,
+    Matrix.mulVec_single_one] at h
+  simpa [wall, Y, Matrix.col] using h.symm
+
+/-- Five different corners of a block. -/
+structure Spots (o x y a b : Fin 5) : Prop where
+  ox : o ≠ x
+  oy : o ≠ y
+  xy : x ≠ y
+  ao : a ≠ o
+  ax : a ≠ x
+  ay : a ≠ y
+  bo : b ≠ o
+  bx : b ≠ x
+  bY : b ≠ y
+  ab : a ≠ b
+
+theorem five_places : ∀ o x y a b : Fin 5, o ≠ x → o ≠ y → x ≠ y → a ≠ o → a ≠ x → a ≠ y → b ≠ o → b ≠ x → b ≠ y →
+    a ≠ b → (Finset.univ : Finset (Fin 5)) = {o, x, y, a, b} := by decide
+
+theorem Spots.all {o x y a b : Fin 5} (s : Spots o x y a b) : (Finset.univ : Finset (Fin 5)) = {o, x, y, a, b} :=
+  five_places o x y a b s.ox s.oy s.xy s.ao s.ax s.ay s.bo s.bx s.bY s.ab
+
+theorem Spots.sum {o x y a b : Fin 5} (s : Spots o x y a b) (f : Fin 5 → ℝ) :
+    ∑ k, f k = f o + f x + f y + f a + f b := by
+  rw [s.all, Finset.sum_insert (by simp [s.ox, s.oy, s.ao.symm, s.bo.symm]),
+    Finset.sum_insert (by simp [s.xy, s.ax.symm, s.bx.symm]), Finset.sum_insert (by simp [s.ay.symm, s.bY.symm]),
+    Finset.sum_insert (by simp [s.ab]), Finset.sum_singleton]; ring
+
+/-- The direction that picks out corner b and no other. -/
+theorem unit_direction {o x y a b : Fin 5} (s : Spots o x y a b) (P : Fin 5 → Fin 4 → ℝ) (at0 : P o = 0) (D : ℝ)
+    (full : D ≠ 0) (hD : vol (P x) (P y) (P a) (P b) = D) (k : Fin 5) :
+    ∑ i, (D⁻¹ * across (P x) (P y) (P a) i) * P k i = if k = b then 1 else 0 := by
+  have f := vol_flat (P x) (P y) (P a)
+  have := Finset.mem_univ k
+  rw [s.all] at this
+  simp only [mul_assoc, ← Finset.mul_sum, ← vol_across]
+  simp only [Finset.mem_insert, Finset.mem_singleton] at this
+  rcases this with h | h | h | h | h <;> rw [h]
+  · rw [at0, f.2.2.2]; simp [s.bo.symm]
+  · rw [f.1]; simp [s.bx.symm]
+  · rw [f.2.1]; simp [s.bY.symm]
+  · rw [f.2.2.1]; simp [s.ab]
+  · rw [hD]; simp [full]
+
+/-- One column of a flat block's walls. -/
+theorem flat_column (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0) (s : Fin 5 → Fin 5 → ℝ) (P : Fin 5 → Fin 4 → ℝ)
+    (hs : ∀ a b, s a b = ∑ i, w i * (P a i - P b i) ^ 2) {o x y a b : Fin 5} (sp : Spots o x y a b) (at0 : P o = 0)
+    (full : vol (P x) (P y) (P a) (P b) ≠ 0) (c : Fin 5) (m : Fin 4 → ℝ)
+    (hm : ∀ k, ∑ i, m i * P k i = if k = c then 1 else 0) (d : Fin 5) (l : Fin 4 → ℝ)
+    (hl : ∀ k, ∑ i, l i * P k i = if k = d then 1 else 0) : wall s d c = (table s).det * co w m l := by
+  obtain ⟨y', hy'⟩ := reach _ _ _ _ full fun i => (w i)⁻¹ * m i
+  let Y : Fin 5 → ℝ := fun k => if k = x then y' 0 else if k = y then y' 1 else if k = a then y' 2 else
+    if k = b then y' 3 else -(y' 0 + y' 1 + y' 2 + y' 3)
+  have vx : Y x = y' 0 := by simp [Y]
+  have vy : Y y = y' 1 := by simp [Y, sp.xy.symm]
+  have va : Y a = y' 2 := by simp [Y, sp.ax, sp.ay]
+  have vb : Y b = y' 3 := by simp [Y, sp.bx, sp.bY, sp.ab.symm]
+  have vo : Y o = -(y' 0 + y' 1 + y' 2 + y' 3) := by simp [Y, sp.ox, sp.oy, sp.ao.symm, sp.bo.symm]
+  clear_value Y
+  have Y0 : ∑ k, Y k = 0 := by rw [sp.sum, vx, vy, va, vb, vo]; ring
+  have Ym : ∀ i, ∑ k, Y k * P k i = (w i)⁻¹ * m i := fun i => by
+    rw [← hy' i, sp.sum, vx, vy, va, vb, at0]; simp
+  rw [wall_column w hw s P hs c m hm Y Y0 Ym]
+  have pick : Y d = ∑ i, l i * ((w i)⁻¹ * m i) := by
+    simp only [← Ym, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    have : ∀ k, ∑ i, l i * (Y k * P k i) = Y k * if k = d then 1 else 0 := fun k => by
+      rw [← hl k, Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
+    simp [this]
+  rw [pick]
+  refine congrArg _ ?_
+  simp only [co]; exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem co_scale (w m n : Fin 4 → ℝ) (r q : ℝ) :
+    co w (fun i => r * m i) (fun i => q * n i) = r * (q * co w m n) := by
+  simp only [co, Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
+
+/-- Sizes drop out of a turn. -/
+theorem sizes_out (τ D α β γ a b d : ℝ) (hτ : 0 < τ) (hD : D ≠ 0) (ha : a = τ * (-D⁻¹ * (-D⁻¹ * β)))
+    (hb : b = τ * (D⁻¹ * (D⁻¹ * α))) (hd : d = τ * (-D⁻¹ * (D⁻¹ * γ))) :
+    a * D ^ 2 = τ * β ∧ b * D ^ 2 = τ * α ∧ d * D ^ 2 = -(τ * γ) ∧
+      SpacetimeGravity.turn (a * b) d = SpacetimeGravity.turn (α * β) (-γ) := by
+  subst ha hb hd
+  refine ⟨by field_simp, by field_simp, by field_simp, ?_⟩
+  rw [← turn_scale (τ * D⁻¹ ^ 2) (α * β) (-γ) (by positivity)]
+  exact congrArg₂ _ (by ring) (by ring)
+
+theorem table_size (s : Fin 5 → Fin 5 → ℝ) (real : SpacetimeGravity.Solid s) :
+    ∃ τ : ℝ, 0 < τ ∧ room s = -τ ∧ (table s).det = τ := by
+  have v : room s < 0 := real.volume
+  exact ⟨-room s, by linarith, by ring, by rw [room_eq, neg_neg]⟩
+
+/-- **The turn inside a flat block.** Around the triangle o, x, y, from corner a to corner b, it is the turn between
+    the two directions across. -/
+theorem flat_angle (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0) (s : Fin 5 → Fin 5 → ℝ) (P : Fin 5 → Fin 4 → ℝ)
+    (hs : ∀ a b, s a b = ∑ i, w i * (P a i - P b i) ^ 2) (real : SpacetimeGravity.Solid s) {o x y a b : Fin 5}
+    (sp : Spots o x y a b) (at0 : P o = 0) (D : ℝ) (full : D ≠ 0) (hD : vol (P x) (P y) (P a) (P b) = D) :
+    let ma := across (P x) (P y) (P a)
+    let mb := across (P x) (P y) (P b)
+    ∃ τ : ℝ, 0 < τ ∧ room s = -τ ∧
+    wall s a a * D ^ 2 = τ * co w mb mb ∧ wall s b b * D ^ 2 = τ * co w ma ma ∧ wall s a b * D ^ 2 = -(τ * co w ma mb) ∧
+    SpacetimeGravity.angle s a b = SpacetimeGravity.turn (co w ma ma * co w mb mb) (-co w ma mb) := by
+  obtain ⟨τ, T, rt, dt⟩ := table_size s real
+  intro ma mb
+  have oneb := unit_direction sp P at0 D full hD
+  have sp' : Spots o x y b a := ⟨sp.ox, sp.oy, sp.xy, sp.bo, sp.bx, sp.bY, sp.ao, sp.ax, sp.ay, sp.ab.symm⟩
+  have onea := unit_direction sp' P at0 (-D) (neg_ne_zero.mpr full) (by rw [vol_swap, hD])
+  simp only [inv_neg] at onea
+  have col := flat_column w hw s P hs sp at0 (by rw [hD]; exact full)
+  have aa := col a _ onea a _ onea
+  have bb := col b _ oneb b _ oneb
+  have ab := col b _ oneb a _ onea
+  rw [co_scale] at aa bb ab
+  unfold SpacetimeGravity.angle
+  rw [dt] at aa bb ab
+  exact ⟨τ, T, rt, sizes_out τ D _ _ _ _ _ _ T full aa bb (by rw [ab]; ring)⟩
+end Corners
+
+/-! ### Moving nodes -/
+section Moving
+open FullGravity
+set_option linter.unusedSectionVars false
+variable {V C : Type*} [Fintype V] [DecidableEq V] [Fintype C]
+
+/-- A truss laid out in flat space: each strut is an arrow, and inside each block the arrows close up. Only blocks have
+    to close, so flat space may also be rolled up and then a finite truss needs no edge. -/
+structure Layout (B : C → Fin 5 ↪ V) where
+  arrow : V → V → Fin 4 → ℝ
+  back : ∀ x y, arrow y x = -arrow x y
+  closes : ∀ c a b d, arrow (B c a) (B c b) + arrow (B c b) (B c d) = arrow (B c a) (B c d)
+
+variable {B : C → Fin 5 ↪ V}
+
+/-- Strut numbers of a layout: the squared lengths of its arrows, where direction i has weight w i (minus for time). -/
+def Layout.struts (L : Layout B) (w : Fin 4 → ℝ) : Sym2 V → ℝ :=
+  Sym2.lift ⟨fun x y => ∑ i, w i * L.arrow x y i ^ 2, fun x y => by simp [L.back x y]⟩
+
+/-- Every node x moves by ξ x. -/
+def Layout.move (L : Layout B) (ξ : V → Fin 4 → ℝ) : Layout B where
+  arrow x y := L.arrow x y + ξ y - ξ x
+  back x y := by rw [L.back x y]; abel
+  closes c a b d := by rw [← L.closes c a b d]; abel
+
+theorem Layout.move_zero (L : Layout B) : L.move 0 = L := by
+  cases L; simp [Layout.move]
+
+theorem Layout.self (L : Layout B) (x : V) : L.arrow x x = 0 := self_eq_neg.mp (L.back x x)
+
+/-- The blocks around a triangle form one closed ring: walk from corner to corner round the triangle o, x, y, one
+    block per step, and come back after meeting each block that holds the triangle once. This says that the truss has
+    no edge there. -/
+structure Ring (B : C → Fin 5 ↪ V) (t : Finset V) where
+  n : ℕ
+  cell : ZMod (n + 1) → C
+  rim : ZMod (n + 1) → V
+  o : V
+  x : V
+  y : V
+  apart : o ≠ x ∧ o ≠ y ∧ x ≠ y
+  corners : t = {o, x, y}
+  from_ : ZMod (n + 1) → Fin 5
+  to_ : ZMod (n + 1) → Fin 5
+  differ : ∀ i, from_ i ≠ to_ i
+  at_from : ∀ i, B (cell i) (from_ i) = rim i
+  at_to : ∀ i, B (cell i) (to_ i) = rim (i + 1)
+  holds : ∀ i, tri B (cell i) (from_ i) (to_ i) = t
+  once : Function.Injective cell
+  all : ∀ c a b, a ≠ b → tri B c a b = t → ∃ i, cell i = c
+
+/-- The volume of the i-th block of a ring, with a sign for the way it turns. -/
+def Ring.size {t : Finset V} (r : Ring B t) (L : Layout B) (i : ZMod (r.n + 1)) : ℝ :=
+  vol (L.arrow r.o r.x) (L.arrow r.o r.y) (L.arrow r.o (r.rim i)) (L.arrow r.o (r.rim (i + 1)))
+
+/-- All blocks of the ring turn the same way, so they lie side by side and do not fold back. -/
+def Ring.Onward {t : Finset V} (r : Ring B t) (L : Layout B) : Prop := ∀ i j, 0 < r.size L i * r.size L j
+
+theorem same_triangle : ∀ a b c d : Fin 5, c ≠ d →
+    ((a ≠ b ∧ (Finset.univ \ {a, b} : Finset (Fin 5)) = Finset.univ \ {c, d}) ↔ (a = c ∧ b = d) ∨ (a = d ∧ b = c)) := by
+  decide
+
+theorem angle_symm (q : Sym2 V → ℝ) (c : C) (a b : Fin 5) :
+    SpacetimeGravity.angle (SpacetimeGravity.block B q c) a b
+      = SpacetimeGravity.angle (SpacetimeGravity.block B q c) b a := by
+  simp only [SpacetimeGravity.angle]
+  rw [wall_symm _ (SpacetimeGravity.block_symm B q c) a b, mul_comm]
+
+/-- What is missing around a triangle, counted round its ring. -/
+theorem missing_round {t : Finset V} (r : Ring B t) (q : Sym2 V → ℝ) :
+    SpacetimeGravity.missing B q t = SpacetimeGravity.whole q t -
+      ∑ i, SpacetimeGravity.angle (SpacetimeGravity.block B q (r.cell i)) (r.from_ i) (r.to_ i) := by
+  have cellsum : ∀ i, (∑ a, ∑ b, if a ≠ b ∧ tri B (r.cell i) a b = t then
+      SpacetimeGravity.angle (SpacetimeGravity.block B q (r.cell i)) a b else 0)
+      = 2 * SpacetimeGravity.angle (SpacetimeGravity.block B q (r.cell i)) (r.from_ i) (r.to_ i) := fun i => by
+    have e : ∀ a b, (a ≠ b ∧ tri B (r.cell i) a b = t) ↔
+        (a = r.from_ i ∧ b = r.to_ i) ∨ (a = r.to_ i ∧ b = r.from_ i) := fun a b => by
+      have h : tri B (r.cell i) a b = t ↔ tri B (r.cell i) a b = tri B (r.cell i) (r.from_ i) (r.to_ i) := by
+        rw [r.holds i]
+      rw [← same_triangle a b _ _ (r.differ i), h, tri, tri, Finset.map_inj]
+    have s : ∀ a b, (if a ≠ b ∧ tri B (r.cell i) a b = t then
+        SpacetimeGravity.angle (SpacetimeGravity.block B q (r.cell i)) a b else 0)
+        = (if a = r.from_ i then if b = r.to_ i then
+            SpacetimeGravity.angle (SpacetimeGravity.block B q (r.cell i)) a b else 0 else 0)
+          + (if a = r.to_ i then if b = r.from_ i then
+            SpacetimeGravity.angle (SpacetimeGravity.block B q (r.cell i)) a b else 0 else 0) := fun a b => by
+      have d := r.differ i
+      simp only [e]
+      by_cases h1 : a = r.from_ i
+      · have : a ≠ r.to_ i := fun h => d (h1.symm.trans h)
+        simp [h1, d]
+      · simp [h1, ite_and]
+    simp only [s, Finset.sum_add_distrib]
+    simp only [Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    rw [angle_symm q (r.cell i) (r.to_ i)]; ring
+  have tot : (∑ c, ∑ a, ∑ b, if a ≠ b ∧ tri B c a b = t then
+      SpacetimeGravity.angle (SpacetimeGravity.block B q c) a b else 0)
+      = ∑ i, 2 * SpacetimeGravity.angle (SpacetimeGravity.block B q (r.cell i)) (r.from_ i) (r.to_ i) := by
+    refine (Fintype.sum_of_injective r.cell r.once _ _ (fun c hc => ?_) fun i => (cellsum i).symm).symm
+    refine Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun b _ => ite_eq_right fun h => hc ?_
+    exact r.all c a b h.1 h.2
+  rw [SpacetimeGravity.missing, tot, ← Finset.mul_sum]; ring
+
+theorem layout_block (L : Layout B) (w : Fin 4 → ℝ) (c : C) (o : Fin 5) (a b : Fin 5) :
+    SpacetimeGravity.block B (L.struts w) c a b
+      = ∑ i, w i * (L.arrow (B c o) (B c a) i - L.arrow (B c o) (B c b) i) ^ 2 := by
+  have e : ∀ i, L.arrow (B c o) (B c a) i - L.arrow (B c o) (B c b) i = -L.arrow (B c a) (B c b) i := fun i => by
+    rw [← L.closes c o a b]; simp
+  simp only [e, neg_sq, SpacetimeGravity.block, SpacetimeGravity.gap]
+  by_cases h : B c a = B c b
+  · simp [h, L.self]
+  · simp [h, Layout.struts]
+
+/-- The corners of a ring, as seen from one of its blocks. -/
+theorem ring_angle {t : Finset V} (r : Ring B t) (L : Layout B) (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0)
+    (real : L.struts w ∈ SpacetimeGravity.Real31 B) (on : r.Onward L) (i : ZMod (r.n + 1)) :
+    let m := fun j => across (L.arrow r.o r.x) (L.arrow r.o r.y) (L.arrow r.o (r.rim j))
+    co w (m i) (m i) ≠ 0 ∧ co w (m i) (m (i + 1)) ^ 2 ≠ co w (m i) (m i) * co w (m (i + 1)) (m (i + 1)) ∧
+    (0 < area16 (SpacetimeGravity.gap (L.struts w)) t →
+      co w (m i) (m i) * co w (m (i + 1)) (m (i + 1)) < co w (m i) (m (i + 1)) ^ 2) ∧
+    SpacetimeGravity.angle (SpacetimeGravity.block B (L.struts w) (r.cell i)) (r.from_ i) (r.to_ i)
+      = SpacetimeGravity.turn (co w (m i) (m i) * co w (m (i + 1)) (m (i + 1))) (-co w (m i) (m (i + 1))) := by
+  intro m
+  have inside : ∀ v ∈ t, ∃ k, B (r.cell i) k = v ∧ k ≠ r.from_ i ∧ k ≠ r.to_ i := fun v hv => by
+    rw [← r.holds i, tri, Finset.mem_map] at hv
+    obtain ⟨k, hk, e⟩ := hv
+    simp at hk
+    exact ⟨k, e, hk.1, hk.2⟩
+  have mem : ∀ v, v ∈ t ↔ v = r.o ∨ v = r.x ∨ v = r.y := fun v =>
+    (Finset.ext_iff.mp r.corners v).trans (by simp)
+  obtain ⟨o, ho, o1, o2⟩ := inside r.o ((mem _).mpr (by simp))
+  obtain ⟨x, hx, x1, x2⟩ := inside r.x ((mem _).mpr (by simp))
+  obtain ⟨y, hy, y1, y2⟩ := inside r.y ((mem _).mpr (by simp))
+  have ox : o ≠ x := fun h => r.apart.1 (by rw [← ho, ← hx, h])
+  have oy : o ≠ y := fun h => r.apart.2.1 (by rw [← ho, ← hy, h])
+  have xy : x ≠ y := fun h => r.apart.2.2 (by rw [← hx, ← hy, h])
+  have D0 : r.size L i ≠ 0 := fun h => by have := on i i; rw [h] at this; simp at this
+  have f := flat_angle w hw _ (fun k => L.arrow (B (r.cell i) o) (B (r.cell i) k))
+    (layout_block L w (r.cell i) o) (real (r.cell i)) (o := o) (x := x) (y := y) (a := r.from_ i) (b := r.to_ i)
+    ⟨ox, oy, xy, o1.symm, x1.symm, y1.symm, o2.symm, x2.symm, y2.symm, r.differ i⟩ (L.self _) (r.size L i) D0
+    (by rw [ho, hx, hy, r.at_from, r.at_to]; rfl)
+  simp only [ho, hx, hy, r.at_from, r.at_to] at f
+  obtain ⟨τ, T, rt, waa, wbb, wab, ang⟩ := f
+  have solid := real (r.cell i)
+  have tr := SpacetimeGravity.tri_room B (L.struts w) (r.cell i) solid _ _ (r.differ i)
+  rw [r.holds i, rt] at tr
+  have an := solid.angles _ _ (r.differ i)
+  have wb := solid.walls (r.to_ i)
+  refine ⟨fun h => ?_, fun h => ?_, fun pos => ?_, ang⟩
+  · change co w (m i) (m i) = 0 at h
+    change _ = _ * co w (m i) (m i) at wbb
+    rw [h, mul_zero] at wbb
+    exact mul_ne_zero wb (pow_ne_zero 2 D0) wbb
+  all_goals
+    change _ = _ * co w (m i) (m i) at wbb
+    change _ = _ * co w (m (i + 1)) (m (i + 1)) at waa
+    change _ = -(_ * co w (m i) (m (i + 1))) at wab
+    generalize co w (m i) (m i) = α at *
+    generalize co w (m (i + 1)) (m (i + 1)) = β at *
+    generalize co w (m i) (m (i + 1)) = γ at *
+    generalize r.size L i = D at *
+    generalize wall (SpacetimeGravity.block B (L.struts w) (r.cell i)) (r.from_ i) (r.from_ i) = a at *
+    generalize wall (SpacetimeGravity.block B (L.struts w) (r.cell i)) (r.to_ i) (r.to_ i) = b at *
+    generalize wall (SpacetimeGravity.block B (L.struts w) (r.cell i)) (r.from_ i) (r.to_ i) = c at *
+  · refine an (mul_right_cancel₀ (pow_ne_zero 4 D0) ?_)
+    calc c ^ 2 * D ^ 4 = (c * D ^ 2) ^ 2 := by ring
+      _ = (a * D ^ 2) * (b * D ^ 2) := by rw [wab, waa, wbb]; linear_combination τ ^ 2 * h
+      _ = a * b * D ^ 4 := by ring
+  · have D4 : 0 < D ^ 4 := by positivity
+    have k : 4 * τ ^ 2 * (α * β - γ ^ 2) = -τ * area16 (SpacetimeGravity.gap (L.struts w)) t * D ^ 4 := by
+      rw [← tr]
+      calc 4 * τ ^ 2 * (α * β - γ ^ 2) = 4 * ((τ * β) * (τ * α) - (-(τ * γ)) ^ 2) := by ring
+        _ = _ := by rw [← waa, ← wbb, ← wab]; ring
+    have : 4 * τ ^ 2 * (α * β - γ ^ 2) < 0 := by rw [k]; nlinarith [mul_pos (mul_pos T pos) D4]
+    nlinarith [pow_pos T 2]
+
+/-- **In flat space what is missing is a whole number of half turns.** Around a triangle in space, where the turns are
+    boosts, nothing at all is missing. Nothing is assumed about the sum of the angles. -/
+theorem flat_round {t : Finset V} (r : Ring B t) (L : Layout B) (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0)
+    (real : L.struts w ∈ SpacetimeGravity.Real31 B) (on : r.Onward L) :
+    (∃ m : ℤ, SpacetimeGravity.missing B (L.struts w) t = m * π) ∧
+      (0 < area16 (SpacetimeGravity.gap (L.struts w)) t → SpacetimeGravity.missing B (L.struts w) t = 0) := by
+  set e := L.arrow r.o r.x
+  set f := L.arrow r.o r.y
+  let v : ZMod (r.n + 1) → Fin 4 → ℝ := fun j => L.arrow r.o (r.rim j)
+  let m : ZMod (r.n + 1) → Fin 4 → ℝ := fun j => across e f (v j)
+  have ra := ring_angle r L w hw real on
+  set D := vol e f (v 0) (v (0 + 1)) with hD
+  have D0 : D ≠ 0 := fun h => by
+    have := on 0 0; change 0 < D * D at this; rw [h] at this; simp at this
+  let z : ZMod (r.n + 1) → ℝ × ℝ := fun j => (vol e f (v j) (v (0 + 1)) / D, vol e f (v 0) (v j) / D)
+  set A := co w (m 0) (m 0)
+  set E := co w (m 0) (m (0 + 1))
+  set F := co w (m (0 + 1)) (m (0 + 1))
+  have mix : ∀ j i, m j i = (z j).1 * m 0 i + (z j).2 * m (0 + 1) i := fun j i => by
+    have := across_mix e f (v 0) (v (0 + 1)) (v j) i
+    change D * m j i = _ * m 0 i + _ * m (0 + 1) i at this
+    simp only [z]; field_simp; linarith
+  have form : ∀ j k, co w (m j) (m k) = dot2 A E F (z j) (z k) := fun j k => by
+    have : co w (m j) (m k) = ∑ i, (w i)⁻¹ * ((z j).1 * m 0 i + (z j).2 * m (0 + 1) i) *
+        ((z k).1 * m 0 i + (z k).2 * m (0 + 1) i) :=
+      Finset.sum_congr rfl fun i _ => by rw [mix j, mix k]
+    rw [this]
+    simp only [dot2, A, E, F, co, Fin.sum_univ_four]; ring
+  have cr : ∀ j k, D * cross (z j) (z k) = vol e f (v j) (v k) := fun j k => by
+    have h1 : vol e f (v j) (v k) = (z j).1 * vol e f (v 0) (v k) + (z j).2 * vol e f (v (0 + 1)) (v k) := by
+      simp only [vol_across e f (v j), vol_across e f (v 0), vol_across e f (v (0 + 1)), Fin.sum_univ_four]
+      have := mix j; simp only [m] at this; simp only [this]; ring
+    rw [h1, vol_swap e f (v (0 + 1)) (v k)]
+    simp only [cross, z]; field_simp; ring
+  have way : ∀ i, 0 < cross (z i) (z (i + 1)) := fun i => by
+    have h := on 0 i
+    change 0 < D * vol e f (v i) (v (i + 1)) at h
+    rw [← cr, ← mul_assoc] at h
+    exact pos_of_mul_pos_right h (mul_self_nonneg D)
+  have long : ∀ i, dot2 A E F (z i) (z i) ≠ 0 := fun i => by rw [← form]; exact (ra i).1
+  have A0 : A ≠ 0 := (ra 0).1
+  have ds : E ^ 2 ≠ A * F := (ra 0).2.1
+  have sum : ∑ i, SpacetimeGravity.angle (SpacetimeGravity.block B (L.struts w) (r.cell i)) (r.from_ i) (r.to_ i)
+      = ∑ i, SpacetimeGravity.turn (dot2 A E F (z i) (z i) * dot2 A E F (z (i + 1)) (z (i + 1)))
+        (-dot2 A E F (z i) (z (i + 1))) := Finset.sum_congr rfl fun i _ => by
+    rw [← form, ← form, ← form]; exact (ra i).2.2.2
+  rw [missing_round r, sum]
+  constructor
+  · obtain ⟨k, hk⟩ : ∃ k : ℤ, SpacetimeGravity.whole (L.struts w) t = k * π := by
+      rw [SpacetimeGravity.whole]; split_ifs
+      · exact ⟨2, by norm_num⟩
+      · exact ⟨0, by simp⟩
+    rcases lt_or_gt_of_ne ds with lt | gt
+    · obtain ⟨j, hj⟩ := round_angles r.n A E F A0 (by linarith) z long way
+      exact ⟨k - j, by rw [hk, hj]; push_cast; ring⟩
+    · rw [round_boosts r.n A E F A0 (by linarith) z long way, sub_zero]; exact ⟨k, hk⟩
+  · intro pos
+    have := (ra 0).2.2.1 pos
+    change A * F < E ^ 2 at this
+    rw [round_boosts r.n A E F A0 (by linarith) z long way, SpacetimeGravity.whole, ite_eq_right (not_lt.mpr pos.le),
+      sub_zero]
+
+theorem struts_move (L : Layout B) (w : Fin 4 → ℝ) (k : Sym2 V) :
+    Continuous fun ξ : V → Fin 4 → ℝ => (L.move ξ).struts w k := by
+  induction k with | _ x y
+  simp only [Layout.struts, Sym2.lift_mk, Layout.move, Pi.add_apply, Pi.sub_apply]
+  fun_prop
+
+theorem size_move {t : Finset V} (r : Ring B t) (L : Layout B) (i : ZMod (r.n + 1)) :
+    Continuous fun ξ : V → Fin 4 → ℝ => r.size (L.move ξ) i := by
+  simp only [Ring.size, vol, Layout.move, Matrix.det_succ_row_zero, Fin.sum_univ_succ]
+  simp [Fin.succAbove]
+  fun_prop
+
+/-- **Moving nodes is invisible.** Lay a truss with no edge out in flat space and move its nodes a little, each as it
+    likes. The blocks stay real and what is missing around every triangle stays exactly the same. -/
+theorem moving_nodes_invisible (L : Layout B) (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0)
+    (real : L.struts w ∈ SpacetimeGravity.Real31 B) (rings : ∀ h : Hinge B, Ring B h.1)
+    (on : ∀ h, (rings h).Onward L) :
+    ∀ᶠ ξ in 𝓝 (0 : V → Fin 4 → ℝ), (L.move ξ).struts w ∈ SpacetimeGravity.Real31 B ∧
+      ∀ h : Hinge B, SpacetimeGravity.missing B ((L.move ξ).struts w) h.1 =
+        SpacetimeGravity.missing B (L.struts w) h.1 := by
+  have c : ContinuousAt (fun ξ : V → Fin 4 → ℝ => (L.move ξ).struts w) 0 :=
+    (continuous_pi fun k => struts_move L w k).continuousAt
+  have z : (L.move 0).struts w = L.struts w := by rw [L.move_zero]
+  have near := c.eventually_mem ((SpacetimeGravity.real31_open B).mem_nhds (by rw [z]; exact real))
+  refine near.and (eventually_all.mpr fun h => ?_)
+  have cm : ContinuousAt (fun ξ : V → Fin 4 → ℝ => SpacetimeGravity.missing B ((L.move ξ).struts w) h.1) 0 := by
+    refine ContinuousAt.comp (g := fun q => SpacetimeGravity.missing B q h.1) ?_ c
+    rw [z]; exact ((spacetime_smooth B).missing h _ real).continuousAt
+  have close := Metric.continuousAt_iff.mp cm π Real.pi_pos
+  obtain ⟨ε, e0, close⟩ := close
+  have same : ∀ᶠ ξ in 𝓝 (0 : V → Fin 4 → ℝ), (rings h).Onward (L.move ξ) := by
+    refine eventually_all.mpr fun i => eventually_all.mpr fun j => ?_
+    refine ContinuousAt.eventually_lt continuousAt_const
+      ((size_move (rings h) L i).mul (size_move (rings h) L j)).continuousAt ?_
+    simp only [L.move_zero]; exact on h i j
+  filter_upwards [near, same, Metric.ball_mem_nhds 0 e0] with ξ h1 h2 h3
+  obtain ⟨m, hm⟩ := (flat_round (rings h) (L.move ξ) w hw h1 h2).1
+  obtain ⟨n, hn⟩ := (flat_round (rings h) L w hw real (on h)).1
+  have d := close h3
+  rw [z, hm, hn, Real.dist_eq, ← sub_mul, abs_mul, abs_of_pos Real.pi_pos] at d
+  have : |((m - n : ℤ) : ℝ)| < 1 := by
+    push_cast; by_contra x; push Not at x; nlinarith [Real.pi_pos]
+  have : m - n = 0 := Int.abs_lt_one_iff.mp (by exact_mod_cast this)
+  rw [hm, hn, sub_eq_zero.mp this]
+
+/-- **A flat truss can be redrawn at will**: after any small move of its nodes its action is still zero and it still
+    solves Regge's nonlinear equations with no matter. -/
+theorem moved_flat_solves (L : Layout B) (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0)
+    (real : L.struts w ∈ SpacetimeGravity.Real31 B) (rings : ∀ h : Hinge B, Ring B h.1)
+    (on : ∀ h, (rings h).Onward L) (flat : ∀ h : Hinge B, SpacetimeGravity.missing B (L.struts w) h.1 = 0) :
+    ∀ᶠ ξ in 𝓝 (0 : V → Fin 4 → ℝ),
+      (SpacetimeGravity.trussSpacetime B).action ((L.move ξ).struts w) = 0 ∧
+      ∀ k, left (SpacetimeGravity.trussSpacetime B) k ((L.move ξ).struts w) = 0 := by
+  filter_upwards [moving_nodes_invisible L w hw real rings on] with ξ h
+  have z : ∀ h, (SpacetimeGravity.trussSpacetime B).δ h ((L.move ξ).struts w) = 0 := fun t =>
+    (h.2 t).trans (flat t)
+  exact ⟨by simp [Regge4.action, z], fun k => by simp [left, z]⟩
+
+/-- How strut numbers change when the nodes move at rates ξ. -/
+def Layout.push (L : Layout B) (w : Fin 4 → ℝ) (ξ : V → Fin 4 → ℝ) : Sym2 V → ℝ :=
+  Sym2.lift ⟨fun x y => ∑ i, 2 * w i * L.arrow x y i * (ξ y i - ξ x i), fun x y =>
+    Finset.sum_congr rfl fun i _ => by rw [L.back x y, Pi.neg_apply]; ring⟩
+
+theorem push_moves (L : Layout B) (w : Fin 4 → ℝ) (ξ : V → Fin 4 → ℝ) :
+    HasDerivAt (fun t : ℝ => (L.move (t • ξ)).struts w) (L.push w ξ) 0 := by
+  rw [hasDerivAt_pi]
+  intro k
+  induction k with | _ x y
+  simp only [Layout.struts, Sym2.lift_mk, Layout.move, Layout.push, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  refine HasDerivAt.fun_sum fun i _ => ?_
+  have d : HasDerivAt (fun t : ℝ => L.arrow x y i + t * ξ y i - t * ξ x i) (ξ y i - ξ x i) 0 := by
+    have := (((hasDerivAt_id (0 : ℝ)).mul_const (ξ y i)).const_add (L.arrow x y i)).fun_sub
+      ((hasDerivAt_id (0 : ℝ)).mul_const (ξ x i))
+    simpa using this
+  refine ((d.pow 2).const_mul (w i)).congr_deriv ?_
+  simp; ring
+
+/-- Moving nodes changes no missing angle, to first order. -/
+theorem push_unfelt (L : Layout B) (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0)
+    (real : L.struts w ∈ SpacetimeGravity.Real31 B) (rings : ∀ h : Hinge B, Ring B h.1)
+    (on : ∀ h, (rings h).Onward L) (ξ : V → Fin 4 → ℝ) (h : Hinge B) :
+    ∑ l, (SpacetimeGravity.trussSpacetime B).dδ h l (L.struts w) * L.push w ξ l = 0 := by
+  have z : (L.move ((0 : ℝ) • ξ)).struts w = L.struts w := by rw [zero_smul, L.move_zero]
+  have S := spacetime_smooth B
+  have d := HasFDerivAt.comp_hasDerivAt (0 : ℝ)
+    (by rw [z]; exact ((S.missing h _ real).differentiableAt two_ne_zero).hasFDerivAt) (push_moves L w ξ)
+  have c : (fun t : ℝ => SpacetimeGravity.missing B ((L.move (t • ξ)).struts w) h.1) =ᶠ[𝓝 0]
+      fun _ => SpacetimeGravity.missing B (L.struts w) h.1 := by
+    have t : Tendsto (fun t : ℝ => t • ξ) (𝓝 0) (𝓝 0) := by
+      have : Continuous fun t : ℝ => t • ξ := by fun_prop
+      simpa using this.tendsto 0
+    filter_upwards [t.eventually (moving_nodes_invisible L w hw real rings on)] with t ht using ht.2 h
+  have u := d.unique ((hasDerivAt_const (0 : ℝ) _).congr_of_eventuallyEq c)
+  rw [slope_sum] at u
+  rw [← u]
+  exact Finset.sum_congr rfl fun l _ => by rw [missing_slope _ S h l _ real]
+
+/-- The linear law of a truss with time in it is symmetric, flat or not. -/
+theorem linear_symm_in_time (q : Sym2 V → ℝ) (real : q ∈ SpacetimeGravity.Real31 B) (k l : Sym2 V) :
+    linear (SpacetimeGravity.trussSpacetime B) q k l = linear (SpacetimeGravity.trussSpacetime B) q l k :=
+  linear_symm _ (spacetime_smooth B) q real k l
+
+/-- **The linear law does not feel nodes that move.** -/
+theorem linear_invisible (L : Layout B) (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0)
+    (real : L.struts w ∈ SpacetimeGravity.Real31 B) (rings : ∀ h : Hinge B, Ring B h.1)
+    (on : ∀ h, (rings h).Onward L) (ξ : V → Fin 4 → ℝ) (k : Sym2 V) :
+    ∑ l, linear (SpacetimeGravity.trussSpacetime B) (L.struts w) k l * L.push w ξ l = 0 :=
+  (unfelt_is_conserved _ (spacetime_smooth B) _ real _ (push_unfelt L w hw real rings on ξ)).1 k
+
+/-- A sum over all struts of something that lives at node x is a sum over its neighbours. -/
+theorem push_at_node (L : Layout B) (w : Fin 4 → ℝ) (x : V) (i : Fin 4) (f : Sym2 V → ℝ) :
+    ∑ k, L.push w (Pi.single x (Pi.single i 1)) k * f k = -2 * w i * ∑ y, L.arrow x y i * f s(x, y) := by
+  have single : ∀ y j, (Pi.single x (Pi.single i 1) : V → Fin 4 → ℝ) y j = if y = x then if j = i then 1 else 0 else 0 :=
+    fun y j => by
+      by_cases h : y = x
+      · subst h; simp [Pi.single_apply]
+      · simp [h]
+  rw [Finset.mul_sum]
+  refine (Fintype.sum_of_injective (fun y => s(x, y)) (fun _ _ h => Sym2.congr_right.mp h) _ _ (fun k hk => ?_) fun y => ?_).symm
+  · induction k with | _ a b
+    have ha : a ≠ x := fun h => hk ⟨b, by rw [h]⟩
+    have hb : b ≠ x := fun h => hk ⟨a, by rw [h]; exact Sym2.eq_swap⟩
+    simp [Layout.push, ha, hb]
+  · simp only [Layout.push, Sym2.lift_mk, single, ite_true]
+    by_cases h : y = x
+    · subst h; simp [L.self]
+    · simp [h]; ring
+
+/-- **The linear law is conserved at every node.** For any change u of the struts, whatever the linear law gives on
+    the struts that meet at a node balances, like forces, in each of the four directions. -/
+theorem balance_at_every_node (L : Layout B) (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0)
+    (real : L.struts w ∈ SpacetimeGravity.Real31 B) (rings : ∀ h : Hinge B, Ring B h.1)
+    (on : ∀ h, (rings h).Onward L) (u : Sym2 V → ℝ) (x : V) (i : Fin 4) :
+    ∑ y, L.arrow x y i * ∑ l, linear (SpacetimeGravity.trussSpacetime B) (L.struts w) s(x, y) l * u l = 0 := by
+  have h := (unfelt_is_conserved _ (spacetime_smooth B) _ real _
+    (push_unfelt L w hw real rings on (Pi.single x (Pi.single i 1)))).2 u
+  rw [push_at_node L w x i fun k => ∑ l, linear (SpacetimeGravity.trussSpacetime B) (L.struts w) k l * u l] at h
+  exact (mul_eq_zero.mp h).resolve_left (mul_ne_zero (by norm_num) (hw i))
+
+/-- **Near a flat truss gravity answers only to matter that is conserved.** If the linear law holds with pushes T from
+    matter and κ is not zero, those pushes balance at every node. -/
+theorem source_balances (L : Layout B) (w : Fin 4 → ℝ) (hw : ∀ i, w i ≠ 0)
+    (real : L.struts w ∈ SpacetimeGravity.Real31 B) (rings : ∀ h : Hinge B, Ring B h.1)
+    (on : ∀ h, (rings h).Onward L) (κ : ℝ) (hκ : κ ≠ 0) (u T : Sym2 V → ℝ)
+    (law : ∀ k, ∑ l, linear (SpacetimeGravity.trussSpacetime B) (L.struts w) k l * u l = κ * T k) (x : V) (i : Fin 4) :
+    ∑ y, L.arrow x y i * T s(x, y) = 0 := by
+  have h := balance_at_every_node L w hw real rings on u x i
+  simp only [law, mul_left_comm _ κ, ← Finset.mul_sum] at h
+  exact (mul_eq_zero.mp h).resolve_left hκ
+end Moving
+
+/-! ### What symmetry and invisibility leave open
+
+§69 forced Einstein's linear rule from relabelling and symmetry, for rules that treat all directions alike. A truss does
+not treat all directions alike. Here that assumption is dropped. -/
+section TenNumbers
+
+/-- The most general linear rule with two differences, as a table: what a wave g with momentum p does to a change f. -/
+abbrev Table := Fin 4 → Fin 4 → Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ
+
+/-- The work of the rule: f answers to the wave g with momentum p. -/
+def Table.cost (c : Table) (p : Fin 4 → ℝ) (f g : Fin 4 → Fin 4 → ℝ) : ℝ :=
+  ∑ i, ∑ u, ∑ j, ∑ v, ∑ k, ∑ l, c i u j v k l * f i u * g j v * p k * p l
+
+/-- A rule that is symmetric and does not feel relabelling, with its table written symmetrically (which changes no
+    work). Directions may all differ. -/
+structure Table.Fair (c : Table) : Prop where
+  one : ∀ i u j v k l, c u i j v k l = c i u j v k l
+  two : ∀ i u j v k l, c i u v j k l = c i u j v k l
+  three : ∀ i u j v k l, c i u j v l k = c i u j v k l
+  symm : ∀ p f g, (∀ i j, f i j = f j i) → (∀ i j, g i j = g j i) → c.cost p f g = c.cost p g f
+  blind : ∀ p ξ g, (∀ i j, g i j = g j i) → c.cost p (relabel p ξ) g = 0
+
+/-- A cubic that vanishes everywhere has no symmetric part. -/
+theorem cubic_zero (C : Fin 4 → Fin 4 → Fin 4 → ℝ) (s : ∀ i k l, C i l k = C i k l)
+    (h : ∀ p : Fin 4 → ℝ, ∑ i, ∑ k, ∑ l, C i k l * p i * p k * p l = 0) (x y z : Fin 4) :
+    C x y z + C y x z + C z x y = 0 := by
+  let t : (Fin 4 → ℝ) → (Fin 4 → ℝ) → (Fin 4 → ℝ) → ℝ := fun a b d => ∑ i, ∑ k, ∑ l, C i k l * a i * b k * d l
+  have a1 : ∀ a a' b d, t (a + a') b d = t a b d + t a' b d := fun a a' b d => by
+    simp only [t, Pi.add_apply, mul_add, add_mul, Finset.sum_add_distrib]
+  have a2 : ∀ a b b' d, t a (b + b') d = t a b d + t a b' d := fun a b b' d => by
+    simp only [t, Pi.add_apply, mul_add, add_mul, Finset.sum_add_distrib]
+  have a3 : ∀ a b d d', t a b (d + d') = t a b d + t a b d' := fun a b d d' => by
+    simp only [t, Pi.add_apply, mul_add, Finset.sum_add_distrib]
+  have e : ∀ x y z, t (Pi.single x 1) (Pi.single y 1) (Pi.single z 1) = C x y z := fun x y z => by
+    simp [t, Pi.single_apply]
+  have q : ∀ p, t p p p = 0 := h
+  have h1 := q (Pi.single x 1 + Pi.single y 1 + Pi.single z 1)
+  have h2 := q (Pi.single x 1 + Pi.single y 1)
+  have h3 := q (Pi.single y 1 + Pi.single z 1)
+  have h4 := q (Pi.single x 1 + Pi.single z 1)
+  have h5 := q (Pi.single x 1)
+  have h6 := q (Pi.single y 1)
+  have h7 := q (Pi.single z 1)
+  simp only [a1, a2, a3, e] at h1 h2 h3 h4 h5 h6 h7
+  linarith [s x y z, s y x z, s z x y]
+
+/-- What a rule's table must satisfy entry by entry. -/
+structure Table.Closed (c : Table) : Prop where
+  one : ∀ i u j v k l, c u i j v k l = c i u j v k l
+  two : ∀ i u j v k l, c i u v j k l = c i u j v k l
+  three : ∀ i u j v k l, c i u j v l k = c i u j v k l
+  round : ∀ u j v x y z, c x u j v y z + c y u j v x z + c z u j v x y = 0
+  swap : ∀ i u j v k l, c j v i u k l = c i u j v k l
+
+theorem Table.Fair.closed {c : Table} (h : c.Fair) : c.Closed where
+  one := h.one
+  two := h.two
+  three := h.three
+  round := by
+    intro u j v x y z
+    refine cubic_zero (fun i k l => c i u j v k l) (fun i k l => h.three _ _ _ _ _ _) (fun p => ?_) x y z
+    have b := h.blind p (Pi.single u 1)
+      (fun a b => (if a = j then if b = v then 1 else 0 else 0) + if a = v then if b = j then 1 else 0 else 0)
+      (fun a b => by split_ifs <;> simp_all)
+    have e : c.cost p (relabel p (Pi.single u 1))
+        (fun a b => (if a = j then if b = v then 1 else 0 else 0) + if a = v then if b = j then 1 else 0 else 0)
+        = 4 * ∑ i, ∑ k, ∑ l, c i u j v k l * p i * p k * p l := by
+      simp only [Table.cost, relabel, Pi.single_apply, mul_add, add_mul, mul_ite, ite_mul, mul_one, mul_zero, zero_mul,
+        Finset.sum_add_distrib, Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq', Finset.mem_univ,
+        ite_true, h.two _ _ v j, h.one _ u]
+      simp only [h.two _ _ j v]
+      ring
+    rw [e] at b
+    linarith
+  swap := by
+    intro i u j v k l
+    -- polarise in p
+    let f : Fin 4 → Fin 4 → ℝ := fun a b =>
+      (if a = i then if b = u then 1 else 0 else 0) + if a = u then if b = i then 1 else 0 else 0
+    let g : Fin 4 → Fin 4 → ℝ := fun a b =>
+      (if a = j then if b = v then 1 else 0 else 0) + if a = v then if b = j then 1 else 0 else 0
+    have fs : ∀ a b, f a b = f b a := fun a b => by simp only [f]; split_ifs <;> simp_all
+    have gs : ∀ a b, g a b = g b a := fun a b => by simp only [g]; split_ifs <;> simp_all
+    have ev : ∀ p, c.cost p f g = 4 * ∑ k, ∑ l, c i u j v k l * p k * p l := fun p => by
+      simp only [Table.cost, f, g, mul_add, add_mul, mul_ite, ite_mul, mul_one, mul_zero, zero_mul,
+        Finset.sum_add_distrib, Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq', Finset.mem_univ,
+        ite_true, h.two _ _ v j, h.one u i]
+      simp only [h.two _ _ j v, h.one i u]
+      ring
+    have ev' : ∀ p, c.cost p g f = 4 * ∑ k, ∑ l, c j v i u k l * p k * p l := fun p => by
+      simp only [Table.cost, f, g, mul_add, add_mul, mul_ite, ite_mul, mul_one, mul_zero, zero_mul,
+        Finset.sum_add_distrib, Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq', Finset.mem_univ,
+        ite_true, h.two _ _ u i, h.one v j]
+      simp only [h.two _ _ i u, h.one j v]
+      ring
+    have q : ∀ p : Fin 4 → ℝ, ∑ k, ∑ l, c j v i u k l * p k * p l = ∑ k, ∑ l, c i u j v k l * p k * p l := fun p => by
+      have := h.symm p f g fs gs; rw [ev, ev'] at this; linarith
+    have q1 := q (Pi.single k 1 + Pi.single l 1)
+    have q2 := q (Pi.single k 1)
+    have q3 := q (Pi.single l 1)
+    simp only [Pi.add_apply, Pi.single_apply, mul_add, mul_ite, mul_one, mul_zero,
+      Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at q1 q2 q3
+    linarith [h.three j v i u k l, h.three i u j v k l]
+
+namespace Table.Closed
+variable {c : Table}
+
+/-- The first and last pairs of a closed table can trade places. -/
+theorem trade (h : c.Closed) (i u j v k l : Fin 4) : c k l j v i u = c i u j v k l := by
+  linarith [h.round u j v i k l, h.round l j v i k u, h.round k j v i l u, h.round i j v k l u, h.one l u j v i k,
+    h.one k l j v i u, h.one k u j v i l, h.one i k j v l u, h.one i l j v k u, h.one i u j v k l]
+
+/-- The last two pairs trade places as well. -/
+theorem trade' (h : c.Closed) (a b d e f g : Fin 4) : c a b f g d e = c a b d e f g :=
+  (h.swap a b f g d e).symm.trans ((h.trade f g a b d e).symm.trans (h.swap a b d e f g))
+
+/-- A direction that appears in two pairs can be gathered into one. -/
+theorem gather (h : c.Closed) (i u v k l : Fin 4) : c i u i v k l = -(c i i u v k l) / 2 := by
+  have r := h.round u k l i i v
+  rw [h.trade' i u i v k l, h.trade' v u i i k l, h.swap i i v u k l, h.two i i u v] at r
+  linarith
+
+theorem triple (h : c.Closed) (i u k l : Fin 4) : c i i i u k l = 0 := by
+  have g := h.gather i i u k l; linarith
+
+/-- **A closed table is fixed by ten entries.** If these are zero, all are. -/
+theorem zero (h : c.Closed) (same : ∀ i j k, i ≠ j → i ≠ k → j ≠ k → c i i j j k k = 0)
+    (mixed : ∀ i j k l, i ≠ j → i ≠ k → i ≠ l → j ≠ k → j ≠ l → k ≠ l → c i i j j k l = 0) (i u j v k l : Fin 4) :
+    c i u j v k l = 0 := by
+  have three : ∀ i u k l, c i i k l i u = 0 := fun i u k l => by rw [h.trade']; exact h.triple i u k l
+  have two2 : ∀ i j k l, c i i j j k l = 0 := fun i j k l => by
+    by_cases e1 : i = j
+    · subst e1; exact h.triple i i k l
+    by_cases e2 : i = k
+    · subst e2; exact three _ _ _ _
+    by_cases e3 : i = l
+    · subst e3; rw [← h.three]; exact three _ _ _ _
+    by_cases e4 : j = k
+    · subst e4; rw [← h.swap]; exact three _ _ _ _
+    by_cases e5 : j = l
+    · subst e5; rw [← h.swap, ← h.three]; exact three _ _ _ _
+    by_cases e6 : k = l
+    · subst e6; exact same i j k e1 e2 e4
+    · exact mixed i j k l e1 e2 e3 e4 e5 e6
+  have pair1 : ∀ i x y z w, c i i x y z w = 0 := fun i x y z w => by
+    have g : ∀ a x z, c i i a x a z = 0 := fun a x z => by
+      rw [← h.swap, h.trade', h.gather, h.trade', h.swap, two2]; simp
+    by_cases e1 : x = z
+    · subst e1; exact g _ _ _
+    by_cases e2 : x = w
+    · subst e2; rw [← h.three]; exact g _ _ _
+    by_cases e3 : y = z
+    · subst e3; rw [← h.two]; exact g _ _ _
+    by_cases e4 : y = w
+    · subst e4; rw [← h.two, ← h.three]; exact g _ _ _
+    by_cases e5 : x = y
+    · subst e5; exact two2 _ _ _ _
+    by_cases e6 : z = w
+    · subst e6; rw [h.trade']; exact two2 _ _ _ _
+    have some : ∀ i x y z w : Fin 4, x ≠ z → x ≠ w → y ≠ z → y ≠ w → x ≠ y → z ≠ w →
+        i = x ∨ i = y ∨ i = z ∨ i = w := by decide
+    rcases some i x y z w e1 e2 e3 e4 e5 e6 with e | e | e | e <;> subst e
+    · exact h.triple _ _ _ _
+    · rw [← h.two]; exact h.triple _ _ _ _
+    · exact three _ _ _ _
+    · rw [← h.three]; exact three _ _ _ _
+  have g : ∀ a x y z w, c a x a y z w = 0 := fun a x y z w => by rw [h.gather, pair1]; simp
+  have g' : ∀ a x y z w, c a x z w a y = 0 := fun a x y z w => by rw [h.trade']; exact g _ _ _ _ _
+  have g2 : ∀ a x y z w, c z w a x a y = 0 := fun a x y z w => by rw [h.swap]; exact g' _ _ _ _ _
+  by_cases e1 : i = u
+  · subst e1; exact pair1 _ _ _ _ _
+  by_cases e2 : i = j
+  · subst e2; exact g _ _ _ _ _
+  by_cases e3 : i = v
+  · subst e3; rw [← h.two]; exact g _ _ _ _ _
+  by_cases e4 : u = j
+  · subst e4; rw [← h.one]; exact g _ _ _ _ _
+  by_cases e5 : u = v
+  · subst e5; rw [← h.one, ← h.two]; exact g _ _ _ _ _
+  by_cases e6 : j = v
+  · subst e6; rw [← h.swap]; exact pair1 _ _ _ _ _
+  have some : ∀ k i u j v : Fin 4, i ≠ u → i ≠ j → i ≠ v → u ≠ j → u ≠ v → j ≠ v →
+      k = i ∨ k = u ∨ k = j ∨ k = v := by decide
+  rcases some k i u j v e1 e2 e3 e4 e5 e6 with e | e | e | e <;> subst e
+  · exact g' _ _ _ _ _
+  · rw [← h.one]; exact g' _ _ _ _ _
+  · exact g2 _ _ _ _ _
+  · rw [← h.two]; exact g2 _ _ _ _ _
+
+theorem sub {d : Table} (h : c.Closed) (h' : d.Closed) :
+    Table.Closed (fun i u j v k l => c i u j v k l - d i u j v k l) where
+  one i u j v k l := by rw [h.one, h'.one]
+  two i u j v k l := by rw [h.two, h'.two]
+  three i u j v k l := by rw [h.three, h'.three]
+  round u j v x y z := by linarith [h.round u j v x y z, h'.round u j v x y z]
+  swap i u j v k l := by rw [h.swap, h'.swap]
+end Table.Closed
+
+/-- **Ten numbers decide.** Two rules that are symmetric, have two differences and do not feel relabelling are the same
+    once ten entries of their tables agree. No direction is treated as special or as alike. -/
+theorem ten_numbers_decide (c d : Table) (hc : c.Fair) (hd : d.Fair)
+    (same : ∀ i j k, i < j → j < k → c i i j j k k = d i i j j k k)
+    (mixed : ∀ i j k l, i < j → k < l → i ≠ k → i ≠ l → j ≠ k → j ≠ l → c i i j j k l = d i i j j k l) : c = d := by
+  have z := hc.closed.sub hd.closed
+  have sw := z.swap
+  have tr := z.trade'
+  have hh := z.three
+  have s' : ∀ i j k, i < j → j < k → c i i j j k k - d i i j j k k = 0 := fun i j k h1 h2 => sub_eq_zero.mpr (same i j k h1 h2)
+  have m' : ∀ i j k l, i < j → k < l → i ≠ k → i ≠ l → j ≠ k → j ≠ l → c i i j j k l - d i i j j k l = 0 :=
+    fun i j k l h1 h2 h3 h4 h5 h6 => sub_eq_zero.mpr (mixed i j k l h1 h2 h3 h4 h5 h6)
+  funext i u j v k l
+  refine sub_eq_zero.mp (z.zero (fun i j k h1 h2 h3 => ?_) (fun i j k l h1 h2 h3 h4 h5 h6 => ?_) i u j v k l)
+  · show c i i j j k k - d i i j j k k = 0
+    rcases lt_or_gt_of_ne h1 with a | a <;> rcases lt_or_gt_of_ne h2 with b | b <;> rcases lt_or_gt_of_ne h3 with e | e
+    · exact s' _ _ _ a e
+    · rw [← tr]; exact s' _ _ _ b e
+    · exact absurd (a.trans e) b.not_gt
+    · rw [← tr, ← sw]; exact s' _ _ _ b a
+    · rw [← sw]; exact s' _ _ _ a b
+    · exact absurd (b.trans e) a.not_gt
+    · rw [← sw, ← tr]; exact s' _ _ _ e b
+    · rw [← sw, ← tr, ← sw]; exact s' _ _ _ e a
+  · show c i i j j k l - d i i j j k l = 0
+    rcases lt_or_gt_of_ne h1 with a | a <;> rcases lt_or_gt_of_ne h6 with b | b
+    · exact m' _ _ _ _ a b h2 h3 h4 h5
+    · rw [← hh]; exact m' _ _ _ _ a b h3 h2 h5 h4
+    · rw [← sw]; exact m' _ _ _ _ a b h4 h5 h2 h3
+    · rw [← sw, ← hh]; exact m' _ _ _ _ a b h5 h4 h3 h2
+
+/-- Einstein's linear rule as a table. -/
+noncomputable def einsteinTable : Table := fun i u j v k l =>
+  eta k l * (eta i j * eta u v + eta i v * eta u j) / 4
+    - ((eta i k * eta j l + eta i l * eta j k) * eta u v + (eta i k * eta v l + eta i l * eta v k) * eta u j
+      + (eta u k * eta j l + eta u l * eta j k) * eta i v + (eta u k * eta v l + eta u l * eta v k) * eta i j) / 8
+    + (eta i u * (eta j k * eta v l + eta j l * eta v k) + eta j v * (eta i k * eta u l + eta i l * eta u k)) / 4
+    - eta k l * eta i u * eta j v / 2
+
+theorem eta_symm (i j : Fin 4) : eta i j = eta j i := by
+  by_cases h : i = j
+  · rw [h]
+  · simp [eta, h, Ne.symm h]
+
+/-- The table does the work of Einstein's linear rule. -/
+theorem einsteinTable_cost (p : Fin 4 → ℝ) (f g : Fin 4 → Fin 4 → ℝ) (hf : ∀ i j, f i j = f j i)
+    (hg : ∀ i j, g i j = g j i) : einsteinTable.cost p f g = pair f (einstein.op p g) := by
+  have e : ∀ i j, eta i j = if i = j then sgn i else 0 := fun _ _ => rfl
+  simp only [Table.cost, einsteinTable, e, add_mul, sub_mul, mul_add, div_eq_mul_inv, mul_ite, ite_mul, mul_zero, zero_mul,
+    Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq,
+    Finset.mem_univ, ite_true]
+  simp only [pair, Rule.op, einstein, mdot, mdiv, mtrace, e, Fin.sum_univ_four, hf 1 0, hf 2 0, hf 3 0, hf 2 1,
+    hf 3 1, hf 3 2, hg 1 0, hg 2 0, hg 3 0, hg 2 1, hg 3 1, hg 3 2]
+  simp [sgn]
+  ring
+
+theorem einsteinTable_fair : einsteinTable.Fair where
+  one i u j v k l := by simp only [einsteinTable, eta_symm u i]; ring
+  two i u j v k l := by simp only [einsteinTable, eta_symm v j]; ring
+  three i u j v k l := by simp only [einsteinTable, eta_symm l k]; ring
+  symm p f g hf hg := by
+    rw [einsteinTable_cost p f g hf hg, einsteinTable_cost p g f hg hf]
+    simp only [pair, Rule.op, einstein, mdot, mdiv, mtrace, eta, Fin.sum_univ_four, hf 1 0, hf 2 0, hf 3 0, hf 2 1,
+      hf 3 1, hf 3 2, hg 1 0, hg 2 0, hg 3 0, hg 2 1, hg 3 1, hg 3 2]
+    simp [sgn]
+    ring
+  blind p ξ g hg := by
+    have r : ∀ i j, relabel p ξ i j = relabel p ξ j i := fun i j => by simp only [relabel]; ring
+    have s : einsteinTable.cost p (relabel p ξ) g = einsteinTable.cost p g (relabel p ξ) := by
+      rw [einsteinTable_cost _ _ _ r hg, einsteinTable_cost _ _ _ hg r]
+      simp only [pair, Rule.op, einstein, mdot, mdiv, mtrace, eta, Fin.sum_univ_four, hg 1 0, hg 2 0, hg 3 0, hg 2 1,
+        hg 3 1, hg 3 2, relabel]
+      simp [sgn]
+      ring
+    rw [s, einsteinTable_cost _ _ _ hg r]
+    simp [pair, einstein_relabel]
+
+/-- **Einstein's rule without treating directions alike.** A rule with two differences that is symmetric and does not
+    feel relabelling is Einstein's linear rule times a strength s as soon as ten entries of its table say so: one for
+    each choice of three directions, one for each pair of directions. -/
+theorem einstein_from_ten (c : Table) (hc : c.Fair) (s : ℝ)
+    (same : ∀ i j k, i < j → j < k → c i i j j k k = -(s / 2) * (sgn i * sgn j * sgn k))
+    (mixed : ∀ i j k l, i < j → k < l → i ≠ k → i ≠ l → j ≠ k → j ≠ l → c i i j j k l = 0) (p : Fin 4 → ℝ)
+    (f g : Fin 4 → Fin 4 → ℝ) (hf : ∀ i j, f i j = f j i) (hg : ∀ i j, g i j = g j i) :
+    c.cost p f g = s * pair f (einstein.op p g) := by
+  let d : Table := fun i u j v k l => s * einsteinTable i u j v k l
+  have cost : ∀ p f g, d.cost p f g = s * einsteinTable.cost p f g := fun p f g => by
+    simp only [d, Table.cost, Finset.mul_sum, mul_assoc]
+  have hd : d.Fair := {
+    one := fun i u j v k l => congrArg (s * ·) (einsteinTable_fair.one i u j v k l)
+    two := fun i u j v k l => congrArg (s * ·) (einsteinTable_fair.two i u j v k l)
+    three := fun i u j v k l => congrArg (s * ·) (einsteinTable_fair.three i u j v k l)
+    symm := fun p f g hf hg => by rw [cost, cost, einsteinTable_fair.symm p f g hf hg]
+    blind := fun p ξ g hg => by rw [cost, einsteinTable_fair.blind p ξ g hg, mul_zero] }
+  have e : c = d := by
+    refine ten_numbers_decide c d hc hd (fun i j k h1 h2 => ?_) (fun i j k l h1 h2 h3 h4 h5 h6 => ?_)
+    · rw [same i j k h1 h2]
+      have a := h1.ne; have b := h2.ne; have e := (h1.trans h2).ne
+      simp [d, einsteinTable, eta, a, b, e]; ring
+    · rw [mixed i j k l h1 h2 h3 h4 h5 h6]
+      simp [d, einsteinTable, eta, h1.ne, h2.ne, h3, h4, h5, h6]
+  rw [e, cost, einsteinTable_cost p f g hf hg]
+
+/-- The sign of an order of four directions, as a formula. -/
+noncomputable def order (d i j k : Fin 4) : ℝ :=
+  let n : Fin 4 → ℝ := fun a => (a.val : ℝ)
+  (n i - n d) * (n j - n d) * (n k - n d) * (n j - n i) * (n k - n i) * (n k - n j) / 12
+
+theorem order_12 (d i j k : Fin 4) : order d j i k = -order d i j k := by simp only [order]; ring
+theorem order_13 (d i j k : Fin 4) : order d k j i = -order d i j k := by simp only [order]; ring
+
+/-- The rule whose background geometry has the ten numbers M. -/
+noncomputable def bentTable (M : Fin 4 → Fin 4 → ℝ) : Table := fun i u j v k l => ∑ d, ∑ e, M d e / 8 *
+  (order d i j k * order e u v l + order d u j k * order e i v l + order d i v k * order e u j l +
+    order d i j l * order e u v k + order d u v k * order e i j l + order d u j l * order e i v k +
+    order d i v l * order e u j k + order d u v l * order e i j k)
+
+theorem bent_closed (M : Fin 4 → Fin 4 → ℝ) : (bentTable M).Closed where
+  one i u j v k l := Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun e _ => by ring
+  two i u j v k l := Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun e _ => by ring
+  three i u j v k l := Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun e _ => by ring
+  round u j v x y z := by
+    simp only [bentTable, ← Finset.sum_add_distrib]
+    refine Finset.sum_eq_zero fun d _ => Finset.sum_eq_zero fun e _ => ?_
+    simp only [fun d a => order_13 d x a y, fun d a => order_13 d x a z, fun d a => order_13 d y a z]
+    ring
+  swap i u j v k l := Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun e _ => by
+    simp only [fun d a => order_12 d i j a, fun d a => order_12 d i v a, fun d a => order_12 d u j a,
+      fun d a => order_12 d u v a]
+    ring
+
+/-- A table that is closed gives a fair rule. -/
+theorem Table.Closed.fair {c : Table} (h : c.Closed) : c.Fair where
+  one := h.one
+  two := h.two
+  three := h.three
+  symm p f g _ _ := by
+    have t := Finset.sum_comm (s := Finset.univ) (t := Finset.univ) (f := fun x y : Fin 4 × Fin 4 =>
+      ∑ k, ∑ l, c x.1 x.2 y.1 y.2 k l * f x.1 x.2 * g y.1 y.2 * p k * p l)
+    simp only [Fintype.sum_prod_type] at t
+    rw [Table.cost, Table.cost, t]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun j _ =>
+      Finset.sum_congr rfl fun v _ => Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
+    rw [h.swap]; ring
+  blind p ξ g _ := by
+    have inner : ∀ u j v, ∑ i, ∑ k, ∑ l, c i u j v k l * p i * p k * p l = 0 := fun u j v => by
+      set G : Fin 4 → Fin 4 → Fin 4 → ℝ := fun i k l => c i u j v k l * p i * p k * p l with hG
+      have g1 : ∑ i, ∑ k, ∑ l, G k i l = ∑ i, ∑ k, ∑ l, G i k l := Finset.sum_comm
+      have g2 : ∑ i, ∑ k, ∑ l, G l i k = ∑ i, ∑ k, ∑ l, G i k l := by
+        rw [← g1]
+        rw [Finset.sum_congr rfl fun i _ => Finset.sum_comm]
+      have z : ∑ i, ∑ k, ∑ l, (G i k l + G k i l + G l i k) = 0 :=
+        Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun k _ => Finset.sum_eq_zero fun l _ => by
+          simp only [hG]; linear_combination p i * p k * p l * h.round u j v i k l
+      simp only [Finset.sum_add_distrib] at z
+      rw [g1, g2] at z
+      linarith
+    have half : ∀ ξ' : Fin 4 → ℝ, ∑ i, ∑ u, ∑ j, ∑ v, ∑ k, ∑ l, c i u j v k l * (p i * ξ' u) * g j v * p k * p l = 0 :=
+      fun ξ' => by
+        rw [Finset.sum_comm]
+        refine Finset.sum_eq_zero fun u _ => ?_
+        rw [Finset.sum_comm]
+        refine Finset.sum_eq_zero fun j _ => ?_
+        rw [Finset.sum_comm]
+        refine Finset.sum_eq_zero fun v _ => ?_
+        have := congrArg (ξ' u * g j v * ·) (inner u j v)
+        simp only [Finset.mul_sum, mul_zero] at this
+        rw [← this]
+        exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by ring
+    have other : ∑ i, ∑ u, ∑ j, ∑ v, ∑ k, ∑ l, c i u j v k l * (p u * ξ i) * g j v * p k * p l = 0 := by
+      rw [Finset.sum_comm, ← half ξ]
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun j _ =>
+        Finset.sum_congr rfl fun v _ => Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
+      rw [h.one]
+    simp only [Table.cost, relabel, mul_add, add_mul, Finset.sum_add_distrib]
+    rw [half, other, add_zero]
+
+/-- The ten entries of the rule with background M are the ten numbers M, whatever they are. -/
+theorem bent_entries (M : Fin 4 → Fin 4 → ℝ) (hM : ∀ d e, M d e = M e d) :
+    bentTable M 1 1 2 2 3 3 = M 0 0 ∧ bentTable M 0 0 2 2 3 3 = M 1 1 ∧ bentTable M 0 0 1 1 3 3 = M 2 2 ∧
+    bentTable M 0 0 1 1 2 2 = M 3 3 ∧ bentTable M 2 2 3 3 0 1 = -M 0 1 ∧ bentTable M 1 1 3 3 0 2 = -M 0 2 ∧
+    bentTable M 1 1 2 2 0 3 = -M 0 3 ∧ bentTable M 0 0 3 3 1 2 = -M 1 2 ∧ bentTable M 0 0 2 2 1 3 = -M 1 3 ∧
+    bentTable M 0 0 1 1 2 3 = -M 2 3 := by
+  have := hM 1 0; have := hM 2 0; have := hM 3 0; have := hM 2 1; have := hM 3 1; have := hM 3 2
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp [bentTable, Fin.sum_univ_four, order] <;> linarith
+
+/-- **Every such rule is Einstein's for some flat background.** Symmetry, two differences and blindness to relabelling
+    leave exactly ten numbers open, and they are the background geometry M. -/
+theorem background_forced (c : Table) (hc : c.Fair) :
+    ∃ M : Fin 4 → Fin 4 → ℝ, (∀ d e, M d e = M e d) ∧ c = bentTable M := by
+  let M : Fin 4 → Fin 4 → ℝ := ![![c 1 1 2 2 3 3, -c 2 2 3 3 0 1, -c 1 1 3 3 0 2, -c 1 1 2 2 0 3],
+    ![-c 2 2 3 3 0 1, c 0 0 2 2 3 3, -c 0 0 3 3 1 2, -c 0 0 2 2 1 3],
+    ![-c 1 1 3 3 0 2, -c 0 0 3 3 1 2, c 0 0 1 1 3 3, -c 0 0 1 1 2 3],
+    ![-c 1 1 2 2 0 3, -c 0 0 2 2 1 3, -c 0 0 1 1 2 3, c 0 0 1 1 2 2]]
+  have hM : ∀ d e, M d e = M e d := by intro d e; fin_cases d <;> fin_cases e <;> rfl
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩ := bent_entries M hM
+  refine ⟨M, hM, ten_numbers_decide c _ hc (bent_closed M).fair ?_ ?_⟩
+  · intro i j k h1' h2'
+    fin_cases i <;> fin_cases j <;> try exact absurd h1' (by decide)
+    all_goals fin_cases k <;> try exact absurd h2' (by decide)
+    · exact h4.symm
+    · exact h3.symm
+    · exact h2.symm
+    · exact h1.symm
+  · intro i j k l a b e1 e2 e3 e4
+    fin_cases i <;> fin_cases j <;> try exact absurd a (by decide)
+    all_goals fin_cases k <;> fin_cases l <;> try first
+      | exact absurd b (by decide) | exact absurd rfl e1 | exact absurd rfl e2 | exact absurd rfl e3 | exact absurd rfl e4
+    · exact (neg_neg _).symm.trans h10.symm
+    · exact (neg_neg _).symm.trans h9.symm
+    · exact (neg_neg _).symm.trans h8.symm
+    · exact (neg_neg _).symm.trans h7.symm
+    · exact (neg_neg _).symm.trans h6.symm
+    · exact (neg_neg _).symm.trans h5.symm
+
+/-- **Invisibility and symmetry alone do not give Einstein's rule.** There is a symmetric rule with two differences
+    that does not feel relabelling and is no multiple of Einstein's. So the geometry M of the truss has to be worked
+    out, not assumed. -/
+theorem background_is_open : ∃ c : Table, c.Fair ∧ ∀ s : ℝ, c ≠ fun i u j v k l => s * einsteinTable i u j v k l := by
+  let M : Fin 4 → Fin 4 → ℝ := fun d e => if d = 3 ∧ e = 3 then 1 else 0
+  obtain ⟨h1, -, -, h4, -⟩ := bent_entries M (fun d e => by simp only [M, and_comm])
+  refine ⟨bentTable M, (bent_closed M).fair, fun s h => ?_⟩
+  rw [h] at h1 h4
+  simp [einsteinTable, eta, sgn, M] at h1 h4
+  simp [h1] at h4
+end TenNumbers
+
+end NearFlat
+
+/-! ## §107 Black holes and the expanding universe
+
+Earlier sections borrow formulas from general relativity: the horizon radius (§12), Friedmann's equations (§17), and the
+potentials for light and orbits (§47). Here they are derived from Einstein's equations, with the curvature defined in §101.
+
+* A universe that expands evenly obeys Einstein's equations exactly when Friedmann's equations hold:
+  `friedmann_iff_einstein`. Energy is then kept (`fluid_thins`), and the growth laws of §17 follow (`growth_exponent`).
+* Black holes solve the equations with no matter (`black_hole`), also at the horizon (`black_hole_falling`), and no other
+  round solution exists (`birkhoff`).
+* The orbit potentials follow from free fall (`orbitV_derived`, `photonV_derived`), and so do Kepler's law and the photon
+  sphere (`circle_falls`, `light_circles`).
+
+What is not covered. Angles θ with sin θ = 0 are left out, because these coordinates break down there, and so is the
+centre r = 0. Spinning and charged holes are not treated. Orbits are followed outside or inside the horizon, not
+across it. -/
+
+namespace SmoothLimit.HolesAndCosmos
+open Filter Topology
+
+/-! ### Curvature at a point, by plain arithmetic -/
+
+/-- How straight lines bend at a point, from the inverse metric H and the metric's slopes Q there. -/
+noncomputable def bendAt (H : Fin 4 → Fin 4 → ℝ) (Q : Fin 4 → Fin 4 → Fin 4 → ℝ) (k i j : Fin 4) : ℝ :=
+  ∑ l, H k l * ((Q l j i + Q l i j - Q i j l) / 2)
+
+/-- The slope along m of that bending; R holds the metric's second slopes. -/
+noncomputable def bendSlope (H : Fin 4 → Fin 4 → ℝ) (Q : Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (R : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ) (m k i j : Fin 4) : ℝ :=
+  ∑ l, H k l * ((R l j m i + R l i m j - R i j m l) / 2 - ∑ b, Q l b m * bendAt H Q b i j)
+
+/-- Ricci's curvature, by plain arithmetic from the metric's first and second slopes at one point. -/
+noncomputable def ricciAt (H : Fin 4 → Fin 4 → ℝ) (Q : Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (R : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ) (i j : Fin 4) : ℝ :=
+  ∑ k, (bendSlope H Q R k k i j - bendSlope H Q R j k i k)
+    + ∑ k, ∑ l, (bendAt H Q k k l * bendAt H Q l i j - bendAt H Q k j l * bendAt H Q l i k)
+
+/-- A smooth function has a slope everywhere nearby. -/
+theorem near_diff {f : Smooth → ℝ} {x : Smooth} (hf : ContDiffAt ℝ 2 f x) : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ f y :=
+  (hf.eventually (by simp)).mono fun _ h => h.differentiableAt (by norm_num)
+
+theorem slope_diff {f : Smooth → ℝ} {x : Smooth} (hf : ContDiffAt ℝ 2 f x) (k : Fin 4) :
+    DifferentiableAt ℝ (slope k f) x :=
+  ((hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).clm_apply (differentiableAt_const _)
+
+theorem slope_slope {f : Smooth → ℝ} {x : Smooth} (hf : ContDiffAt ℝ 2 f x) (k l : Fin 4) :
+    slope l (slope k f) x = d2 l k f x := by
+  have := ((hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).hasFDerivAt.clm_apply
+    (hasFDerivAt_const (Pi.single k (1 : ℝ) : Smooth) x)
+  rw [slope, show slope k f = fun y => fderiv ℝ f y (Pi.single k 1) from rfl, this.fderiv]
+  simp [d2]
+
+theorem slope_congr {f h : Smooth → ℝ} {x : Smooth} (e : f =ᶠ[𝓝 x] h) (k : Fin 4) : slope k f x = slope k h x := by
+  rw [slope, slope, e.fderiv_eq]
+
+section general
+variable {g : Fin 4 → Fin 4 → Smooth → ℝ} {x : Smooth} {H : Fin 4 → Fin 4 → ℝ}
+
+/-- The inverse metric, known from one check at the point. -/
+theorem inverse_at (hH : Matrix.of H * (Matrix.of fun i j => g i j x) = 1) (k l : Fin 4) : inverse g k l x = H k l := by
+  rw [inverse, Matrix.inv_eq_left_inv hH]; rfl
+
+theorem det_ne (hH : Matrix.of H * (Matrix.of fun i j => g i j x) = 1) : (Matrix.of fun i j => g i j x).det ≠ 0 := by
+  intro h
+  have := congrArg Matrix.det hH
+  rw [Matrix.det_mul, h, mul_zero, Matrix.det_one] at this
+  exact zero_ne_one this
+
+/-- How the inverse metric changes from point to point. -/
+theorem inverse_slope (hg : ∀ i j, ContDiffAt ℝ 2 (g i j) x)
+    (hH : Matrix.of H * (Matrix.of fun i j => g i j x) = 1) (k l : Fin 4) :
+    DifferentiableAt ℝ (inverse g k l) x ∧
+      ∀ m, slope m (inverse g k l) x = -∑ a, ∑ b, H k a * slope m (g a b) x * H b l := by
+  have det0 := det_ne hH
+  have cm : ContinuousAt (fun y => Matrix.of fun i j => g i j y) x :=
+    continuousAt_pi.mpr fun i => continuousAt_pi.mpr fun j => (hg i j).continuousAt
+  have cd : ContinuousAt (fun y => (Matrix.of fun i j => g i j y).det) x :=
+    (Continuous.matrix_det continuous_id).continuousAt.comp cm
+  have cont : ∀ k l, ContinuousAt (inverse g k l) x := fun k l => by
+    have e : inverse g k l = fun y => ((Matrix.of fun i j => g i j y).det)⁻¹ *
+        (Matrix.of fun i j => g i j y).adjugate k l := by
+      funext y; rw [inverse, Matrix.inv_def]; simp
+    rw [e]
+    exact (cd.inv₀ det0).mul
+      (((Continuous.matrix_adjugate continuous_id).matrix_elem k l).continuousAt.comp cm)
+  have hH' : (Matrix.of fun i j => g i j x) * Matrix.of H = 1 := mul_eq_one_comm.mp hH
+  have key : inverse g k l =ᶠ[𝓝 x] fun y => H k l -
+      ∑ a, ∑ b, inverse g k a y * ((g a b y - g a b x) * H b l) := by
+    filter_upwards [cd.eventually_ne det0] with y hy
+    have u : (Matrix.of fun i j => g i j y)⁻¹ * (Matrix.of fun i j => g i j y) = 1 :=
+      Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hy)
+    have v : (Matrix.of fun i j => g i j y)⁻¹ = Matrix.of H - (Matrix.of fun i j => g i j y)⁻¹ *
+        (((Matrix.of fun i j => g i j y) - Matrix.of fun i j => g i j x) * Matrix.of H) := by
+      rw [Matrix.sub_mul, Matrix.mul_sub, hH', ← Matrix.mul_assoc, u, one_mul, mul_one]; abel
+    have w := congrFun (congrFun v k) l
+    simp only [Matrix.sub_apply, Matrix.mul_apply, Matrix.of_apply, Finset.mul_sum] at w
+    exact w
+  have d := HasFDerivAt.fun_sum (u := Finset.univ) fun a _ => HasFDerivAt.fun_sum (u := Finset.univ) fun b _ =>
+    slope_mul_zero (inverse g k a) (fun y => (g a b y - g a b x) * H b l) x (cont k a) (by simp)
+      ((((hg a b).differentiableAt (by norm_num)).sub_const _).mul_const _)
+  have d' := (d.const_sub (H k l)).congr_of_eventuallyEq key
+  refine ⟨d'.differentiableAt, fun m => ?_⟩
+  rw [slope, d'.fderiv]
+  simp only [neg_apply, sum_apply, smul_apply, smul_eq_mul]
+  congr 1
+  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+  rw [fderiv_mul_const (((hg a b).differentiableAt (by norm_num)).sub_const _), fderiv_sub_const, inverse_at hH]
+  simp only [smul_apply, smul_eq_mul, slope]; ring
+
+/-- **Curvature by plain arithmetic.** At any point of any smooth spacetime, Ricci's curvature is a finite sum built from
+    the metric's inverse, its slopes and its second slopes at that point. -/
+theorem ricci_at (hg : ∀ i j, ContDiffAt ℝ 2 (g i j) x) (hH : Matrix.of H * (Matrix.of fun i j => g i j x) = 1)
+    (i j : Fin 4) :
+    ricci g i j x = ricciAt H (fun i j k => slope k (g i j) x) (fun i j k l => d2 k l (g i j) x) i j := by
+  have gam : ∀ k i j, christoffel g k i j x = bendAt H (fun i j k => slope k (g i j) x) k i j := fun k i j => by
+    simp only [christoffel, bendAt, inverse_at hH]
+  have dgam : ∀ m k i j, slope m (christoffel g k i j) x
+      = bendSlope H (fun i j k => slope k (g i j) x) (fun i j k l => d2 k l (g i j) x) m k i j := fun m k i j => by
+    have inner : ∀ l, HasFDerivAt (fun y => (slope i (g l j) y + slope j (g l i) y - slope l (g i j) y) / 2)
+        ((1 / 2 : ℝ) • (fderiv ℝ (slope i (g l j)) x + fderiv ℝ (slope j (g l i)) x - fderiv ℝ (slope l (g i j)) x)) x :=
+      fun l => by
+        have := (((slope_diff (hg l j) i).hasFDerivAt.fun_add (slope_diff (hg l i) j).hasFDerivAt).fun_sub
+          (slope_diff (hg i j) l).hasFDerivAt).const_mul (1 / 2 : ℝ)
+        refine this.congr_of_eventuallyEq (Eventually.of_forall fun y => ?_)
+        simp only; ring
+    have h := HasFDerivAt.fun_sum (u := Finset.univ) fun l _ =>
+      (inverse_slope hg hH k l).1.hasFDerivAt.fun_mul (inner l)
+    have s : ∀ l, fderiv ℝ (inverse g k l) x (Pi.single m 1) = -∑ a, ∑ b, H k a * slope m (g a b) x * H b l :=
+      fun l => (inverse_slope hg hH k l).2 m
+    have t : ∀ (f : Smooth → ℝ) n, ContDiffAt ℝ 2 f x → fderiv ℝ (slope n f) x (Pi.single m 1) = d2 m n f x :=
+      fun f n hf => slope_slope hf n m
+    rw [slope, show christoffel g k i j = fun y => ∑ l, inverse g k l y *
+      ((slope i (g l j) y + slope j (g l i) y - slope l (g i j) y) / 2) from rfl, h.fderiv]
+    simp only [sum_apply, add_apply, sub_apply, smul_apply, smul_eq_mul, s, t _ _ (hg _ _), inverse_at hH]
+    simp only [bendSlope, bendAt, Fin.sum_univ_four]
+    ring
+  simp only [ricci, gam, dgam, ricciAt]
+
+theorem einstein_at (hH : Matrix.of H * (Matrix.of fun i j => g i j x) = 1) (i j : Fin 4) :
+    einstein g i j x = ricci g i j x - g i j x / 2 * ∑ k, ∑ l, H k l * ricci g k l x := by
+  simp only [einstein, inverse_at hH]
+end general
+
+/-! ### Slopes of simple functions -/
+
+/-- Slopes of a function of one coordinate. -/
+theorem slope_one {u : ℝ → ℝ} {c : Fin 4} {x : Smooth} (hu : DifferentiableAt ℝ u (x c)) (k : Fin 4) :
+    slope k (fun y => u (y c)) x = if k = c then deriv u (x c) else 0 := by
+  have p := (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) c).hasFDerivAt (x := x)
+  have := hu.hasDerivAt.comp_hasFDerivAt x p
+  rw [slope, show (fun y : Smooth => u (y c)) = u ∘ (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) c) from rfl,
+    this.fderiv]
+  simp [Pi.single_apply, eq_comm]
+
+theorem contDiff_one {u : ℝ → ℝ} {c : Fin 4} {x : Smooth} (hu : ContDiffAt ℝ 2 u (x c)) :
+    ContDiffAt ℝ 2 (fun y : Smooth => u (y c)) x :=
+  hu.comp x (show ContDiffAt ℝ 2 (fun y : Smooth => y c) x by fun_prop)
+
+theorem d2_one {u : ℝ → ℝ} {c : Fin 4} {x : Smooth} (hu : ContDiffAt ℝ 2 u (x c)) (k l : Fin 4) :
+    d2 k l (fun y => u (y c)) x = if k = c ∧ l = c then deriv (deriv u) (x c) else 0 := by
+  have near : ∀ᶠ y : Smooth in 𝓝 x, DifferentiableAt ℝ u (y c) :=
+    (continuous_apply c).continuousAt.eventually
+      ((hu.eventually (by simp)).mono fun _ h => h.differentiableAt (by norm_num))
+  rw [← slope_slope (contDiff_one hu)]
+  by_cases e : l = c
+  · have q : slope l (fun y => u (y c)) =ᶠ[𝓝 x] fun y => deriv u (y c) := by
+      filter_upwards [near] with y hy; rw [slope_one hy, ite_eq_left e]
+    have du : DifferentiableAt ℝ (deriv u) (x c) := by
+      have := ((hu.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).clm_apply
+        (differentiableAt_const (1 : ℝ))
+      simpa only [fderiv_apply_one_eq_deriv] using this
+    rw [slope_congr q, slope_one du]; simp [e]
+  · have q : slope l (fun y => u (y c)) =ᶠ[𝓝 x] fun _ => 0 := by
+      filter_upwards [near] with y hy; rw [slope_one hy, ite_eq_right e]
+    rw [slope_congr q]; simp [slope, e]
+
+theorem slope_mul {f h : Smooth → ℝ} {x : Smooth} (hf : DifferentiableAt ℝ f x) (hh : DifferentiableAt ℝ h x) (k : Fin 4) :
+    slope k (fun y => f y * h y) x = f x * slope k h x + slope k f x * h x := by
+  rw [slope, fderiv_fun_mul hf hh]; simp [slope, mul_comm]
+
+theorem d2_mul {f h : Smooth → ℝ} {x : Smooth} (hf : ContDiffAt ℝ 2 f x) (hh : ContDiffAt ℝ 2 h x) (k l : Fin 4) :
+    d2 k l (fun y => f y * h y) x
+      = f x * d2 k l h x + slope k f x * slope l h x + slope l f x * slope k h x + d2 k l f x * h x := by
+  have q : slope l (fun y => f y * h y) =ᶠ[𝓝 x] fun y => f y * slope l h y + slope l f y * h y := by
+    filter_upwards [near_diff hf, near_diff hh] with y a b; exact slope_mul a b l
+  have a := hf.differentiableAt (by norm_num)
+  have b := hh.differentiableAt (by norm_num)
+  have add : ∀ p q : Smooth → ℝ, DifferentiableAt ℝ p x → DifferentiableAt ℝ q x →
+      slope k (fun y => p y + q y) x = slope k p x + slope k q x := fun p q hp hq => by
+    rw [slope, fderiv_fun_add hp hq]; rfl
+  rw [← slope_slope (hf.mul hh), slope_congr q, add _ _ (a.fun_mul (slope_diff hh l)) ((slope_diff hf l).fun_mul b),
+    slope_mul a (slope_diff hh l), slope_mul (slope_diff hf l) b, slope_slope hf, slope_slope hh]
+  ring
+
+theorem d2_comm {f : Smooth → ℝ} {x : Smooth} (hf : ContDiffAt ℝ 2 f x) (k l : Fin 4) : d2 k l f x = d2 l k f x :=
+  (hf.isSymmSndFDerivAt (by simp)) _ _
+
+theorem slope_neg (f : Smooth → ℝ) (x : Smooth) (k : Fin 4) : slope k (fun y => -f y) x = -slope k f x := by
+  rw [slope, fderiv_fun_neg]; rfl
+
+theorem d2_neg (f : Smooth → ℝ) (x : Smooth) (k l : Fin 4) : d2 k l (fun y => -f y) x = -d2 k l f x := by
+  rw [d2, show fderiv ℝ (fun y => -f y) = fun y => -fderiv ℝ f y from funext fun y => fderiv_fun_neg, fderiv_fun_neg]; rfl
+
+theorem slope_const (c : ℝ) (x : Smooth) (k : Fin 4) : slope k (fun _ => c) x = 0 := by simp [slope]
+
+theorem d2_const (c : ℝ) (x : Smooth) (k l : Fin 4) : d2 k l (fun _ => c) x = 0 := by
+  rw [d2, show fderiv ℝ (fun _ : Smooth => c) = fun _ => 0 from funext fun y => by simp]; simp
+
+/-- A metric with no cross terms: q i is the squared length of one step along i. -/
+def diagonal (q : Fin 4 → Smooth → ℝ) (i j : Fin 4) (y : Smooth) : ℝ := if i = j then q i y else 0
+
+section diag
+variable {q : Fin 4 → Smooth → ℝ} {x : Smooth}
+
+theorem diagonal_slope (i j k : Fin 4) : slope k (diagonal q i j) x = if i = j then slope k (q i) x else 0 := by
+  by_cases e : i = j
+  · rw [show diagonal q i j = q i from funext fun y => ite_eq_left e, ite_eq_left e]
+  · rw [show diagonal q i j = fun _ => 0 from funext fun y => ite_eq_right e, ite_eq_right e, slope_const]
+
+theorem diagonal_d2 (i j k l : Fin 4) : d2 k l (diagonal q i j) x = if i = j then d2 k l (q i) x else 0 := by
+  by_cases e : i = j
+  · rw [show diagonal q i j = q i from funext fun y => ite_eq_left e, ite_eq_left e]
+  · rw [show diagonal q i j = fun _ => 0 from funext fun y => ite_eq_right e, ite_eq_right e, d2_const]
+
+theorem diagonal_smooth (hq : ∀ i, ContDiffAt ℝ 2 (q i) x) (i j : Fin 4) : ContDiffAt ℝ 2 (diagonal q i j) x := by
+  by_cases e : i = j
+  · rw [show diagonal q i j = q i from funext fun y => ite_eq_left e]; exact hq i
+  · rw [show diagonal q i j = fun _ => 0 from funext fun y => ite_eq_right e]; exact contDiffAt_const
+
+theorem diagonal_inverse (h0 : ∀ i, q i x ≠ 0) :
+    (Matrix.of fun i j => if i = j then (q i x)⁻¹ else 0) * (Matrix.of fun i j => diagonal q i j x) = 1 := by
+  have a : (Matrix.of fun i j => if i = j then (q i x)⁻¹ else 0) = Matrix.diagonal fun i => (q i x)⁻¹ := by
+    ext i j; simp [Matrix.diagonal_apply]
+  have b : (Matrix.of fun i j => diagonal q i j x) = Matrix.diagonal fun i => q i x := by
+    ext i j; simp [Matrix.diagonal_apply, diagonal]
+  rw [a, b, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+  exact congrArg _ (funext fun i => inv_mul_cancel₀ (h0 i))
+
+/-- The bending, for a metric with no cross terms. -/
+noncomputable def diagBend (v : Fin 4 → ℝ) (Q : Fin 4 → Fin 4 → ℝ) (k i j : Fin 4) : ℝ :=
+  ((if k = j then Q k i else 0) + (if k = i then Q k j else 0) - if i = j then Q i k else 0) / (2 * v k)
+
+/-- Its slope along m. -/
+noncomputable def diagBendSlope (v : Fin 4 → ℝ) (Q : Fin 4 → Fin 4 → ℝ) (R : Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (m k i j : Fin 4) : ℝ :=
+  ((if k = j then R k m i else 0) + (if k = i then R k m j else 0) - if i = j then R i m k else 0) / (2 * v k)
+    - Q k m * diagBend v Q k i j / v k
+
+/-- Ricci's curvature for a metric with no cross terms. -/
+theorem ricci_diagonal (hq : ∀ i, ContDiffAt ℝ 2 (q i) x) (h0 : ∀ i, q i x ≠ 0) {v : Fin 4 → ℝ}
+    {Q : Fin 4 → Fin 4 → ℝ} {R : Fin 4 → Fin 4 → Fin 4 → ℝ} (hv : ∀ i, q i x = v i)
+    (hQ : ∀ i k, slope k (q i) x = Q i k) (hR : ∀ i k l, d2 k l (q i) x = R i k l) (i j : Fin 4) :
+    ricci (diagonal q) i j x = ∑ k, (diagBendSlope v Q R k k i j - diagBendSlope v Q R j k i k)
+      + ∑ k, ∑ l, (diagBend v Q k k l * diagBend v Q l i j - diagBend v Q k j l * diagBend v Q l i k) := by
+  have b : ∀ k i j, bendAt (fun i j => if i = j then (q i x)⁻¹ else 0)
+      (fun i j k => slope k (diagonal q i j) x) k i j = diagBend v Q k i j := fun k i j => by
+    simp only [bendAt, diagonal_slope, hQ, hv, diagBend, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
+    rw [mul_comm (2 : ℝ), ← div_div, div_right_comm, inv_mul_eq_div]
+  have c : ∀ m k i j, bendSlope (fun i j => if i = j then (q i x)⁻¹ else 0)
+      (fun i j k => slope k (diagonal q i j) x) (fun i j k l => d2 k l (diagonal q i j) x) m k i j
+      = diagBendSlope v Q R m k i j := fun m k i j => by
+    simp only [bendSlope, b]
+    simp only [diagonal_slope, diagonal_d2, hQ, hR, hv, diagBendSlope, ite_mul, zero_mul,
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
+    rw [mul_sub, inv_mul_eq_div, inv_mul_eq_div, div_div]
+  rw [ricci_at (diagonal_smooth hq) (diagonal_inverse h0)]
+  simp only [ricciAt, b, c]
+
+theorem einstein_diagonal (h0 : ∀ i, q i x ≠ 0) (i j : Fin 4) :
+    einstein (diagonal q) i j x
+      = ricci (diagonal q) i j x - diagonal q i j x / 2 * ∑ k, ricci (diagonal q) k k x / q k x := by
+  rw [einstein_at (diagonal_inverse h0)]
+  simp only [ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true, inv_mul_eq_div]
+end diag
+
+/-! ### Expanding universe -/
+
+/-- An expanding universe: space stretches by a(t), the same in every place and direction; t is direction 0. -/
+def expanding (a : ℝ → ℝ) : Fin 4 → Fin 4 → Smooth → ℝ :=
+  diagonal fun i y => if i = 0 then -1 else a (y 0) ^ 2
+
+section cosmos
+variable {a : ℝ → ℝ} {x : Smooth}
+
+theorem expanding_ricci (ha : ContDiffAt ℝ 2 a (x 0)) (h0 : a (x 0) ≠ 0) (i j : Fin 4) :
+    ricci (expanding a) i j x = if i = j then (if i = 0 then -3 * deriv (deriv a) (x 0) / a (x 0)
+      else a (x 0) * deriv (deriv a) (x 0) + 2 * deriv a (x 0) ^ 2) else 0 := by
+  have c := contDiff_one (c := 0) ha
+  have da := ha.differentiableAt (by norm_num)
+  have dc := c.differentiableAt (by norm_num)
+  rw [expanding, ricci_diagonal (v := fun i => if i = 0 then -1 else a (x 0) ^ 2)
+    (Q := fun i k => if i = 0 then 0 else if k = 0 then 2 * a (x 0) * deriv a (x 0) else 0)
+    (R := fun i k l => if i = 0 then 0 else if k = 0 ∧ l = 0 then
+      2 * (deriv a (x 0) ^ 2 + a (x 0) * deriv (deriv a) (x 0)) else 0)]
+  · fin_cases i <;> fin_cases j <;>
+      simp [diagBend, diagBendSlope, Fin.sum_univ_four] <;> field_simp <;> ring
+  · intro i; by_cases e : i = 0
+    · simp only [e, ite_true]; exact contDiffAt_const
+    · simp only [e, ite_false]; exact c.pow 2
+  · intro i; by_cases e : i = 0 <;> simp [e, h0]
+  · intro i; rfl
+  · intro i k; by_cases e : i = 0
+    · simp only [e, ite_true, slope_const]
+    · simp only [e, ite_false, pow_two]
+      rw [slope_mul dc dc, slope_one da]; split_ifs <;> ring
+  · intro i k l; by_cases e : i = 0
+    · simp only [e, ite_true, d2_const]
+    · simp only [e, ite_false, pow_two]
+      rw [d2_mul c c, slope_one da, slope_one da, d2_one ha]
+      by_cases e1 : k = 0 <;> by_cases e2 : l = 0 <;> simp [e1, e2]; ring
+
+/-- **Curvature of an expanding universe.** Along time it is 3 (a'/a)², along each direction of space it is
+    −(2 a a'' + a'²), and there are no cross terms. -/
+theorem expanding_einstein (ha : ContDiffAt ℝ 2 a (x 0)) (h0 : a (x 0) ≠ 0) (i j : Fin 4) :
+    einstein (expanding a) i j x = if i = j then (if i = 0 then 3 * (deriv a (x 0) / a (x 0)) ^ 2
+      else -(2 * a (x 0) * deriv (deriv a) (x 0) + deriv a (x 0) ^ 2)) else 0 := by
+  have n : ∀ i : Fin 4, (fun i (y : Smooth) => if i = 0 then -1 else a (y 0) ^ 2) i x ≠ 0 := fun i => by
+    by_cases e : i = 0 <;> simp [e, h0]
+  have r := expanding_ricci ha h0
+  rw [expanding] at r ⊢
+  rw [einstein_diagonal n]
+  simp only [r, Fin.sum_univ_four, diagonal]
+  by_cases e : i = j
+  · subst e
+    by_cases e' : i = 0
+    · subst e'; simp; field_simp; ring
+    · simp [e']; field_simp; ring
+  · simp [e]
+
+end cosmos
+
+/-! ### Round spacetimes -/
+
+/-- A round spacetime in coordinates (t, r, θ, φ): clocks run at rate √α, struts that point outward have squared
+    length β, and a sphere at r has area 4πr². -/
+noncomputable def spherical (α β : Smooth → ℝ) : Fin 4 → Fin 4 → Smooth → ℝ :=
+  diagonal ![fun y => -α y, β, fun y => y 1 ^ 2, fun y => y 1 ^ 2 * sin (y 2) ^ 2]
+
+/-- A field that is the same in every direction: near x it does not change with the angles θ and φ. -/
+def Round (f : Smooth → ℝ) (x : Smooth) : Prop := ∀ᶠ y in 𝓝 x, slope 2 f y = 0 ∧ slope 3 f y = 0
+
+theorem Round.d2_zero {f : Smooth → ℝ} {x : Smooth} (h : Round f x) (hf : ContDiffAt ℝ 2 f x) (k : Fin 4) :
+    d2 k 2 f x = 0 ∧ d2 k 3 f x = 0 ∧ d2 2 k f x = 0 ∧ d2 3 k f x = 0 := by
+  have a : d2 k 2 f x = 0 := by
+    rw [← slope_slope hf, slope_congr (h := fun _ => 0) (h.mono fun _ p => p.1), slope_const]
+  have b : d2 k 3 f x = 0 := by
+    rw [← slope_slope hf, slope_congr (h := fun _ => 0) (h.mono fun _ p => p.2), slope_const]
+  exact ⟨a, b, d2_comm hf 2 k ▸ a, d2_comm hf 3 k ▸ b⟩
+
+theorem sq_smooth (x : Smooth) : ContDiffAt ℝ 2 (fun y : Smooth => y 1 ^ 2) x :=
+  by fun_prop
+
+theorem sin_smooth (x : Smooth) : ContDiffAt ℝ 2 (fun y : Smooth => sin (y 2) ^ 2) x :=
+  by fun_prop
+
+theorem sq_slope (x : Smooth) (k : Fin 4) : slope k (fun y => y 1 ^ 2) x = if k = 1 then 2 * x 1 else 0 := by
+  rw [slope_one (u := fun t => t ^ 2) (by fun_prop)]; simp
+
+theorem sq_d2 (x : Smooth) (k l : Fin 4) : d2 k l (fun y => y 1 ^ 2) x = if k = 1 ∧ l = 1 then 2 else 0 := by
+  rw [d2_one (u := fun t => t ^ 2) (by fun_prop), show deriv (fun t : ℝ => t ^ 2) = fun t => 2 * t from
+    funext fun t => by simp]
+  simp
+
+theorem sin_sq_deriv : deriv (fun t => sin t ^ 2) = fun t => 2 * (sin t * cos t) :=
+  funext fun t => by rw [((hasDerivAt_sin t).fun_pow 2).deriv]; ring
+
+theorem sin_slope (x : Smooth) (k : Fin 4) :
+    slope k (fun y => sin (y 2) ^ 2) x = if k = 2 then 2 * (sin (x 2) * cos (x 2)) else 0 := by
+  rw [slope_one (u := fun t => sin t ^ 2) (by fun_prop), sin_sq_deriv]
+
+theorem sin_d2 (x : Smooth) (k l : Fin 4) :
+    d2 k l (fun y => sin (y 2) ^ 2) x = if k = 2 ∧ l = 2 then 2 * (cos (x 2) ^ 2 - sin (x 2) ^ 2) else 0 := by
+  rw [d2_one (u := fun t => sin t ^ 2) (by fun_prop), sin_sq_deriv,
+    (((hasDerivAt_sin (x 2)).fun_mul (hasDerivAt_cos (x 2))).const_mul 2).deriv]
+  congr 1; ring
+
+theorem cap_slope (x : Smooth) (k : Fin 4) : slope k (fun y => y 1 ^ 2 * sin (y 2) ^ 2) x =
+    ![0, 2 * x 1 * sin (x 2) ^ 2, 2 * x 1 ^ 2 * sin (x 2) * cos (x 2), 0] k := by
+  rw [slope_mul ((sq_smooth x).differentiableAt (by norm_num)) ((sin_smooth x).differentiableAt (by norm_num)),
+    sq_slope, sin_slope]
+  fin_cases k <;> simp; ring
+
+theorem cap_d2 (x : Smooth) (k l : Fin 4) : d2 k l (fun y => y 1 ^ 2 * sin (y 2) ^ 2) x =
+    ![![0, 0, 0, 0], ![0, 2 * sin (x 2) ^ 2, 4 * x 1 * sin (x 2) * cos (x 2), 0],
+      ![0, 4 * x 1 * sin (x 2) * cos (x 2), 2 * x 1 ^ 2 * (cos (x 2) ^ 2 - sin (x 2) ^ 2), 0], ![0, 0, 0, 0]] k l := by
+  rw [d2_mul (sq_smooth x) (sin_smooth x), sq_slope, sin_slope, sq_slope, sin_slope, sin_d2, sq_d2]
+  fin_cases k <;> fin_cases l <;> simp <;> ring
+
+/-- The bending in a round spacetime, listed out. -/
+theorem round_bend {a b r s : ℝ} (c a1 a2 b1 b2 : ℝ) (_ : a ≠ 0) (b0 : b ≠ 0) (r0 : r ≠ 0) (s0 : s ≠ 0) (k i j : Fin 4) :
+    diagBend ![-a, b, r ^ 2, r ^ 2 * s ^ 2] ![![-a1, -a2, 0, 0], ![b1, b2, 0, 0], ![0, 2 * r, 0, 0],
+      ![0, 2 * r * s ^ 2, 2 * r ^ 2 * s * c, 0]] k i j =
+    ![![![a1 / (2 * a), a2 / (2 * a), 0, 0], ![a2 / (2 * a), b1 / (2 * a), 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+      ![![a2 / (2 * b), b1 / (2 * b), 0, 0], ![b1 / (2 * b), b2 / (2 * b), 0, 0], ![0, 0, -r / b, 0],
+        ![0, 0, 0, -r * s ^ 2 / b]],
+      ![![0, 0, 0, 0], ![0, 0, 1 / r, 0], ![0, 1 / r, 0, 0], ![0, 0, 0, -s * c]],
+      ![![0, 0, 0, 0], ![0, 0, 0, 1 / r], ![0, 0, 0, c / s], ![0, 1 / r, c / s, 0]]] k i j := by
+  fin_cases k <;> fin_cases i <;> fin_cases j <;> simp [diagBend] <;> field_simp
+
+/-- Ricci's curvature in a round spacetime, as plain arithmetic. -/
+theorem round_arith {a b r s c : ℝ} (a1 a2 a3 a4 a5 b1 b2 b3 b4 b5 : ℝ) (a0 : a ≠ 0) (b0 : b ≠ 0) (r0 : r ≠ 0)
+    (s0 : s ≠ 0) (sc : c ^ 2 = 1 - s ^ 2) (i j : Fin 4) {v : Fin 4 → ℝ} {Q : Fin 4 → Fin 4 → ℝ}
+    {R : Fin 4 → Fin 4 → Fin 4 → ℝ} (hv : v = ![-a, b, r ^ 2, r ^ 2 * s ^ 2])
+    (hQ : Q = ![![-a1, -a2, 0, 0], ![b1, b2, 0, 0], ![0, 2 * r, 0, 0], ![0, 2 * r * s ^ 2, 2 * r ^ 2 * s * c, 0]])
+    (hR : R = ![![![-a3, -a4, 0, 0], ![-a4, -a5, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+      ![![b3, b4, 0, 0], ![b4, b5, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+      ![![0, 0, 0, 0], ![0, 2, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+      ![![0, 0, 0, 0], ![0, 2 * s ^ 2, 4 * r * s * c, 0], ![0, 4 * r * s * c, 2 * r ^ 2 * (c ^ 2 - s ^ 2), 0],
+        ![0, 0, 0, 0]]]) :
+    ∑ k, (diagBendSlope v Q R k k i j - diagBendSlope v Q R j k i k)
+      + ∑ k, ∑ l, (diagBend v Q k k l * diagBend v Q l i j - diagBend v Q k j l * diagBend v Q l i k) =
+      (let w := a5 - b3
+       let n := 1 - 1 / b + r * b2 / (2 * b ^ 2) - r * a2 / (2 * a * b)
+       ![![w / (2 * b) - a2 * b2 / (4 * b ^ 2) + b1 ^ 2 / (4 * b ^ 2) - a2 ^ 2 / (4 * a * b) + a1 * b1 / (4 * a * b)
+            + a2 / (r * b), b1 / (r * b), 0, 0],
+         ![b1 / (r * b), -w / (2 * a) + a2 * b2 / (4 * a * b) - b1 ^ 2 / (4 * a * b) + a2 ^ 2 / (4 * a ^ 2)
+            - a1 * b1 / (4 * a ^ 2) + b2 / (r * b), 0, 0],
+         ![0, 0, n, 0], ![0, 0, 0, s ^ 2 * n]] i j) := by
+  have B := round_bend c a1 a2 b1 b2 a0 b0 r0 s0
+  rw [← hv, ← hQ] at B
+  simp only [diagBendSlope, B, Fin.sum_univ_four]
+  subst hv hQ hR
+  clear B
+  fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> (try simp only [sc]) <;> ring
+
+section round
+variable {α β : Smooth → ℝ} {x : Smooth}
+
+theorem spherical_ne (a0 : α x ≠ 0) (b0 : β x ≠ 0) (r0 : x 1 ≠ 0) (s0 : sin (x 2) ≠ 0) (i : Fin 4) :
+    (![fun y => -α y, β, fun y => y 1 ^ 2, fun y => y 1 ^ 2 * sin (y 2) ^ 2] : Fin 4 → Smooth → ℝ) i x ≠ 0 := by
+  fin_cases i <;> simp [a0, b0, r0, s0]
+
+/-- Ricci's curvature along time, outward and around, in any round spacetime, and the one cross term. -/
+theorem spherical_ricci (hα : ContDiffAt ℝ 2 α x) (hβ : ContDiffAt ℝ 2 β x) (rα : Round α x) (rβ : Round β x)
+    (a0 : α x ≠ 0) (b0 : β x ≠ 0) (r0 : x 1 ≠ 0) (s0 : sin (x 2) ≠ 0) (i j : Fin 4) :
+    ricci (spherical α β) i j x =
+      (let a := α x; let b := β x; let r := x 1
+       let at' := slope 0 α x; let ar := slope 1 α x; let bt := slope 0 β x; let br := slope 1 β x
+       let w := d2 1 1 α x - d2 0 0 β x
+       let n := 1 - 1 / b + r * br / (2 * b ^ 2) - r * ar / (2 * a * b)
+       ![![w / (2 * b) - ar * br / (4 * b ^ 2) + bt ^ 2 / (4 * b ^ 2) - ar ^ 2 / (4 * a * b) + at' * bt / (4 * a * b)
+            + ar / (r * b), bt / (r * b), 0, 0],
+         ![bt / (r * b), -w / (2 * a) + ar * br / (4 * a * b) - bt ^ 2 / (4 * a * b) + ar ^ 2 / (4 * a ^ 2)
+            - at' * bt / (4 * a ^ 2) + br / (r * b), 0, 0],
+         ![0, 0, n, 0], ![0, 0, 0, sin (x 2) ^ 2 * n]] i j) := by
+  rw [spherical, ricci_diagonal (v := ![-α x, β x, x 1 ^ 2, x 1 ^ 2 * sin (x 2) ^ 2])
+    (Q := ![![-slope 0 α x, -slope 1 α x, 0, 0], ![slope 0 β x, slope 1 β x, 0, 0], ![0, 2 * x 1, 0, 0],
+      ![0, 2 * x 1 * sin (x 2) ^ 2, 2 * x 1 ^ 2 * sin (x 2) * cos (x 2), 0]])
+    (R := ![![![-d2 0 0 α x, -d2 0 1 α x, 0, 0], ![-d2 0 1 α x, -d2 1 1 α x, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+      ![![d2 0 0 β x, d2 0 1 β x, 0, 0], ![d2 0 1 β x, d2 1 1 β x, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+      ![![0, 0, 0, 0], ![0, 2, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+      ![![0, 0, 0, 0], ![0, 2 * sin (x 2) ^ 2, 4 * x 1 * sin (x 2) * cos (x 2), 0],
+        ![0, 4 * x 1 * sin (x 2) * cos (x 2), 2 * x 1 ^ 2 * (cos (x 2) ^ 2 - sin (x 2) ^ 2), 0], ![0, 0, 0, 0]]])]
+  · exact round_arith _ _ _ _ _ _ _ _ _ _ a0 b0 r0 s0 (by rw [← sin_sq_add_cos_sq (x 2)]; ring) i j rfl rfl rfl
+  · intro i; fin_cases i
+    · exact hα.neg
+    · exact hβ
+    · exact sq_smooth x
+    · exact (sq_smooth x).mul (sin_smooth x)
+  · exact spherical_ne a0 b0 r0 s0
+  · intro i; fin_cases i <;> rfl
+  · intro i k; fin_cases i
+    · change slope k (fun y => -α y) x = _
+      rw [slope_neg]; fin_cases k <;> simp [rα.self_of_nhds]
+    · change slope k β x = _
+      fin_cases k <;> simp [rβ.self_of_nhds]
+    · exact (sq_slope x k).trans (by fin_cases k <;> simp)
+    · exact cap_slope x k
+  · intro i k l; fin_cases i
+    · change d2 k l (fun y => -α y) x = _
+      rw [d2_neg]; fin_cases k <;> fin_cases l <;> simp [rα.d2_zero hα, d2_comm hα 1 0]
+    · change d2 k l β x = _
+      fin_cases k <;> fin_cases l <;> simp [rβ.d2_zero hβ, d2_comm hβ 1 0]
+    · exact (sq_d2 x k l).trans (by fin_cases k <;> fin_cases l <;> simp)
+    · exact cap_d2 x k l
+
+/-- **Curvature of any round spacetime**, which may change with time. -/
+theorem spherical_einstein (hα : ContDiffAt ℝ 2 α x) (hβ : ContDiffAt ℝ 2 β x) (rα : Round α x) (rβ : Round β x)
+    (a0 : α x ≠ 0) (b0 : β x ≠ 0) (r0 : x 1 ≠ 0) (s0 : sin (x 2) ≠ 0) (i j : Fin 4) :
+    einstein (spherical α β) i j x =
+      (let a := α x; let b := β x; let r := x 1
+       let at' := slope 0 α x; let ar := slope 1 α x; let bt := slope 0 β x; let br := slope 1 β x
+       let w := d2 1 1 α x - d2 0 0 β x
+       let n := r * (2 * r * a * b * w - r * a * ar * br + r * a * bt ^ 2 - r * b * ar ^ 2 + r * b * at' * bt
+        - 2 * a ^ 2 * br + 2 * a * b * ar) / (4 * a ^ 2 * b ^ 2)
+       ![![a * (r * br + b ^ 2 - b) / (r ^ 2 * b ^ 2), bt / (r * b), 0, 0],
+         ![bt / (r * b), (r * ar - a * b + a) / (r ^ 2 * a), 0, 0],
+         ![0, 0, n, 0], ![0, 0, 0, sin (x 2) ^ 2 * n]] i j) := by
+  have R := spherical_ricci hα hβ rα rβ a0 b0 r0 s0
+  rw [spherical] at R ⊢
+  rw [einstein_diagonal (spherical_ne a0 b0 r0 s0)]
+  simp only [R, Fin.sum_univ_four]
+  clear R
+  have v : ∀ i, (![fun y => -α y, β, fun y => y 1 ^ 2, fun y => y 1 ^ 2 * sin (y 2) ^ 2] : Fin 4 → Smooth → ℝ) i x
+      = ![-α x, β x, x 1 ^ 2, x 1 ^ 2 * sin (x 2) ^ 2] i := fun i => by fin_cases i <;> rfl
+  simp only [diagonal, v]
+  clear v
+  generalize d2 1 1 α x - d2 0 0 β x = w
+  generalize slope 0 α x = a1, slope 1 α x = a2, slope 0 β x = b1, slope 1 β x = b2
+  generalize α x = a at *
+  generalize β x = b at *
+  generalize x 1 = r at *
+  generalize sin (x 2) = s at *
+  fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
+end round
+
+/-! ### What the fluid does to an expanding universe -/
+
+/-- A fluid spread evenly and at rest: energy density ρ and pressure p, the same everywhere at a given time. -/
+def fluid (a ρ p : ℝ → ℝ) (i j : Fin 4) (y : Smooth) : ℝ :=
+  if i = j then (if i = 0 then ρ (y 0) else p (y 0) * a (y 0) ^ 2) else 0
+
+section cosmos
+variable {a ρ p : ℝ → ℝ} {x : Smooth} {G : ℝ}
+
+/-- **Friedmann's equations are Einstein's equations.** In a universe that expands evenly and holds an even fluid,
+    G = 8πG·T holds at a point exactly when both of Friedmann's equations hold there. -/
+theorem friedmann_iff_einstein (ha : ContDiffAt ℝ 2 a (x 0)) (h0 : a (x 0) ≠ 0) :
+    (∀ i j, einstein (expanding a) i j x = 8 * π * G * fluid a ρ p i j x) ↔
+      (deriv a (x 0) / a (x 0)) ^ 2 = 8 * π * G / 3 * ρ (x 0) ∧
+        deriv (deriv a) (x 0) / a (x 0) = -(4 * π * G / 3) * (ρ (x 0) + 3 * p (x 0)) := by
+  simp only [expanding_einstein ha h0, fluid]
+  constructor
+  · intro h
+    have e0 := h 0 0
+    have e1 := h 1 1
+    simp only [ite_true, one_ne_zero, ite_false] at e0 e1
+    have f0 : (deriv a (x 0) / a (x 0)) ^ 2 = 8 * π * G / 3 * ρ (x 0) := by linarith
+    refine ⟨f0, ?_⟩
+    have f1 : 2 * (deriv (deriv a) (x 0) / a (x 0)) + (deriv a (x 0) / a (x 0)) ^ 2 = -(8 * π * G * p (x 0)) := by
+      field_simp; linarith
+    linarith
+  · rintro ⟨f0, f1⟩ i j
+    by_cases e : i = j
+    · subst e
+      by_cases e' : i = 0
+      · simp only [e', ite_true]; linarith
+      · simp only [e', ite_true, ite_false]
+        have : -(2 * a (x 0) * deriv (deriv a) (x 0) + deriv a (x 0) ^ 2) = -(2 * (deriv (deriv a) (x 0) / a (x 0))
+          + (deriv a (x 0) / a (x 0)) ^ 2) * a (x 0) ^ 2 := by field_simp
+        rw [this, f0, f1]; ring
+    · simp [e]
+
+/-- **Energy is kept.** If Einstein's equations hold around a moment, the fluid thins out at the rate
+    ρ' = −3 (a'/a)(ρ + p). This is not assumed; the curvature forces it. -/
+theorem fluid_thins (hG : G ≠ 0) (ha : ContDiffAt ℝ 2 a (x 0)) (h0 : a (x 0) ≠ 0)
+    (law : ∀ᶠ y in 𝓝 x, ∀ i j, einstein (expanding a) i j y = 8 * π * G * fluid a ρ p i j y) :
+    HasDerivAt ρ (-3 * (deriv a (x 0) / a (x 0)) * (ρ (x 0) + p (x 0))) (x 0) := by
+  have pi0 := pi_ne_zero
+  have up : Tendsto (fun s => Function.update x 0 s) (𝓝 (x 0)) (𝓝 x) := by
+    have : Continuous fun s => Function.update x 0 s := continuous_const.update 0 continuous_id
+    simpa using this.tendsto (x 0)
+  have e : ρ =ᶠ[𝓝 (x 0)] fun s => 3 / (8 * π * G) * (deriv a s / a s) ^ 2 := by
+    filter_upwards [up.eventually law, ha.eventually (by simp), ha.continuousAt.eventually_ne h0] with s l c n
+    have := ((friedmann_iff_einstein (x := Function.update x 0 s) (by simpa using c) (by simpa using n)).mp l).1
+    simp only [Function.update_self] at this
+    rw [this]; field_simp
+  have da := (ha.differentiableAt (by norm_num)).hasDerivAt
+  have dda : DifferentiableAt ℝ (deriv a) (x 0) := by
+    have := ((ha.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).clm_apply
+      (differentiableAt_const (1 : ℝ))
+    simpa only [fderiv_apply_one_eq_deriv] using this
+  have d := ((dda.hasDerivAt.fun_div da h0).fun_pow 2).const_mul (3 / (8 * π * G))
+  refine (d.congr_of_eventuallyEq e).congr_deriv ?_
+  obtain ⟨f0, f1⟩ := (friedmann_iff_einstein ha h0).mp law.self_of_nhds
+  have r : ρ (x 0) = 3 / (8 * π * G) * (deriv a (x 0) / a (x 0)) ^ 2 := by rw [f0]; field_simp
+  have r' : ρ (x 0) + p (x 0) = (2 / (8 * π * G)) *
+      ((deriv a (x 0) / a (x 0)) ^ 2 - deriv (deriv a) (x 0) / a (x 0)) := by
+    rw [f0, f1]; field_simp; ring
+  rw [r', show (deriv a (x 0) / a (x 0)) ^ (2 - 1) = deriv a (x 0) / a (x 0) from pow_one _]
+  push_cast
+  clear d e r r' f0 f1 law up
+  generalize a (x 0) = A at h0 ⊢
+  field_simp; ring
+
+theorem scaled_neg {k t : ℝ} (hk : 0 < k) : k * t < 0 ↔ t < 0 := by constructor <;> intro h <;> nlinarith
+
+/-- Expansion speeds up exactly when the pressure is negative enough: ρ + 3p < 0. -/
+theorem speeds_up_iff (hG : 0 < G) (ha : ContDiffAt ℝ 2 a (x 0)) (h0 : 0 < a (x 0))
+    (law : ∀ i j, einstein (expanding a) i j x = 8 * π * G * fluid a ρ p i j x) :
+    0 < deriv (deriv a) (x 0) ↔ ρ (x 0) + 3 * p (x 0) < 0 := by
+  have f := ((friedmann_iff_einstein ha h0.ne').mp law).2
+  have k : 0 < 4 * π * G / 3 := by positivity
+  rw [← div_pos_iff_of_pos_right h0, f, neg_mul, neg_pos, scaled_neg k]
+
+/-- For a fluid with pressure wρ and some energy, expansion speeds up exactly when w < −1/3: the same limit as
+    `accelerates_iff` (§17), now from Einstein's equations. -/
+theorem speeds_up_w (w : ℝ) (hG : 0 < G) (ha : ContDiffAt ℝ 2 a (x 0)) (h0 : 0 < a (x 0)) (hρ : 0 < ρ (x 0))
+    (hw : p (x 0) = w * ρ (x 0))
+    (law : ∀ i j, einstein (expanding a) i j x = 8 * π * G * fluid a ρ p i j x) :
+    0 < deriv (deriv a) (x 0) ↔ w < -1 / 3 := by
+  rw [speeds_up_iff hG ha h0 law, hw, ← accelerates_iff,
+    show ρ (x 0) + 3 * (w * ρ (x 0)) = 2 * ρ (x 0) * ((1 + 3 * w) / 2) by ring, scaled_neg (by positivity)]
+
+/-- **How a fluid thins as space grows.** With pressure wρ, the product ρ·a^{3(1+w)} never changes, as §17 takes
+    for granted. Matter (w = 0) thins as 1/a³ and light (w = 1/3) as 1/a⁴. -/
+theorem fluid_dilutes (w : ℝ) (hG : G ≠ 0) {I : Set ℝ} (hI : IsOpen I) (hI' : IsPreconnected I)
+    (ha : ContDiffOn ℝ 2 a I) (h0 : ∀ t ∈ I, 0 < a t) (hw : ∀ t ∈ I, p t = w * ρ t)
+    (law : ∀ y : Smooth, y 0 ∈ I → ∀ i j, einstein (expanding a) i j y = 8 * π * G * fluid a ρ p i j y)
+    {s t : ℝ} (hs : s ∈ I) (ht : t ∈ I) : ρ s * a s ^ (3 * (1 + w)) = ρ t * a t ^ (3 * (1 + w)) := by
+  have d : ∀ t ∈ I, HasDerivAt (fun t => ρ t * a t ^ (3 * (1 + w))) 0 t := fun t ht => by
+    have hat := ha.contDiffAt (hI.mem_nhds ht)
+    have r := fluid_thins (x := fun _ => t) hG hat (h0 t ht).ne'
+      (Filter.mem_of_superset ((hI.preimage (continuous_apply 0)).mem_nhds (show (fun _ => t : Smooth) 0 ∈ I from ht))
+        fun y hy => law y hy)
+    have q := (hat.differentiableAt (by norm_num)).hasDerivAt.rpow_const (p := 3 * (1 + w)) (Or.inl (h0 t ht).ne')
+    refine (r.fun_mul q).congr_deriv ?_
+    have := (h0 t ht).ne'
+    rw [hw t ht, rpow_sub_one this]; field_simp; ring
+  exact hI.is_const_of_deriv_eq_zero hI' (fun t ht => (d t ht).differentiableAt.differentiableWithinAt)
+    (fun t ht => (d t ht).deriv) hs ht
+
+/-- **Power-law universes.** Space growing as t^q solves Einstein's equations exactly when the density is the one in
+    `friedmann_powerlaw` (§17) and the pressure is q(2 − 3q)/(8πG t²). -/
+theorem powerlaw_universe (q : ℝ) (hG : 0 < G) (ht : 0 < x 0) :
+    (∀ i j, einstein (expanding fun s => s ^ q) i j x = 8 * π * G * fluid (fun s => s ^ q) ρ p i j x) ↔
+      ρ (x 0) = 3 * q ^ 2 / (8 * π * G * x 0 ^ 2) ∧ p (x 0) = q * (2 - 3 * q) / (8 * π * G * x 0 ^ 2) := by
+  have pi0 := pi_pos
+  have t0 := ht.ne'
+  have pos : 0 < x 0 ^ q := rpow_pos_of_pos ht q
+  have d1 : deriv (fun s : ℝ => s ^ q) (x 0) / x 0 ^ q = q / x 0 := by
+    rw [(powerlaw_hubble q (x 0) ht).deriv, mul_div_assoc, div_self pos.ne', mul_one]
+  have d2 : deriv (deriv fun s : ℝ => s ^ q) (x 0) / x 0 ^ q = q * (q - 1) / x 0 ^ 2 := by
+    have e : deriv (fun s : ℝ => s ^ q) =ᶠ[𝓝 (x 0)] fun s => q * s ^ (q - 1) := by
+      filter_upwards [lt_mem_nhds ht] with s hs; exact (hasDerivAt_rpow_const (Or.inl hs.ne')).deriv
+    rw [e.deriv_eq, ((hasDerivAt_rpow_const (p := q - 1) (Or.inl t0)).const_mul q).deriv, rpow_sub_one t0,
+      rpow_sub_one t0]
+    field_simp
+  rw [friedmann_iff_einstein (contDiffAt_rpow_const_of_ne t0) pos.ne', d1, d2, friedmann_powerlaw G q (x 0) hG ht]
+  have k : 8 * π * G / 3 ≠ 0 := by positivity
+  rw [mul_right_inj' k]
+  constructor
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1.symm, ?_⟩
+    rw [← h1] at h2
+    field_simp at h2 ⊢; linarith
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1.symm, ?_⟩
+    rw [h1, h2]; field_simp; ring
+
+/-- **Matter and light set the speed of growth.** A power-law universe with pressure wρ grows as t^{2/(3(1+w))}:
+    t^{2/3} for matter and t^{1/2} for light. -/
+theorem growth_exponent (q w : ℝ) (hq : q ≠ 0) (hw : -1 < w) (hG : 0 < G) (ht : 0 < x 0) (hp : p (x 0) = w * ρ (x 0))
+    (law : ∀ i j, einstein (expanding fun s => s ^ q) i j x = 8 * π * G * fluid (fun s => s ^ q) ρ p i j x) :
+    q = 2 / (3 * (1 + w)) := by
+  obtain ⟨h1, h2⟩ := (powerlaw_universe q hG ht).mp law
+  have pi0 := pi_pos
+  rw [hp, h1] at h2
+  refine (expansion_exponent q w hw).mp ?_
+  field_simp at h2; linarith
+
+/-- **Empty space that pushes.** A universe growing as e^{Ht} has curvature −3H² times its own metric: it solves
+    Einstein's equations with no matter and Λ = 3H². -/
+theorem deSitter_einstein (H : ℝ) (x : Smooth) (i j : Fin 4) :
+    einstein (expanding fun s => exp (H * s)) i j x = -(3 * H ^ 2) * expanding (fun s => exp (H * s)) i j x := by
+  have d1 : deriv (fun s => exp (H * s)) = fun s => H * exp (H * s) := funext fun s => (deSitter H s).deriv
+  have d2 : deriv (deriv fun s => exp (H * s)) (x 0) = H * (H * exp (H * x 0)) := by
+    rw [d1, ((deSitter H (x 0)).const_mul H).deriv]
+  rw [expanding_einstein (a := fun s => exp (H * s)) (by fun_prop) (exp_pos _).ne', d2, d1, expanding, diagonal]
+  have := (exp_pos (H * x 0)).ne'
+  by_cases e : i = j
+  · subst e
+    by_cases e' : i = 0
+    · subst e'; simp only [ite_true]; field_simp
+    · simp only [e', ite_true, ite_false]; ring
+  · simp [e]
+
+end cosmos
+
+/-! ### Black holes -/
+
+/-- A still, round spacetime: clocks at radius r run at rate √f(r), and outward struts have squared length 1/f(r). -/
+noncomputable def still (f : ℝ → ℝ) : Fin 4 → Fin 4 → Smooth → ℝ :=
+  spherical (fun y => f (y 1)) fun y => (f (y 1))⁻¹
+
+theorem round_one {u : ℝ → ℝ} {x : Smooth} (hu : ContDiffAt ℝ 2 u (x 1)) : Round (fun y => u (y 1)) x := by
+  have near : ∀ᶠ y : Smooth in 𝓝 x, DifferentiableAt ℝ u (y 1) :=
+    (continuous_apply 1).continuousAt.eventually
+      ((hu.eventually (by simp)).mono fun _ h => h.differentiableAt (by norm_num))
+  filter_upwards [near] with y hy
+  simp [slope_one hy]
+
+theorem still_apply (f : ℝ → ℝ) (x : Smooth) (i j : Fin 4) : still f i j x =
+    ![![-f (x 1), 0, 0, 0], ![0, (f (x 1))⁻¹, 0, 0], ![0, 0, x 1 ^ 2, 0], ![0, 0, 0, x 1 ^ 2 * sin (x 2) ^ 2]] i j := by
+  fin_cases i <;> fin_cases j <;> rfl
+
+/-- Curvature of a still, round spacetime. -/
+theorem still_einstein {f : ℝ → ℝ} {x : Smooth} (hf : ContDiffAt ℝ 2 f (x 1)) (f0 : f (x 1) ≠ 0) (r0 : x 1 ≠ 0)
+    (s0 : sin (x 2) ≠ 0) (i j : Fin 4) :
+    einstein (still f) i j x =
+      (let r := x 1; let k := r * deriv f r + f r - 1; let n := r * (r * deriv (deriv f) r + 2 * deriv f r) / 2
+       ![![-f r * k / r ^ 2, 0, 0, 0], ![0, k / (r ^ 2 * f r), 0, 0], ![0, 0, n, 0], ![0, 0, 0, sin (x 2) ^ 2 * n]] i j) := by
+  have hi : ContDiffAt ℝ 2 (fun r => (f r)⁻¹) (x 1) := hf.inv f0
+  have df := hf.differentiableAt (by norm_num)
+  have di := hi.differentiableAt (by norm_num)
+  rw [still, spherical_einstein (contDiff_one hf) (contDiff_one (u := fun r => (f r)⁻¹) hi) (round_one hf)
+    (round_one (u := fun r => (f r)⁻¹) hi) f0 (inv_ne_zero f0) r0 s0]
+  have e : deriv (fun r => (f r)⁻¹) (x 1) = -deriv f (x 1) / f (x 1) ^ 2 := (df.hasDerivAt.fun_inv f0).deriv
+  simp only [slope_one df, slope_one (u := fun r => (f r)⁻¹) di, d2_one hf, d2_one (u := fun r => (f r)⁻¹) hi, e]
+  generalize deriv f (x 1) = f1, deriv (deriv f) (x 1) = f2
+  generalize f (x 1) = f at *
+  generalize x 1 = r at *
+  fin_cases i <;> fin_cases j <;> simp <;> (try left) <;> field_simp <;> ring
+
+/-- Clock rate squared around a mass m (in lengths, m = GM/c²), with a cosmological constant Λ. -/
+noncomputable def holeRate (m Λ r : ℝ) : ℝ := 1 - 2 * m / r - Λ * r ^ 2 / 3
+
+theorem holeRate_deriv (m Λ : ℝ) {r : ℝ} (r0 : r ≠ 0) :
+    HasDerivAt (holeRate m Λ) (2 * m / r ^ 2 - 2 * Λ * r / 3) r := by
+  have := (((hasDerivAt_inv r0).const_mul (2 * m)).const_sub 1).fun_sub
+    ((((hasDerivAt_id' r).fun_pow 2).const_mul Λ).div_const 3)
+  refine (this.congr_deriv ?_).congr_of_eventuallyEq (Eventually.of_forall fun s => ?_)
+  · field_simp; ring
+  · simp only [holeRate, div_eq_mul_inv]
+
+theorem holeRate_deriv2 (m Λ : ℝ) {r : ℝ} (r0 : r ≠ 0) :
+    deriv (deriv (holeRate m Λ)) r = -(4 * m / r ^ 3) - 2 * Λ / 3 := by
+  have e : deriv (holeRate m Λ) =ᶠ[𝓝 r] fun s => 2 * m * (s ^ 2)⁻¹ - 2 * Λ / 3 * s := by
+    filter_upwards [eventually_ne_nhds r0] with s hs
+    rw [(holeRate_deriv m Λ hs).deriv]; field_simp
+  have := ((((hasDerivAt_id' r).fun_pow 2).fun_inv (pow_ne_zero 2 r0)).const_mul (2 * m)).fun_sub
+    ((hasDerivAt_id' r).const_mul (2 * Λ / 3))
+  rw [e.deriv_eq, this.deriv]; field_simp; ring
+
+theorem holeRate_smooth (m Λ : ℝ) {r : ℝ} (r0 : r ≠ 0) : ContDiffAt ℝ 2 (holeRate m Λ) r := by
+  unfold holeRate; fun_prop (disch := assumption)
+
+/-- **A black hole solves Einstein's equations.** Schwarzschild's spacetime has no Einstein curvature anywhere outside or
+    inside the horizon (away from the poles of the angles): gravity with no matter. With Λ, the curvature is −Λ times the metric. -/
+theorem black_hole (m Λ : ℝ) {x : Smooth} (f0 : holeRate m Λ (x 1) ≠ 0) (r0 : x 1 ≠ 0) (s0 : sin (x 2) ≠ 0)
+    (i j : Fin 4) : einstein (still (holeRate m Λ)) i j x = -Λ * still (holeRate m Λ) i j x := by
+  rw [still_einstein (holeRate_smooth m Λ r0) f0 r0 s0]
+  dsimp only
+  rw [(holeRate_deriv m Λ r0).deriv, holeRate_deriv2 m Λ r0]
+  have u : x 1 * (2 * m / x 1 ^ 2 - 2 * Λ * x 1 / 3) + holeRate m Λ (x 1) - 1 = -Λ * x 1 ^ 2 := by
+    unfold holeRate; field_simp; ring
+  simp only [u, still_apply]
+  generalize holeRate m Λ (x 1) = f at *
+  generalize x 1 = r at *
+  fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
+
+/-- Schwarzschild's black hole, with no Λ: no curvature of Einstein's kind at all. -/
+theorem schwarzschild_vacuum (m : ℝ) {x : Smooth} (h : x 1 ≠ 2 * m) (r0 : x 1 ≠ 0) (s0 : sin (x 2) ≠ 0) (i j : Fin 4) :
+    einstein (still (holeRate m 0)) i j x = 0 := by
+  rw [black_hole m 0 _ r0 s0, neg_zero, zero_mul]
+  have : holeRate m 0 (x 1) = (x 1 - 2 * m) / x 1 := by unfold holeRate; field_simp; ring
+  rw [this]; exact div_ne_zero (sub_ne_zero.mpr h) r0
+
+/-! ### Across the horizon -/
+
+/-- The same round spacetime in the coordinates of light falling in. Time is measured by infalling light, so nothing
+    is divided by f and the horizon f = 0 is an ordinary place. -/
+noncomputable def falling (f : ℝ → ℝ) (i j : Fin 4) (y : Smooth) : ℝ :=
+  ![![-f (y 1), 1, 0, 0], ![1, 0, 0, 0], ![0, 0, y 1 ^ 2, 0], ![0, 0, 0, y 1 ^ 2 * sin (y 2) ^ 2]] i j
+
+/-- The inverse of that metric; it needs r ≠ 0 but not f ≠ 0. -/
+noncomputable def fallingInv (f r s : ℝ) : Fin 4 → Fin 4 → ℝ :=
+  ![![0, 1, 0, 0], ![1, f, 0, 0], ![0, 0, 1 / r ^ 2, 0], ![0, 0, 0, 1 / (r ^ 2 * s ^ 2)]]
+
+section arith
+variable {f f1 f2 r s c : ℝ}
+
+theorem falling_bend (r0 : r ≠ 0) (s0 : s ≠ 0) (k i j : Fin 4) {Q : Fin 4 → Fin 4 → Fin 4 → ℝ}
+    (hQ : Q = ![![![0, -f1, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]], ![![0, 0, 0, 0], ![0, 0, 0, 0],
+      ![0, 0, 0, 0], ![0, 0, 0, 0]], ![![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 2 * r, 0, 0], ![0, 0, 0, 0]],
+      ![![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 2 * r * s ^ 2, 2 * r ^ 2 * s * c, 0]]]) :
+    bendAt (fallingInv f r s) Q k i j =
+    ![![![f1 / 2, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, -r, 0], ![0, 0, 0, -r * s ^ 2]],
+      ![![f * f1 / 2, -f1 / 2, 0, 0], ![-f1 / 2, 0, 0, 0], ![0, 0, -r * f, 0], ![0, 0, 0, -r * f * s ^ 2]],
+      ![![0, 0, 0, 0], ![0, 0, 1 / r, 0], ![0, 1 / r, 0, 0], ![0, 0, 0, -s * c]],
+      ![![0, 0, 0, 0], ![0, 0, 0, 1 / r], ![0, 0, 0, c / s], ![0, 1 / r, c / s, 0]]] k i j := by
+  subst hQ
+  fin_cases k <;> fin_cases i <;> fin_cases j <;> simp [bendAt, fallingInv, Fin.sum_univ_four] <;> field_simp
+
+theorem falling_arith (r0 : r ≠ 0) (s0 : s ≠ 0) (sc : c ^ 2 = 1 - s ^ 2) (i j : Fin 4) {Q : Fin 4 → Fin 4 → Fin 4 → ℝ}
+    {R : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ}
+    (hQ : Q = ![![![0, -f1, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]], ![![0, 0, 0, 0], ![0, 0, 0, 0],
+      ![0, 0, 0, 0], ![0, 0, 0, 0]], ![![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 2 * r, 0, 0], ![0, 0, 0, 0]],
+      ![![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 2 * r * s ^ 2, 2 * r ^ 2 * s * c, 0]]])
+    (hR : R = fun i j k l => if i = j then
+      ![![![0, 0, 0, 0], ![0, -f2, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+        ![![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+        ![![0, 0, 0, 0], ![0, 2, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+        ![![0, 0, 0, 0], ![0, 2 * s ^ 2, 4 * r * s * c, 0], ![0, 4 * r * s * c, 2 * r ^ 2 * (c ^ 2 - s ^ 2), 0],
+          ![0, 0, 0, 0]]] i k l else 0) :
+    ricciAt (fallingInv f r s) Q R i j = (let w := f2 / 2 + f1 / r; let n := 1 - f - r * f1
+      ![![f * w, -w, 0, 0], ![-w, 0, 0, 0], ![0, 0, n, 0], ![0, 0, 0, s ^ 2 * n]] i j) := by
+  have B := fun k i j => falling_bend (f := f) r0 s0 k i j hQ
+  simp only [ricciAt, bendSlope, B]
+  subst hQ hR
+  clear B
+  fin_cases i <;> fin_cases j <;> simp [fallingInv, Fin.sum_univ_four] <;> field_simp <;> (try simp only [sc]) <;>
+    first | ring1 | (right; ring1)
+end arith
+
+section falling
+variable {f : ℝ → ℝ} {x : Smooth}
+
+theorem falling_inverse (r0 : x 1 ≠ 0) (s0 : sin (x 2) ≠ 0) :
+    Matrix.of (fallingInv (f (x 1)) (x 1) (sin (x 2))) * (Matrix.of fun i j => falling f i j x) = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, fallingInv, falling, Fin.sum_univ_four, r0]
+  field_simp
+
+theorem falling_smooth (hf : ContDiffAt ℝ 2 f (x 1)) (i j : Fin 4) : ContDiffAt ℝ 2 (falling f i j) x := by
+  have a := (contDiff_one (c := 1) hf).neg
+  have b := (sq_smooth x).mul (sin_smooth x)
+  fin_cases i <;> fin_cases j <;> first | exact contDiffAt_const | exact a | exact sq_smooth x | exact b
+
+theorem falling_slope (hf : ContDiffAt ℝ 2 f (x 1)) (i j k : Fin 4) : slope k (falling f i j) x =
+    ![![![0, -deriv f (x 1), 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]], ![![0, 0, 0, 0], ![0, 0, 0, 0],
+      ![0, 0, 0, 0], ![0, 0, 0, 0]], ![![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 2 * x 1, 0, 0], ![0, 0, 0, 0]],
+      ![![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0],
+        ![0, 2 * x 1 * sin (x 2) ^ 2, 2 * x 1 ^ 2 * sin (x 2) * cos (x 2), 0]]] i j k := by
+  have a : slope k (falling f 0 0) x = ![0, -deriv f (x 1), 0, 0] k := by
+    change slope k (fun y => -f (y 1)) x = _
+    rw [slope_neg, slope_one (hf.differentiableAt (by norm_num))]; fin_cases k <;> simp
+  have b : slope k (falling f 2 2) x = ![0, 2 * x 1, 0, 0] k := (sq_slope x k).trans (by fin_cases k <;> simp)
+  have z : ∀ i j : Fin 4, falling f i j = (fun _ => 0) ∨ falling f i j = (fun _ => 1) → slope k (falling f i j) x = 0 := by
+    rintro i j (e | e) <;> rw [e, slope_const]
+  have z' : (0 : ℝ) = ![0, 0, 0, 0] k := by fin_cases k <;> rfl
+  fin_cases i <;> fin_cases j <;> first
+    | exact a | exact b | exact cap_slope x k | exact (z _ _ (.inl rfl)).trans z' | exact (z _ _ (.inr rfl)).trans z'
+
+theorem falling_d2 (hf : ContDiffAt ℝ 2 f (x 1)) (i j k l : Fin 4) : d2 k l (falling f i j) x =
+    if i = j then
+      ![![![0, 0, 0, 0], ![0, -deriv (deriv f) (x 1), 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+        ![![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+        ![![0, 0, 0, 0], ![0, 2, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+        ![![0, 0, 0, 0], ![0, 2 * sin (x 2) ^ 2, 4 * x 1 * sin (x 2) * cos (x 2), 0],
+          ![0, 4 * x 1 * sin (x 2) * cos (x 2), 2 * x 1 ^ 2 * (cos (x 2) ^ 2 - sin (x 2) ^ 2), 0],
+          ![0, 0, 0, 0]]] i k l else 0 := by
+  have a : d2 k l (falling f 0 0) x =
+      ![![0, 0, 0, 0], ![0, -deriv (deriv f) (x 1), 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]] k l := by
+    change d2 k l (fun y => -f (y 1)) x = _
+    rw [d2_neg, d2_one hf]; fin_cases k <;> fin_cases l <;> simp
+  have b : d2 k l (falling f 2 2) x = ![![0, 0, 0, 0], ![0, 2, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]] k l :=
+    (sq_d2 x k l).trans (by fin_cases k <;> fin_cases l <;> simp)
+  have z : ∀ i j : Fin 4, falling f i j = (fun _ => 0) ∨ falling f i j = (fun _ => 1) → d2 k l (falling f i j) x = 0 := by
+    rintro i j (e | e) <;> rw [e, d2_const]
+  have z' : (0 : ℝ) = ![![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]] k l := by
+    fin_cases k <;> fin_cases l <;> rfl
+  fin_cases i <;> fin_cases j <;> first
+    | exact a | exact b | exact cap_d2 x k l | exact (z _ _ (.inl rfl)).trans z' | exact z _ _ (.inl rfl)
+    | exact z _ _ (.inr rfl)
+
+/-- Curvature in the coordinates of infalling light. Nothing here needs f ≠ 0. -/
+theorem falling_einstein (hf : ContDiffAt ℝ 2 f (x 1)) (r0 : x 1 ≠ 0) (s0 : sin (x 2) ≠ 0) (i j : Fin 4) :
+    einstein (falling f) i j x =
+      (let r := x 1; let k := (r * deriv f r + f r - 1) / r ^ 2; let n := r * (r * deriv (deriv f) r + 2 * deriv f r) / 2
+       ![![-f r * k, k, 0, 0], ![k, 0, 0, 0], ![0, 0, n, 0], ![0, 0, 0, sin (x 2) ^ 2 * n]] i j) := by
+  have R : ∀ i j, ricci (falling f) i j x = _ := fun i j =>
+    (ricci_at (falling_smooth hf) (falling_inverse r0 s0) i j).trans
+      (falling_arith r0 s0 (by rw [← sin_sq_add_cos_sq (x 2)]; ring) i j
+        (funext fun i => funext fun j => funext fun k => falling_slope hf i j k)
+        (funext fun i => funext fun j => funext fun k => funext fun l => falling_d2 hf i j k l))
+  rw [einstein_at (falling_inverse r0 s0)]
+  simp only [R, Fin.sum_univ_four, falling, fallingInv]
+  clear R
+  generalize deriv f (x 1) = f1, deriv (deriv f) (x 1) = f2
+  generalize f (x 1) = f0
+  generalize x 1 = r at *
+  generalize sin (x 2) = s at *
+  fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
+
+/-- **Nothing special happens at the horizon.** In these coordinates the black hole solves Einstein's equations at every
+    radius except the centre, and the horizon is included. -/
+theorem black_hole_falling (m Λ : ℝ) {x : Smooth} (r0 : x 1 ≠ 0) (s0 : sin (x 2) ≠ 0) (i j : Fin 4) :
+    einstein (falling (holeRate m Λ)) i j x = -Λ * falling (holeRate m Λ) i j x := by
+  rw [falling_einstein (holeRate_smooth m Λ r0) r0 s0]
+  dsimp only
+  rw [(holeRate_deriv m Λ r0).deriv, holeRate_deriv2 m Λ r0]
+  have u : x 1 * (2 * m / x 1 ^ 2 - 2 * Λ * x 1 / 3) + holeRate m Λ (x 1) - 1 = -Λ * x 1 ^ 2 := by
+    unfold holeRate; field_simp; ring
+  simp only [u, falling]
+  generalize holeRate m Λ (x 1) = f at *
+  generalize x 1 = r at *
+  fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
+
+/-- At the horizon r = 2m a resting clock would stop (the time part of the metric is 0), yet the metric is invertible and
+    Einstein's curvature is zero. -/
+theorem horizon_is_ordinary {m : ℝ} (hm : m ≠ 0) {x : Smooth} (h : x 1 = 2 * m) (s0 : sin (x 2) ≠ 0) :
+    falling (holeRate m 0) 0 0 x = 0 ∧ (Matrix.of fun i j => falling (holeRate m 0) i j x).det ≠ 0 ∧
+      ∀ i j, einstein (falling (holeRate m 0)) i j x = 0 := by
+  have r0 : x 1 ≠ 0 := by rw [h]; exact mul_ne_zero two_ne_zero hm
+  refine ⟨?_, det_ne (falling_inverse r0 s0), fun i j => by rw [black_hole_falling m 0 r0 s0, neg_zero, zero_mul]⟩
+  simp [falling, holeRate, h, hm]
+
+/-- **The horizon radius.** With m = GM/c², resting clocks stop exactly where r = 2GM/c², the radius `horizon_radius` (§12)
+    finds from Newton's escape speed. Here it comes from a solution of Einstein's equations. -/
+theorem hole_horizon (G M c r : ℝ) (hr : 0 < r) (hc : 0 < c) :
+    holeRate (G * M / c ^ 2) 0 r = 0 ↔ r = 2 * G * M / c ^ 2 := by
+  rw [← horizon_radius G M c r hr hc, holeRate]
+  have := hc.ne'
+  constructor <;> intro h
+  · field_simp at h ⊢; linarith
+  · field_simp at h ⊢; linarith
+end falling
+
+/-! ### Why every round hole looks the same -/
+
+/-- **Only one kind of hole.** A still, round spacetime −f dt² + dr²/f + r² dΩ² with no matter must have
+    f = 1 − 2m/r − Λr²/3 for some number m. So Einstein's equations force the horizon; no other shape is allowed. -/
+theorem still_forced {f : ℝ → ℝ} {Λ : ℝ} {I : Set ℝ} (hI : IsOpen I) (hI' : IsPreconnected I) (pos : ∀ r ∈ I, 0 < r)
+    (hf : ContDiffOn ℝ 2 f I) (f0 : ∀ r ∈ I, f r ≠ 0) :
+    (∀ y : Smooth, y 1 ∈ I → sin (y 2) ≠ 0 → ∀ i j, einstein (still f) i j y = -Λ * still f i j y) ↔
+      ∃ m, ∀ r ∈ I, f r = holeRate m Λ r := by
+  constructor
+  · intro vac
+    have d : ∀ r ∈ I, HasDerivAt (fun r => r * (1 - f r) - Λ * r ^ 3 / 3) 0 r := fun r hr => by
+      have hc := hf.contDiffAt (hI.mem_nhds hr)
+      have df := (hc.differentiableAt (by norm_num)).hasDerivAt
+      have p := (pos r hr).ne'
+      have g := ((hasDerivAt_id' r).fun_mul (df.const_sub 1)).fun_sub
+        ((((hasDerivAt_id' r).fun_pow 3).const_mul Λ).div_const 3)
+      refine g.congr_deriv ?_
+      have e := vac ![0, r, π / 2, 0] hr (by simp) 0 0
+      rw [still_einstein hc (f0 r hr) p (by simp), still_apply] at e
+      have n := f0 r hr
+      simp at e
+      field_simp at e
+      push_cast; linarith
+    rcases I.eq_empty_or_nonempty with rfl | ⟨r₁, h₁⟩
+    · exact ⟨0, fun r hr => absurd hr (Set.notMem_empty r)⟩
+    · refine ⟨(r₁ * (1 - f r₁) - Λ * r₁ ^ 3 / 3) / 2, fun r hr => ?_⟩
+      have c := hI.is_const_of_deriv_eq_zero hI' (fun t ht => (d t ht).differentiableAt.differentiableWithinAt)
+        (fun t ht => (d t ht).deriv) h₁ hr
+      have p := (pos r hr).ne'
+      rw [c, holeRate]; field_simp; ring
+  · rintro ⟨m, hm⟩ y hy s0 i j
+    have near : ∀ᶠ r in 𝓝 (y 1), f r = holeRate m Λ r := (hI.eventually_mem hy).mono hm
+    have p := (pos _ hy).ne'
+    have n := f0 _ hy
+    have e1 : deriv f =ᶠ[𝓝 (y 1)] deriv (holeRate m Λ) := Filter.EventuallyEq.deriv near
+    have same : einstein (still f) i j y = einstein (still (holeRate m Λ)) i j y := by
+      rw [still_einstein (hf.contDiffAt (hI.mem_nhds hy)) n p s0,
+        still_einstein (holeRate_smooth m Λ p) (hm _ hy ▸ n) p s0]
+      dsimp only
+      rw [e1.deriv_eq, e1.eq_of_nhds, hm _ hy]
+    rw [same, black_hole m Λ (hm _ hy ▸ n) p s0, still_apply, still_apply, hm _ hy]
+
+/-- A quantity that depends only on time and radius. -/
+def lift (A : ℝ → ℝ → ℝ) (y : Smooth) : ℝ := A (y 0) (y 1)
+
+section lift
+variable {A : ℝ → ℝ → ℝ} {x : Smooth}
+
+theorem lift_smooth (hA : ContDiffAt ℝ 2 (Function.uncurry A) (x 0, x 1)) : ContDiffAt ℝ 2 (lift A) x := by
+  have h := ContDiffAt.comp x hA (show ContDiffAt ℝ 2 (fun y : Smooth => (y 0, y 1)) x by fun_prop)
+  exact h
+
+theorem lift_slope (hA : DifferentiableAt ℝ (Function.uncurry A) (x 0, x 1)) (k : Fin 4) : slope k (lift A) x =
+    ![deriv (fun t => A t (x 1)) (x 0), deriv (A (x 0)) (x 1), 0, 0] k := by
+  have p := fun c => (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) c).hasFDerivAt (x := x)
+  have h := HasFDerivAt.comp x hA.hasFDerivAt ((p 0).prodMk (p 1))
+  have a := HasFDerivAt.comp_hasDerivAt (x 0) hA.hasFDerivAt
+    ((hasDerivAt_id' (x 0)).prodMk (hasDerivAt_const (x 0) (x 1)))
+  have b := HasFDerivAt.comp_hasDerivAt (x 1) hA.hasFDerivAt
+    ((hasDerivAt_const (x 1) (x 0)).prodMk (hasDerivAt_id' (x 1)))
+  have h' : fderiv ℝ (lift A) x = _ := h.fderiv
+  have a' : deriv (fun t => A t (x 1)) (x 0) = _ := a.deriv
+  have b' : deriv (A (x 0)) (x 1) = _ := b.deriv
+  rw [slope, h', a', b']
+  fin_cases k <;> simp [← Prod.zero_eq_mk]
+
+theorem lift_round (hA : ContDiffAt ℝ 2 (Function.uncurry A) (x 0, x 1)) : Round (lift A) x := by
+  have c : Tendsto (fun y : Smooth => (y 0, y 1)) (𝓝 x) (𝓝 (x 0, x 1)) :=
+    (show Continuous fun y : Smooth => (y 0, y 1) by fun_prop).tendsto x
+  filter_upwards [c.eventually (hA.eventually (by simp))] with y hy
+  have d := hy.differentiableAt (by norm_num)
+  exact ⟨lift_slope d 2, lift_slope d 3⟩
+end lift
+
+/-- **Birkhoff's theorem.** Take any round spacetime −A dt² + B dr² + r² dΩ² with no matter, and let A and B change with
+    time as they like. Einstein's equations then force B = 1/(1 − 2m/r − Λr²/3) with one fixed number m, and
+    A = c(t)(1 − 2m/r − Λr²/3), where c(t) only says how time is labelled. So a star that pulses or collapses, and
+    stays round, leaves the empty space around it unchanged. The region may lie outside the horizon (A, B > 0) or
+    inside it (A, B < 0). -/
+theorem birkhoff {A B : ℝ → ℝ → ℝ} {Λ : ℝ} {T I : Set ℝ} (hT : IsOpen T) (hT' : IsPreconnected T) (hI : IsOpen I)
+    (hI' : IsPreconnected I) (pos : ∀ r ∈ I, 0 < r) (hA : ContDiffOn ℝ 2 (Function.uncurry A) (T ×ˢ I))
+    (hB : ContDiffOn ℝ 2 (Function.uncurry B) (T ×ˢ I)) (sig : ∀ t ∈ T, ∀ r ∈ I, 0 < A t r * B t r)
+    (vac : ∀ y : Smooth, y 0 ∈ T → y 1 ∈ I → sin (y 2) ≠ 0 → ∀ i j,
+      einstein (spherical (lift A) (lift B)) i j y = -Λ * spherical (lift A) (lift B) i j y) :
+    ∃ (m : ℝ) (c : ℝ → ℝ), ∀ t ∈ T, 0 < c t ∧ ∀ r ∈ I, B t r * holeRate m Λ r = 1 ∧ A t r = c t * holeRate m Λ r := by
+  rcases T.eq_empty_or_nonempty with rfl | ⟨t₁, ht₁⟩
+  · exact ⟨0, 0, fun t ht => absurd ht (Set.notMem_empty t)⟩
+  rcases I.eq_empty_or_nonempty with rfl | ⟨r₁, hr₁⟩
+  · exact ⟨0, 1, fun t ht => ⟨one_pos, fun r hr => absurd hr (Set.notMem_empty r)⟩⟩
+  have cA : ∀ t ∈ T, ∀ r ∈ I, ContDiffAt ℝ 2 (Function.uncurry A) (t, r) := fun t ht r hr =>
+    hA.contDiffAt ((hT.prod hI).mem_nhds ⟨ht, hr⟩)
+  have cB : ∀ t ∈ T, ∀ r ∈ I, ContDiffAt ℝ 2 (Function.uncurry B) (t, r) := fun t ht r hr =>
+    hB.contDiffAt ((hT.prod hI).mem_nhds ⟨ht, hr⟩)
+  have a0 : ∀ t ∈ T, ∀ r ∈ I, A t r ≠ 0 := fun t ht r hr => left_ne_zero_of_mul (sig t ht r hr).ne'
+  have b0 : ∀ t ∈ T, ∀ r ∈ I, B t r ≠ 0 := fun t ht r hr => right_ne_zero_of_mul (sig t ht r hr).ne'
+  -- slopes exist
+  have dAr : ∀ t ∈ T, ∀ r ∈ I, HasDerivAt (A t) (deriv (A t) r) r := fun t ht r hr => by
+    have h : DifferentiableAt ℝ (A t) r := by
+      have h := DifferentiableAt.comp r ((cA t ht r hr).differentiableAt (by norm_num))
+        (show DifferentiableAt ℝ (fun r => (t, r)) r by fun_prop)
+      exact h
+    exact h.hasDerivAt
+  have dBr : ∀ t ∈ T, ∀ r ∈ I, HasDerivAt (B t) (deriv (B t) r) r := fun t ht r hr => by
+    have h : DifferentiableAt ℝ (B t) r := by
+      have h := DifferentiableAt.comp r ((cB t ht r hr).differentiableAt (by norm_num))
+        (show DifferentiableAt ℝ (fun r => (t, r)) r by fun_prop)
+      exact h
+    exact h.hasDerivAt
+  have dBt : ∀ t ∈ T, ∀ r ∈ I, HasDerivAt (fun t => B t r) (deriv (fun t => B t r) t) t := fun t ht r hr => by
+    have h : DifferentiableAt ℝ (fun t => B t r) t := by
+      have h := DifferentiableAt.comp t ((cB t ht r hr).differentiableAt (by norm_num))
+        (show DifferentiableAt ℝ (fun t => (t, r)) t by fun_prop)
+      exact h
+    exact h.hasDerivAt
+  -- what the equations say, in A and B
+  have eqs : ∀ t ∈ T, ∀ r ∈ I, deriv (fun t => B t r) t = 0 ∧
+      r * deriv (B t) r + B t r ^ 2 - B t r = Λ * r ^ 2 * B t r ^ 2 ∧
+      r * deriv (A t) r - A t r * B t r + A t r = -Λ * r ^ 2 * A t r * B t r := fun t ht r hr => by
+    have E := fun i j => vac ![t, r, π / 2, 0] ht hr (by simp) i j
+    have a := a0 t ht r hr
+    have b := b0 t ht r hr
+    have p := (pos r hr).ne'
+    have F := fun i j => spherical_einstein (x := ![t, r, π / 2, 0]) (lift_smooth (A := A) (cA t ht r hr))
+      (lift_smooth (A := B) (cB t ht r hr)) (lift_round (A := A) (cA t ht r hr)) (lift_round (A := B) (cB t ht r hr))
+      a b p (by simp) i j
+    have sA := fun k => lift_slope (x := ![t, r, π / 2, 0]) ((cA t ht r hr).differentiableAt (by norm_num)) k
+    have sB := fun k => lift_slope (x := ![t, r, π / 2, 0]) ((cB t ht r hr).differentiableAt (by norm_num)) k
+    simp only [F, sA, sB] at E
+    have e00 := E 0 0
+    have e01 := E 0 1
+    have e11 := E 1 1
+    simp [spherical, diagonal, lift] at e00 e01 e11
+    refine ⟨?_, ?_, ?_⟩
+    · tauto
+    · field_simp at e00; linarith
+    · field_simp at e11; linarith
+  -- B does not change with time
+  have still : ∀ t ∈ T, ∀ r ∈ I, B t r = B t₁ r := fun t ht r hr =>
+    hT.is_const_of_deriv_eq_zero (f := fun t => B t r) hT'
+      (fun t ht => (dBt t ht r hr).differentiableAt.differentiableWithinAt) (fun t ht => (eqs t ht r hr).1) ht ht₁
+  -- the mass inside r is the same for every r
+  have mass : ∀ r ∈ I, HasDerivAt (fun r => r * (1 - (B t₁ r)⁻¹) - Λ * r ^ 3 / 3) 0 r := fun r hr => by
+    have b := b0 t₁ ht₁ r hr
+    have g := ((hasDerivAt_id' r).fun_mul (((dBr t₁ ht₁ r hr).fun_inv b).const_sub 1)).fun_sub
+      ((((hasDerivAt_id' r).fun_pow 3).const_mul Λ).div_const 3)
+    refine g.congr_deriv ?_
+    have e := (eqs t₁ ht₁ r hr).2.1
+    push_cast; field_simp; linarith
+  -- A·B is the same for every r
+  have rate : ∀ t ∈ T, ∀ r ∈ I, HasDerivAt (fun r => A t r * B t r) 0 r := fun t ht r hr => by
+    refine ((dAr t ht r hr).fun_mul (dBr t ht r hr)).congr_deriv ?_
+    obtain ⟨-, e, e'⟩ := eqs t ht r hr
+    refine mul_left_cancel₀ (pos r hr).ne' ?_
+    linear_combination B t r * e' + A t r * e
+  refine ⟨(r₁ * (1 - (B t₁ r₁)⁻¹) - Λ * r₁ ^ 3 / 3) / 2, fun t => A t r₁ * B t r₁, fun t ht =>
+    ⟨sig t ht r₁ hr₁, fun r hr => ?_⟩⟩
+  have c1 := hI.is_const_of_deriv_eq_zero hI' (fun s hs => (mass s hs).differentiableAt.differentiableWithinAt)
+    (fun s hs => (mass s hs).deriv) hr₁ hr
+  have c2 := hI.is_const_of_deriv_eq_zero hI' (fun s hs => (rate t ht s hs).differentiableAt.differentiableWithinAt)
+    (fun s hs => (rate t ht s hs).deriv) hr₁ hr
+  have p := (pos r hr).ne'
+  have b := b0 t ht r hr
+  have k : holeRate ((r₁ * (1 - (B t₁ r₁)⁻¹) - Λ * r₁ ^ 3 / 3) / 2) Λ r = (B t r)⁻¹ := by
+    rw [c1, still t ht r hr, holeRate]; field_simp; ring
+  rw [k]
+  dsimp only
+  rw [c2]
+  exact ⟨mul_inv_cancel₀ b, by field_simp⟩
+
+/-! ### Orbits -/
+
+/-- A path that falls freely: it goes as straight as the geometry allows (the geodesic equation). -/
+def Falls (g : Fin 4 → Fin 4 → Smooth → ℝ) (γ : ℝ → Smooth) : Prop := ∀ s k,
+  deriv (deriv fun u => γ u k) s
+    = -∑ i, ∑ j, christoffel g k i j (γ s) * deriv (fun u => γ u i) s * deriv (fun u => γ u j) s
+
+/-- Squared length per unit step along a path: 0 for light, −1 for matter that carries its own clock. -/
+noncomputable def pace (g : Fin 4 → Fin 4 → Smooth → ℝ) (γ : ℝ → Smooth) (s : ℝ) : ℝ :=
+  ∑ i, ∑ j, g i j (γ s) * deriv (fun u => γ u i) s * deriv (fun u => γ u j) s
+
+/-- How straight lines bend in a still, round spacetime, listed out. -/
+theorem still_christoffel {f : ℝ → ℝ} {x : Smooth} (df : DifferentiableAt ℝ f (x 1)) (f0 : f (x 1) ≠ 0) (r0 : x 1 ≠ 0)
+    (s0 : sin (x 2) ≠ 0) (k i j : Fin 4) : christoffel (still f) k i j x =
+      (let r := x 1; let h := deriv f r / (2 * f r)
+       ![![![0, h, 0, 0], ![h, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]],
+        ![![f r * deriv f r / 2, 0, 0, 0], ![0, -h, 0, 0], ![0, 0, -r * f r, 0], ![0, 0, 0, -r * f r * sin (x 2) ^ 2]],
+        ![![0, 0, 0, 0], ![0, 0, 1 / r, 0], ![0, 1 / r, 0, 0], ![0, 0, 0, -sin (x 2) * cos (x 2)]],
+        ![![0, 0, 0, 0], ![0, 0, 0, 1 / r], ![0, 0, 0, cos (x 2) / sin (x 2)], ![0, 1 / r, cos (x 2) / sin (x 2), 0]]]
+        k i j) := by
+  have n := spherical_ne (α := fun y => f (y 1)) (β := fun y => (f (y 1))⁻¹) f0 (inv_ne_zero f0) r0 s0
+  have e : deriv (fun r => (f r)⁻¹) (x 1) = -deriv f (x 1) / f (x 1) ^ 2 := (df.hasDerivAt.fun_inv f0).deriv
+  have Q : ∀ i k, slope k ((![fun y => -f (y 1), fun y => (f (y 1))⁻¹, fun y => y 1 ^ 2,
+      fun y => y 1 ^ 2 * sin (y 2) ^ 2] : Fin 4 → Smooth → ℝ) i) x = ![![-0, -deriv f (x 1), 0, 0],
+      ![0, -deriv f (x 1) / f (x 1) ^ 2, 0, 0], ![0, 2 * x 1, 0, 0],
+      ![0, 2 * x 1 * sin (x 2) ^ 2, 2 * x 1 ^ 2 * sin (x 2) * cos (x 2), 0]] i k := by
+    intro i k; fin_cases i
+    · change slope k (fun y => -f (y 1)) x = _
+      rw [slope_neg, slope_one df]; fin_cases k <;> simp
+    · change slope k (fun y => (f (y 1))⁻¹) x = _
+      rw [slope_one (u := fun r => (f r)⁻¹) (df.fun_inv f0), e]; fin_cases k <;> simp
+    · exact (sq_slope x k).trans (by fin_cases k <;> simp)
+    · exact cap_slope x k
+  have V : ∀ i, (![fun y => -f (y 1), fun y => (f (y 1))⁻¹, fun y => y 1 ^ 2,
+      fun y => y 1 ^ 2 * sin (y 2) ^ 2] : Fin 4 → Smooth → ℝ) i x
+      = ![-f (x 1), (f (x 1))⁻¹, x 1 ^ 2, x 1 ^ 2 * sin (x 2) ^ 2] i := fun i => by fin_cases i <;> rfl
+  have b : christoffel (still f) k i j x = diagBend ![-f (x 1), (f (x 1))⁻¹, x 1 ^ 2, x 1 ^ 2 * sin (x 2) ^ 2]
+      ![![-0, -deriv f (x 1), 0, 0], ![0, -deriv f (x 1) / f (x 1) ^ 2, 0, 0], ![0, 2 * x 1, 0, 0],
+      ![0, 2 * x 1 * sin (x 2) ^ 2, 2 * x 1 ^ 2 * sin (x 2) * cos (x 2), 0]] k i j := by
+    simp only [christoffel, still, spherical, inverse_at (diagonal_inverse n), diagonal_slope, Q, V, diagBend, ite_mul,
+      zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
+    ring
+  rw [b, round_bend (cos (x 2)) 0 (deriv f (x 1)) 0 _ f0 (inv_ne_zero f0) r0 s0]
+  clear b V Q e n df
+  dsimp only
+  generalize deriv f (x 1) = f1
+  generalize f (x 1) = f at *
+  fin_cases k <;> fin_cases i <;> fin_cases j <;> simp <;> field_simp
+
+/-- A path in the plane through the middle of the hole: its time, radius and angle at each step. -/
+noncomputable def planar (t r φ : ℝ → ℝ) (s : ℝ) : Smooth := ![t s, r s, π / 2, φ s]
+
+section orbit
+variable {m : ℝ} {t r φ : ℝ → ℝ}
+
+theorem hole_mul {m r : ℝ} (r0 : r ≠ 0) : r * holeRate m 0 r = r - 2 * m := by unfold holeRate; field_simp; ring
+
+theorem hole_ne {m r : ℝ} (r0 : r ≠ 0) (h : r ≠ 2 * m) : holeRate m 0 r ≠ 0 := by
+  have : holeRate m 0 r = (r - 2 * m) / r := by unfold holeRate; field_simp; ring
+  rw [this]; exact div_ne_zero (sub_ne_zero.mpr h) r0
+
+/-- Free fall around a hole, written out for time, radius and angle. -/
+theorem planar_falls (r0 : ∀ s, r s ≠ 0) (h : ∀ s, r s ≠ 2 * m) :
+    Falls (still (holeRate m 0)) (planar t r φ) ↔ ∀ s,
+      deriv (deriv t) s = -(2 * m / r s ^ 2 / holeRate m 0 (r s)) * deriv t s * deriv r s ∧
+      deriv (deriv r) s = -(holeRate m 0 (r s) * (m / r s ^ 2)) * deriv t s ^ 2
+        + m / r s ^ 2 / holeRate m 0 (r s) * deriv r s ^ 2 + r s * holeRate m 0 (r s) * deriv φ s ^ 2 ∧
+      deriv (deriv φ) s = -(2 / r s) * deriv r s * deriv φ s := by
+  have c := fun s => still_christoffel (x := planar t r φ s) (holeRate_deriv m 0 (r0 s)).differentiableAt
+    (hole_ne (r0 s) (h s)) (r0 s) (show sin (π / 2) ≠ 0 by simp)
+  have d := fun s => (holeRate_deriv m 0 (r0 s)).deriv
+  have k0 : (fun u => planar t r φ u 0) = t := rfl
+  have k1 : (fun u => planar t r φ u 1) = r := rfl
+  have k2 : (fun u => planar t r φ u 2) = fun _ => π / 2 := rfl
+  have k3 : (fun u => planar t r φ u 3) = φ := rfl
+  have p1 : ∀ s, planar t r φ s 1 = r s := fun _ => rfl
+  have p2 : ∀ s, planar t r φ s 2 = π / 2 := fun _ => rfl
+  refine forall_congr' fun s => ?_
+  have n := hole_ne (r0 s) (h s)
+  have q := r0 s
+  simp only [Fin.forall_fin_succ, Fin.sum_univ_four, c, p1, p2, d, k0, k3, deriv_const']
+  have z : deriv (deriv fun u => planar t r φ u 2) s = 0 := by rw [k2]; simp
+  simp only [Fin.succ_zero_eq_one, Fin.succ_one_eq_two] at *
+  simp
+  constructor
+  · rintro ⟨h0, h1, -, h3⟩
+    exact ⟨h0.trans (by field_simp; ring), h1.trans (by field_simp; ring), h3.trans (by field_simp; ring)⟩
+  · rintro ⟨h0, h1, h3⟩
+    exact ⟨h0.trans (by field_simp; ring), h1.trans (by field_simp; ring), z, h3.trans (by field_simp; ring)⟩
+
+/-- Squared length per step for such a path. -/
+theorem planar_pace (s : ℝ) : pace (still (holeRate m 0)) (planar t r φ) s
+    = -holeRate m 0 (r s) * deriv t s ^ 2 + deriv r s ^ 2 / holeRate m 0 (r s) + r s ^ 2 * deriv φ s ^ 2 := by
+  have k0 : (fun u => planar t r φ u 0) = t := rfl
+  have k1 : (fun u => planar t r φ u 1) = r := rfl
+  have k2 : (fun u => planar t r φ u 2) = fun _ => π / 2 := rfl
+  have k3 : (fun u => planar t r φ u 3) = φ := rfl
+  simp only [pace, Fin.sum_univ_four, still_apply, k0, k1, k2, k3, deriv_const']
+  simp [planar]; ring
+
+/-- **Energy and spin are kept in free fall.** Around a hole, f·t' (energy) and r²·φ' (spin) never change. -/
+theorem fall_keeps (ht : ContDiff ℝ 2 t) (hr : ContDiff ℝ 2 r) (hφ : ContDiff ℝ 2 φ) (r0 : ∀ s, r s ≠ 0)
+    (h : ∀ s, r s ≠ 2 * m) (fall : Falls (still (holeRate m 0)) (planar t r φ)) (s u : ℝ) :
+    holeRate m 0 (r s) * deriv t s = holeRate m 0 (r u) * deriv t u ∧ r s ^ 2 * deriv φ s = r u ^ 2 * deriv φ u := by
+  have F := (planar_falls r0 h).mp fall
+  have one : ∀ {q : ℝ → ℝ}, ContDiff ℝ 2 q → ∀ s, HasDerivAt q (deriv q s) s := fun hq s =>
+    (hq.differentiable (by norm_num) s).hasDerivAt
+  have two : ∀ {q : ℝ → ℝ}, ContDiff ℝ 2 q → ∀ s, HasDerivAt (deriv q) (deriv (deriv q) s) s := fun hq s =>
+    ((hq.deriv' (n := 1)).differentiable (by norm_num) s).hasDerivAt
+  have a : ∀ s, HasDerivAt (fun s => holeRate m 0 (r s) * deriv t s) 0 s := fun s => by
+    have n := hole_ne (r0 s) (h s)
+    have q := r0 s
+    refine (((holeRate_deriv m 0 (r0 s)).comp s (one hr s)).fun_mul (two ht s)).congr_deriv ?_
+    rw [(F s).1, Function.comp_apply]; field_simp; ring
+  have b : ∀ s, HasDerivAt (fun s => r s ^ 2 * deriv φ s) 0 s := fun s => by
+    have q := r0 s
+    refine (((one hr s).fun_pow 2).fun_mul (two hφ s)).congr_deriv ?_
+    rw [(F s).2.2]; push_cast; field_simp; ring
+  exact ⟨is_const_of_deriv_eq_zero (fun s => (a s).differentiableAt) (fun s => (a s).deriv) s u,
+    is_const_of_deriv_eq_zero (fun s => (b s).differentiableAt) (fun s => (b s).deriv) s u⟩
+
+/-- **Where the orbit potential comes from.** For matter falling freely around a hole, with energy E and spin L, the
+    radius obeys r'² = E² − V(r), and V is `orbitV` (§47), until now taken from general relativity. -/
+theorem orbitV_derived (ht : ContDiff ℝ 2 t) (hr : ContDiff ℝ 2 r) (hφ : ContDiff ℝ 2 φ) (r0 : ∀ s, r s ≠ 0)
+    (h : ∀ s, r s ≠ 2 * m) (fall : Falls (still (holeRate m 0)) (planar t r φ))
+    (matter : ∀ s, pace (still (holeRate m 0)) (planar t r φ) s = -1) :
+    ∃ E L, ∀ s, deriv r s ^ 2 = E ^ 2 - orbitV m (L ^ 2) (r s) := by
+  refine ⟨holeRate m 0 (r 0) * deriv t 0, r 0 ^ 2 * deriv φ 0, fun s => ?_⟩
+  obtain ⟨e, l⟩ := fall_keeps ht hr hφ r0 h fall 0 s
+  have n := hole_ne (r0 s) (h s)
+  have q := r0 s
+  have p := matter s
+  rw [planar_pace] at p
+  have v : orbitV m ((r s ^ 2 * deriv φ s) ^ 2) (r s) = holeRate m 0 (r s) * (1 + r s ^ 2 * deriv φ s ^ 2) := by
+    unfold orbitV holeRate; field_simp; ring
+  rw [e, l, v]
+  field_simp at p; linear_combination p
+
+/-- The same for light: r'² = E² − L²·V(r) with V = `photonV` (§47). -/
+theorem photonV_derived (ht : ContDiff ℝ 2 t) (hr : ContDiff ℝ 2 r) (hφ : ContDiff ℝ 2 φ) (r0 : ∀ s, r s ≠ 0)
+    (h : ∀ s, r s ≠ 2 * m) (fall : Falls (still (holeRate m 0)) (planar t r φ))
+    (light : ∀ s, pace (still (holeRate m 0)) (planar t r φ) s = 0) :
+    ∃ E L, ∀ s, deriv r s ^ 2 = E ^ 2 - L ^ 2 * photonV m (r s) := by
+  refine ⟨holeRate m 0 (r 0) * deriv t 0, r 0 ^ 2 * deriv φ 0, fun s => ?_⟩
+  obtain ⟨e, l⟩ := fall_keeps ht hr hφ r0 h fall 0 s
+  have n := hole_ne (r0 s) (h s)
+  have q := r0 s
+  have p := light s
+  rw [planar_pace] at p
+  have v : (r s ^ 2 * deriv φ s) ^ 2 * photonV m (r s) = holeRate m 0 (r s) * (r s ^ 2 * deriv φ s ^ 2) := by
+    unfold photonV holeRate; field_simp; ring
+  rw [e, l, v]
+  field_simp at p; linear_combination p
+
+/-- A circle at radius R: the clock advances u and the angle ω per step. -/
+noncomputable def circle (u R ω : ℝ) : ℝ → Smooth := planar (fun s => u * s) (fun _ => R) fun s => ω * s
+
+/-- **Kepler's law is exact.** A circle around a hole is free fall exactly when R³ω² = m u², even in strong gravity. Time
+    here is the coordinate t, the clock of someone far away. -/
+theorem circle_falls {u R ω : ℝ} (r0 : 0 < R) (h : R ≠ 2 * m) :
+    Falls (still (holeRate m 0)) (circle u R ω) ↔ R ^ 3 * ω ^ 2 = m * u ^ 2 := by
+  have n := hole_ne r0.ne' h
+  have d : ∀ c s : ℝ, deriv (fun s => c * s) s = c := fun c s => by
+    simp
+  have d' : ∀ c : ℝ, deriv (fun s => c * s) = fun _ => c := fun c => funext (d c)
+  rw [circle, planar_falls (fun _ => r0.ne') fun _ => h]
+  simp only [d', deriv_const']
+  have q := r0.ne'
+  constructor
+  · intro k
+    have := (k 0).2.1
+    have e : holeRate m 0 R ^ 2 * (R ^ 3 * ω ^ 2 - m * u ^ 2) = 0 := by field_simp at this; linear_combination -this
+    linarith [(mul_eq_zero.mp e).resolve_left (pow_ne_zero 2 n)]
+  · intro k s
+    refine ⟨by simp, ?_, by simp⟩
+    have e : ω ^ 2 = m * u ^ 2 / R ^ 3 := by rw [← k]; field_simp
+    rw [e]; field_simp; ring
+
+/-- **The photon sphere.** Light can circle a hole in free fall at just one radius, R = 3m. This comes from
+    the geometry alone, and it is the radius `photon_sphere` (§47) finds from the potential. -/
+theorem light_circles {u R ω : ℝ} (hu : u ≠ 0) (r0 : 0 < R) (h : R ≠ 2 * m)
+    (light : ∀ s, pace (still (holeRate m 0)) (circle u R ω) s = 0) :
+    (Falls (still (holeRate m 0)) (circle u R ω) ↔ R = 3 * m) ∧ (R = 3 * m ↔ HasDerivAt (photonV m) 0 R) := by
+  refine ⟨?_, (photon_sphere m R r0.ne').symm⟩
+  have d : ∀ c s : ℝ, deriv (fun s => c * s) s = c := fun c s => by
+    simp
+  have p := light 0
+  rw [circle, planar_pace, d, d, deriv_const, zero_pow two_ne_zero, zero_div, add_zero] at p
+  have q := r0.ne'
+  rw [circle_falls r0 h]
+  have e : R ^ 3 * ω ^ 2 = (R - 2 * m) * u ^ 2 := by
+    linear_combination R * p + u ^ 2 * hole_mul (m := m) q
+  rw [e, mul_left_inj' (pow_ne_zero 2 hu)]
+  constructor <;> intro k <;> linarith
+
+/-- **Circles of matter.** For matter with its own clock, a circle is free fall exactly where the potential `orbitV` is
+    level. With `orbitV_derived`, this puts the last stable orbit R = 6m of `isco` (§47) on the geometry. -/
+theorem matter_circles {u R ω : ℝ} (r0 : 0 < R) (h : R ≠ 2 * m)
+    (matter : ∀ s, pace (still (holeRate m 0)) (circle u R ω) s = -1) :
+    Falls (still (holeRate m 0)) (circle u R ω) ↔ dOrbitV m ((R ^ 2 * ω) ^ 2) R = 0 := by
+  have d : ∀ c s : ℝ, deriv (fun s => c * s) s = c := fun c s => by
+    simp
+  have p := matter 0
+  rw [circle, planar_pace, d, d, deriv_const, zero_pow two_ne_zero, zero_div, add_zero] at p
+  have q := r0.ne'
+  have w : R - 2 * m ≠ 0 := sub_ne_zero.mpr h
+  rw [circle_falls r0 h]
+  have e : (R - 2 * m) * u ^ 2 = R + R ^ 3 * ω ^ 2 := by
+    linear_combination -R * p - u ^ 2 * hole_mul (m := m) q
+  have v : dOrbitV m ((R ^ 2 * ω) ^ 2) R * R ^ 3 = -2 * (R - 2 * m) * (R ^ 3 * ω ^ 2 - m * u ^ 2) := by
+    have : dOrbitV m ((R ^ 2 * ω) ^ 2) R * R ^ 3 = 2 * m * R - 2 * R ^ 4 * ω ^ 2 + 6 * m * R ^ 3 * ω ^ 2 := by
+      unfold dOrbitV; field_simp
+    rw [this]; linear_combination (-2 * m) * e
+  constructor
+  · intro k
+    rw [k, sub_self, mul_zero] at v
+    exact (mul_eq_zero.mp v).resolve_right (pow_ne_zero 3 q)
+  · intro k
+    rw [k, zero_mul] at v
+    have := (mul_eq_zero.mp v.symm).resolve_left (mul_ne_zero (by norm_num) w)
+    linarith
+end orbit
+
+end SmoothLimit.HolesAndCosmos
+
+/-! ## §108 Stationary histories win
+
+`others_cancel` (§102) says: with no stationary action, the sum over histories is at most of order ħ. Here is the other half:
+a stationary history makes the sum of order √ħ for each direction. So for small ħ it wins, and averages settle on it.
+
+* One strut: `stationary_counts`, `average_settles`, `stationary_phase`, `general_average_law`, `others_fade`.
+* Many struts, any smooth action: `many_phase`, `many_size`, `many_average_settles`, `many_average_law`, `many_others_fade`.
+
+What is assumed. Nature adds up histories. There is one stationary history where the weight is not zero, and no direction is
+flat there. That leaves out moving nodes of a flat truss (§106), which cost nothing. So this is not yet applied to Regge's action. -/
+
+namespace Histories.StationaryCounts
+open Filter Topology MeasureTheory
+
+/-! New from here on. -/
+
+theorem arrow_add (ħ a b : ℝ) : arrow ħ (a + b) = arrow ħ a * arrow ħ b := by
+  unfold arrow; rw [← Complex.exp_add]; congr 1; push_cast; ring
+
+theorem arrow_ne (ħ s : ℝ) : arrow ħ s ≠ 0 := Complex.exp_ne_zero _
+
+theorem arrow_cont (ħ : ℝ) : Continuous (arrow ħ) := by unfold arrow; fun_prop
+
+/-- What the weight φ becomes after one integration by parts: small where the slope L is large. -/
+noncomputable def tamed (ħ p p' l k : ℝ) : ℂ :=
+  ((ħ * p / (ħ + l ^ 2) : ℝ) : ℂ)
+    + Complex.I * ((ħ * (p' * l / (ħ + l ^ 2) + p * k * (ħ - l ^ 2) / (ħ + l ^ 2) ^ 2) : ℝ) : ℂ)
+
+theorem tamed_le {ħ p p' l k C : ℝ} (hħ : 0 < ħ) (b1 : |p| ≤ C) (b2 : |p' * l| ≤ C) (b3 : |p * k| ≤ C) :
+    ‖tamed ħ p p' l k‖ ≤ 3 * C * (ħ / (ħ + l ^ 2)) := by
+  have hp : 0 < ħ + l ^ 2 := by positivity
+  have hq : 0 ≤ ħ / (ħ + l ^ 2) := by positivity
+  have e1 : ħ * p / (ħ + l ^ 2) = p * (ħ / (ħ + l ^ 2)) := by ring
+  have e2 : ħ * (p' * l / (ħ + l ^ 2) + p * k * (ħ - l ^ 2) / (ħ + l ^ 2) ^ 2)
+      = (p' * l) * (ħ / (ħ + l ^ 2)) + (p * k) * ((ħ - l ^ 2) / (ħ + l ^ 2)) * (ħ / (ħ + l ^ 2)) := by
+    field_simp
+  have r : |(ħ - l ^ 2) / (ħ + l ^ 2)| ≤ 1 := by
+    rw [abs_div, abs_of_pos hp, div_le_one hp, abs_le]; constructor <;> nlinarith [sq_nonneg l]
+  unfold tamed
+  refine (norm_add_le _ _).trans ?_
+  rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
+    e1, e2]
+  refine (add_le_add le_rfl (abs_add_le _ _)).trans ?_
+  rw [abs_mul, abs_mul (p' * l), abs_mul (p * k * _), abs_mul (p * k), abs_of_nonneg hq]
+  have h3 : |p * k| * |(ħ - l ^ 2) / (ħ + l ^ 2)| ≤ C := by
+    calc _ ≤ |p * k| * 1 := by gcongr
+      _ ≤ C := by linarith
+  nlinarith [mul_le_mul_of_nonneg_right b1 hq, mul_le_mul_of_nonneg_right b2 hq, mul_le_mul_of_nonneg_right h3 hq]
+
+/-- A product with φ is continuous as soon as the other factor is, where φ lives. -/
+theorem cont_of {E : Type*} [TopologicalSpace E] [Zero E] {φ : ℝ → ℝ} {F : ℝ → E} (h1 : ∀ t ∈ tsupport φ, ContinuousAt F t)
+    (h2 : ∀ t ∉ tsupport φ, F =ᶠ[𝓝 t] 0) : Continuous F := by
+  refine continuous_iff_continuousAt.mpr fun t => ?_
+  by_cases s : t ∈ tsupport φ
+  · exact h1 t s
+  · exact (continuousAt_const (y := (0 : E))).congr (h2 t s).symm
+
+section core
+variable {A L K φ φ' : ℝ → ℝ} {U : Set ℝ} {t₀ c C : ℝ}
+
+theorem weight_off (hφ : ∀ t, HasDerivAt φ (φ' t) t) (t : ℝ) (s : t ∉ tsupport φ) :
+    ∀ᶠ r in 𝓝 t, φ r = 0 ∧ φ' r = 0 := by
+  have z : φ =ᶠ[𝓝 t] 0 := notMem_tsupport_iff_eventuallyEq.mp s
+  filter_upwards [z.eventually_nhds] with r hr
+  exact ⟨hr.self_of_nhds, (hφ r).unique ((hasDerivAt_const r (0 : ℝ)).congr_of_eventuallyEq hr)⟩
+
+theorem tamed_cont (ħ : ℝ) (hħ : 0 < ħ) (hU : IsOpen U) (hs : tsupport φ ⊆ U) (hA : ∀ t ∈ U, HasDerivAt A (L t) t)
+    (hL : ∀ t ∈ U, HasDerivAt L (K t) t) (hK : ContinuousOn K U) (hφ : ∀ t, HasDerivAt φ (φ' t) t)
+    (hφ' : Continuous φ') :
+    Continuous fun t => tamed ħ (φ t) (φ' t) (L t) (K t) * arrow ħ (A t) := by
+  refine cont_of (φ := φ) (fun t s => ?_) fun t s => ?_
+  · have c1 := (hA t (hs s)).continuousAt
+    have c2 := (hL t (hs s)).continuousAt
+    have c3 := hK.continuousAt (hU.mem_nhds (hs s))
+    have c4 := (hφ t).continuousAt
+    have c5 := hφ'.continuousAt (x := t)
+    have n1 : ħ + L t ^ 2 ≠ 0 := by positivity
+    have n2 : (ħ + L t ^ 2) ^ 2 ≠ 0 := by positivity
+    have c6 : ContinuousAt (fun t => arrow ħ (A t)) t := (arrow_cont ħ).continuousAt.comp c1
+    unfold tamed
+    fun_prop (disch := assumption)
+  · filter_upwards [weight_off hφ t s] with r hr
+    simp [tamed, hr.1, hr.2]
+
+/-- **One integration by parts, kept exact.** Nothing is lost: the sum with weight φ equals the sum with the
+    tamed weight. -/
+theorem sum_tamed (ħ : ℝ) (hħ : 0 < ħ) (hs : tsupport φ ⊆ U) (hA : ∀ t ∈ U, HasDerivAt A (L t) t)
+    (hL : ∀ t ∈ U, HasDerivAt L (K t) t) (hφ : ∀ t, HasDerivAt φ (φ' t) t) (i0 : Integrable φ) (i1 : Integrable fun t => tamed ħ (φ t) (φ' t) (L t) (K t) * arrow ħ (A t)) :
+    Integrable (fun t => (φ t : ℂ) * arrow ħ (A t)) ∧
+    ∫ t, (φ t : ℂ) * arrow ħ (A t) = ∫ t, tamed ħ (φ t) (φ' t) (L t) (K t) * arrow ħ (A t) := by
+  have hc : (ħ : ℂ) ≠ 0 := by exact_mod_cast hħ.ne'
+  have q : Continuous fun t => (φ t : ℂ) * arrow ħ (A t) := by
+    refine cont_of (φ := φ) (fun t s => ?_) fun t s => ?_
+    · have c6 : ContinuousAt (fun t => arrow ħ (A t)) t := (arrow_cont ħ).continuousAt.comp (hA t (hs s)).continuousAt
+      have c4 := (hφ t).continuousAt
+      fun_prop
+    · filter_upwards [weight_off hφ t s] with r hr
+      simp [hr.1]
+  have j0 : Integrable fun t => (φ t : ℂ) * arrow ħ (A t) :=
+    i0.norm.mono' q.aestronglyMeasurable (.of_forall fun t => by rw [norm_mul, arrow_norm, mul_one, Complex.norm_real])
+  refine ⟨j0, ?_⟩
+  have d : ∀ t, HasDerivAt (fun t => ((φ t * L t / (ħ + L t ^ 2) : ℝ) : ℂ) * arrow ħ (A t))
+      ((Complex.I / ħ) * ((φ t : ℂ) * arrow ħ (A t) - tamed ħ (φ t) (φ' t) (L t) (K t) * arrow ħ (A t))) t := by
+    intro t
+    by_cases s : t ∈ tsupport φ
+    · have n1 : ħ + L t ^ 2 ≠ 0 := by positivity
+      have n1' : (ħ : ℂ) + (L t : ℂ) ^ 2 ≠ 0 := by exact_mod_cast n1
+      have h1 := (((hφ t).mul (hL t (hs s))).div (((hL t (hs s)).pow 2).const_add ħ) n1).ofReal_comp.mul
+        (arrow_moves ħ A _ t (hA t (hs s)))
+      refine h1.congr_deriv ?_
+      unfold tamed
+      simp only [Pi.mul_apply, Pi.pow_apply, Pi.div_apply]
+      push_cast
+      field_simp
+      ring_nf
+      simp only [Complex.I_sq]
+      ring
+    · have w := weight_off hφ t s
+      have f0 : (fun t => ((φ t * L t / (ħ + L t ^ 2) : ℝ) : ℂ) * arrow ħ (A t)) =ᶠ[𝓝 t] fun _ => 0 := by
+        filter_upwards [w] with r hr
+        simp [hr.1]
+      have w0 := w.self_of_nhds
+      simpa [tamed, w0.1, w0.2] using (hasDerivAt_const t (0 : ℂ)).congr_of_eventuallyEq f0
+  have jb : Integrable fun t => ((φ t * L t / (ħ + L t ^ 2) : ℝ) : ℂ) * arrow ħ (A t) := by
+    refine (i0.norm.mul_const ((1 + ħ) / ħ)).mono'
+      (continuous_iff_continuousAt.mpr fun t => (d t).continuousAt).aestronglyMeasurable (.of_forall fun t => ?_)
+    rw [norm_mul, arrow_norm, mul_one, Complex.norm_real, mul_div_assoc, norm_mul]
+    gcongr
+    have hp : 0 < ħ + L t ^ 2 := by positivity
+    rw [Real.norm_eq_abs, abs_div, abs_of_pos hp, div_le_div_iff₀ hp hħ]
+    nlinarith [abs_nonneg (L t), sq_abs (L t), sq_nonneg (|L t| - 1), mul_nonneg hħ.le (sq_nonneg (|L t| - 1)),
+      mul_nonneg hħ.le (sq_nonneg (L t)), sq_nonneg (L t), mul_pos hħ hħ]
+  have k := integral_eq_zero_of_hasDerivAt_of_integrable d ((j0.sub i1).const_mul _) jb
+  rw [integral_const_mul, integral_sub j0 i1] at k
+  exact sub_eq_zero.mp ((mul_eq_zero.mp k).resolve_left (div_ne_zero Complex.I_ne_zero hc))
+
+/-- The sum left over when ħ → 0: the same for every action with second slope k. -/
+noncomputable def model (k : ℝ) : ℂ :=
+  ∫ u : ℝ, tamed 1 1 0 (k * u) k * arrow 1 (k * u ^ 2 / 2)
+
+/-- Near a stationary point an action looks like a parabola. -/
+theorem parabola (hU : IsOpen U) (h0 : t₀ ∈ U) (hA : ∀ t ∈ U, HasDerivAt A (L t) t) {k : ℝ}
+    (hL : HasDerivAt L k t₀) (z : L t₀ = 0) (u : ℝ) :
+    Tendsto (fun ε : ℝ => (A (t₀ + ε * u) - A t₀) / ε ^ 2) (𝓝[>] 0) (𝓝 (k * u ^ 2 / 2)) := by
+  have hU' : U ∈ 𝓝 t₀ := hU.mem_nhds h0
+  rw [Metric.tendsto_nhds]
+  intro e he
+  have o := (hasDerivAt_iff_isLittleO.mp hL).def (show (0 : ℝ) < e / (2 * (u ^ 2 + 1)) by positivity)
+  obtain ⟨r, r0, hr⟩ := Metric.eventually_nhds_iff_ball.mp (o.and hU')
+  have sm : Tendsto (fun ε : ℝ => |ε * u|) (𝓝[>] 0) (𝓝 0) := by
+    have : Tendsto (fun ε : ℝ => |ε * u|) (𝓝 0) (𝓝 |0 * u|) :=
+      (by fun_prop : Continuous fun ε : ℝ => |ε * u|).tendsto 0
+    simpa using this.mono_left nhdsWithin_le_nhds
+  filter_upwards [sm.eventually_lt_const r0, self_mem_nhdsWithin] with ε h1 h2
+  have h2 : 0 < ε := h2
+  have sub : Metric.closedBall t₀ |ε * u| ⊆ Metric.ball t₀ r := Metric.closedBall_subset_ball h1
+  have mv := (convex_closedBall t₀ |ε * u|).norm_image_sub_le_of_norm_hasDerivWithin_le
+    (f := fun t => A t - k * (t - t₀) ^ 2 / 2) (f' := fun t => L t - k * (t - t₀))
+    (C := e / (2 * (u ^ 2 + 1)) * |ε * u|) (fun t ht => by
+      have := ((hA t (hr t (sub ht)).2).sub
+        (((((hasDerivAt_id t).sub_const t₀).pow 2).const_mul k).div_const 2)).hasDerivWithinAt
+        (s := Metric.closedBall t₀ |ε * u|)
+      refine this.congr_deriv ?_
+      simp; ring) (fun t ht => by
+      have h3 := (hr t (sub ht)).1
+      rw [z] at h3
+      have h4 : ‖t - t₀‖ ≤ |ε * u| := by simpa [dist_eq_norm] using ht
+      have h5 : L t - k * (t - t₀) = L t - 0 - (t - t₀) • k := by simp; ring
+      rw [h5]; exact h3.trans (by gcongr))
+    (Metric.mem_closedBall_self (abs_nonneg _)) (y := t₀ + ε * u) (by simp [dist_eq_norm])
+  rw [dist_eq_norm]
+  have e1 : (A (t₀ + ε * u) - A t₀) / ε ^ 2 - k * u ^ 2 / 2
+      = (A (t₀ + ε * u) - k * (t₀ + ε * u - t₀) ^ 2 / 2 - (A t₀ - k * (t₀ - t₀) ^ 2 / 2)) / ε ^ 2 := by
+    field_simp; ring
+  rw [e1, norm_div, norm_pow, Real.norm_of_nonneg h2.le, div_lt_iff₀ (by positivity)]
+  refine mv.trans_lt ?_
+  rw [add_sub_cancel_left, Real.norm_eq_abs, mul_assoc, ← pow_two, sq_abs, div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
+  have : 0 < e * ε ^ 2 := by positivity
+  nlinarith [sq_nonneg u, mul_nonneg this.le (sq_nonneg u)]
+
+/-- **Stationary phase, the working form.** -/
+theorem phase_core (hU : IsOpen U) (h0 : t₀ ∈ U) (hs : tsupport φ ⊆ U) (hA : ∀ t ∈ U, HasDerivAt A (L t) t)
+    (hL : ∀ t ∈ U, HasDerivAt L (K t) t) (hK : ContinuousOn K U) (hφ : ∀ t, HasDerivAt φ (φ' t) t)
+    (hφ' : Continuous φ') (z : L t₀ = 0) (hc : 0 < c)
+    (far : ∀ t ∈ tsupport φ, c * |t - t₀| ≤ |L t|) (b1 : ∀ t, |φ t| ≤ C) (b2 : ∀ t, |φ' t * L t| ≤ C)
+    (b3 : ∀ t, |φ t * K t| ≤ C) (i0 : Integrable φ) :
+    Tendsto (fun ħ => (∫ t, (φ t : ℂ) * arrow ħ (A t)) / (√ħ * arrow ħ (A t₀))) (𝓝[>] 0)
+      (𝓝 (φ t₀ * model (K t₀))) := by
+  have C0 : 0 ≤ C := (abs_nonneg _).trans (b1 t₀)
+  have shape : ∀ ħ > 0, ∀ t, ‖tamed ħ (φ t) (φ' t) (L t) (K t)‖ ≤ 3 * C * (ħ / (ħ + (c * (t - t₀)) ^ 2)) := by
+    intro ħ hħ t
+    by_cases s : t ∈ tsupport φ
+    · refine (tamed_le hħ (b1 t) (b2 t) (b3 t)).trans ?_
+      have : (c * (t - t₀)) ^ 2 ≤ L t ^ 2 := by
+        rw [sq_le_sq, abs_mul, abs_of_pos hc]; exact far t s
+      gcongr
+    · have w := (weight_off hφ t s).self_of_nhds
+      simp only [tamed, w.1, w.2]
+      simp
+      positivity
+  have bell : Integrable fun u : ℝ => 3 * C * (1 + (c * u) ^ 2)⁻¹ :=
+    (integrable_inv_one_add_sq.comp_mul_left' hc.ne').const_mul _
+  have i1 : ∀ ħ > 0, Integrable fun t => tamed ħ (φ t) (φ' t) (L t) (K t) * arrow ħ (A t) := by
+    intro ħ hħ
+    have e := ((integrable_inv_one_add_sq.comp_mul_left' (div_pos hc (sqrt_pos.mpr hħ)).ne').comp_sub_right
+      t₀).const_mul (3 * C)
+    refine e.mono' (tamed_cont ħ hħ hU hs hA hL hK hφ hφ').aestronglyMeasurable (.of_forall fun t => ?_)
+    rw [norm_mul, arrow_norm, mul_one]
+    refine (shape ħ hħ t).trans_eq ?_
+    have := (sqrt_pos.mpr hħ).ne'
+    have h2 : √ħ ^ 2 = ħ := sq_sqrt hħ.le
+    have h3 : (c / √ħ * (t - t₀)) ^ 2 = (c * (t - t₀)) ^ 2 / ħ := by
+      rw [mul_pow, div_pow, h2, mul_pow]; ring
+    rw [h3]; congr 1; field_simp
+  -- zoom in by √ħ
+  have zoom : ∀ ħ > 0, (∫ t, (φ t : ℂ) * arrow ħ (A t)) / (√ħ * arrow ħ (A t₀))
+      = ∫ u : ℝ, tamed ħ (φ (t₀ + √ħ * u)) (φ' (t₀ + √ħ * u)) (L (t₀ + √ħ * u)) (K (t₀ + √ħ * u))
+          * arrow ħ (A (t₀ + √ħ * u) - A t₀) := by
+    intro ħ hħ
+    have hr := sqrt_pos.mpr hħ
+    have hrc : ((√ħ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
+    rw [(sum_tamed ħ hħ hs hA hL hφ i0 (i1 ħ hħ)).2]
+    have sh := (integral_add_left_eq_self (μ := volume)
+      (fun t => tamed ħ (φ t) (φ' t) (L t) (K t) * arrow ħ (A t - A t₀)) t₀)
+    have sc := Measure.integral_comp_mul_left
+      (fun t => tamed ħ (φ (t₀ + t)) (φ' (t₀ + t)) (L (t₀ + t)) (K (t₀ + t)) * arrow ħ (A (t₀ + t) - A t₀)) √ħ
+    rw [sc, sh]
+    have sp : ∀ t, tamed ħ (φ t) (φ' t) (L t) (K t) * arrow ħ (A t)
+        = (tamed ħ (φ t) (φ' t) (L t) (K t) * arrow ħ (A t - A t₀)) * arrow ħ (A t₀) := by
+      intro t; rw [mul_assoc, ← arrow_add, sub_add_cancel]
+    simp_rw [sp]
+    rw [integral_mul_const, mul_div_mul_right _ _ (arrow_ne _ _), abs_of_pos (inv_pos.mpr hr), Complex.real_smul]
+    push_cast; field_simp
+  refine Tendsto.congr' (f₁ := fun ħ => ∫ u : ℝ, tamed ħ (φ (t₀ + √ħ * u)) (φ' (t₀ + √ħ * u)) (L (t₀ + √ħ * u))
+    (K (t₀ + √ħ * u)) * arrow ħ (A (t₀ + √ħ * u) - A t₀)) ?_ ?_
+  · filter_upwards [self_mem_nhdsWithin] with ħ hħ using (zoom ħ hħ).symm
+  have root : Tendsto (fun ħ : ℝ => √ħ) (𝓝[>] 0) (𝓝[>] 0) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+    · simpa using (Real.continuous_sqrt.tendsto 0).mono_left nhdsWithin_le_nhds
+    · filter_upwards [self_mem_nhdsWithin] with ħ hħ using sqrt_pos.mpr hħ
+  rw [model, ← integral_const_mul]
+  refine tendsto_integral_filter_of_dominated_convergence (fun u => 3 * C * (1 + (c * u) ^ 2)⁻¹) ?_ ?_ bell ?_
+  · filter_upwards [self_mem_nhdsWithin] with ħ hħ
+    have h := (tamed_cont (A := fun t => A t - A t₀) ħ hħ hU hs (fun t ht => (hA t ht).sub_const _) hL hK hφ hφ')
+    exact (h.comp (by fun_prop : Continuous fun u : ℝ => t₀ + √ħ * u)).aestronglyMeasurable
+  · filter_upwards [self_mem_nhdsWithin] with ħ hħ
+    have hħ : 0 < ħ := hħ
+    refine .of_forall fun u => ?_
+    rw [norm_mul, arrow_norm, mul_one]
+    refine (shape ħ hħ _).trans_eq ?_
+    have h2 : √ħ ^ 2 = ħ := sq_sqrt hħ.le
+    have h3 : (c * (t₀ + √ħ * u - t₀)) ^ 2 = ħ * (c * u) ^ 2 := by
+      rw [add_sub_cancel_left, mul_pow, mul_pow, h2]; ring
+    rw [h3]; congr 1; field_simp
+  · refine .of_forall fun u => ?_
+    have key : Tendsto (fun ε : ℝ => tamed (ε ^ 2) (φ (t₀ + ε * u)) (φ' (t₀ + ε * u)) (L (t₀ + ε * u)) (K (t₀ + ε * u))
+        * arrow (ε ^ 2) (A (t₀ + ε * u) - A t₀)) (𝓝[>] 0)
+        (𝓝 (φ t₀ * (tamed 1 1 0 (K t₀ * u) (K t₀) * arrow 1 (K t₀ * u ^ 2 / 2)))) := by
+      have line : Tendsto (fun ε : ℝ => t₀ + ε * u) (𝓝[>] 0) (𝓝 t₀) := by
+        have : Tendsto (fun ε : ℝ => t₀ + ε * u) (𝓝 0) (𝓝 (t₀ + 0 * u)) :=
+          (by fun_prop : Continuous fun ε : ℝ => t₀ + ε * u).tendsto 0
+        simpa using this.mono_left nhdsWithin_le_nhds
+      have p1 := ((hφ t₀).continuousAt.tendsto).comp line
+      have p2 := ((hφ'.continuousAt (x := t₀)).tendsto).comp line
+      have p3 := ((hL t₀ h0).continuousAt.tendsto).comp line
+      have p4 := ((hK.continuousAt (hU.mem_nhds h0)).tendsto).comp line
+      have p5 : Tendsto (fun ε : ℝ => L (t₀ + ε * u) / ε) (𝓝[>] 0) (𝓝 (K t₀ * u)) := by
+        have h : HasDerivAt (fun ε : ℝ => L (t₀ + ε * u)) (K t₀ * u) 0 := by
+          have a : HasDerivAt (fun ε : ℝ => t₀ + ε * u) u 0 := by
+            simpa using ((hasDerivAt_id (0 : ℝ)).mul_const u).const_add t₀
+          exact HasDerivAt.comp (h₂ := L) 0 (by simpa using hL t₀ h0) a
+        have := h.tendsto_slope_zero_right
+        simp only [zero_add, zero_mul, add_zero, z, sub_zero, smul_eq_mul] at this
+        exact this.congr fun ε => by ring
+      have p6 := parabola hU h0 hA (hL t₀ h0) z u
+      have p7 := ((arrow_cont 1).tendsto _).comp p6
+      simp only [Function.comp_def] at p1 p2 p3 p4 p7
+      rw [z] at p3
+      have n1 : (1 + (K t₀ * u) ^ 2) ≠ 0 := by positivity
+      have n2 : (1 + (K t₀ * u) ^ 2) ^ 2 ≠ 0 := by positivity
+      have d1 := (p5.pow 2).const_add 1
+      have t1 := (p1.div d1 n1).ofReal
+      have t2 := (((p2.mul p3).div d1 n1).add
+        (((p1.mul p4).mul ((p5.pow 2).const_sub 1)).div (d1.pow 2) n2)).ofReal
+      have t3 := (t1.add (t2.const_mul Complex.I)).mul p7
+      refine (t3.congr' ?_).trans_eq ?_
+      · filter_upwards [self_mem_nhdsWithin] with ε hε
+        have hε : 0 < ε := hε
+        have n3 : ε ^ 2 + L (t₀ + ε * u) ^ 2 ≠ 0 := by positivity
+        have a1 : arrow 1 ((A (t₀ + ε * u) - A t₀) / ε ^ 2) = arrow (ε ^ 2) (A (t₀ + ε * u) - A t₀) := by
+          unfold arrow; simp
+        rw [a1]; unfold tamed
+        congr 1; congr 1
+        · congr 1; simp only [Pi.div_apply]; field_simp
+        · congr 2; simp only [Pi.div_apply]; field_simp
+      · congr 1
+        unfold tamed; push_cast; ring
+    refine (key.comp root).congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with ħ hħ
+    simp only [Function.comp, sq_sqrt (show (0 : ℝ) ≤ ħ from le_of_lt hħ)]
+end core
+
+/-! ### The Gaussian weight, summed exactly -/
+
+/-- A bell curve of width σ around t₁. -/
+noncomputable def bell (σ t₁ t : ℝ) : ℝ := rexp (-(t - t₁) ^ 2 / (2 * σ ^ 2))
+
+theorem bell_pos (σ t₁ t : ℝ) : 0 < bell σ t₁ t := Real.exp_pos _
+
+theorem square_done (a m x y : ℂ) (n : a - m ≠ 0) :
+    m * x ^ 2 - a * y ^ 2 - (2 * (a * y - m * x)) ^ 2 / (4 * (m - a)) = a * m / (a - m) * (x - y) ^ 2 := by
+  rw [show m - a = -(a - m) by ring]
+  field_simp
+  ring
+
+/-- **The sum, exactly.** A parabola of an action, weighted by a bell curve: the whole sum in closed form. -/
+theorem bell_sum_exact (ħ σ k A₀ t₀ t₁ : ℝ) (hσ : σ ≠ 0) :
+    ∫ t : ℝ, (bell σ t₁ t : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2)
+      = arrow ħ A₀ * (π / (1 / (2 * σ ^ 2) - k / (2 * ħ) * Complex.I)) ^ (1 / 2 : ℂ)
+        * Complex.exp ((1 / (2 * σ ^ 2)) * (k / (2 * ħ) * Complex.I) / (1 / (2 * σ ^ 2) - k / (2 * ħ) * Complex.I)
+          * (t₀ - t₁) ^ 2) := by
+  obtain ⟨a, ha⟩ : ∃ a : ℂ, a = 1 / (2 * σ ^ 2) := ⟨_, rfl⟩
+  obtain ⟨m, hm⟩ : ∃ m : ℂ, m = k / (2 * ħ) * Complex.I := ⟨_, rfl⟩
+  have ar : a = ((1 / (2 * σ ^ 2) : ℝ) : ℂ) := by rw [ha]; push_cast; ring
+  have mr : m = ((k / (2 * ħ) : ℝ) : ℂ) * Complex.I := by rw [hm]; push_cast; ring
+  have re : (m - a).re < 0 := by
+    have : 0 < 1 / (2 * σ ^ 2) := by positivity
+    rw [ar, mr, Complex.sub_re, Complex.re_ofReal_mul, Complex.I_re, Complex.ofReal_re]; linarith
+  have n : m - a ≠ 0 := by contrapose! re; rw [re]; simp
+  have n' : a - m ≠ 0 := by rw [← neg_sub]; exact neg_ne_zero.mpr n
+  have e : ∀ t : ℝ, (bell σ t₁ t : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2)
+      = arrow ħ A₀ * Complex.exp ((m - a) * t ^ 2 + (2 * (a * t₁ - m * t₀)) * t + (m * t₀ ^ 2 - a * t₁ ^ 2)) := by
+    intro t
+    rw [arrow_add, mul_left_comm]
+    congr 1
+    rw [arrow, bell, Complex.ofReal_exp, ← Complex.exp_add]
+    congr 1; rw [ha, hm]; push_cast; ring
+  simp_rw [e]
+  rw [← ha, ← hm, integral_const_mul, integral_cexp_quadratic re, neg_sub, ← mul_assoc]
+  have q : m * t₀ ^ 2 - a * t₁ ^ 2 - (2 * (a * t₁ - m * t₀)) ^ 2 / (4 * (m - a)) = a * m / (a - m) * (t₀ - t₁) ^ 2 :=
+    square_done a m t₀ t₁ n'
+  rw [q]
+
+/-- A bell curve beats every power. -/
+theorem bell_beats (n : ℕ) (σ t₁ : ℝ) (hσ : σ ≠ 0) :
+    ∃ C, 0 ≤ C ∧ ∀ t : ℝ, (1 + |t|) ^ n * bell σ t₁ t ≤ C := by
+  refine ⟨n.factorial * rexp (1 + |t₁| + σ ^ 2 / 2), by positivity, fun t => ?_⟩
+  have p := pow_div_factorial_le_exp (1 + |t|) (by positivity) n
+  rw [div_le_iff₀ (by positivity)] at p
+  unfold bell
+  calc _ ≤ (rexp (1 + |t|) * n.factorial) * rexp (-(t - t₁) ^ 2 / (2 * σ ^ 2)) := by gcongr
+    _ = n.factorial * rexp (1 + |t| + -(t - t₁) ^ 2 / (2 * σ ^ 2)) := by rw [Real.exp_add (1 + |t|)]; ring
+    _ ≤ _ := by
+      refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity)
+      have h1 : |t| ≤ |t - t₁| + |t₁| := by simpa using abs_add_le (t - t₁) t₁
+      have h2 : |t - t₁| ≤ (t - t₁) ^ 2 / (2 * σ ^ 2) + σ ^ 2 / 2 := by
+        have h4 : 0 < σ ^ 2 := by positivity
+        rw [div_add_div _ _ (by positivity) two_ne_zero, le_div_iff₀ (by positivity)]
+        nlinarith [sq_nonneg (|t - t₁| - σ ^ 2), sq_abs (t - t₁)]
+      have h3 : -(t - t₁) ^ 2 / (2 * σ ^ 2) = -((t - t₁) ^ 2 / (2 * σ ^ 2)) := neg_div _ _
+      rw [h3]; linarith
+
+theorem bell_slope (σ t₁ t : ℝ) : HasDerivAt (bell σ t₁) (-((t - t₁) / σ ^ 2) * bell σ t₁ t) t := by
+  have h := ((((hasDerivAt_id t).sub_const t₁).pow 2).neg.div_const (2 * σ ^ 2)).exp
+  refine h.congr_deriv ?_
+  rw [bell]
+  simp only [id, Pi.pow_apply, Pi.neg_apply]
+  rw [mul_comm]; congr 1
+  by_cases hσ : σ = 0
+  · simp [hσ]
+  · field_simp; norm_num; ring
+
+/-- A bell-curve sum with an extra factor g, for small ħ. g may grow like any power. -/
+theorem bell_phase (σ k A₀ t₀ t₁ : ℝ) (hσ : σ ≠ 0) (hk : k ≠ 0) (g g' : ℝ → ℝ) (hg : ∀ t, HasDerivAt g (g' t) t)
+    (hg' : Continuous g') (n : ℕ) (B : ℝ) (b0 : ∀ t, |g t| ≤ B * (1 + |t|) ^ n) (b1 : ∀ t, |g' t| ≤ B * (1 + |t|) ^ n) :
+    Tendsto (fun ħ => (∫ t, ((g t * bell σ t₁ t : ℝ) : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2))
+      / (√ħ * arrow ħ A₀)) (𝓝[>] 0) (𝓝 ((g t₀ * bell σ t₁ t₀ : ℝ) * model k)) := by
+  obtain ⟨C, C0, hC⟩ := bell_beats (n + 2) σ t₁ hσ
+  obtain ⟨G, hG⟩ : ∃ G, G = bell σ t₁ := ⟨_, rfl⟩
+  have Gs : ∀ t, HasDerivAt G (-((t - t₁) / σ ^ 2) * G t) t := by rw [hG]; exact bell_slope σ t₁
+  have Gp : ∀ t, 0 < G t := by rw [hG]; exact bell_pos σ t₁
+  rw [← hG] at hC ⊢
+  clear hG
+  have B0 : 0 ≤ B := by
+    have := (abs_nonneg _).trans (b0 0); simpa using this
+  have one : ∀ t : ℝ, (1 : ℝ) ≤ 1 + |t| := fun t => by linarith [abs_nonneg t]
+  have gr : ∀ s t : ℝ, |t - s| ≤ (1 + |s|) * (1 + |t|) := fun s t => by
+    nlinarith [abs_sub t s, abs_nonneg s, abs_nonneg t, mul_nonneg (abs_nonneg s) (abs_nonneg t)]
+  have up : ∀ t, (1 + |t|) ^ n * G t ≤ C := fun t =>
+    (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (one t) (by lia)) (Gp t).le).trans (hC t)
+  have up1 : ∀ t, (1 + |t|) ^ n * (1 + |t|) * G t ≤ C := fun t => by
+    rw [← pow_succ]
+    exact (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (one t) (by lia)) (Gp t).le).trans (hC t)
+  have up2 : ∀ t, (1 + |t|) ^ n * (1 + |t|) ^ 2 * G t ≤ C := fun t => by rw [← pow_add]; exact hC t
+  have cG : Continuous G := continuous_iff_continuousAt.mpr fun t => (Gs t).continuousAt
+  have cg : Continuous g := continuous_iff_continuousAt.mpr fun t => (hg t).continuousAt
+  have i0 : Integrable fun t => g t * G t := by
+    refine (integrable_inv_one_add_sq.const_mul (B * C)).mono' (by fun_prop) (.of_forall fun t => ?_)
+    rw [Real.norm_eq_abs, abs_mul, abs_of_pos (Gp t), ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
+    have q : 1 + t ^ 2 ≤ (1 + |t|) ^ 2 := by nlinarith [sq_abs t, abs_nonneg t]
+    calc |g t| * G t * (1 + t ^ 2) ≤ (B * (1 + |t|) ^ n) * G t * (1 + |t|) ^ 2 := by
+          have := b0 t; have := (Gp t).le; gcongr
+      _ = B * ((1 + |t|) ^ n * (1 + |t|) ^ 2 * G t) := by ring
+      _ ≤ B * C := by gcongr; exact up2 t
+  have m1 : ∀ t, |g t * G t| ≤ B * C := fun t => by
+    rw [abs_mul, abs_of_pos (Gp t)]
+    calc _ ≤ (B * (1 + |t|) ^ n) * G t := mul_le_mul_of_nonneg_right (b0 t) (Gp t).le
+      _ = B * ((1 + |t|) ^ n * G t) := by ring
+      _ ≤ _ := by gcongr; exact up t
+  have m2 : ∀ t, |(g' t * G t + g t * (-((t - t₁) / σ ^ 2) * G t)) * (k * (t - t₀))|
+      ≤ (B * C + B * C * (1 + |t₁|) / σ ^ 2) * (|k| * (1 + |t₀|)) := fun t => by
+    have s0 : 0 < σ ^ 2 := by positivity
+    have e : (g' t * G t + g t * (-((t - t₁) / σ ^ 2) * G t)) * (k * (t - t₀))
+        = (g' t - g t * (t - t₁) / σ ^ 2) * G t * (k * (t - t₀)) := by ring
+    have f1 : |g' t - g t * (t - t₁) / σ ^ 2|
+        ≤ B * (1 + |t|) ^ n * (1 + |t|) * (1 + (1 + |t₁|) / σ ^ 2) := by
+      refine (abs_sub _ _).trans ?_
+      rw [abs_div, abs_mul, abs_of_pos s0]
+      have x1 : |g' t| ≤ B * (1 + |t|) ^ n * (1 + |t|) :=
+        (b1 t).trans (le_mul_of_one_le_right (by positivity) (one t))
+      have x2 : |g t| * |t - t₁| / σ ^ 2 ≤ (B * (1 + |t|) ^ n) * ((1 + |t₁|) * (1 + |t|)) / σ ^ 2 := by
+        have := b0 t; have := gr t₁ t; gcongr
+      refine (add_le_add x1 x2).trans_eq (by ring)
+    rw [e, abs_mul, abs_mul, abs_mul k, abs_of_pos (Gp t)]
+    calc _ ≤ (B * (1 + |t|) ^ n * (1 + |t|) * (1 + (1 + |t₁|) / σ ^ 2)) * G t * (|k| * ((1 + |t₀|) * (1 + |t|))) := by
+          have := gr t₀ t; have := (Gp t).le; gcongr
+      _ = ((1 + |t|) ^ n * (1 + |t|) ^ 2 * G t) * (B * (1 + (1 + |t₁|) / σ ^ 2) * (|k| * (1 + |t₀|))) := by ring
+      _ ≤ C * (B * (1 + (1 + |t₁|) / σ ^ 2) * (|k| * (1 + |t₀|))) := by gcongr; exact up2 t
+      _ = _ := by ring
+  have m3 : ∀ t, |g t * G t * k| ≤ B * C * |k| := fun t => by
+    rw [abs_mul]; exact mul_le_mul_of_nonneg_right (m1 t) (abs_nonneg _)
+  have r := phase_core (A := fun t => A₀ + k * (t - t₀) ^ 2 / 2) (L := fun t => k * (t - t₀)) (K := fun _ => k)
+    (φ := fun t => g t * G t) (φ' := fun t => g' t * G t + g t * (-((t - t₁) / σ ^ 2) * G t)) (U := Set.univ)
+    (t₀ := t₀) (c := |k|)
+    (C := max (B * C) (max ((B * C + B * C * (1 + |t₁|) / σ ^ 2) * (|k| * (1 + |t₀|))) (B * C * |k|)))
+    isOpen_univ trivial (Set.subset_univ _)
+    (fun t _ => by
+      refine ((((((hasDerivAt_id t).sub_const t₀).pow 2).const_mul k).div_const 2).const_add A₀).congr_deriv ?_
+      simp; ring)
+    (fun t _ => by simpa using ((hasDerivAt_id t).sub_const t₀).const_mul k) continuousOn_const
+    (fun t => (hg t).mul (Gs t)) (by fun_prop) (by simp) (abs_pos.mpr hk)
+    (fun t _ => (abs_mul _ _).ge) (fun t => (m1 t).trans (le_max_left _ _))
+    (fun t => (m2 t).trans ((le_max_left _ _).trans (le_max_right _ _)))
+    (fun t => (m3 t).trans ((le_max_right _ _).trans (le_max_right _ _))) i0
+  simpa using r
+
+/-- The left-over sum is Fresnel's number. -/
+theorem model_eq (k : ℝ) (hk : k ≠ 0) : model k = (2 * π * Complex.I / k) ^ (1 / 2 : ℂ) := by
+  have h := bell_phase 1 k 0 0 0 one_ne_zero hk (fun _ => 1) (fun _ => 0) (fun t => hasDerivAt_const t 1)
+    continuous_const 0 1 (by simp) (by simp)
+  have kc : (k : ℂ) ≠ 0 := by exact_mod_cast hk
+  have lim : Tendsto (fun ħ : ℝ => (2 * π / (ħ - k * Complex.I) : ℂ) ^ (1 / 2 : ℂ)) (𝓝[>] 0)
+      (𝓝 ((2 * π * Complex.I / k) ^ (1 / 2 : ℂ))) := by
+    have e : (2 * π * Complex.I / k : ℂ) = 2 * π / ((0 : ℝ) - k * Complex.I) := by
+      have : (0 : ℂ) - k * Complex.I ≠ 0 := by simp [hk]
+      rw [Complex.ofReal_zero]; field_simp; ring_nf; simp
+    rw [e]
+    have ne : ((0 : ℝ) : ℂ) - k * Complex.I ≠ 0 := by simp [hk]
+    have sl : (2 * π / ((0 : ℝ) - k * Complex.I) : ℂ) ∈ Complex.slitPlane := by
+      rw [← e]
+      right
+      have : (2 * π * Complex.I / k : ℂ) = ((2 * π / k : ℝ) : ℂ) * Complex.I := by push_cast; ring
+      rw [this, Complex.im_ofReal_mul, Complex.I_im, mul_one]
+      have := pi_ne_zero
+      positivity
+    have ct : ContinuousAt (fun ħ : ℝ => (2 * π / (ħ - k * Complex.I) : ℂ) ^ (1 / 2 : ℂ)) 0 := by
+      refine (continuousAt_cpow_const sl).comp (f := fun ħ : ℝ => (2 * π / (ħ - k * Complex.I) : ℂ)) ?_
+      fun_prop (disch := assumption)
+    exact ct.tendsto.mono_left nhdsWithin_le_nhds
+  have j := tendsto_nhds_unique (h.congr' ?_) lim
+  · simpa [bell] using j
+  filter_upwards [self_mem_nhdsWithin] with ħ hħ
+  have hħ : 0 < ħ := hħ
+  have hr := sqrt_pos.mpr hħ
+  have hrc : ((√ħ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
+  have hc : (ħ : ℂ) ≠ 0 := by exact_mod_cast hħ.ne'
+  have n0 : (ħ : ℂ) - k * Complex.I ≠ 0 := fun w => hk (by simpa using congrArg Complex.im w)
+  have x := bell_sum_exact ħ 1 k 0 0 0 one_ne_zero
+  have e1 : (π / (1 / (2 * (1 : ℝ) ^ 2) - k / (2 * ħ) * Complex.I) : ℂ) = (ħ : ℝ) * (2 * π / (ħ - k * Complex.I)) := by
+    have : (1 / (2 * (1 : ℝ) ^ 2) - k / (2 * ħ) * Complex.I : ℂ) = (ħ - k * Complex.I) / (2 * ħ) := by
+      push_cast; field_simp
+    rw [this]; field_simp
+  have e2 : ((ħ : ℝ) : ℂ) ^ (1 / 2 : ℂ) = (√ħ : ℝ) := by
+    rw [sqrt_eq_rpow, Complex.ofReal_cpow hħ.le]; push_cast; rfl
+  simp only [one_mul]
+  rw [x, e1, Complex.ofReal_mul_cpow hħ.le, e2, arrow]
+  simp
+  field_simp
+
+theorem model_norm (k : ℝ) (hk : k ≠ 0) : ‖model k‖ = √(2 * π / |k|) := by
+  have e : (2 * π * Complex.I / k : ℂ) = ((2 * π / k : ℝ) : ℂ) * Complex.I := by push_cast; ring
+  have h : (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) := by push_cast; rfl
+  rw [model_eq k hk, h, Complex.norm_cpow_real, e, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, norm_div,
+    Real.norm_of_nonneg (by positivity), sqrt_eq_rpow, Real.norm_eq_abs]
+
+theorem model_ne (k : ℝ) (hk : k ≠ 0) : model k ≠ 0 := by
+  rw [← norm_ne_zero_iff, model_norm k hk]
+  have := pi_pos; positivity
+
+theorem size_of {N a : ℝ → ℝ → ℂ} {x₀ : ℝ} {n : ℂ} (ha : ∀ ħ s, ‖a ħ s‖ = 1)
+    (h : Tendsto (fun ħ => N ħ x₀ / (√ħ * a ħ x₀)) (𝓝[>] 0) (𝓝 n)) :
+    Tendsto (fun ħ => ‖N ħ x₀‖ / √ħ) (𝓝[>] 0) (𝓝 ‖n‖) := by
+  refine h.norm.congr fun ħ => ?_
+  rw [norm_div, norm_mul, ha, mul_one, Complex.norm_real, Real.norm_of_nonneg (sqrt_nonneg _)]
+
+/-- **Histories near a stationary action add up.** The action is a parabola around t₀ and the weight is a bell curve
+    around t₁. For small ħ the sum has length √ħ times a fixed number that is not zero: the weight at t₀, times
+    √(2π/|k|). Far histories only reach order ħ. -/
+theorem stationary_counts (σ k A₀ t₀ t₁ : ℝ) (hσ : σ ≠ 0) (hk : k ≠ 0) :
+    Tendsto (fun ħ => ‖∫ t, (bell σ t₁ t : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2)‖ / √ħ) (𝓝[>] 0)
+      (𝓝 (bell σ t₁ t₀ * √(2 * π / |k|))) := by
+  have h := bell_phase σ k A₀ t₀ t₁ hσ hk (fun _ => 1) (fun _ => 0) (fun t => hasDerivAt_const t 1)
+    continuous_const 0 1 (by simp) (by simp)
+  have r := size_of (a := arrow) (x₀ := A₀)
+    (N := fun ħ _ => ∫ t, ((1 * bell σ t₁ t : ℝ) : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2)) arrow_norm h
+  simpa [model_norm k hk, abs_of_pos (bell_pos σ t₁ t₀)] using r
+
+/-! ### Averages -/
+
+theorem ratio_settles {N D s : ℝ → ℂ} {n d : ℂ} (hN : Tendsto (fun ħ => N ħ / s ħ) (𝓝[>] 0) (𝓝 n))
+    (hD : Tendsto (fun ħ => D ħ / s ħ) (𝓝[>] 0) (𝓝 d)) (hd : d ≠ 0) :
+    Tendsto (fun ħ => N ħ / D ħ) (𝓝[>] 0) (𝓝 (n / d)) := by
+  refine (hN.div hD hd).congr' ?_
+  filter_upwards [hD.eventually_ne hd] with ħ h
+  have : s ħ ≠ 0 := by rintro e; simp [e] at h
+  simp only [Pi.div_apply]
+  rw [div_div_div_cancel_right₀ this]
+
+theorem total_ne {D s : ℝ → ℂ} {d : ℂ} (hD : Tendsto (fun ħ => D ħ / s ħ) (𝓝[>] 0) (𝓝 d)) (hd : d ≠ 0) :
+    ∀ᶠ ħ in 𝓝[>] 0, D ħ ≠ 0 := by
+  filter_upwards [hD.eventually_ne hd] with ħ h e
+  simp [e] at h
+
+/-- What is at most of order ħ fades against what is of order √ħ. -/
+theorem fades {N D : ℝ → ℂ} {d : ℂ} {a C : ℝ} (hN : ∀ ħ > 0, ‖N ħ‖ ≤ ħ * C)
+    (hD : Tendsto (fun ħ => D ħ / (√ħ * arrow ħ a)) (𝓝[>] 0) (𝓝 d)) (hd : d ≠ 0) :
+    Tendsto (fun ħ => N ħ / D ħ) (𝓝[>] 0) (𝓝 0) := by
+  have h : Tendsto (fun ħ => N ħ / (√ħ * arrow ħ a)) (𝓝[>] 0) (𝓝 0) := by
+    have b : Tendsto (fun ħ : ℝ => √ħ * C) (𝓝[>] 0) (𝓝 0) := by
+      have := ((Real.continuous_sqrt.mul_const C).tendsto 0).mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
+      simpa using this
+    refine squeeze_zero_norm' ?_ b
+    filter_upwards [self_mem_nhdsWithin] with ħ hħ
+    have hħ : 0 < ħ := hħ
+    have hr := sqrt_pos.mpr hħ
+    rw [norm_div, norm_mul, arrow_norm, mul_one, Complex.norm_real, Real.norm_of_nonneg hr.le, div_le_iff₀ hr]
+    refine (hN ħ hħ).trans_eq ?_
+    rw [mul_right_comm, mul_self_sqrt hħ.le]
+  simpa using ratio_settles h hD hd
+
+/-- The total of the bell-curve sum is not zero once ħ is small, so averages make sense. -/
+theorem bell_total_ne (σ k A₀ t₀ t₁ : ℝ) (hσ : σ ≠ 0) (hk : k ≠ 0) :
+    ∀ᶠ ħ in 𝓝[>] 0, ∫ t, (bell σ t₁ t : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2) ≠ 0 := by
+  have h := bell_phase σ k A₀ t₀ t₁ hσ hk (fun _ => 1) (fun _ => 0) (fun t => hasDerivAt_const t 1)
+    continuous_const 0 1 (by simp) (by simp)
+  simpa using total_ne h (mul_ne_zero (by exact_mod_cast (mul_pos one_pos (bell_pos σ t₁ t₀)).ne') (model_ne k hk))
+
+/-- **The average settles on the stationary history.** Divide by the total, and the average of any smooth quantity f
+    tends to its value at t₀ as ħ → 0. f and its slope may grow like any power. -/
+theorem average_settles (σ k A₀ t₀ t₁ : ℝ) (hσ : σ ≠ 0) (hk : k ≠ 0) (f f' : ℝ → ℝ) (hf : ∀ t, HasDerivAt f (f' t) t)
+    (hf' : Continuous f') (n : ℕ) (B : ℝ) (b0 : ∀ t, |f t| ≤ B * (1 + |t|) ^ n) (b1 : ∀ t, |f' t| ≤ B * (1 + |t|) ^ n) :
+    Tendsto (fun ħ => (∫ t, ((f t * bell σ t₁ t : ℝ) : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2))
+      / ∫ t, (bell σ t₁ t : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2)) (𝓝[>] 0) (𝓝 (f t₀)) := by
+  have h := bell_phase σ k A₀ t₀ t₁ hσ hk (fun _ => 1) (fun _ => 0) (fun t => hasDerivAt_const t 1)
+    continuous_const 0 1 (by simp) (by simp)
+  have hb : ((bell σ t₁ t₀ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (bell_pos σ t₁ t₀).ne'
+  have r := ratio_settles (bell_phase σ k A₀ t₀ t₁ hσ hk f f' hf hf' n B b0 b1) h
+    (mul_ne_zero (by simpa using hb) (model_ne k hk))
+  have := model_ne k hk
+  have e : ((f t₀ * bell σ t₁ t₀ : ℝ) : ℂ) * model k / (((1 * bell σ t₁ t₀ : ℝ) : ℂ) * model k) = f t₀ := by
+    push_cast; field_simp
+  rw [e] at r
+  simpa using r
+
+/-- The average history is the stationary one. -/
+theorem average_history (σ k A₀ t₀ t₁ : ℝ) (hσ : σ ≠ 0) (hk : k ≠ 0) :
+    Tendsto (fun ħ => (∫ t, ((t * bell σ t₁ t : ℝ) : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2))
+      / ∫ t, (bell σ t₁ t : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2)) (𝓝[>] 0) (𝓝 t₀) :=
+  average_settles σ k A₀ t₀ t₁ hσ hk (fun t => t) (fun _ => 1) hasDerivAt_id continuous_const 1 1
+    (fun t => by simp) (fun t => by simp)
+
+/-- The spread around the stationary history goes to zero. -/
+theorem average_spread (σ k A₀ t₀ t₁ : ℝ) (hσ : σ ≠ 0) (hk : k ≠ 0) :
+    Tendsto (fun ħ => (∫ t, (((t - t₀) ^ 2 * bell σ t₁ t : ℝ) : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2))
+      / ∫ t, (bell σ t₁ t : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2)) (𝓝[>] 0) (𝓝 0) := by
+  have h := average_settles σ k A₀ t₀ t₁ hσ hk (fun t => (t - t₀) ^ 2) (fun t => 2 * (t - t₀))
+    (fun t => (((hasDerivAt_id t).sub_const t₀).pow 2).congr_deriv (by simp)) (by fun_prop) 2 (2 * (1 + |t₀|) ^ 2)
+    (fun t => by
+      have g : |t - t₀| ≤ (1 + |t₀|) * (1 + |t|) := by
+        nlinarith [abs_sub t t₀, abs_nonneg t, abs_nonneg t₀, mul_nonneg (abs_nonneg t) (abs_nonneg t₀)]
+      rw [abs_pow]
+      calc _ ≤ ((1 + |t₀|) * (1 + |t|)) ^ 2 := by gcongr
+        _ ≤ _ := by rw [mul_pow]; nlinarith [mul_nonneg (sq_nonneg (1 + |t₀|)) (sq_nonneg (1 + |t|))])
+    (fun t => by
+      have g : |t - t₀| ≤ (1 + |t₀|) * (1 + |t|) := by
+        nlinarith [abs_sub t t₀, abs_nonneg t, abs_nonneg t₀, mul_nonneg (abs_nonneg t) (abs_nonneg t₀)]
+      have o : 1 ≤ (1 + |t₀|) * (1 + |t|) := by
+        nlinarith [abs_nonneg t, abs_nonneg t₀, mul_nonneg (abs_nonneg t) (abs_nonneg t₀)]
+      rw [abs_mul, abs_two, mul_assoc, ← mul_pow]
+      nlinarith)
+  simpa using h
+
+/-- **The law holds on average.** The average slope of the action tends to zero: stationary action, from the sum. -/
+theorem average_law (σ k A₀ t₀ t₁ : ℝ) (hσ : σ ≠ 0) (hk : k ≠ 0) :
+    Tendsto (fun ħ => (∫ t, ((k * (t - t₀) * bell σ t₁ t : ℝ) : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2))
+      / ∫ t, (bell σ t₁ t : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2)) (𝓝[>] 0) (𝓝 0) := by
+  have h := average_settles σ k A₀ t₀ t₁ hσ hk (fun t => k * (t - t₀)) (fun _ => k)
+    (fun t => by simpa using ((hasDerivAt_id t).sub_const t₀).const_mul k) continuous_const 1 (|k| * (1 + |t₀|))
+    (fun t => by
+      rw [abs_mul, mul_assoc, pow_one]
+      have g : |t - t₀| ≤ (1 + |t₀|) * (1 + |t|) := by
+        nlinarith [abs_sub t t₀, abs_nonneg t, abs_nonneg t₀, mul_nonneg (abs_nonneg t) (abs_nonneg t₀)]
+      gcongr)
+    (fun t => by
+      rw [mul_assoc, pow_one]
+      refine le_mul_of_one_le_right (abs_nonneg _) ?_
+      nlinarith [abs_nonneg t, abs_nonneg t₀, mul_nonneg (abs_nonneg t) (abs_nonneg t₀)])
+  simpa using h
+
+/-! ### Any smooth action with one stationary point -/
+
+section general
+variable {A L K φ φ' f f' : ℝ → ℝ} {U : Set ℝ} {t₀ : ℝ}
+
+/-- **Stationary phase.** Any action A with slope L and second slope K, known on an open set U that holds the support of
+    the weight φ. If L vanishes at t₀ only, and K is not zero there, the sum is √ħ · φ(t₀) · √(2πi/K(t₀)) to
+    leading order, times the arrow of the stationary history. -/
+theorem stationary_phase (hU : IsOpen U) (h0 : t₀ ∈ U) (hs : tsupport φ ⊆ U) (cs : HasCompactSupport φ)
+    (hA : ∀ t ∈ U, HasDerivAt A (L t) t) (hL : ∀ t ∈ U, HasDerivAt L (K t) t) (hK : ContinuousOn K U)
+    (hφ : ∀ t, HasDerivAt φ (φ' t) t) (hφ' : Continuous φ') (z : L t₀ = 0) (k : K t₀ ≠ 0)
+    (only : ∀ t ∈ tsupport φ, L t = 0 → t = t₀) :
+    Tendsto (fun ħ => (∫ t, (φ t : ℂ) * arrow ħ (A t)) / (√ħ * arrow ħ (A t₀))) (𝓝[>] 0)
+      (𝓝 (φ t₀ * (2 * π * Complex.I / K t₀) ^ (1 / 2 : ℂ))) := by
+  have cφ : Continuous φ := continuous_iff_continuousAt.mpr fun t => (hφ t).continuousAt
+  have cL : ContinuousOn L U := fun t ht => (hL t ht).continuousAt.continuousWithinAt
+  have sup : ∀ F : ℝ → ℝ, (∀ t, φ t = 0 → φ' t = 0 → F t = 0) → (∀ t ∈ U, ContinuousAt F t) →
+      ∃ C, ∀ t, |F t| ≤ C := fun F h1 h2 => by
+    have off : ∀ t ∉ tsupport φ, F =ᶠ[𝓝 t] 0 := fun t s => by
+      filter_upwards [weight_off hφ t s] with r hr using h1 r hr.1 hr.2
+    have c : Continuous F := cont_of (φ := φ) (fun t s => h2 t (hs s)) off
+    exact (HasCompactSupport.intro cs.isCompact fun t s => (off t s).self_of_nhds).exists_bound_of_continuous c
+  obtain ⟨C1, h1⟩ := sup φ (fun t a _ => a) fun t _ => cφ.continuousAt
+  obtain ⟨C2, h2⟩ := sup (fun t => φ' t * L t) (fun t _ b => by simp [b]) fun t ht =>
+    hφ'.continuousAt.mul (hL t ht).continuousAt
+  obtain ⟨C3, h3⟩ := sup (fun t => φ t * K t) (fun t a _ => by simp [a]) fun t ht =>
+    cφ.continuousAt.mul (hK.continuousAt (hU.mem_nhds ht))
+  have slope : ContinuousOn (dslope L t₀) (tsupport φ) :=
+    ((continuousOn_dslope (hU.mem_nhds h0)).mpr ⟨cL, (hL t₀ h0).differentiableAt⟩).mono hs
+  have pos : ∀ t ∈ tsupport φ, 0 < |dslope L t₀ t| := fun t ht => by
+    rw [abs_pos]
+    by_cases e : t = t₀
+    · rw [e, dslope_same, (hL t₀ h0).deriv]; exact k
+    · rw [dslope_of_ne _ e, slope_def_field, z, sub_zero]
+      exact div_ne_zero (fun w => e (only t ht w)) (sub_ne_zero.mpr e)
+  obtain ⟨c, c0, hc⟩ : ∃ c > 0, ∀ t ∈ tsupport φ, c ≤ |dslope L t₀ t| :=
+    cs.isCompact.exists_forall_le' (continuous_abs.comp_continuousOn slope) pos
+  rw [← model_eq _ k]
+  refine phase_core hU h0 hs hA hL hK hφ hφ' z c0 (fun t ht => ?_) (C := max C1 (max C2 C3))
+    (fun t => (h1 t).trans (le_max_left _ _)) (fun t => (h2 t).trans ((le_max_left _ _).trans (le_max_right _ _)))
+    (fun t => (h3 t).trans ((le_max_right _ _).trans (le_max_right _ _))) (cφ.integrable_of_hasCompactSupport cs)
+  have e : L t = (t - t₀) * dslope L t₀ t := by
+    have := sub_smul_dslope L t₀ t
+    rw [z, sub_zero, smul_eq_mul] at this; exact this.symm
+  rw [e, abs_mul, mul_comm]
+  gcongr; exact hc t ht
+
+/-- The length of the sum is √ħ · |φ(t₀)| · √(2π/|K(t₀)|), to leading order. -/
+theorem stationary_phase_size (hU : IsOpen U) (h0 : t₀ ∈ U) (hs : tsupport φ ⊆ U) (cs : HasCompactSupport φ)
+    (hA : ∀ t ∈ U, HasDerivAt A (L t) t) (hL : ∀ t ∈ U, HasDerivAt L (K t) t) (hK : ContinuousOn K U)
+    (hφ : ∀ t, HasDerivAt φ (φ' t) t) (hφ' : Continuous φ') (z : L t₀ = 0) (k : K t₀ ≠ 0)
+    (only : ∀ t ∈ tsupport φ, L t = 0 → t = t₀) :
+    Tendsto (fun ħ => ‖∫ t, (φ t : ℂ) * arrow ħ (A t)‖ / √ħ) (𝓝[>] 0) (𝓝 (|φ t₀| * √(2 * π / |K t₀|))) := by
+  have r := size_of (a := arrow) (x₀ := A t₀) (N := fun ħ _ => ∫ t, (φ t : ℂ) * arrow ħ (A t)) arrow_norm
+    (stationary_phase hU h0 hs cs hA hL hK hφ hφ' z k only)
+  rwa [norm_mul, ← model_eq _ k, model_norm _ k, Complex.norm_real, Real.norm_eq_abs] at r
+
+/-- **The average settles, for any action.** The average of any smooth quantity f tends to its value at the stationary
+    history. The total is not zero for small ħ: `general_total_ne`. -/
+theorem general_average_settles (hU : IsOpen U) (h0 : t₀ ∈ U) (hs : tsupport φ ⊆ U) (cs : HasCompactSupport φ)
+    (hA : ∀ t ∈ U, HasDerivAt A (L t) t) (hL : ∀ t ∈ U, HasDerivAt L (K t) t) (hK : ContinuousOn K U)
+    (hφ : ∀ t, HasDerivAt φ (φ' t) t) (hφ' : Continuous φ') (z : L t₀ = 0) (k : K t₀ ≠ 0)
+    (only : ∀ t ∈ tsupport φ, L t = 0 → t = t₀) (w : φ t₀ ≠ 0)
+    (hf : ∀ t ∈ U, HasDerivAt f (f' t) t) (hf' : ContinuousOn f' U) :
+    Tendsto (fun ħ => (∫ t, ((f t * φ t : ℝ) : ℂ) * arrow ħ (A t)) / ∫ t, (φ t : ℂ) * arrow ħ (A t))
+      (𝓝[>] 0) (𝓝 (f t₀)) := by
+  have cφ : Continuous φ := continuous_iff_continuousAt.mpr fun t => (hφ t).continuousAt
+  have sub : tsupport (fun t => f t * φ t) ⊆ tsupport φ := tsupport_mul_subset_right
+  have d : ∀ t, HasDerivAt (fun t => f t * φ t) (f' t * φ t + f t * φ' t) t := fun t => by
+    by_cases s : t ∈ tsupport φ
+    · exact (hf t (hs s)).mul (hφ t)
+    · have w := weight_off hφ t s
+      have f0 : (fun t => f t * φ t) =ᶠ[𝓝 t] fun _ => 0 := by
+        filter_upwards [w] with r hr
+        simp [hr.1]
+      simpa [w.self_of_nhds.1, w.self_of_nhds.2] using (hasDerivAt_const t (0 : ℝ)).congr_of_eventuallyEq f0
+  have c : Continuous fun t => f' t * φ t + f t * φ' t := by
+    refine cont_of (φ := φ) (fun t s => ?_) fun t s => ?_
+    · exact ((hf'.continuousAt (hU.mem_nhds (hs s))).mul cφ.continuousAt).add
+        ((hf t (hs s)).continuousAt.mul hφ'.continuousAt)
+    · filter_upwards [weight_off hφ t s] with r hr
+      simp [hr.1, hr.2]
+  have hm : (2 * π * Complex.I / K t₀ : ℂ) ^ (1 / 2 : ℂ) ≠ 0 := by rw [← model_eq _ k]; exact model_ne _ k
+  have wc : (φ t₀ : ℂ) ≠ 0 := by exact_mod_cast w
+  have r := ratio_settles (stationary_phase hU h0 (sub.trans hs) (cs.mul_left (f := f)) hA hL hK d c z k
+    fun t ht => only t (sub ht)) (stationary_phase hU h0 hs cs hA hL hK hφ hφ' z k only) (mul_ne_zero wc hm)
+  refine r.trans_eq ?_
+  congr 1
+  push_cast
+  rw [mul_div_mul_right _ _ hm, mul_div_assoc, div_self wc, mul_one]
+
+theorem general_total_ne (hU : IsOpen U) (h0 : t₀ ∈ U) (hs : tsupport φ ⊆ U) (cs : HasCompactSupport φ)
+    (hA : ∀ t ∈ U, HasDerivAt A (L t) t) (hL : ∀ t ∈ U, HasDerivAt L (K t) t) (hK : ContinuousOn K U)
+    (hφ : ∀ t, HasDerivAt φ (φ' t) t) (hφ' : Continuous φ') (z : L t₀ = 0) (k : K t₀ ≠ 0)
+    (only : ∀ t ∈ tsupport φ, L t = 0 → t = t₀) (w : φ t₀ ≠ 0) :
+    ∀ᶠ ħ in 𝓝[>] 0, ∫ t, (φ t : ℂ) * arrow ħ (A t) ≠ 0 := by
+  have hm : (2 * π * Complex.I / K t₀ : ℂ) ^ (1 / 2 : ℂ) ≠ 0 := by rw [← model_eq _ k]; exact model_ne _ k
+  exact total_ne (stationary_phase hU h0 hs cs hA hL hK hφ hφ' z k only) (mul_ne_zero (by exact_mod_cast w) hm)
+
+/-- **The law holds on average, for any action.** Adding up histories, the average slope of the action tends to zero. -/
+theorem general_average_law (hU : IsOpen U) (h0 : t₀ ∈ U) (hs : tsupport φ ⊆ U) (cs : HasCompactSupport φ)
+    (hA : ∀ t ∈ U, HasDerivAt A (L t) t) (hL : ∀ t ∈ U, HasDerivAt L (K t) t) (hK : ContinuousOn K U)
+    (hφ : ∀ t, HasDerivAt φ (φ' t) t) (hφ' : Continuous φ') (z : L t₀ = 0) (k : K t₀ ≠ 0)
+    (only : ∀ t ∈ tsupport φ, L t = 0 → t = t₀) (w : φ t₀ ≠ 0) :
+    Tendsto (fun ħ => (∫ t, ((L t * φ t : ℝ) : ℂ) * arrow ħ (A t)) / ∫ t, (φ t : ℂ) * arrow ħ (A t))
+      (𝓝[>] 0) (𝓝 0) := by
+  simpa [z] using general_average_settles hU h0 hs cs hA hL hK hφ hφ' z k only w hL hK
+
+/-- **Histories with no stationary action fade.** Any sum whose action B has a slope M that is never zero, divided by a sum
+    that does hold a stationary history, goes to zero with ħ. The bound on the first sum is `others_cancel`. -/
+theorem others_fade (hU : IsOpen U) (h0 : t₀ ∈ U) (hs : tsupport φ ⊆ U) (cs : HasCompactSupport φ)
+    (hA : ∀ t ∈ U, HasDerivAt A (L t) t) (hL : ∀ t ∈ U, HasDerivAt L (K t) t) (hK : ContinuousOn K U)
+    (hφ : ∀ t, HasDerivAt φ (φ' t) t) (hφ' : Continuous φ') (z : L t₀ = 0) (k : K t₀ ≠ 0)
+    (only : ∀ t ∈ tsupport φ, L t = 0 → t = t₀) (w : φ t₀ ≠ 0)
+    (B M χ ψ' : ℝ → ℝ) (hB : ∀ t, HasDerivAt B (M t) t) (slope : ∀ t, M t ≠ 0)
+    (hψ : ∀ t, HasDerivAt (fun t => χ t / M t) (ψ' t) t) (i0 : Integrable χ) (i1 : Integrable fun t => χ t / M t)
+    (i2 : Integrable ψ') :
+    Tendsto (fun ħ => (∫ t, (χ t : ℂ) * arrow ħ (B t)) / ∫ t, (φ t : ℂ) * arrow ħ (A t)) (𝓝[>] 0) (𝓝 0) := by
+  have hm : (2 * π * Complex.I / K t₀ : ℂ) ^ (1 / 2 : ℂ) ≠ 0 := by rw [← model_eq _ k]; exact model_ne _ k
+  exact fades (fun ħ hħ => others_cancel ħ hħ B M χ ψ' hB slope hψ i0 i1 i2)
+    (stationary_phase hU h0 hs cs hA hL hK hφ hφ' z k only) (mul_ne_zero (by exact_mod_cast w) hm)
+end general
+
+/-- The same, against the bell curve: histories with no stationary action fade. -/
+theorem others_fade_bell (σ k A₀ t₀ t₁ : ℝ) (hσ : σ ≠ 0) (hk : k ≠ 0)
+    (B M χ ψ' : ℝ → ℝ) (hB : ∀ t, HasDerivAt B (M t) t) (slope : ∀ t, M t ≠ 0)
+    (hψ : ∀ t, HasDerivAt (fun t => χ t / M t) (ψ' t) t) (i0 : Integrable χ) (i1 : Integrable fun t => χ t / M t)
+    (i2 : Integrable ψ') :
+    Tendsto (fun ħ => (∫ t, (χ t : ℂ) * arrow ħ (B t))
+      / ∫ t, (bell σ t₁ t : ℂ) * arrow ħ (A₀ + k * (t - t₀) ^ 2 / 2)) (𝓝[>] 0) (𝓝 0) := by
+  have h := bell_phase σ k A₀ t₀ t₁ hσ hk (fun _ => 1) (fun _ => 0) (fun t => hasDerivAt_const t 1)
+    continuous_const 0 1 (by simp) (by simp)
+  have hb : ((1 * bell σ t₁ t₀ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (mul_pos one_pos (bell_pos σ t₁ t₀)).ne'
+  simpa using fades (fun ħ hħ => others_cancel ħ hħ B M χ ψ' hB slope hψ i0 i1 i2) h
+    (mul_ne_zero hb (model_ne k hk))
+
+/-- **Stationary phase, in one line.** A is twice and φ once continuously differentiable, on the whole line. -/
+theorem stationary_phase_smooth (A φ : ℝ → ℝ) (t₀ : ℝ) (hA : ContDiff ℝ 2 A) (hφ : ContDiff ℝ 1 φ)
+    (cs : HasCompactSupport φ) (z : deriv A t₀ = 0) (k : deriv (deriv A) t₀ ≠ 0)
+    (only : ∀ t ∈ tsupport φ, deriv A t = 0 → t = t₀) :
+    Tendsto (fun ħ => ‖∫ t, (φ t : ℂ) * arrow ħ (A t)‖ / √ħ) (𝓝[>] 0)
+      (𝓝 (|φ t₀| * √(2 * π / |deriv (deriv A) t₀|))) := by
+  have h1 : ContDiff ℝ 1 (deriv A) := (contDiff_succ_iff_deriv.mp (one_add_one_eq_two (R := WithTop ℕ∞) ▸ hA)).2.2
+  exact stationary_phase_size isOpen_univ trivial (Set.subset_univ _) cs
+    (fun t _ => (hA.differentiable (by norm_num) t).hasDerivAt)
+    (fun t _ => (h1.differentiable (by norm_num) t).hasDerivAt) (h1.continuous_deriv le_rfl).continuousOn
+    (fun t => (hφ.differentiable (by norm_num) t).hasDerivAt) (hφ.continuous_deriv le_rfl) z k only
+
+/-! ### Many struts at once, parabola of an action -/
+
+section many
+open FourierTransform SchwartzMap
+open scoped InnerProductSpace
+variable {ι : Type*} [Fintype ι]
+
+/-- A bell in many directions, each with its own complex width. -/
+noncomputable def tent (b : ι → ℂ) (x : EuclideanSpace ℝ ι) : ℂ := Complex.exp (-∑ i, b i * (x i : ℂ) ^ 2)
+
+theorem tent_cont (b : ι → ℂ) : Continuous (tent b) := by unfold tent; fun_prop
+
+theorem tent_norm (b : ι → ℂ) (hb : ∀ i, 0 ≤ (b i).re) (x : EuclideanSpace ℝ ι) : ‖tent b x‖ ≤ 1 := by
+  rw [tent, Complex.norm_exp, Real.exp_le_one_iff, Complex.neg_re, Complex.re_sum, neg_nonpos]
+  refine Finset.sum_nonneg fun i _ => ?_
+  rw [← Complex.ofReal_pow, mul_comm, Complex.re_ofReal_mul]
+  exact mul_nonneg (sq_nonneg _) (hb i)
+
+theorem tent_integrable (b : ι → ℂ) (hb : ∀ i, 0 < (b i).re) : Integrable (tent b) := by
+  rw [← (PiLp.volume_preserving_toLp ι).integrable_comp_emb (MeasurableEquiv.toLp 2 _).measurableEmbedding]
+  simpa [Function.comp_def, tent] using GaussianFourier.integrable_cexp_neg_sum_mul_add hb fun _ => 0
+
+/-- Fourier turns a bell into a bell. -/
+theorem tent_fourier (b : ι → ℂ) (hb : ∀ i, 0 < (b i).re) (w : EuclideanSpace ℝ ι) :
+    𝓕 (tent b) w = (∏ i, (π / b i) ^ (1 / 2 : ℂ)) * tent (fun i => π ^ 2 / b i) w := by
+  rw [Real.fourier_eq', ← (PiLp.volume_preserving_toLp ι).integral_comp
+    (MeasurableEquiv.toLp 2 _).measurableEmbedding]
+  have e := GaussianFourier.integral_cexp_neg_sum_mul_add hb fun i => -2 * π * Complex.I * w i
+  rw [Finset.prod_mul_distrib, ← Complex.exp_sum] at e
+  convert e using 1
+  · refine integral_congr_ae (.of_forall fun v => ?_)
+    simp only [tent, smul_eq_mul]
+    rw [← Complex.exp_add, add_comm]
+    congr 2
+    simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial]
+    push_cast
+    rw [Finset.mul_sum, Finset.sum_mul]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  · rw [tent]; congr 2
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have : b i ≠ 0 := by intro h; simpa [h] using hb i
+    field_simp
+    ring_nf; simp
+
+theorem swap_sum (b : ι → ℂ) (hb : ∀ i, 0 < (b i).re) (φ ψ : EuclideanSpace ℝ ι → ℂ) (iψ : Integrable ψ)
+    (h1 : ∀ x, 𝓕 ψ x = φ x) :
+    ∫ x, φ x * tent b x = (∏ i, (π / b i) ^ (1 / 2 : ℂ)) * ∫ w, ψ w * tent (fun i => π ^ 2 / b i) w := by
+  have h := VectorFourier.integral_fourierIntegral_smul_eq_flip (L := innerₗ (EuclideanSpace ℝ ι))
+    Real.continuous_fourierChar continuous_inner iψ (tent_integrable b hb)
+  have h1 : ∀ x, VectorFourier.fourierIntegral 𝐞 volume (innerₗ (EuclideanSpace ℝ ι)) ψ x = φ x := h1
+  have h2 : ∀ x, VectorFourier.fourierIntegral 𝐞 volume (innerₗ (EuclideanSpace ℝ ι)).flip (tent b) x
+      = 𝓕 (tent b) x := fun x => by
+    have : (innerₗ (EuclideanSpace ℝ ι)).flip = innerₗ (EuclideanSpace ℝ ι) := by
+      ext x y; simp
+    rw [this]; rfl
+  simp only [h1, h2, smul_eq_mul, tent_fourier b hb] at h
+  rw [h, ← integral_const_mul]
+  exact integral_congr_ae (.of_forall fun w => by ring)
+
+/-- A sum against bells follows its bells, when they change continuously and stay below one. -/
+theorem tent_limit (φ : EuclideanSpace ℝ ι → ℂ) (cφ : Continuous φ) (iφ : Integrable φ) (b : ℝ → ι → ℂ)
+    (bc : ∀ i, Continuous fun ε => b ε i) (bp : ∀ ε > 0, ∀ i, 0 ≤ (b ε i).re) :
+    Tendsto (fun ε => ∫ x, φ x * tent (b ε) x) (𝓝[>] 0) (𝓝 (∫ x, φ x * tent (b 0) x)) := by
+  refine tendsto_integral_filter_of_dominated_convergence (fun x => ‖φ x‖) ?_ ?_ iφ.norm ?_
+  · exact .of_forall fun ε => (cφ.mul (tent_cont _)).aestronglyMeasurable
+  · filter_upwards [self_mem_nhdsWithin] with ε hε
+    refine .of_forall fun x => ?_
+    rw [norm_mul]
+    exact mul_le_of_le_one_right (norm_nonneg _) (tent_norm _ (bp ε hε) x)
+  · refine .of_forall fun x => ?_
+    have : Continuous fun ε => φ x * tent (b ε) x := continuous_const.mul (Complex.continuous_exp.comp
+      (continuous_finsetSum _ fun i _ => (bc i).mul continuous_const).neg)
+    exact (this.tendsto 0).mono_left nhdsWithin_le_nhds
+
+theorem root_model (ħ k : ℝ) (hħ : 0 < ħ) (hk : k ≠ 0) :
+    (π / (-(k / (2 * ħ)) * Complex.I) : ℂ) ^ (1 / 2 : ℂ) = √ħ * model k := by
+  have kc : (k : ℂ) ≠ 0 := by exact_mod_cast hk
+  have hc : (ħ : ℂ) ≠ 0 := by exact_mod_cast hħ.ne'
+  have e : (π / (-(k / (2 * ħ)) * Complex.I) : ℂ) = (ħ : ℝ) * (2 * π * Complex.I / k) := by
+    field_simp; simp
+  have e2 : ((ħ : ℝ) : ℂ) ^ (1 / 2 : ℂ) = (√ħ : ℝ) := by
+    rw [sqrt_eq_rpow, Complex.ofReal_cpow hħ.le]; push_cast; rfl
+  rw [e, Complex.ofReal_mul_cpow hħ.le, e2, model_eq k hk]
+
+theorem root_cont (β : ℝ) (h2 : β ≠ 0) :
+    ContinuousAt (fun ε : ℝ => (π / (ε - β * Complex.I) : ℂ) ^ (1 / 2 : ℂ)) 0 := by
+  have im : (((0 : ℝ) : ℂ) - β * Complex.I).im = -β := by
+    rw [Complex.sub_im, Complex.im_ofReal_mul, Complex.ofReal_im, Complex.I_im]; ring
+  have n : ((0 : ℝ) : ℂ) - β * Complex.I ≠ 0 := fun h => h2 (by
+    rw [h, Complex.zero_im] at im; linarith)
+  have sl : (π / ((0 : ℝ) - β * Complex.I) : ℂ) ∈ Complex.slitPlane := by
+    right
+    have h1 := Complex.normSq_pos.mpr n
+    rw [div_eq_mul_inv, Complex.im_ofReal_mul, Complex.inv_im, im, neg_neg]
+    exact mul_ne_zero pi_ne_zero (div_ne_zero h2 h1.ne')
+  have c : ContinuousAt (fun ε : ℝ => (π / (ε - β * Complex.I) : ℂ)) 0 := by
+    fun_prop (disch := assumption)
+  exact c.cpow continuousAt_const sl
+
+theorem root_limit (ħ k : ℝ) (hħ : 0 < ħ) (hk : k ≠ 0) :
+    Tendsto (fun ε : ℝ => (π / (ε - (k / (2 * ħ) : ℝ) * Complex.I) : ℂ) ^ (1 / 2 : ℂ)) (𝓝[>] 0)
+      (𝓝 (√ħ * model k)) := by
+  have c := (root_cont (k / (2 * ħ)) (div_ne_zero hk (by positivity))).tendsto.mono_left
+    (nhdsWithin_le_nhds (s := Set.Ioi 0))
+  have e : (π / (((0 : ℝ) : ℂ) - (k / (2 * ħ) : ℝ) * Complex.I) : ℂ) = π / (-(k / (2 * ħ)) * Complex.I) := by
+    push_cast; congr 1; ring
+  rwa [e, root_model ħ k hħ hk] at c
+
+/-- **The sum over many struts, exactly.** Any weight φ that fades fast, and a parabola of an action: the sum equals
+    √ħ for each strut, times a fixed number, times a sum that tends to φ(0). -/
+theorem many_exact (ħ : ℝ) (hħ : 0 < ħ) (k : ι → ℝ) (hk : ∀ i, k i ≠ 0) (φ ψ : EuclideanSpace ℝ ι → ℂ)
+    (cφ : Continuous φ) (iφ : Integrable φ) (cψ : Continuous ψ) (iψ : Integrable ψ) (h1 : ∀ x, 𝓕 ψ x = φ x) :
+    ∫ x, φ x * arrow ħ ((∑ i, k i * x i ^ 2) / 2)
+      = (∏ i, (√ħ * model (k i))) * ∫ w, ψ w * tent (fun i => 2 * π ^ 2 * ħ / k i * Complex.I) w := by
+  have hc : (ħ : ℂ) ≠ 0 := by exact_mod_cast hħ.ne'
+  have kc : ∀ i, (k i : ℂ) ≠ 0 := fun i => by exact_mod_cast hk i
+  have pc : (π : ℂ) ≠ 0 := by exact_mod_cast pi_ne_zero
+  obtain ⟨b, hb⟩ : ∃ b : ℝ → ι → ℂ, b = fun (ε : ℝ) i => (ε : ℂ) - (k i / (2 * ħ) : ℝ) * Complex.I := ⟨_, rfl⟩
+  have bre : ∀ ε i, (b ε i).re = ε := fun ε i => by
+    simp only [hb, Complex.sub_re, Complex.ofReal_re, Complex.re_ofReal_mul, Complex.I_re]; ring
+  have bim : ∀ ε i, (b ε i).im = -(k i / (2 * ħ)) := fun ε i => by
+    simp only [hb, Complex.sub_im, Complex.ofReal_im, Complex.im_ofReal_mul, Complex.I_im]; ring
+  have bne : ∀ ε i, b ε i ≠ 0 := fun ε i h => by
+    have := bim ε i
+    rw [h, Complex.zero_im] at this
+    have := div_ne_zero (hk i) (show 2 * ħ ≠ 0 by positivity)
+    simp_all
+  have bc : ∀ i, Continuous fun ε => b ε i := fun i => by simp only [hb]; fun_prop
+  have b0 : ∀ i, b 0 i = -(k i / (2 * ħ)) * Complex.I := fun i => by simp only [hb]; push_cast; ring
+  have pos : ∀ᶠ ε : ℝ in 𝓝[>] 0, 0 < ε := self_mem_nhdsWithin
+  have l1 := tent_limit φ cφ iφ b bc fun ε hε i => by rw [bre]; exact le_of_lt hε
+  have l2 := tent_limit ψ cψ iψ (fun ε i => π ^ 2 / b ε i)
+    (fun i => continuous_const.div (bc i) fun ε => bne ε i) fun ε hε i => by
+      rw [← Complex.ofReal_pow, div_eq_mul_inv, Complex.re_ofReal_mul, Complex.inv_re, bre]
+      have := Complex.normSq_nonneg (b ε i)
+      have : 0 < ε := hε
+      positivity
+  have l3 : Tendsto (fun ε => ∏ i, (π / b ε i) ^ (1 / 2 : ℂ)) (𝓝[>] 0) (𝓝 (∏ i, (√ħ * model (k i)))) := by
+    rw [hb]; exact tendsto_finsetProd _ fun i _ => root_limit ħ (k i) hħ (hk i)
+  have u := tendsto_nhds_unique (l1.congr' (by
+    filter_upwards [pos] with ε hε using swap_sum (b ε) (fun i => by rw [bre]; exact hε) φ ψ iψ h1)) (l3.mul l2)
+  have t0 : ∀ x : EuclideanSpace ℝ ι, tent (b 0) x = arrow ħ ((∑ i, k i * x i ^ 2) / 2) := fun x => by
+    rw [tent, arrow]; congr 1
+    simp only [b0]; push_cast
+    rw [Finset.sum_div, Finset.sum_div, Finset.sum_mul, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun i _ => by field_simp
+  have t1 : (fun i => (π : ℂ) ^ 2 / b 0 i) = fun i => 2 * π ^ 2 * ħ / k i * Complex.I := by
+    funext i
+    rw [b0]
+    have := kc i
+    field_simp; simp
+  simp only [t0, t1] at u
+  exact u
+
+theorem many_diagonal (k : ι → ℝ) (hk : ∀ i, k i ≠ 0) (φ : 𝓢(EuclideanSpace ℝ ι, ℂ)) :
+    Tendsto (fun ħ => (∫ x, φ x * arrow ħ ((∑ i, k i * x i ^ 2) / 2)) / (√ħ : ℂ) ^ Fintype.card ι) (𝓝[>] 0)
+      (𝓝 (φ 0 * ∏ i, model (k i))) := by
+  obtain ⟨ψ, hψ⟩ : ∃ ψ : 𝓢(EuclideanSpace ℝ ι, ℂ), 𝓕 ψ = φ := ⟨𝓕⁻ φ, FourierTransform.fourier_fourierInv_eq φ⟩
+  have h1 : ∀ x, 𝓕 (ψ : EuclideanSpace ℝ ι → ℂ) x = φ x := fun x => by rw [← SchwartzMap.fourier_coe, hψ]
+  have l := tent_limit ψ ψ.continuous ψ.integrable (fun ħ i => 2 * π ^ 2 * ħ / k i * Complex.I)
+    (fun i => by fun_prop) fun ħ _ i => by
+      have : (2 * π ^ 2 * ħ / k i * Complex.I : ℂ) = ((2 * π ^ 2 * ħ / k i : ℝ) : ℂ) * Complex.I := by push_cast; ring
+      rw [this, Complex.re_ofReal_mul, Complex.I_re, mul_zero]
+  have e : ∫ x, ψ x * tent (fun i => 2 * π ^ 2 * ((0 : ℝ) : ℂ) / k i * Complex.I) x = φ 0 := by
+    rw [← h1, Real.fourier_eq']; simp [tent]
+  rw [e] at l
+  rw [mul_comm]
+  refine (l.const_mul (∏ i, model (k i))).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with ħ hħ
+  have hħ : 0 < ħ := hħ
+  have hrc : ((√ħ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (sqrt_pos.mpr hħ).ne'
+  rw [many_exact ħ hħ k hk φ ψ φ.continuous φ.integrable ψ.continuous ψ.integrable h1, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
+  field_simp
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
+  [BorelSpace V]
+
+/-- The fixed number of a parabola T: one Fresnel number for each principal direction. -/
+noncomputable def manyModel (T : V →ₗ[ℝ] V) (hT : T.IsSymmetric) : ℂ := ∏ i, model (hT.eigenvalues rfl i)
+
+omit [MeasurableSpace V] [BorelSpace V] in
+theorem eigen_ne (T : V →ₗ[ℝ] V) (hT : T.IsSymmetric) (d : T.det ≠ 0) (i) : hT.eigenvalues rfl i ≠ 0 := by
+  rw [hT.det_eq_prod_eigenvalues rfl] at d
+  exact fun h => d (Finset.prod_eq_zero (Finset.mem_univ i) (by simp [h]))
+
+omit [MeasurableSpace V] [BorelSpace V] in
+theorem manyModel_ne (T : V →ₗ[ℝ] V) (hT : T.IsSymmetric) (d : T.det ≠ 0) : manyModel T hT ≠ 0 :=
+  Finset.prod_ne_zero_iff.mpr fun i _ => model_ne _ (eigen_ne T hT d i)
+
+omit [MeasurableSpace V] [BorelSpace V] in
+/-- Its size is √((2π)ⁿ/|det T|). -/
+theorem manyModel_norm (T : V →ₗ[ℝ] V) (hT : T.IsSymmetric) (d : T.det ≠ 0) :
+    ‖manyModel T hT‖ = √((2 * π) ^ Module.finrank ℝ V / |T.det|) := by
+  rw [manyModel, norm_prod, Finset.prod_congr rfl fun i _ => model_norm _ (eigen_ne T hT d i),
+    ← Real.sqrt_prod _ fun i _ => by positivity, Finset.prod_div_distrib, hT.det_eq_prod_eigenvalues rfl]
+  simp [Finset.abs_prod]
+
+/-- **Many struts at once.** The action is a parabola T in any number of directions, up or down in each, but flat in none.
+    The sum over all histories is √ħ for each direction, times φ at the stationary history, times a fixed number. -/
+theorem many_struts (T : V →ₗ[ℝ] V) (hT : T.IsSymmetric) (d : T.det ≠ 0) (φ : 𝓢(V, ℂ)) :
+    Tendsto (fun ħ => (∫ x, φ x * arrow ħ (⟪T x, x⟫_ℝ / 2)) / (√ħ : ℂ) ^ Module.finrank ℝ V) (𝓝[>] 0)
+      (𝓝 (φ 0 * manyModel T hT)) := by
+  set r := (hT.eigenvectorBasis rfl).repr with hr
+  have h := many_diagonal (hT.eigenvalues rfl) (eigen_ne T hT d)
+    (compCLMOfContinuousLinearEquiv ℂ r.symm.toContinuousLinearEquiv φ)
+  simp only [Fintype.card_fin] at h
+  refine (h.congr fun ħ => ?_).trans_eq (by simp [manyModel])
+  congr 1
+  rw [← r.measurePreserving.integral_comp r.toHomeomorph.measurableEmbedding]
+  refine integral_congr_ae (.of_forall fun x => ?_)
+  have e : ⟪T x, x⟫_ℝ = ∑ i, hT.eigenvalues rfl i * r x i ^ 2 := by
+    rw [← r.inner_map_map, PiLp.inner_apply]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [hr, hT.eigenvectorBasis_apply_self_apply rfl]
+    simp; ring
+  simp [e]
+end many
+
+/-! ### Tools for many struts and any smooth action -/
+
+section tools
+open Set
+open scoped ContDiff InnerProductSpace
+
+/-- A smooth window: one on the compact set K, and zero outside Ω. -/
+theorem window {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {K Ω : Set E}
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (h : K ⊆ Ω) :
+    ∃ κ : E → ℝ, ContDiff ℝ ∞ κ ∧ HasCompactSupport κ ∧ tsupport κ ⊆ Ω ∧ ∀ x ∈ K, κ x = 1 := by
+  obtain ⟨M, hM, h1, h2⟩ := exists_compact_between hK hΩ h
+  obtain ⟨κ, k1, -, k3, k4⟩ := exists_contDiff_support_eq_eq_one_iff isOpen_interior hK.isClosed h1
+  have t : tsupport κ ⊆ M := by
+    rw [tsupport, k3]; exact closure_minimal interior_subset hM.isClosed
+  exact ⟨κ, k1, hM.of_isClosed_subset (isClosed_tsupport _) t, t.trans h2, fun x hx => (k4 x).mp hx⟩
+
+/-- Smooth where κ lives is enough, once multiplied by κ. -/
+theorem smooth_window {E W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {κ : E → ℝ} {F : E → W} (hκ : ContDiff ℝ ∞ κ) (hF : ∀ x ∈ tsupport κ, ContDiffAt ℝ ∞ F x) :
+    ContDiff ℝ ∞ fun x => κ x • F x := by
+  refine contDiff_iff_contDiffAt.mpr fun x => ?_
+  by_cases s : x ∈ tsupport κ
+  · exact hκ.contDiffAt.smul (hF x s)
+  · refine (contDiffAt_const (c := (0 : W))).congr_of_eventuallyEq ?_
+    filter_upwards [notMem_tsupport_iff_eventuallyEq.mp s] with y hy
+    simp [show κ y = 0 from hy]
+
+variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+
+/-- The slope in x, when s is held fixed. -/
+noncomputable def slopeX (F : ℝ × V → W) (p : ℝ × V) : V →L[ℝ] W :=
+  (fderiv ℝ F p).comp (ContinuousLinearMap.inr ℝ ℝ V)
+
+theorem slopeX_smooth {F : ℝ × V → W} (hF : ContDiff ℝ ∞ F) : ContDiff ℝ ∞ (slopeX F) :=
+  (hF.fderiv_right (m := ∞) (by simp)).clm_comp contDiff_const
+
+theorem slopeX_has {F : ℝ × V → W} (hF : ContDiff ℝ ∞ F) (s : ℝ) (x : V) :
+    HasFDerivAt (fun x => F (s, x)) (slopeX F (s, x)) x :=
+  (hF.differentiable (by simp) (s, x)).hasFDerivAt.comp x (hasFDerivAt_prodMk_right s x)
+
+/-- The average slope between 0 and x. -/
+noncomputable def chord (F : ℝ × V → W) (p : ℝ × V) : V →L[ℝ] W := ∫ r in (0 : ℝ)..1, slopeX F (p.1, r • p.2)
+
+theorem chord_smooth {F : ℝ × V → W} (hF : ContDiff ℝ ∞ F) : ContDiff ℝ ∞ (chord F) := by
+  refine ContDiff.parametric_intervalIntegral (f := fun q : (ℝ × V) × ℝ => slopeX F (q.1.1, q.2 • q.1.2)) (n := ⊤) ?_
+  exact (slopeX_smooth hF).comp (by fun_prop)
+
+theorem chord_cont {F : ℝ × V → W} (hF : ContDiff ℝ ∞ F) (s : ℝ) (x : V) :
+    Continuous fun r : ℝ => slopeX F (s, r • x) := (slopeX_smooth hF).continuous.comp (by fun_prop)
+
+theorem chord_apply [CompleteSpace W] {F : ℝ × V → W} (hF : ContDiff ℝ ∞ F) (s : ℝ) (x y : V) :
+    chord F (s, x) y = ∫ r in (0 : ℝ)..1, slopeX F (s, r • x) y :=
+  ContinuousLinearMap.intervalIntegral_apply ((chord_cont hF s x).intervalIntegrable 0 1) y
+
+theorem chord_eq [CompleteSpace W] {F : ℝ × V → W} (hF : ContDiff ℝ ∞ F) (s : ℝ) (x : V) :
+    F (s, x) = F (s, 0) + chord F (s, x) x := by
+  have d : ∀ r ∈ uIcc (0 : ℝ) 1, HasDerivAt (fun r : ℝ => F (s, r • x)) (slopeX F (s, r • x) x) r := fun r _ => by
+    have h := (slopeX_has hF s (r • x)).comp_hasDerivAt r ((hasDerivAt_id r).smul_const x)
+    simpa [Function.comp_def] using h
+  have := intervalIntegral.integral_eq_sub_of_hasDerivAt d
+    (((chord_cont hF s x).clm_apply continuous_const).intervalIntegrable 0 1)
+  rw [chord_apply hF, this]; simp
+
+theorem chord_zero [CompleteSpace W] (F : ℝ × V → W) (s : ℝ) : chord F (s, 0) = slopeX F (s, 0) := by
+  simp [chord]
+
+end tools
+
+section parts
+open Set
+open scoped ContDiff InnerProductSpace
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
+  [BorelSpace V]
+
+/-- How much a field of arrows h spreads. -/
+noncomputable def spread (D : V →L[ℝ] V) : ℝ := ∑ i, ⟪stdOrthonormalBasis ℝ V i, D (stdOrthonormalBasis ℝ V i)⟫_ℝ
+
+omit [MeasurableSpace V] [BorelSpace V] in
+theorem spread_smooth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {D : E → V →L[ℝ] V} (h : ContDiff ℝ ∞ D) :
+    ContDiff ℝ ∞ fun x => spread (D x) := by
+  unfold spread
+  exact ContDiff.sum fun i _ => contDiff_const.inner ℝ (h.clm_apply contDiff_const)
+
+/-- The sum over all histories x, with weight a and action A. -/
+noncomputable def total (ħ : ℝ) (A a : V → ℝ) : ℂ := ∫ x, (a x : ℂ) * arrow ħ (A x)
+
+/-- **Integration by parts in many directions.** If the weight is the slope of the action along a field h, the sum
+    is ħ times the sum of the spread of h. -/
+theorem parts_many (ħ : ℝ) (hħ : ħ ≠ 0) (A : V → ℝ) (h : V → V) (hA : ContDiff ℝ 1 A) (hh : ContDiff ℝ 1 h)
+    (ch : HasCompactSupport h) :
+    total ħ A (fun x => fderiv ℝ A x (h x)) = Complex.I * ħ * total ħ A (fun x => spread (fderiv ℝ h x)) := by
+  set e := stdOrthonormalBasis ℝ V
+  have hc : (ħ : ℂ) ≠ 0 := by exact_mod_cast hħ
+  have cA : Continuous fun x => arrow ħ (A x) := (arrow_cont ħ).comp hA.continuous
+  have cD : Continuous (fderiv ℝ A) := hA.continuous_fderiv (by simp)
+  have cD' : Continuous (fderiv ℝ h) := hh.continuous_fderiv (by simp)
+  have dE : ∀ x, HasFDerivAt (fun x => arrow ħ (A x))
+      ((arrow ħ (A x) * Complex.I / ħ) • Complex.ofRealCLM.comp (fderiv ℝ A x)) x := fun x => by
+    have a1 := (hA.differentiable (by simp) x).hasFDerivAt
+    have a2 := (arrow_moves ħ (fun t => t) 1 (A x) (hasDerivAt_id _)).hasFDerivAt.comp x a1
+    refine a2.congr_fderiv ?_
+    ext v
+    simp
+    ring
+  have one : ∀ i, ∫ x, ((⟪e i, h x⟫_ℝ : ℝ) : ℂ) * ((arrow ħ (A x) * Complex.I / ħ) * (fderiv ℝ A x (e i) : ℝ))
+      = -∫ x, ((⟪e i, fderiv ℝ h x (e i)⟫_ℝ : ℝ) : ℂ) * arrow ħ (A x) := fun i => by
+    have dF : ∀ x, HasFDerivAt (fun x => ((⟪e i, h x⟫_ℝ : ℝ) : ℂ))
+        (Complex.ofRealCLM.comp ((innerSL ℝ (e i)).comp (fderiv ℝ h x))) x := fun x =>
+      Complex.ofRealCLM.hasFDerivAt.comp x ((innerSL ℝ (e i)).hasFDerivAt.comp x
+        (hh.differentiable (by simp) x).hasFDerivAt)
+    have cs : ∀ f : V → ℂ, Continuous f → (∀ x ∉ tsupport h, f x = 0) → Integrable f := fun f c z =>
+      c.integrable_of_hasCompactSupport (HasCompactSupport.intro ch.isCompact z)
+    have z1 : ∀ x ∉ tsupport h, h x = 0 := fun x s => image_eq_zero_of_notMem_tsupport s
+    have z2 : ∀ x ∉ tsupport h, fderiv ℝ h x = 0 := fun x s =>
+      image_eq_zero_of_notMem_tsupport fun q => s (tsupport_fderiv_subset ℝ q)
+    have r := integral_bilinear_hasFDerivAt_right_eq_neg_left_of_integrable (μ := (volume : Measure V)) (v := e i)
+      (B := ContinuousLinearMap.mul ℝ ℂ) (f := fun x => ((⟪e i, h x⟫_ℝ : ℝ) : ℂ)) (g := fun x => arrow ħ (A x))
+      (f' := fun x => Complex.ofRealCLM.comp ((innerSL ℝ (e i)).comp (fderiv ℝ h x)))
+      (g' := fun x => (arrow ħ (A x) * Complex.I / ħ) • Complex.ofRealCLM.comp (fderiv ℝ A x))
+      (cs _ (by simp; fun_prop) fun x s => by simp [z2 x s])
+      (cs _ (by have := hh.continuous; simp; fun_prop) fun x s => by simp [z1 x s])
+      (cs _ (by have := hh.continuous; simp; fun_prop) fun x s => by simp [z1 x s])
+      (fun x _ => dF x) fun x _ => dE x
+    simpa using r
+  have i1 : ∀ i, Integrable fun x => ((⟪e i, h x⟫_ℝ : ℝ) : ℂ)
+      * ((arrow ħ (A x) * Complex.I / ħ) * (fderiv ℝ A x (e i) : ℝ)) := fun i => by
+    have := hh.continuous
+    exact Continuous.integrable_of_hasCompactSupport (by fun_prop) (HasCompactSupport.intro ch.isCompact fun x s => by
+      simp [image_eq_zero_of_notMem_tsupport s])
+  have i2 : ∀ i, Integrable fun x => ((⟪e i, fderiv ℝ h x (e i)⟫_ℝ : ℝ) : ℂ) * arrow ħ (A x) := fun i =>
+    Continuous.integrable_of_hasCompactSupport (by fun_prop) (HasCompactSupport.intro ch.isCompact fun x s => by
+      have : fderiv ℝ h x = 0 := image_eq_zero_of_notMem_tsupport fun q => s (tsupport_fderiv_subset ℝ q)
+      simp [this])
+  have sum := Finset.sum_congr (rfl : (Finset.univ : Finset (Fin (Module.finrank ℝ V))) = Finset.univ)
+    fun i _ => one i
+  rw [← integral_finsetSum _ fun i _ => i1 i, Finset.sum_neg_distrib, ← integral_finsetSum _ fun i _ => i2 i] at sum
+  have l : ∀ x, ∑ i, ((⟪e i, h x⟫_ℝ : ℝ) : ℂ) * ((arrow ħ (A x) * Complex.I / ħ) * (fderiv ℝ A x (e i) : ℝ))
+      = (Complex.I / ħ) * ((fderiv ℝ A x (h x) : ℝ) * arrow ħ (A x)) := fun x => by
+    have : fderiv ℝ A x (h x) = ∑ i, ⟪e i, h x⟫_ℝ * fderiv ℝ A x (e i) := by
+      conv_lhs => rw [← e.sum_repr (h x)]
+      simp [e.repr_apply_apply]
+    rw [this]; push_cast
+    rw [Finset.sum_mul, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have m : ∀ x, ∑ i, ((⟪e i, fderiv ℝ h x (e i)⟫_ℝ : ℝ) : ℂ) * arrow ħ (A x)
+      = (spread (fderiv ℝ h x) : ℝ) * arrow ħ (A x) := fun x => by
+    rw [spread, ← Finset.sum_mul]; push_cast; rfl
+  simp only [l, m] at sum
+  rw [integral_const_mul] at sum
+  unfold total
+  have sq := Complex.I_sq
+  have k : ∫ x, ((fderiv ℝ A x (h x) : ℝ) : ℂ) * arrow ħ (A x)
+      = -(Complex.I * ħ) * ((Complex.I / ħ) * ∫ x, ((fderiv ℝ A x (h x) : ℝ) : ℂ) * arrow ħ (A x)) := by
+    field_simp; rw [sq]; ring
+  rw [k, sum]; ring
+end parts
+
+/-! ### Many struts at once, any smooth action -/
+
+section morse
+open Set ContinuousLinearMap
+open scoped ContDiff InnerProductSpace
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+
+/-- A weight that may change with s: smooth, and zero outside a closed and bounded part of Ω. -/
+def Amp (Ω : Set (ℝ × V)) (a : ℝ × V → ℝ) : Prop := ContDiff ℝ ∞ a ∧ HasCompactSupport a ∧ tsupport a ⊆ Ω
+
+/-- Where the average second slope can be undone. -/
+def Free (𝒜 : ℝ × V → ℝ) : Set (ℝ × V) :=
+  {p | chord (slopeX 𝒜) p ∈ range ((↑) : (V ≃L[ℝ] (V →L[ℝ] ℝ)) → V →L[ℝ] (V →L[ℝ] ℝ))}
+
+theorem free_open {𝒜 : ℝ × V → ℝ} (h𝒜 : ContDiff ℝ ∞ 𝒜) : IsOpen (Free 𝒜) :=
+  ContinuousLinearEquiv.isOpen.preimage (chord_smooth (slopeX_smooth h𝒜)).continuous
+
+omit [FiniteDimensional ℝ V] in
+theorem chord_symm {𝒜 : ℝ × V → ℝ} (h𝒜 : ContDiff ℝ ∞ 𝒜) (s : ℝ) (x v w : V) :
+    chord (slopeX 𝒜) (s, x) v w = chord (slopeX 𝒜) (s, x) w v := by
+  have h1 := slopeX_smooth h𝒜
+  have sy : ∀ y : V, slopeX (slopeX 𝒜) (s, y) v w = slopeX (slopeX 𝒜) (s, y) w v := fun y => by
+    have c : ContDiff ℝ ∞ fun x => 𝒜 (s, x) := h𝒜.comp (by fun_prop)
+    have e : fderiv ℝ (fun x => 𝒜 (s, x)) = fun x => slopeX 𝒜 (s, x) := funext fun x => (slopeX_has h𝒜 s x).fderiv
+    have e2 : fderiv ℝ (fderiv ℝ fun x => 𝒜 (s, x)) y = slopeX (slopeX 𝒜) (s, y) := by
+      rw [e]; exact (slopeX_has h1 s y).fderiv
+    have := (c.contDiffAt (x := y)).isSymmSndFDerivAt (by simp) v w
+    rwa [e2] at this
+  have ap : ∀ v w : V, chord (slopeX 𝒜) (s, x) v w = ∫ r in (0 : ℝ)..1, slopeX (slopeX 𝒜) (s, r • x) v w := fun v w => by
+    rw [chord_apply h1]
+    exact ContinuousLinearMap.intervalIntegral_apply
+      (((chord_cont h1 s x).clm_apply continuous_const).intervalIntegrable 0 1) w
+  rw [ap, ap]; simp only [sy]
+
+/-- The matrix that turns a slope into a field, cut off by the window κ. -/
+noncomputable def undo (𝒜 : ℝ × V → ℝ) (κ : ℝ × V → ℝ) (p : ℝ × V) : (V →L[ℝ] ℝ) →L[ℝ] V :=
+  κ p • (chord (slopeX 𝒜) p).inverse
+
+theorem undo_smooth {𝒜 κ : ℝ × V → ℝ} (h𝒜 : ContDiff ℝ ∞ 𝒜) (hκ : Amp (Free 𝒜) κ) : ContDiff ℝ ∞ (undo 𝒜 κ) := by
+  refine smooth_window hκ.1 fun p hp => ?_
+  obtain ⟨e, he⟩ := hκ.2.2 hp
+  have h := (chord_smooth (slopeX_smooth h𝒜)).contDiffAt (x := p)
+  have k := contDiffAt_map_inverse (n := ∞) e
+  rw [he] at k
+  exact k.comp p h
+
+/-- The field that carries the weight κ·G(x)x. -/
+noncomputable def field (𝒜 κ : ℝ × V → ℝ) (G : ℝ × V → V →L[ℝ] ℝ) (p : ℝ × V) : V := undo 𝒜 κ p (G p)
+
+omit [FiniteDimensional ℝ V] in
+theorem field_slope {𝒜 κ : ℝ × V → ℝ} (h𝒜 : ContDiff ℝ ∞ 𝒜) (flat : ∀ s, slopeX 𝒜 (s, 0) = 0) (hκ : Amp (Free 𝒜) κ)
+    (G : ℝ × V → V →L[ℝ] ℝ) (s : ℝ) (x : V) :
+    slopeX 𝒜 (s, x) (field 𝒜 κ G (s, x)) = κ (s, x) * G (s, x) x := by
+  by_cases hp : (s, x) ∈ tsupport κ
+  · obtain ⟨e, he⟩ := hκ.2.2 hp
+    rw [chord_eq (slopeX_smooth h𝒜) s x, flat, zero_add, chord_symm h𝒜, field, undo, ← he]
+    simp
+  · have : κ (s, x) = 0 := image_eq_zero_of_notMem_tsupport hp
+    simp [field, undo, this]
+
+theorem field_smooth {𝒜 κ : ℝ × V → ℝ} (h𝒜 : ContDiff ℝ ∞ 𝒜) (hκ : Amp (Free 𝒜) κ) {G : ℝ × V → V →L[ℝ] ℝ}
+    (hG : ContDiff ℝ ∞ G) : ContDiff ℝ ∞ (field 𝒜 κ G) := (undo_smooth h𝒜 hκ).clm_apply hG
+
+omit [FiniteDimensional ℝ V] in
+theorem field_off {𝒜 κ : ℝ × V → ℝ} {G : ℝ × V → V →L[ℝ] ℝ} : tsupport (field 𝒜 κ G) ⊆ tsupport κ :=
+  closure_mono fun p hp h => hp (by simp [field, undo, h])
+
+theorem spread_amp {Ω : Set (ℝ × V)} {κ : ℝ × V → ℝ} (hκ : Amp Ω κ) {h : ℝ × V → V} (hh : ContDiff ℝ ∞ h)
+    (sub : tsupport h ⊆ tsupport κ) : Amp Ω fun p => spread (slopeX h p) := by
+  have t : tsupport (fun p => spread (slopeX h p)) ⊆ tsupport h := by
+    refine closure_minimal (fun p hp => ?_) (isClosed_tsupport _)
+    by_contra q
+    have : fderiv ℝ h p = 0 := image_eq_zero_of_notMem_tsupport fun q' => q (tsupport_fderiv_subset ℝ q')
+    exact hp (by simp [slopeX, this, spread])
+  exact ⟨spread_smooth (slopeX_smooth hh), hκ.2.1.of_isClosed_subset (isClosed_tsupport _) (t.trans sub),
+    (t.trans sub).trans hκ.2.2⟩
+
+omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
+theorem slice_cs {E : Type*} [NormedAddCommGroup E] {a : ℝ × V → E} (c : HasCompactSupport a) (s : ℝ) :
+    HasCompactSupport fun x => a (s, x) :=
+  HasCompactSupport.intro (c.isCompact.image continuous_snd) fun x hx => by
+    by_contra q
+    exact hx ⟨(s, x), subset_tsupport _ q, rfl⟩
+
+variable [MeasurableSpace V] [BorelSpace V]
+
+theorem field_parts {𝒜 κ : ℝ × V → ℝ} (h𝒜 : ContDiff ℝ ∞ 𝒜) (flat : ∀ s, slopeX 𝒜 (s, 0) = 0) (hκ : Amp (Free 𝒜) κ)
+    {G : ℝ × V → V →L[ℝ] ℝ} (hG : ContDiff ℝ ∞ G) (s ħ : ℝ) (hħ : 0 < ħ) :
+    total ħ (fun x => 𝒜 (s, x)) (fun x => κ (s, x) * G (s, x) x)
+      = Complex.I * ħ * total ħ (fun x => 𝒜 (s, x)) (fun x => spread (slopeX (field 𝒜 κ G) (s, x))) := by
+  have hh := field_smooth h𝒜 hκ hG
+  have i : ContDiff ℝ ∞ fun x : V => (s, x) := by fun_prop
+  have r := parts_many ħ hħ.ne' (fun x => 𝒜 (s, x)) (fun x => field 𝒜 κ G (s, x)) ((h𝒜.comp i).of_le (by simp))
+    ((hh.comp i).of_le (by simp))
+    (slice_cs (hκ.2.1.of_isClosed_subset (isClosed_tsupport _) field_off) s)
+  simpa only [(slopeX_has h𝒜 s _).fderiv, (slopeX_has hh s _).fderiv, field_slope h𝒜 flat hκ] using r
+
+/-- A weight that is zero at the stationary history gains a factor ħ. -/
+theorem gain {𝒜 : ℝ × V → ℝ} (h𝒜 : ContDiff ℝ ∞ 𝒜) (flat : ∀ s, slopeX 𝒜 (s, 0) = 0) {a : ℝ × V → ℝ}
+    (ha : Amp (Free 𝒜) a) : ∃ b, Amp (Free 𝒜) b ∧ ∀ s, a (s, 0) = 0 → ∀ ħ > 0,
+      total ħ (fun x => 𝒜 (s, x)) (fun x => a (s, x)) = Complex.I * ħ * total ħ (fun x => 𝒜 (s, x)) fun x => b (s, x) := by
+  obtain ⟨κ, k1, k2, k3, k4⟩ := window ha.2.1.isCompact (free_open h𝒜) ha.2.2
+  have hκ : Amp (Free 𝒜) κ := ⟨k1, k2, k3⟩
+  refine ⟨_, spread_amp hκ (field_smooth h𝒜 hκ (chord_smooth ha.1)) field_off, fun s z ħ hħ => ?_⟩
+  rw [← field_parts h𝒜 flat hκ (chord_smooth ha.1) s ħ hħ]
+  congr 1; funext x
+  have e := chord_eq ha.1 s x
+  rw [z, zero_add] at e
+  rw [← e]
+  by_cases hp : (s, x) ∈ tsupport a
+  · rw [k4 _ hp, one_mul]
+  · rw [image_eq_zero_of_notMem_tsupport hp, mul_zero]
+
+/-- Every weight is a multiple of one window κ₀, up to a factor ħ. -/
+theorem reduce {𝒜 : ℝ × V → ℝ} (h𝒜 : ContDiff ℝ ∞ 𝒜) (flat : ∀ s, slopeX 𝒜 (s, 0) = 0) {a κ₀ : ℝ × V → ℝ}
+    (ha : Amp (Free 𝒜) a) (h₀ : Amp (Free 𝒜) κ₀) : ∃ b, Amp (Free 𝒜) b ∧ ∀ s, κ₀ (s, 0) = 1 → ∀ ħ > 0,
+      total ħ (fun x => 𝒜 (s, x)) (fun x => a (s, x)) = a (s, 0) * total ħ (fun x => 𝒜 (s, x)) (fun x => κ₀ (s, x))
+        + Complex.I * ħ * total ħ (fun x => 𝒜 (s, x)) fun x => b (s, x) := by
+  have sl : ContDiff ℝ ∞ fun p : ℝ × V => a (p.1, 0) := ha.1.comp (by fun_prop)
+  have t : tsupport (fun p : ℝ × V => a (p.1, 0) * κ₀ p) ⊆ tsupport κ₀ := tsupport_mul_subset_right
+  have hc : Amp (Free 𝒜) fun p => a p - a (p.1, 0) * κ₀ p :=
+    ⟨ha.1.sub (sl.mul h₀.1), ha.2.1.sub h₀.2.1.mul_left,
+      (tsupport_sub _ _).trans (union_subset ha.2.2 (t.trans h₀.2.2))⟩
+  obtain ⟨b, hb, h⟩ := gain h𝒜 flat hc
+  refine ⟨b, hb, fun s z ħ hħ => ?_⟩
+  rw [← h s (by simp [z]) ħ hħ]
+  have c : Continuous fun x => arrow ħ (𝒜 (s, x)) := (arrow_cont ħ).comp (h𝒜.continuous.comp (by fun_prop))
+  have ca : Continuous fun x => a (s, x) := ha.1.continuous.comp (by fun_prop)
+  have c0 : Continuous fun x => κ₀ (s, x) := h₀.1.continuous.comp (by fun_prop)
+  have i1 : Integrable fun x => (a (s, x) : ℂ) * arrow ħ (𝒜 (s, x)) :=
+    Continuous.integrable_of_hasCompactSupport ((Complex.continuous_ofReal.comp ca).mul c)
+      (HasCompactSupport.intro (slice_cs ha.2.1 s).isCompact fun x hx => by
+        simp [image_eq_zero_of_notMem_tsupport hx])
+  have i2 : Integrable fun x => (κ₀ (s, x) : ℂ) * arrow ħ (𝒜 (s, x)) :=
+    Continuous.integrable_of_hasCompactSupport ((Complex.continuous_ofReal.comp c0).mul c)
+      (HasCompactSupport.intro (slice_cs h₀.2.1 s).isCompact fun x hx => by
+        simp [image_eq_zero_of_notMem_tsupport hx])
+  unfold total
+  rw [← integral_const_mul, ← integral_add (i2.const_mul _) (by
+    refine (i1.sub (i2.const_mul (a (s, 0) : ℂ))).congr (.of_forall fun x => ?_)
+    simp only [Pi.sub_apply]; push_cast; ring)]
+  refine integral_congr_ae (.of_forall fun x => ?_)
+  simp only; push_cast; ring
+
+/-- One bound for all s. -/
+theorem one_bound {E : Type*} [NormedAddCommGroup E] {Ψ : ℝ × V → E}
+    (c : Continuous Ψ) (cs : HasCompactSupport Ψ) :
+    ∃ β : V → ℝ, Integrable β ∧ ∀ s x, ‖Ψ (s, x)‖ ≤ β x := by
+  obtain ⟨C, hC⟩ := cs.exists_bound_of_continuous c
+  have K : IsCompact (Prod.snd '' tsupport Ψ) := cs.isCompact.image continuous_snd
+  refine ⟨(Prod.snd '' tsupport Ψ).indicator fun _ => C,
+    (integrable_indicator_iff K.measurableSet).mpr (integrableOn_const K.measure_lt_top.ne), fun s x => ?_⟩
+  by_cases hx : x ∈ Prod.snd '' tsupport Ψ
+  · rw [indicator_of_mem hx]; exact hC _
+  · rw [indicator_of_notMem hx, image_eq_zero_of_notMem_tsupport fun q => hx ⟨(s, x), q, rfl⟩, norm_zero]
+
+theorem total_bound {Ω : Set (ℝ × V)} (𝒜 : ℝ × V → ℝ) {a : ℝ × V → ℝ} (ha : Amp Ω a) :
+    ∃ C, 0 ≤ C ∧ ∀ s ħ, ‖total ħ (fun x => 𝒜 (s, x)) fun x => a (s, x)‖ ≤ C := by
+  obtain ⟨β, h1, h2⟩ := one_bound ha.1.continuous ha.2.1
+  refine ⟨∫ x, β x, integral_nonneg fun x => (norm_nonneg _).trans (h2 0 x), fun s ħ => ?_⟩
+  refine norm_integral_le_of_norm_le h1 (.of_forall fun x => ?_)
+  rw [norm_mul, arrow_norm, mul_one, Complex.norm_real]; exact h2 s x
+
+/-- Every sum is controlled by the sum with the window κ₀, up to any power of ħ. -/
+theorem controlled {𝒜 : ℝ × V → ℝ} (h𝒜 : ContDiff ℝ ∞ 𝒜) (flat : ∀ s, slopeX 𝒜 (s, 0) = 0) {κ₀ : ℝ × V → ℝ}
+    (h₀ : Amp (Free 𝒜) κ₀) (one : ∀ s ∈ Icc (0 : ℝ) 1, κ₀ (s, 0) = 1) (N : ℕ) : ∀ a, Amp (Free 𝒜) a →
+    ∃ C, 0 ≤ C ∧ ∀ s ∈ Icc (0 : ℝ) 1, ∀ ħ ∈ Ioc (0 : ℝ) 1, ‖total ħ (fun x => 𝒜 (s, x)) fun x => a (s, x)‖
+      ≤ C * (‖total ħ (fun x => 𝒜 (s, x)) fun x => κ₀ (s, x)‖ + ħ ^ N) := by
+  induction N with
+  | zero =>
+    intro a ha
+    obtain ⟨C, C0, h⟩ := total_bound 𝒜 ha
+    refine ⟨C, C0, fun s _ ħ _ => (h s ħ).trans ?_⟩
+    rw [pow_zero]
+    nlinarith [norm_nonneg (total ħ (fun x => 𝒜 (s, x)) fun x => κ₀ (s, x))]
+  | succ N ih =>
+    intro a ha
+    obtain ⟨b, hb, h⟩ := reduce h𝒜 flat ha h₀
+    obtain ⟨C, C0, hC⟩ := ih b hb
+    obtain ⟨D, hD⟩ := ha.2.1.exists_bound_of_continuous ha.1.continuous
+    have D0 : 0 ≤ D := (norm_nonneg _).trans (hD 0)
+    refine ⟨D + C, by positivity, fun s hs ħ hħ => ?_⟩
+    have p := hC s hs ħ hħ
+    rw [h s (one s hs) ħ hħ.1]
+    refine (norm_add_le _ _).trans ?_
+    rw [norm_mul, norm_mul, norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Complex.norm_real,
+      Real.norm_of_nonneg hħ.1.le]
+    have q := hD (s, 0)
+    set X := ‖total ħ (fun x => 𝒜 (s, x)) fun x => κ₀ (s, x)‖
+    have X0 : 0 ≤ X := norm_nonneg _
+    have P : 0 ≤ ħ ^ N := pow_nonneg hħ.1.le N
+    calc _ ≤ D * X + ħ * (C * (X + ħ ^ N)) := by have := hħ.1.le; gcongr
+      _ = D * X + ħ * (C * X) + C * ħ ^ (N + 1) := by ring
+      _ ≤ D * X + 1 * (C * X) + C * ħ ^ (N + 1) := by have := hħ.2; gcongr
+      _ ≤ _ := by nlinarith [mul_nonneg D0 (pow_nonneg hħ.1.le (N + 1))]
+end morse
+
+section family
+open Set ContinuousLinearMap
+open scoped ContDiff InnerProductSpace
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+
+/-- The slope in s, when x is held fixed. -/
+noncomputable def slopeS (F : ℝ × V → ℝ) (p : ℝ × V) : ℝ := fderiv ℝ F p (1, 0)
+
+omit [FiniteDimensional ℝ V] in
+theorem slopeS_smooth {F : ℝ × V → ℝ} (hF : ContDiff ℝ ∞ F) : ContDiff ℝ ∞ (slopeS F) :=
+  (hF.fderiv_right (m := ∞) (by simp)).clm_apply contDiff_const
+
+omit [FiniteDimensional ℝ V] in
+theorem slopeS_has {F : ℝ × V → ℝ} (hF : ContDiff ℝ ∞ F) (s : ℝ) (x : V) :
+    HasDerivAt (fun s => F (s, x)) (slopeS F (s, x)) s := by
+  have h := (hF.differentiable (by simp) (s, x)).hasFDerivAt.comp_hasDerivAt s
+    ((hasDerivAt_id s).prodMk (hasDerivAt_const s x))
+  simpa [Function.comp_def, slopeS] using h
+
+omit [FiniteDimensional ℝ V] in
+theorem slopeS_amp {Ω : Set (ℝ × V)} {a : ℝ × V → ℝ} (ha : Amp Ω a) : Amp Ω (slopeS a) := by
+  have t : tsupport (slopeS a) ⊆ tsupport a := by
+    refine closure_minimal (fun p hp => ?_) (isClosed_tsupport _)
+    by_contra q
+    have : fderiv ℝ a p = 0 := image_eq_zero_of_notMem_tsupport fun q' => q (tsupport_fderiv_subset ℝ q')
+    exact hp (by simp [slopeS, this])
+  exact ⟨slopeS_smooth ha.1, ha.2.1.of_isClosed_subset (isClosed_tsupport _) t, t.trans ha.2.2⟩
+
+variable [MeasurableSpace V] [BorelSpace V]
+
+/-- How the sum changes when the action is changed. -/
+theorem total_moves {Ω : Set (ℝ × V)} {𝒜 a : ℝ × V → ℝ} (h𝒜 : ContDiff ℝ ∞ 𝒜) (ha : Amp Ω a) (ħ s : ℝ) :
+    HasDerivAt (fun s => total ħ (fun x => 𝒜 (s, x)) fun x => a (s, x))
+      (total ħ (fun x => 𝒜 (s, x)) (fun x => slopeS a (s, x))
+        + Complex.I / ħ * total ħ (fun x => 𝒜 (s, x)) fun x => a (s, x) * slopeS 𝒜 (s, x)) s := by
+  have cA : Continuous fun p => arrow ħ (𝒜 p) := (arrow_cont ħ).comp h𝒜.continuous
+  have hs := slopeS_amp ha
+  have c1 : Continuous fun p => (slopeS a p : ℂ) * arrow ħ (𝒜 p) :=
+    (Complex.continuous_ofReal.comp hs.1.continuous).mul cA
+  have c2 : Continuous fun p => ((a p * slopeS 𝒜 p : ℝ) : ℂ) * arrow ħ (𝒜 p) :=
+    (Complex.continuous_ofReal.comp (ha.1.continuous.mul (slopeS_smooth h𝒜).continuous)).mul cA
+  have c3 : Continuous fun p => (a p : ℂ) * arrow ħ (𝒜 p) := (Complex.continuous_ofReal.comp ha.1.continuous).mul cA
+  have s1 : HasCompactSupport fun p => (slopeS a p : ℂ) * arrow ħ (𝒜 p) :=
+    HasCompactSupport.intro hs.2.1.isCompact fun p hp => by simp [image_eq_zero_of_notMem_tsupport hp]
+  have s2 : HasCompactSupport fun p => ((a p * slopeS 𝒜 p : ℝ) : ℂ) * arrow ħ (𝒜 p) :=
+    HasCompactSupport.intro ha.2.1.isCompact fun p hp => by simp [image_eq_zero_of_notMem_tsupport hp]
+  have s3 : HasCompactSupport fun p => (a p : ℂ) * arrow ħ (𝒜 p) :=
+    HasCompactSupport.intro ha.2.1.isCompact fun p hp => by simp [image_eq_zero_of_notMem_tsupport hp]
+  have c4 := c1.add (c2.const_smul (Complex.I / ħ : ℂ))
+  have s4 := s1.add (s2.smul_left (f := fun _ => (Complex.I / ħ : ℂ)))
+  obtain ⟨β, b1, b2⟩ := one_bound c4 s4
+  have sec : ∀ s : ℝ, Continuous fun x : V => (s, x) := fun s => by fun_prop
+  have i : ∀ {Ψ : ℝ × V → ℂ}, Continuous Ψ → HasCompactSupport Ψ → ∀ s, Integrable fun x => Ψ (s, x) :=
+    fun c k s => (c.comp (sec s)).integrable_of_hasCompactSupport (slice_cs k s)
+  have r := (hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := (volume : Measure V)) (s := univ) (x₀ := s)
+    (F := fun s x => (a (s, x) : ℂ) * arrow ħ (𝒜 (s, x)))
+    (F' := fun s x => (slopeS a (s, x) : ℂ) * arrow ħ (𝒜 (s, x))
+      + (Complex.I / ħ) • (((a (s, x) * slopeS 𝒜 (s, x) : ℝ) : ℂ) * arrow ħ (𝒜 (s, x)))) (bound := β)
+    Filter.univ_mem (.of_forall fun s => (c3.comp (sec s)).aestronglyMeasurable) (i c3 s3 s)
+    (c4.comp (sec s)).aestronglyMeasurable (.of_forall fun x s _ => b2 s x) b1 (.of_forall fun x s _ => by
+      have d := ((slopeS_has ha.1 s x).ofReal_comp).mul (arrow_moves ħ (fun s => 𝒜 (s, x)) _ s (slopeS_has h𝒜 s x))
+      refine d.congr_deriv ?_
+      simp only [smul_eq_mul]; push_cast; ring)).2
+  refine r.congr_deriv ?_
+  have i2 : Integrable fun x => (Complex.I / ħ : ℂ) • (((a (s, x) * slopeS 𝒜 (s, x) : ℝ) : ℂ) * arrow ħ (𝒜 (s, x))) :=
+    (i c2 s2 s).smul (Complex.I / ħ : ℂ)
+  rw [integral_add (i c1 s1 s) i2, integral_smul]
+  rfl
+
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
+/-- If the slope of g starts like a square, so does the average slope, and its own slope is zero at the start. -/
+theorem chord_flat {g : V → ℝ} (hg : ContDiff ℝ ∞ g) (g1 : fderiv ℝ g 0 = 0) (g2 : fderiv ℝ (fderiv ℝ g) 0 = 0) (s : ℝ) :
+    chord (fun p : ℝ × V => g p.2) (s, 0) = 0 ∧
+    HasFDerivAt (fun x => chord (fun p : ℝ × V => g p.2) (s, x)) (0 : V →L[ℝ] V →L[ℝ] ℝ) 0 := by
+  have sg : ContDiff ℝ ∞ fun p : ℝ × V => g p.2 := hg.comp contDiff_snd
+  have e : ∀ x, slopeX (fun p : ℝ × V => g p.2) (s, x) = fderiv ℝ g x := fun x =>
+    (slopeX_has sg s x).fderiv.symm
+  have z : chord (fun p : ℝ × V => g p.2) (s, 0) = 0 := by rw [chord_zero, e, g1]
+  refine ⟨z, ?_⟩
+  have h : HasFDerivAt (fderiv ℝ g) (0 : V →L[ℝ] V →L[ℝ] ℝ) 0 := by
+    rw [← g2]; exact ((hg.fderiv_right (m := ∞) (by simp)).differentiable (by simp) 0).hasFDerivAt
+  rw [hasFDerivAt_iff_isLittleO_nhds_zero, Asymptotics.isLittleO_iff] at h ⊢
+  intro ε hε
+  obtain ⟨δ, δ0, hδ⟩ := Metric.eventually_nhds_iff_ball.mp (h hε)
+  refine Metric.eventually_nhds_iff_ball.mpr ⟨δ, δ0, fun x hx => ?_⟩
+  simp only [zero_add, z, sub_zero, zero_apply, g1] at hδ ⊢
+  have b : ∀ r ∈ uIoc (0 : ℝ) 1, ‖slopeX (fun p : ℝ × V => g p.2) (s, r • x)‖ ≤ ε * ‖x‖ := fun r hr => by
+    rw [uIoc_of_le zero_le_one] at hr
+    have n : ‖r • x‖ ≤ ‖x‖ := by
+      rw [norm_smul, Real.norm_of_nonneg hr.1.le]; exact mul_le_of_le_one_left (norm_nonneg _) hr.2
+    rw [e]
+    have m : r • x ∈ Metric.ball (0 : V) δ := by
+      rw [mem_ball_zero_iff] at hx ⊢; exact n.trans_lt hx
+    exact (hδ _ m).trans (by gcongr)
+  simpa [chord] using intervalIntegral.norm_integral_le_of_norm_le_const b
+
+/-- **From a parabola to any action.** Take the action q + s·g, where g starts like a cube. The sum with s = 1 and the sum
+    with s = 0 have the same leading size, if the second is of order √ħ for each direction. -/
+theorem same_size {q g : V → ℝ} (hq : ContDiff ℝ ∞ q) (hg : ContDiff ℝ ∞ g) (q1 : fderiv ℝ q 0 = 0)
+    (g0 : g 0 = 0) (g1 : fderiv ℝ g 0 = 0) (g2 : fderiv ℝ (fderiv ℝ g) 0 = 0) {κ₀ : ℝ × V → ℝ}
+    (h₀ : Amp (Free fun p : ℝ × V => q p.2 + p.1 * g p.2) κ₀) (one : ∀ s ∈ Icc (-1 : ℝ) 2, κ₀ (s, 0) = 1)
+    (n : ℕ) (c : ℂ) (lim : Tendsto (fun ħ => total ħ q (fun x => κ₀ (0, x)) / (√ħ : ℂ) ^ n) (𝓝[>] 0) (𝓝 c)) :
+    Tendsto (fun ħ => total ħ (fun x => q x + g x) (fun x => κ₀ (1, x)) / (√ħ : ℂ) ^ n) (𝓝[>] 0) (𝓝 c) := by
+  set 𝒜 : ℝ × V → ℝ := fun p => q p.2 + p.1 * g p.2 with h𝒜d
+  have sg : ContDiff ℝ ∞ fun p : ℝ × V => g p.2 := hg.comp contDiff_snd
+  have h𝒜 : ContDiff ℝ ∞ 𝒜 := (hq.comp contDiff_snd).add (contDiff_fst.mul sg)
+  have flat : ∀ s, slopeX 𝒜 (s, 0) = 0 := fun s => by
+    have d : HasFDerivAt (fun x => 𝒜 (s, x)) (fderiv ℝ q 0 + s • fderiv ℝ g 0) 0 :=
+      (hq.differentiable (by simp) 0).hasFDerivAt.add ((hg.differentiable (by simp) 0).hasFDerivAt.const_mul s)
+    rw [(slopeX_has h𝒜 s 0).unique d, q1, g1]; simp
+  have dS : ∀ s x, slopeS 𝒜 (s, x) = g x := fun s x =>
+    (slopeS_has h𝒜 s x).unique ((((hasDerivAt_id s).mul_const (g x)).const_add (q x)).congr_deriv (one_mul _))
+  have one' : ∀ s ∈ Icc (0 : ℝ) 1, κ₀ (s, 0) = 1 := fun s hs => one s ⟨by linarith [hs.1], by linarith [hs.2]⟩
+  -- the change of the window
+  obtain ⟨b, hb, eb⟩ := gain h𝒜 flat (slopeS_amp h₀)
+  have zb : ∀ s ∈ Icc (0 : ℝ) 1, slopeS κ₀ (s, 0) = 0 := fun s hs => by
+    refine (slopeS_has h₀.1 s 0).unique ((hasDerivAt_const s (1 : ℝ)).congr_of_eventuallyEq ?_)
+    filter_upwards [Icc_mem_nhds (show -1 < s by linarith [hs.1]) (show s < 2 by linarith [hs.2])] with r hr
+      using one r hr
+  -- the change of the action
+  set G := chord fun p : ℝ × V => g p.2
+  have hG : ContDiff ℝ ∞ G := chord_smooth sg
+  have hh := field_smooth h𝒜 h₀ hG
+  have ha := spread_amp h₀ hh field_off
+  have za : ∀ s, spread (slopeX (field 𝒜 κ₀ G) (s, 0)) = 0 := fun s => by
+    have f := chord_flat hg g1 g2 s
+    have u := ((undo_smooth h𝒜 h₀).comp (by fun_prop : ContDiff ℝ ∞ fun x : V => (s, x))).differentiable
+      (by simp) 0
+    have d := u.hasFDerivAt.clm_apply f.2
+    rw [(slopeX_has hh s 0).unique d, f.1]
+    simp [spread]
+  obtain ⟨b', hb', eb'⟩ := gain h𝒜 flat ha
+  obtain ⟨C, C0, hC⟩ := controlled h𝒜 flat h₀ one' n b hb
+  obtain ⟨C', C0', hC'⟩ := controlled h𝒜 flat h₀ one' n b' hb'
+  set f : ℝ → ℝ → ℂ := fun ħ s => total ħ (fun x => 𝒜 (s, x)) fun x => κ₀ (s, x) with hf
+  set K : ℝ := C + C' + 1 with hK
+  have K0 : 0 < K := by positivity
+  have step : ∀ ħ ∈ Ioc (0 : ℝ) 1, ‖f ħ 1 - f ħ 0‖ ≤ (‖f ħ 0‖ + ħ ^ n) * (rexp (K * ħ) - 1) := by
+    intro ħ hħ
+    have hc : (ħ : ℂ) ≠ 0 := by exact_mod_cast hħ.1.ne'
+    have der := fun s => total_moves h𝒜 h₀ ħ s
+    have bd : ∀ s ∈ Ico (0 : ℝ) 1, ‖total ħ (fun x => 𝒜 (s, x)) (fun x => slopeS κ₀ (s, x))
+        + Complex.I / ħ * total ħ (fun x => 𝒜 (s, x)) fun x => κ₀ (s, x) * slopeS 𝒜 (s, x)‖
+        ≤ (K * ħ) * ‖f ħ s - f ħ 0‖ + (K * ħ) * (‖f ħ 0‖ + ħ ^ n) := fun s hs => by
+      have hs' : s ∈ Icc (0 : ℝ) 1 := Ico_subset_Icc_self hs
+      have e1 : (fun x => κ₀ (s, x) * slopeS 𝒜 (s, x)) = fun x => κ₀ (s, x) * G (s, x) x := by
+        funext x
+        have := chord_eq sg s x
+        simp only [g0, zero_add] at this
+        rw [dS, this]
+      rw [eb s (zb s hs') ħ hħ.1, e1, field_parts h𝒜 flat h₀ hG s ħ hħ.1, eb' s (za s) ħ hħ.1]
+      have p1 := hC s hs' ħ hħ
+      have p2 := hC' s hs' ħ hħ
+      set x1 := total ħ (fun x => 𝒜 (s, x)) fun x => b (s, x)
+      set x2 := total ħ (fun x => 𝒜 (s, x)) fun x => b' (s, x)
+      have tri : ‖f ħ s‖ ≤ ‖f ħ s - f ħ 0‖ + ‖f ħ 0‖ := by simpa using norm_add_le (f ħ s - f ħ 0) (f ħ 0)
+      have P : 0 ≤ ħ ^ n := pow_nonneg hħ.1.le n
+      have e2 : Complex.I * ħ * x1 + Complex.I / ħ * (Complex.I * ħ * (Complex.I * ħ * x2))
+          = Complex.I * ħ * (x1 - x2) := by
+        field_simp; rw [Complex.I_sq]; ring
+      rw [e2, norm_mul, norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_of_nonneg hħ.1.le]
+      have p3 : ‖x1 - x2‖ ≤ K * (‖f ħ s‖ + ħ ^ n) := by
+        refine (norm_sub_le _ _).trans ((add_le_add p1 p2).trans ?_)
+        have : 0 ≤ ‖f ħ s‖ + ħ ^ n := by positivity
+        rw [hK]; change C * (‖f ħ s‖ + ħ ^ n) + C' * (‖f ħ s‖ + ħ ^ n) ≤ _; nlinarith
+      calc _ ≤ ħ * (K * (‖f ħ s - f ħ 0‖ + ‖f ħ 0‖ + ħ ^ n)) := by
+            have := hħ.1.le; refine mul_le_mul_of_nonneg_left (p3.trans ?_) this; gcongr
+        _ = _ := by ring
+    have gr := norm_le_gronwallBound_of_norm_deriv_right_le (f := fun s => f ħ s - f ħ 0) (a := 0) (b := 1) (δ := 0)
+      (fun s _ => ((der s).sub_const _).continuousAt.continuousWithinAt)
+      (fun s _ => ((der s).sub_const _).hasDerivWithinAt) (by simp) bd 1 (by simp)
+    have Kh : K * ħ ≠ 0 := (mul_pos K0 hħ.1).ne'
+    rw [gronwallBound_of_K_ne_0 Kh] at gr
+    refine gr.trans_eq ?_
+    have := hħ.1.ne'
+    have := K0.ne'
+    simp only [zero_mul, zero_add, sub_zero, mul_one]
+    field_simp
+  have small : Tendsto (fun ħ : ℝ => ‖f ħ 1 / (√ħ : ℂ) ^ n - f ħ 0 / (√ħ : ℂ) ^ n‖) (𝓝[>] 0) (𝓝 0) := by
+    have m : Tendsto (fun ħ : ℝ => (‖f ħ 0 / (√ħ : ℂ) ^ n‖ + 1) * (rexp (K * ħ) - 1)) (𝓝[>] 0) (𝓝 0) := by
+      have l1 : Tendsto (fun ħ : ℝ => rexp (K * ħ) - 1) (𝓝[>] 0) (𝓝 0) := by
+        have c : Continuous fun ħ : ℝ => rexp (K * ħ) - 1 := by fun_prop
+        simpa using (c.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi 0))
+      have l2 : Tendsto (fun ħ => f ħ 0 / (√ħ : ℂ) ^ n) (𝓝[>] 0) (𝓝 c) := by simpa [hf, h𝒜d] using lim
+      simpa using (l2.norm.add_const 1).mul l1
+    refine squeeze_zero' (.of_forall fun _ => norm_nonneg _) ?_ m
+    filter_upwards [Ioc_mem_nhdsGT (zero_lt_one' ℝ)] with ħ hħ
+    have hr := sqrt_pos.mpr hħ.1
+    have P : 0 < √ħ ^ n := pow_pos hr n
+    have nn : ‖(√ħ : ℂ) ^ n‖ = √ħ ^ n := by
+      rw [norm_pow, Complex.norm_real, Real.norm_of_nonneg hr.le]
+    rw [← sub_div, norm_div, norm_div, nn, div_le_iff₀ P]
+    refine (step ħ hħ).trans ?_
+    have le : ħ ^ n ≤ √ħ ^ n := by
+      refine pow_le_pow_left₀ hħ.1.le ?_ n
+      exact Real.le_sqrt_of_sq_le (by nlinarith [hħ.1, hħ.2])
+    have E0 : 0 ≤ rexp (K * ħ) - 1 := by
+      have := Real.one_le_exp (mul_pos K0 hħ.1).le; linarith
+    calc _ ≤ (‖f ħ 0‖ + √ħ ^ n) * (rexp (K * ħ) - 1) := by gcongr
+      _ = _ := by field_simp
+  have l2 : Tendsto (fun ħ => f ħ 0 / (√ħ : ℂ) ^ n) (𝓝[>] 0) (𝓝 c) := by simpa [hf, h𝒜d] using lim
+  have r := (tendsto_zero_iff_norm_tendsto_zero.mpr small).add l2
+  simpa [hf, h𝒜d] using r
+end family
+
+section final
+open Set ContinuousLinearMap
+open scoped ContDiff InnerProductSpace
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+
+/-- How the action bends at x: its second slope, as a matrix. -/
+noncomputable def bend (A : V → ℝ) (x : V) : V →ₗ[ℝ] V where
+  toFun v := (InnerProductSpace.toDual ℝ V).symm (fderiv ℝ (fderiv ℝ A) x v)
+  map_add' v w := by simp
+  map_smul' c v := by simp
+
+theorem bend_inner (A : V → ℝ) (x v w : V) : ⟪bend A x v, w⟫_ℝ = fderiv ℝ (fderiv ℝ A) x v w :=
+  InnerProductSpace.toDual_symm_apply
+
+theorem bend_symm {A : V → ℝ} {x : V} (hA : ContDiffAt ℝ ∞ A x) : (bend A x).IsSymmetric := fun v w => by
+  rw [bend_inner, real_inner_comm, bend_inner]; exact hA.isSymmSndFDerivAt (by simp) v w
+
+variable [MeasurableSpace V] [BorelSpace V]
+
+/-- **Far from every stationary history the sum is tiny**: smaller than any power of ħ. -/
+theorem far_tiny {A : V → ℝ} (hA : ContDiff ℝ ∞ A) (N : ℕ) : ∀ a : V → ℝ, ContDiff ℝ ∞ a → HasCompactSupport a →
+    (∀ x ∈ tsupport a, fderiv ℝ A x ≠ 0) → ∃ C, 0 ≤ C ∧ ∀ ħ > 0, ‖total ħ A a‖ ≤ C * ħ ^ N := by
+  induction N with
+  | zero =>
+    intro a ha ca _
+    refine ⟨∫ x, ‖a x‖, integral_nonneg fun x => norm_nonneg _, fun ħ _ => ?_⟩
+    rw [pow_zero, mul_one]
+    refine (norm_integral_le_integral_norm _).trans_eq (integral_congr_ae (.of_forall fun x => ?_))
+    simp only
+    rw [norm_mul, arrow_norm, mul_one, Complex.norm_real]
+  | succ N ih =>
+    intro a ha ca na
+    set e := stdOrthonormalBasis ℝ V
+    have hD : ContDiff ℝ ∞ (fderiv ℝ A) := hA.fderiv_right (by simp)
+    set grad : V → V := fun x => ∑ i, fderiv ℝ A x (e i) • e i
+    set size : V → ℝ := fun x => ∑ i, fderiv ℝ A x (e i) ^ 2
+    have s1 : ContDiff ℝ ∞ grad := ContDiff.sum fun i _ => (hD.clm_apply contDiff_const).smul contDiff_const
+    have s2 : ContDiff ℝ ∞ size := ContDiff.sum fun i _ => (hD.clm_apply contDiff_const).pow 2
+    have ne : ∀ x ∈ tsupport a, size x ≠ 0 := fun x hx z => na x hx (by
+      have q := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg _).mp z
+      refine ContinuousLinearMap.coe_injective (e.toBasis.ext fun i => ?_)
+      simpa using q i (Finset.mem_univ i))
+    have along : ∀ x, fderiv ℝ A x (grad x) = size x := fun x => by
+      simp [grad, size, pow_two]
+    set h : V → V := fun x => a x • ((size x)⁻¹ • grad x)
+    have hh : ContDiff ℝ ∞ h := smooth_window ha fun x hx => (s2.contDiffAt.inv (ne x hx)).smul s1.contDiffAt
+    have t1 : tsupport h ⊆ tsupport a := closure_mono fun x hx z => hx (by simp [h, z])
+    have ch : HasCompactSupport h := ca.of_isClosed_subset (isClosed_tsupport _) t1
+    have t2 : tsupport (fun x => spread (fderiv ℝ h x)) ⊆ tsupport h := by
+      refine closure_minimal (fun x hx => ?_) (isClosed_tsupport _)
+      by_contra q
+      have : fderiv ℝ h x = 0 := image_eq_zero_of_notMem_tsupport fun q' => q (tsupport_fderiv_subset ℝ q')
+      exact hx (by simp [this, spread])
+    obtain ⟨C, C0, hC⟩ := ih (fun x => spread (fderiv ℝ h x)) (spread_smooth (hh.fderiv_right (by simp)))
+      (ch.of_isClosed_subset (isClosed_tsupport _) t2) fun x hx => na x (t1 (t2 hx))
+    refine ⟨C, C0, fun ħ hħ => ?_⟩
+    have r := parts_many ħ (ne_of_gt hħ) A h (hA.of_le (by simp)) (hh.of_le (by simp)) ch
+    have same : (fun x => fderiv ℝ A x (h x)) = a := funext fun x => by
+      simp only [h, map_smul, along, smul_eq_mul]
+      by_cases hx : x ∈ tsupport a
+      · rw [inv_mul_cancel₀ (ne x hx), mul_one]
+      · rw [image_eq_zero_of_notMem_tsupport hx, zero_mul]
+    rw [same] at r
+    rw [r, norm_mul, norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_of_nonneg (le_of_lt hħ)]
+    calc _ ≤ ħ * (C * ħ ^ N) := mul_le_mul_of_nonneg_left (hC ħ hħ) (le_of_lt hħ)
+      _ = _ := by ring
+
+theorem total_integrable {A a : V → ℝ} (ħ : ℝ) (hA : Continuous A) (ha : Continuous a) (ca : HasCompactSupport a) :
+    Integrable fun x => (a x : ℂ) * arrow ħ (A x) :=
+  ((Complex.continuous_ofReal.comp ha).mul ((arrow_cont ħ).comp hA)).integrable_of_hasCompactSupport
+    (HasCompactSupport.intro ca.isCompact fun x hx => by simp [image_eq_zero_of_notMem_tsupport hx])
+
+omit [MeasurableSpace V] [BorelSpace V] in
+theorem parabola_slopes (T : V →ₗ[ℝ] V) (hT : T.IsSymmetric) :
+    ∃ L : V →L[ℝ] V →L[ℝ] ℝ, (∀ v w, L v w = ⟪T v, w⟫_ℝ) ∧ ContDiff ℝ ∞ (fun x => ⟪T x, x⟫_ℝ / 2) ∧
+      (fderiv ℝ fun x => ⟪T x, x⟫_ℝ / 2) = L := by
+  set T' : V →L[ℝ] V := LinearMap.toContinuousLinearMap T
+  refine ⟨(innerSL ℝ).comp T', fun v w => rfl, ?_, ?_⟩
+  · exact (T'.contDiff.inner ℝ contDiff_id).div_const 2
+  · funext x
+    have h := ((T'.hasFDerivAt (x := x)).inner ℝ (hasFDerivAt_id x)).mul_const (2⁻¹ : ℝ)
+    have h' : HasFDerivAt (fun x => ⟪T x, x⟫_ℝ / 2) _ x := h
+    rw [h'.fderiv]
+    ext v
+    have sy : ⟪T v, x⟫_ℝ = ⟪T x, v⟫_ℝ := by rw [hT, real_inner_comm]
+    have a1 : T' x = T x := rfl
+    have a2 : T' v = T v := rfl
+    simp [a1, a2, sy]
+    ring
+
+/-- Stationary phase with the stationary history at 0. -/
+theorem many_phase_zero {A φ : V → ℝ} (hA : ContDiff ℝ ∞ A) (hφ : ContDiff ℝ ∞ φ) (cφ : HasCompactSupport φ)
+    (z : fderiv ℝ A 0 = 0) (d : (bend A 0).det ≠ 0) (only : ∀ x ∈ tsupport φ, fderiv ℝ A x = 0 → x = 0) :
+    Tendsto (fun ħ => total ħ A φ / ((√ħ : ℂ) ^ Module.finrank ℝ V * arrow ħ (A 0))) (𝓝[>] 0)
+      (𝓝 (φ 0 * manyModel (bend A 0) (bend_symm hA.contDiffAt))) := by
+  have hT := bend_symm (hA.contDiffAt (x := 0))
+  set T := bend A 0 with hTd
+  set n := Module.finrank ℝ V
+  obtain ⟨L, L1, L2, L3⟩ := parabola_slopes T hT
+  set q : V → ℝ := fun x => ⟪T x, x⟫_ℝ / 2 with hq
+  set g : V → ℝ := fun x => A x - A 0 - q x with hg
+  have sg : ContDiff ℝ ∞ g := (hA.sub contDiff_const).sub L2
+  have Dg : fderiv ℝ g = fun x => fderiv ℝ A x - L x := funext fun x => by
+    have h1 := ((hA.differentiable (by simp) x).hasFDerivAt.sub_const (A 0)).sub
+      (L2.differentiable (by simp) x).hasFDerivAt
+    rw [L3] at h1; exact h1.fderiv
+  have q1 : fderiv ℝ q 0 = 0 := by rw [L3]; simp
+  have g0 : g 0 = 0 := by simp [hg, hq]
+  have g1 : fderiv ℝ g 0 = 0 := by rw [Dg]; simp [z]
+  have hD : ContDiff ℝ ∞ (fderiv ℝ A) := hA.fderiv_right (by simp)
+  have g2 : fderiv ℝ (fderiv ℝ g) 0 = 0 := by
+    have h1 : HasFDerivAt (fun x => fderiv ℝ A x - L x) (fderiv ℝ (fderiv ℝ A) 0 - L) 0 :=
+      (hD.differentiable (by simp) 0).hasFDerivAt.sub L.hasFDerivAt
+    rw [Dg, h1.fderiv]
+    ext v w
+    rw [sub_apply, sub_apply, L1, hTd, bend_inner]; simp
+  set 𝒜 : ℝ × V → ℝ := fun p => q p.2 + p.1 * g p.2 with h𝒜d
+  have h𝒜 : ContDiff ℝ ∞ 𝒜 := (L2.comp contDiff_snd).add (contDiff_fst.mul (sg.comp contDiff_snd))
+  have sX : ∀ s x, slopeX 𝒜 (s, x) = L x + s • fderiv ℝ g x := fun s x => by
+    have d1 := (L2.differentiable (by simp) x).hasFDerivAt
+    rw [L3] at d1
+    exact (slopeX_has h𝒜 s x).unique (d1.add ((sg.differentiable (by simp) x).hasFDerivAt.const_mul s))
+  have flat : ∀ s, slopeX 𝒜 (s, 0) = 0 := fun s => by rw [sX, g1]; simp
+  have free : ∀ s, (s, (0 : V)) ∈ Free 𝒜 := fun s => by
+    have e : chord (slopeX 𝒜) (s, 0) = L := by
+      rw [chord_zero]
+      refine (slopeX_has (slopeX_smooth h𝒜) s 0).unique ?_
+      have h : HasFDerivAt (fun x => L x + s • fderiv ℝ g x) (L + s • fderiv ℝ (fderiv ℝ g) 0) 0 :=
+        L.hasFDerivAt.add (((sg.fderiv_right (m := ∞) (by simp)).differentiable (by simp) 0).hasFDerivAt.const_smul s)
+      have k : L + s • fderiv ℝ (fderiv ℝ g) 0 = L := by rw [g2]; ext v w; change L v w + s * 0 = L v w; ring
+      rw [k] at h
+      exact h.congr_of_eventuallyEq (.of_forall fun x => sX s x)
+    have T1 : Function.Bijective T := (LinearMap.equivOfDetNeZero T d).bijective
+    have T2 : Function.Bijective L := by
+      have : (L : V → V →L[ℝ] ℝ) = (InnerProductSpace.toDual ℝ V) ∘ T := by
+        funext v; ext w; simp [L1]
+      rw [this]; exact (InnerProductSpace.toDual ℝ V).bijective.comp T1
+    exact ⟨ContinuousLinearEquiv.ofBijective L (LinearMap.ker_eq_bot.mpr T2.1) (LinearMap.range_eq_top.mpr T2.2), by
+      rw [e]; rfl⟩
+  obtain ⟨K, hK, k1, k2⟩ := exists_compact_between ((isCompact_Icc (a := (-1 : ℝ)) (b := 2)).prod
+    (isCompact_singleton (x := (0 : V)))) (free_open h𝒜) (by rintro ⟨s, x⟩ ⟨-, rfl⟩; exact free s)
+  obtain ⟨κ₀, w1, w2, w3, w4⟩ := window hK (free_open h𝒜) k2
+  have h₀ : Amp (Free 𝒜) κ₀ := ⟨w1, w2, w3⟩
+  have one : ∀ s ∈ Icc (-1 : ℝ) 2, κ₀ (s, 0) = 1 := fun s hs => w4 _ (interior_subset (k1 ⟨hs, rfl⟩))
+  have one' : ∀ s ∈ Icc (0 : ℝ) 1, κ₀ (s, 0) = 1 := fun s hs => one s ⟨by linarith [hs.1], by linarith [hs.2]⟩
+  have sl : ∀ s : ℝ, ContDiff ℝ ∞ fun x : V => (s, x) := fun s => by fun_prop
+  -- the parabola
+  have lim0 : Tendsto (fun ħ => total ħ q (fun x => κ₀ (0, x)) / (√ħ : ℂ) ^ n) (𝓝[>] 0) (𝓝 (manyModel T hT)) := by
+    have cs : HasCompactSupport fun x => (κ₀ (0, x) : ℂ) :=
+      HasCompactSupport.intro (slice_cs w2 0).isCompact fun x hx => by simp [image_eq_zero_of_notMem_tsupport hx]
+    have sm : ContDiff ℝ ∞ fun x => (κ₀ (0, x) : ℂ) := Complex.ofRealCLM.contDiff.comp (w1.comp (sl 0))
+    have r := many_struts T hT d (cs.toSchwartzMap sm)
+    simpa [one 0 (by norm_num), total] using r
+  have lim1 := same_size L2 sg q1 g0 g1 g2 h₀ one n _ lim0
+  -- the weight, near and far
+  have hB : ContDiff ℝ ∞ fun x => q x + g x := L2.add sg
+  have ta : tsupport (fun p : ℝ × V => κ₀ p * φ p.2) ⊆ tsupport κ₀ := tsupport_mul_subset_left
+  have ha : Amp (Free 𝒜) fun p => κ₀ p * φ p.2 :=
+    ⟨w1.mul (hφ.comp contDiff_snd), w2.mul_right, ta.trans w3⟩
+  obtain ⟨b, hb, eb⟩ := reduce h𝒜 flat ha h₀
+  obtain ⟨C, C0, hC⟩ := controlled h𝒜 flat h₀ one' n b hb
+  have one1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
+  have s𝒜 : (fun x => 𝒜 (1, x)) = fun x => q x + g x := by funext x; simp [h𝒜d]
+  have far0 : ∀ᶠ x in 𝓝 (0 : V), κ₀ (1, x) = 1 := by
+    have c : ContinuousAt (fun x : V => ((1 : ℝ), x)) 0 := by fun_prop
+    filter_upwards [c.preimage_mem_nhds (isOpen_interior.mem_nhds (k1 ⟨by norm_num, rfl⟩))] with x hx
+      using w4 _ (interior_subset hx)
+  have hr : ContDiff ℝ ∞ fun x => (1 - κ₀ (1, x)) * φ x := (contDiff_const.sub (w1.comp (sl 1))).mul hφ
+  have tr : tsupport (fun x => (1 - κ₀ (1, x)) * φ x) ⊆ tsupport φ := tsupport_mul_subset_right
+  obtain ⟨D, D0, hDD⟩ := far_tiny hB (n + 1) _ hr cφ.mul_left fun x hx zx => by
+    have e : fderiv ℝ (fun x => q x + g x) x = fderiv ℝ A x := by
+      have : (fun x => q x + g x) = fun x => A x - A 0 := by funext x; simp [hg]
+      rw [this, fderiv_sub_const]
+    rw [e] at zx
+    have x0 := only x (tr hx) zx
+    rw [x0] at hx
+    exact (notMem_tsupport_iff_eventuallyEq.mpr (by
+      filter_upwards [far0] with y hy
+      simp [hy])) hx
+  have hn : ContDiff ℝ ∞ fun x => κ₀ (1, x) * φ x := (w1.comp (sl 1)).mul hφ
+  have split : ∀ ħ, total ħ (fun x => q x + g x) φ = total ħ (fun x => q x + g x) (fun x => κ₀ (1, x) * φ x)
+      + total ħ (fun x => q x + g x) fun x => (1 - κ₀ (1, x)) * φ x := fun ħ => by
+    refine Eq.trans ?_ (integral_add (total_integrable ħ hB.continuous hn.continuous cφ.mul_left)
+      (total_integrable ħ hB.continuous hr.continuous cφ.mul_left))
+    refine integral_congr_ae (.of_forall fun x => ?_)
+    simp only; push_cast; ring
+  have shift : ∀ ħ, total ħ A φ = total ħ (fun x => q x + g x) φ * arrow ħ (A 0) := fun ħ => by
+    unfold total
+    rw [← integral_mul_const]
+    refine integral_congr_ae (.of_forall fun x => ?_)
+    simp only
+    rw [mul_assoc, ← arrow_add]; congr 2; simp [hg]
+  have h0 : Tendsto (fun ħ : ℝ => ħ) (𝓝[>] 0) (𝓝 0) := tendsto_id.mono_left nhdsWithin_le_nhds
+  have rest : Tendsto (fun ħ => (total ħ (fun x => q x + g x) φ
+      - φ 0 * total ħ (fun x => q x + g x) fun x => κ₀ (1, x)) / (√ħ : ℂ) ^ n) (𝓝[>] 0) (𝓝 0) := by
+    have m : Tendsto (fun ħ : ℝ => ħ * (C * (‖total ħ (fun x => q x + g x) (fun x => κ₀ (1, x)) / (√ħ : ℂ) ^ n‖ + 1) + D))
+        (𝓝[>] 0) (𝓝 0) := by
+      simpa using h0.mul (((lim1.norm.add_const 1).const_mul C).add_const D)
+    refine squeeze_zero_norm' ?_ m
+    filter_upwards [Ioc_mem_nhdsGT (zero_lt_one' ℝ)] with ħ hħ
+    have hr := sqrt_pos.mpr hħ.1
+    have P : 0 < √ħ ^ n := pow_pos hr n
+    have nn : ‖(√ħ : ℂ) ^ n‖ = √ħ ^ n := by rw [norm_pow, Complex.norm_real, Real.norm_of_nonneg hr.le]
+    have le : ħ ^ n ≤ √ħ ^ n :=
+      pow_le_pow_left₀ hħ.1.le (Real.le_sqrt_of_sq_le (by nlinarith [hħ.1, hħ.2])) n
+    have e1 := eb 1 (one' 1 one1) ħ hħ.1
+    have e2 := hC 1 one1 ħ hħ
+    have e3 := hDD ħ hħ.1
+    simp only [s𝒜, one' 1 one1, one_mul] at e1 e2
+    rw [norm_div, norm_div, nn, div_le_iff₀ P, split, e1, add_assoc, add_sub_cancel_left]
+    refine (norm_add_le _ _).trans ?_
+    rw [norm_mul, norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_of_nonneg hħ.1.le]
+    have := hħ.1.le
+    calc _ ≤ ħ * (C * (‖total ħ (fun x => q x + g x) fun x => κ₀ (1, x)‖ + √ħ ^ n)) + D * (ħ * √ħ ^ n) := by
+          refine add_le_add (mul_le_mul_of_nonneg_left (e2.trans (by gcongr)) this) (e3.trans ?_)
+          rw [pow_succ, mul_comm (ħ ^ n)]; gcongr
+      _ = _ := by field_simp
+  have fin := rest.add (lim1.const_mul (φ 0 : ℂ))
+  rw [zero_add] at fin
+  refine fin.congr fun ħ => ?_
+  rw [shift, mul_div_mul_right _ _ (arrow_ne _ _)]
+  ring
+omit [MeasurableSpace V] [BorelSpace V] in
+theorem manyModel_same {T T' : V →ₗ[ℝ] V} (h : T = T') (hT : T.IsSymmetric) (hT' : T'.IsSymmetric) :
+    manyModel T hT = manyModel T' hT' := by subst h; rfl
+
+/-- **Stationary phase for many struts.** Any smooth action A of any number of lengths, on an open set U. The weight φ is
+    smooth and lives on a closed and bounded part of U. If x₀ is the only stationary history there, and A is flat at x₀ in
+    no direction, the sum over all histories is √ħ for each direction, times φ(x₀), times a fixed number, times the arrow
+    of the stationary history, to leading order. -/
+theorem many_phase {A φ : V → ℝ} {U : Set V} {x₀ : V} (hU : IsOpen U) (h0 : x₀ ∈ U) (hs : tsupport φ ⊆ U)
+    (hA : ContDiffOn ℝ ∞ A U) (hφ : ContDiff ℝ ∞ φ) (cφ : HasCompactSupport φ) (z : fderiv ℝ A x₀ = 0)
+    (d : (bend A x₀).det ≠ 0) (only : ∀ x ∈ tsupport φ, fderiv ℝ A x = 0 → x = x₀) :
+    Tendsto (fun ħ => total ħ A φ / ((√ħ : ℂ) ^ Module.finrank ℝ V * arrow ħ (A x₀))) (𝓝[>] 0)
+      (𝓝 (φ x₀ * manyModel (bend A x₀) (bend_symm (hA.contDiffAt (hU.mem_nhds h0))))) := by
+  have hKc : IsCompact (tsupport φ ∪ {x₀}) := cφ.isCompact.union isCompact_singleton
+  obtain ⟨M, hM, m1, m2⟩ := exists_compact_between hKc hU (union_subset hs (singleton_subset_iff.mpr h0))
+  obtain ⟨κ, k1, k2, k3, k4⟩ := window hM hU m2
+  set B : V → ℝ := fun x => κ x • A x with hBd
+  have hB : ContDiff ℝ ∞ B := smooth_window k1 fun x hx => hA.contDiffAt (hU.mem_nhds (k3 hx))
+  have near : ∀ x ∈ tsupport φ ∪ {x₀}, B =ᶠ[𝓝 x] A := fun x hx => by
+    filter_upwards [isOpen_interior.mem_nhds (m1 hx)] with y hy
+    simp [hBd, k4 y (interior_subset hy)]
+  have nx := near x₀ (Or.inr rfl)
+  -- move x₀ to zero
+  set B' : V → ℝ := fun x => B (x + x₀) with hB'
+  have mv : ContDiff ℝ ∞ fun x : V => x + x₀ := by fun_prop
+  have hB'' : ContDiff ℝ ∞ B' := hB.comp mv
+  have D1 : ∀ x, fderiv ℝ B' x = fderiv ℝ B (x + x₀) := fun x => fderiv_comp_add_right x₀
+  have bB : bend B' 0 = bend A x₀ := by
+    have e : fderiv ℝ (fderiv ℝ B') 0 = fderiv ℝ (fderiv ℝ A) x₀ := by
+      have : fderiv ℝ B' = fun x => fderiv ℝ B (x + x₀) := funext D1
+      rw [this, fderiv_comp_add_right (f := fderiv ℝ B) x₀, zero_add]
+      exact nx.fderiv.fderiv_eq
+    ext v; simp [bend, e]
+  have tφ : ∀ x ∈ tsupport (fun x => φ (x + x₀)), x + x₀ ∈ tsupport φ := fun x hx =>
+    tsupport_comp_subset_preimage φ (f := fun x => x + x₀) mv.continuous hx
+  have r := many_phase_zero (A := B') (φ := fun x => φ (x + x₀)) hB'' (hφ.comp mv)
+    (cφ.comp_homeomorph (Homeomorph.addRight x₀)) (by rw [D1, zero_add, nx.fderiv_eq, z]) (by rw [bB]; exact d)
+    fun x hx zx => by
+      have t := tφ x hx
+      rw [D1, (near _ (Or.inl t)).fderiv_eq] at zx
+      simpa using only _ t zx
+  simp only [zero_add] at r
+  rw [manyModel_same bB _ (bend_symm (hA.contDiffAt (hU.mem_nhds h0)))] at r
+  refine r.congr fun ħ => ?_
+  have e1 : B' 0 = A x₀ := by simp only [hB', zero_add]; exact nx.self_of_nhds
+  have e2 : total ħ B' (fun x => φ (x + x₀)) = total ħ A φ := by
+    unfold total
+    rw [integral_add_right_eq_self (μ := (volume : Measure V)) (fun x => (φ x : ℂ) * arrow ħ (B x)) x₀]
+    refine integral_congr_ae (.of_forall fun x => ?_)
+    simp only
+    by_cases hx : x ∈ tsupport φ
+    · rw [(near x (Or.inl hx)).self_of_nhds]
+    · simp [image_eq_zero_of_notMem_tsupport hx]
+  rw [e1, e2]
+
+/-- **The size.** To leading order the sum has length √ħⁿ · |φ(x₀)| · √((2π)ⁿ/|det|), with det taken of the second slopes
+    of A at x₀. -/
+theorem many_size {A φ : V → ℝ} {U : Set V} {x₀ : V} (hU : IsOpen U) (h0 : x₀ ∈ U) (hs : tsupport φ ⊆ U)
+    (hA : ContDiffOn ℝ ∞ A U) (hφ : ContDiff ℝ ∞ φ) (cφ : HasCompactSupport φ) (z : fderiv ℝ A x₀ = 0)
+    (d : (bend A x₀).det ≠ 0) (only : ∀ x ∈ tsupport φ, fderiv ℝ A x = 0 → x = x₀) :
+    Tendsto (fun ħ => ‖∫ x, (φ x : ℂ) * arrow ħ (A x)‖ / √ħ ^ Module.finrank ℝ V) (𝓝[>] 0)
+      (𝓝 (|φ x₀| * √((2 * π) ^ Module.finrank ℝ V / |(bend A x₀).det|))) := by
+  have r := (many_phase hU h0 hs hA hφ cφ z d only).norm
+  rw [norm_mul, manyModel_norm _ _ d, Complex.norm_real, Real.norm_eq_abs] at r
+  refine r.congr fun ħ => ?_
+  rw [norm_div, norm_mul, arrow_norm, mul_one, norm_pow, Complex.norm_real, Real.norm_of_nonneg (sqrt_nonneg _)]
+  rfl
+
+/-- The total is not zero once ħ is small, so averages make sense. -/
+theorem many_total_ne {A φ : V → ℝ} {U : Set V} {x₀ : V} (hU : IsOpen U) (h0 : x₀ ∈ U) (hs : tsupport φ ⊆ U)
+    (hA : ContDiffOn ℝ ∞ A U) (hφ : ContDiff ℝ ∞ φ) (cφ : HasCompactSupport φ) (z : fderiv ℝ A x₀ = 0)
+    (d : (bend A x₀).det ≠ 0) (only : ∀ x ∈ tsupport φ, fderiv ℝ A x = 0 → x = x₀) (w : φ x₀ ≠ 0) :
+    ∀ᶠ ħ in 𝓝[>] 0, ∫ x, (φ x : ℂ) * arrow ħ (A x) ≠ 0 :=
+  total_ne (many_phase hU h0 hs hA hφ cφ z d only) (mul_ne_zero (by exact_mod_cast w) (manyModel_ne _ _ d))
+
+/-- **The average settles, for many struts.** Divide by the total, and the average of any smooth quantity f tends to its
+    value at the stationary history. -/
+theorem many_average_settles {A φ f : V → ℝ} {U : Set V} {x₀ : V} (hU : IsOpen U) (h0 : x₀ ∈ U) (hs : tsupport φ ⊆ U)
+    (hA : ContDiffOn ℝ ∞ A U) (hφ : ContDiff ℝ ∞ φ) (cφ : HasCompactSupport φ) (z : fderiv ℝ A x₀ = 0)
+    (d : (bend A x₀).det ≠ 0) (only : ∀ x ∈ tsupport φ, fderiv ℝ A x = 0 → x = x₀) (w : φ x₀ ≠ 0)
+    (hf : ContDiffOn ℝ ∞ f U) :
+    Tendsto (fun ħ => (∫ x, ((f x * φ x : ℝ) : ℂ) * arrow ħ (A x)) / ∫ x, (φ x : ℂ) * arrow ħ (A x)) (𝓝[>] 0)
+      (𝓝 (f x₀)) := by
+  have sm : ContDiff ℝ ∞ fun x => f x * φ x := by
+    simpa [mul_comm] using smooth_window hφ fun x hx => hf.contDiffAt (hU.mem_nhds (hs hx))
+  have t : tsupport (fun x => f x * φ x) ⊆ tsupport φ := tsupport_mul_subset_right
+  have wc : (φ x₀ : ℂ) ≠ 0 := by exact_mod_cast w
+  have hm := manyModel_ne _ (bend_symm (hA.contDiffAt (hU.mem_nhds h0))) d
+  have r := ratio_settles (many_phase hU h0 (t.trans hs) hA sm cφ.mul_left z d fun x hx => only x (t hx))
+    (many_phase hU h0 hs hA hφ cφ z d only) (mul_ne_zero wc hm)
+  rw [mul_div_mul_right _ _ hm] at r
+  push_cast at r
+  rw [mul_div_assoc, div_self wc, mul_one] at r
+  simpa only [total, Complex.ofReal_mul] using r
+
+/-- **The law holds on average, for every strut at once.** In any direction v, the average slope of the action tends to zero:
+    stationary action, from adding up histories. -/
+theorem many_average_law {A φ : V → ℝ} {U : Set V} {x₀ : V} (hU : IsOpen U) (h0 : x₀ ∈ U) (hs : tsupport φ ⊆ U)
+    (hA : ContDiffOn ℝ ∞ A U) (hφ : ContDiff ℝ ∞ φ) (cφ : HasCompactSupport φ) (z : fderiv ℝ A x₀ = 0)
+    (d : (bend A x₀).det ≠ 0) (only : ∀ x ∈ tsupport φ, fderiv ℝ A x = 0 → x = x₀) (w : φ x₀ ≠ 0) (v : V) :
+    Tendsto (fun ħ => (∫ x, ((fderiv ℝ A x v * φ x : ℝ) : ℂ) * arrow ħ (A x)) / ∫ x, (φ x : ℂ) * arrow ħ (A x))
+      (𝓝[>] 0) (𝓝 0) := by
+  have h := many_average_settles (f := fun x => fderiv ℝ A x v) hU h0 hs hA hφ cφ z d only w
+    ((hA.fderiv_of_isOpen hU (by simp)).clm_apply contDiffOn_const)
+  simpa [z] using h
+
+/-- **Histories with no stationary action fade, for many struts.** A sum whose action B is stationary nowhere that its
+    weight χ lives, divided by a sum that holds a stationary history, goes to zero with ħ. -/
+theorem many_others_fade {A φ B χ : V → ℝ} {U : Set V} {x₀ : V} (hU : IsOpen U) (h0 : x₀ ∈ U) (hs : tsupport φ ⊆ U)
+    (hA : ContDiffOn ℝ ∞ A U) (hφ : ContDiff ℝ ∞ φ) (cφ : HasCompactSupport φ) (z : fderiv ℝ A x₀ = 0)
+    (d : (bend A x₀).det ≠ 0) (only : ∀ x ∈ tsupport φ, fderiv ℝ A x = 0 → x = x₀) (w : φ x₀ ≠ 0)
+    (hB : ContDiff ℝ ∞ B) (hχ : ContDiff ℝ ∞ χ) (cχ : HasCompactSupport χ)
+    (slope : ∀ x ∈ tsupport χ, fderiv ℝ B x ≠ 0) :
+    Tendsto (fun ħ => (∫ x, (χ x : ℂ) * arrow ħ (B x)) / ∫ x, (φ x : ℂ) * arrow ħ (A x)) (𝓝[>] 0) (𝓝 0) := by
+  set n := Module.finrank ℝ V
+  obtain ⟨C, C0, hC⟩ := far_tiny hB (n + 1) χ hχ cχ slope
+  have h : Tendsto (fun ħ => total ħ B χ / ((√ħ : ℂ) ^ n * arrow ħ (A x₀))) (𝓝[>] 0) (𝓝 0) := by
+    have m : Tendsto (fun ħ : ℝ => C * ħ) (𝓝[>] 0) (𝓝 0) := by
+      simpa using (tendsto_id.mono_left nhdsWithin_le_nhds : Tendsto (fun ħ : ℝ => ħ) (𝓝[>] 0) (𝓝 0)).const_mul C
+    refine squeeze_zero_norm' ?_ m
+    filter_upwards [Ioc_mem_nhdsGT (zero_lt_one' ℝ)] with ħ hħ
+    have hr := sqrt_pos.mpr hħ.1
+    have le : ħ ^ n ≤ √ħ ^ n :=
+      pow_le_pow_left₀ hħ.1.le (Real.le_sqrt_of_sq_le (by nlinarith [hħ.1, hħ.2])) n
+    rw [norm_div, norm_mul, arrow_norm, mul_one, norm_pow, Complex.norm_real, Real.norm_of_nonneg hr.le,
+      div_le_iff₀ (pow_pos hr n)]
+    refine (hC ħ hħ.1).trans ?_
+    have := hħ.1.le
+    rw [pow_succ, mul_comm (ħ ^ n), ← mul_assoc]; gcongr
+  simpa [total] using ratio_settles h (many_phase hU h0 hs hA hφ cφ z d only)
+    (mul_ne_zero (by exact_mod_cast w) (manyModel_ne _ _ d))
+end final
+
+end Histories.StationaryCounts
+
+/-! ## §109 Why extra species must appear
+
+The phase θ of a wave on a truss repeats. This forces massless particles to come in pairs of
+opposite hand.
+
+* On a line, any continuous energy that repeats has as many right-movers as left-movers
+  (`right_movers_eq_left_movers`). Any rule whose weights can be added up is of this kind
+  (`rule_movers_balance`).
+* In three dimensions the same holds for every smooth rule with two bands, however it mixes the
+  axes (`two_band_no_go`, `reachRule_no_go`). Here the hand is the sign of a determinant.
+* Each way out gives something up. Long reach: `slac_one_species`. Wilson's term mixes the hands:
+  `wilson_way_out`. A hand that depends on the phase: `modified_hand_way_out`.
+
+**Scope.** The massless points must be simple: nonzero slope, or nonzero determinant. In three
+dimensions the rule must have exactly two bands and continuous second slopes. -/
+
+namespace HandsCancel
+open Filter Topology
+
+section OneLine
+
+/-- Just to the right of a crossing the energy has the sign of the slope. Just to the left it has
+the opposite sign. -/
+theorem sign_near_crossing {E : ℝ → ℝ} {z : ℝ} (h0 : E z = 0) (hd : deriv E z ≠ 0) :
+    (∀ᶠ x in 𝓝[>] z, SignType.sign (E x) = SignType.sign (deriv E z)) ∧
+      ∀ᶠ x in 𝓝[<] z, SignType.sign (E x) = -SignType.sign (deriv E z) := by
+  have sl := hasDerivAt_iff_tendsto_slope.mp (differentiableAt_of_deriv_ne_zero hd).hasDerivAt
+  have ev : ∀ᶠ x in 𝓝[≠] z, SignType.sign (slope E z x) = SignType.sign (deriv E z) := by
+    rcases lt_or_gt_of_ne hd with h | h
+    · filter_upwards [sl.eventually (gt_mem_nhds h)] with x hx
+      rw [sign_neg hx, sign_neg h]
+    · filter_upwards [sl.eventually (lt_mem_nhds h)] with x hx
+      rw [sign_pos hx, sign_pos h]
+  have key : ∀ x, x ≠ z → E x = slope E z x * (x - z) := by
+    intro x hx
+    rw [slope_def_field, h0, sub_zero, div_mul_cancel₀ _ (sub_ne_zero.mpr hx)]
+  constructor
+  · filter_upwards [ev.filter_mono (nhdsWithin_mono z fun x hx => ne_of_gt hx),
+      self_mem_nhdsWithin] with x hx hz
+    have hz' : z < x := hz
+    rw [key x hz'.ne', sign_mul, hx, sign_pos (sub_pos.mpr hz'), mul_one]
+  · filter_upwards [ev.filter_mono (nhdsWithin_mono z fun x hx => ne_of_lt hx),
+      self_mem_nhdsWithin] with x hx hz
+    have hz' : x < z := hz
+    rw [key x hz'.ne, sign_mul, hx, sign_neg (sub_neg.mpr hz')]
+    simp
+
+/-- A continuous energy that never vanishes keeps its sign. -/
+theorem same_sign {E : ℝ → ℝ} (cont : Continuous E) {a b : ℝ} (hab : a ≤ b)
+    (nz : ∀ x ∈ Set.Icc a b, E x ≠ 0) : SignType.sign (E a) = SignType.sign (E b) := by
+  rcases lt_or_gt_of_ne (nz a ⟨le_rfl, hab⟩) with ha | ha <;>
+    rcases lt_or_gt_of_ne (nz b ⟨hab, le_rfl⟩) with hb | hb
+  · rw [sign_neg ha, sign_neg hb]
+  · obtain ⟨x, hx, h0⟩ := intermediate_value_Icc hab cont.continuousOn
+      (show (0 : ℝ) ∈ Set.Icc (E a) (E b) from ⟨ha.le, hb.le⟩)
+    exact absurd h0 (nz x hx)
+  · obtain ⟨x, hx, h0⟩ := intermediate_value_Icc' hab cont.continuousOn
+      (show (0 : ℝ) ∈ Set.Icc (E b) (E a) from ⟨hb.le, ha.le⟩)
+    exact absurd h0 (nz x hx)
+  · rw [sign_pos ha, sign_pos hb]
+
+/-- On any stretch, upward crossings minus downward crossings is fixed by the signs at the two
+ends. -/
+theorem crossing_sum {E : ℝ → ℝ} (cont : Continuous E) {a : ℝ} (ha : E a ≠ 0) (Z : Finset ℝ) :
+    ∀ b, a ≤ b → E b ≠ 0 → (∀ x, x ∈ Z ↔ x ∈ Set.Ioo a b ∧ E x = 0) →
+      (∀ x ∈ Z, deriv E x ≠ 0) →
+      2 * ∑ x ∈ Z, (SignType.sign (deriv E x) : ℤ) =
+        (SignType.sign (E b) : ℤ) - (SignType.sign (E a) : ℤ) := by
+  induction Z using Finset.induction_on_max with
+  | empty =>
+    intro b hab hb hZ _
+    have : SignType.sign (E a) = SignType.sign (E b) := by
+      refine same_sign cont hab fun x hx h0 => ?_
+      have h1 : x ≠ a := by rintro rfl; exact ha h0
+      have h2 : x ≠ b := by rintro rfl; exact hb h0
+      simpa using (hZ x).mpr ⟨⟨lt_of_le_of_ne hx.1 h1.symm, lt_of_le_of_ne hx.2 h2⟩, h0⟩
+    simp [this]
+  | insert z s hs ih =>
+    intro b hab hb hZ hd
+    have hz := (hZ z).mp (Finset.mem_insert_self z s)
+    have dz := hd z (Finset.mem_insert_self z s)
+    obtain ⟨R, L⟩ := sign_near_crossing hz.2 dz
+    have evs : ∀ᶠ x in 𝓝[<] z, ∀ w ∈ s, w < x :=
+      (Finset.eventually_all s).mpr fun w hw =>
+        Filter.Eventually.filter_mono nhdsWithin_le_nhds (lt_mem_nhds (hs w hw))
+    have eva : ∀ᶠ x in 𝓝[<] z, a < x :=
+      Filter.Eventually.filter_mono nhdsWithin_le_nhds (lt_mem_nhds hz.1.1)
+    obtain ⟨c, hcL, hcs, hca, hcz⟩ := (L.and (evs.and (eva.and self_mem_nhdsWithin))).exists
+    have hcz' : c < z := hcz
+    have evb : ∀ᶠ x in 𝓝[>] z, x < b :=
+      Filter.Eventually.filter_mono nhdsWithin_le_nhds (gt_mem_nhds hz.1.2)
+    obtain ⟨d, hdR, hdb, hdz⟩ := (R.and (evb.and self_mem_nhdsWithin)).exists
+    have hdz' : z < d := hdz
+    have zn : z ∉ s := fun h => (hs z h).false
+    have hc0 : E c ≠ 0 := by
+      intro h
+      rw [h, _root_.sign_zero] at hcL
+      have := (sign_ne_zero (a := deriv E z)).mpr dz
+      revert hcL this
+      cases SignType.sign (deriv E z) <;> decide
+    have h1 := ih c hca.le hc0 (fun x => by
+      constructor
+      · intro hx
+        have := (hZ x).mp (Finset.mem_insert_of_mem hx)
+        exact ⟨⟨this.1.1, hcs x hx⟩, this.2⟩
+      · rintro ⟨hx, h0⟩
+        have := (hZ x).mpr ⟨⟨hx.1, hx.2.trans (hcz'.trans hz.1.2)⟩, h0⟩
+        rcases Finset.mem_insert.mp this with h | h
+        · subst h; exact absurd hx.2 hcz'.not_gt
+        · exact h) fun x hx => hd x (Finset.mem_insert_of_mem hx)
+    have h2 : SignType.sign (E d) = SignType.sign (E b) := by
+      refine same_sign cont hdb.le fun x hx h0 => ?_
+      have hxb : x ≠ b := by rintro rfl; exact hb h0
+      have := (hZ x).mpr ⟨⟨hz.1.1.trans (hdz'.trans_le hx.1), lt_of_le_of_ne hx.2 hxb⟩, h0⟩
+      have zx : z < x := hdz'.trans_le hx.1
+      rcases Finset.mem_insert.mp this with h | h
+      · exact zx.ne' h
+      · exact (hs x h).not_gt zx
+    rw [Finset.sum_insert zn, mul_add, h1, hcL, ← h2, hdR]
+    cases SignType.sign (deriv E z) <;> simp <;> ring
+
+/-- Massless particles that are crossed with nonzero slope cannot pile up: there are finitely many
+in a period. -/
+theorem finitely_many_species {E : ℝ → ℝ} (cont : Continuous E)
+    (simple : ∀ k, E k = 0 → deriv E k ≠ 0) (a b : ℝ) :
+    {k | k ∈ Set.Ico a b ∧ E k = 0}.Finite := by
+  by_contra inf
+  obtain ⟨x, -, hx⟩ := Set.Infinite.exists_accPt_of_subset_isCompact inf
+    (isCompact_Icc (a := a) (b := b)) fun k hk => Set.Ico_subset_Icc_self hk.1
+  have fr := accPt_iff_frequently_nhdsNE.mp hx
+  have h0 : E x = 0 := by
+    by_contra h
+    have : ∀ᶠ y in 𝓝[≠] x, E y ≠ 0 :=
+      (cont.continuousAt.eventually_ne h).filter_mono nhdsWithin_le_nhds
+    obtain ⟨y, hy, hy'⟩ := (fr.and_eventually this).exists
+    exact hy' hy.2
+  have hd := (differentiableAt_of_deriv_ne_zero (simple x h0)).hasDerivAt
+  obtain ⟨y, hy, hy'⟩ := (fr.and_eventually (hd.eventually_ne (c := 0) (simple x h0))).exists
+  exact hy' hy.2
+
+/-- **No lone mover.** In one period of a continuous energy that repeats, the signs of the slopes at
+the massless points add up to zero. -/
+theorem slope_signs_cancel {E : ℝ → ℝ} {T : ℝ} (hT : 0 < T) (cont : Continuous E)
+    (per : Function.Periodic E T) (a : ℝ) (Z : Finset ℝ)
+    (hZ : ∀ k, k ∈ Z ↔ k ∈ Set.Ico a (a + T) ∧ E k = 0) (simple : ∀ k ∈ Z, deriv E k ≠ 0) :
+    ∑ k ∈ Z, (SignType.sign (deriv E k) : ℤ) = 0 := by
+  have evs : ∀ᶠ x in 𝓝[<] (a + T), ∀ w ∈ Z, w < x :=
+    (Finset.eventually_all Z).mpr fun w hw =>
+      Filter.Eventually.filter_mono nhdsWithin_le_nhds (lt_mem_nhds ((hZ w).mp hw).1.2)
+  have eva : ∀ᶠ x in 𝓝[<] (a + T), a < x :=
+    Filter.Eventually.filter_mono nhdsWithin_le_nhds (lt_mem_nhds (by linarith))
+  obtain ⟨c, hcs, hca, hc⟩ := (evs.and (eva.and self_mem_nhdsWithin)).exists
+  have hc' : c < a + T := hc
+  have nz : ∀ x, c ≤ x → x < a + T → E x ≠ 0 := fun x h1 h2 h0 =>
+    (hcs x ((hZ x).mpr ⟨⟨hca.le.trans h1, h2⟩, h0⟩)).not_ge h1
+  have e : E (c - T) = E c := by rw [← per (c - T), sub_add_cancel]
+  have h0 : E c ≠ 0 := nz c le_rfl hc'
+  have := crossing_sum cont (a := c - T) (by rwa [e]) Z c (by linarith) h0 (fun k => by
+    rw [hZ k]
+    constructor
+    · rintro ⟨h1, h2⟩
+      exact ⟨⟨by linarith [h1.1], hcs k ((hZ k).mpr ⟨h1, h2⟩)⟩, h2⟩
+    · rintro ⟨h1, h2⟩
+      refine ⟨⟨?_, h1.2.trans hc'⟩, h2⟩
+      by_contra h
+      refine nz (k + T) (by linarith [h1.1]) (by linarith [not_le.mp h]) ?_
+      rw [per k, h2]) simple
+  rw [e, sub_self] at this
+  omega
+
+/-- The sum of signs is the number of right-movers minus the number of left-movers. -/
+theorem sum_sign_eq {α : Type*} (Z : Finset α) (v : α → ℝ) :
+    ∑ k ∈ Z, (SignType.sign (v k) : ℤ) =
+      ((Z.filter fun k => 0 < v k).card : ℤ) - ((Z.filter fun k => v k < 0).card : ℤ) := by
+  rw [Finset.card_filter, Finset.card_filter]
+  push_cast
+  rw [← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rcases lt_trichotomy (v k) 0 with h | h | h
+  · simp [h, h.not_gt]
+  · simp [h]
+  · simp [h, h.not_gt]
+
+/-- **Right-movers equal left-movers.** Let the energy E of a one-handed particle be continuous and
+repeat with period T, and let it cross zero with nonzero slope. In every period there are as many
+right-movers (slope up) as left-movers (slope down). -/
+theorem right_movers_eq_left_movers {E : ℝ → ℝ} {T : ℝ} (hT : 0 < T) (cont : Continuous E)
+    (per : Function.Periodic E T) (simple : ∀ k, E k = 0 → deriv E k ≠ 0) (a : ℝ) :
+    {k | k ∈ Set.Ico a (a + T) ∧ E k = 0 ∧ 0 < deriv E k}.ncard =
+      {k | k ∈ Set.Ico a (a + T) ∧ E k = 0 ∧ deriv E k < 0}.ncard := by
+  classical
+  have fin := finitely_many_species cont simple a (a + T)
+  have h := slope_signs_cancel hT cont per a fin.toFinset (fun k => by simp)
+    fun k hk => simple k ((fin.mem_toFinset.mp hk).2)
+  rw [sum_sign_eq] at h
+  have e1 : {k | k ∈ Set.Ico a (a + T) ∧ E k = 0 ∧ 0 < deriv E k} =
+      ↑(fin.toFinset.filter fun k => 0 < deriv E k) := by ext k; simp [and_assoc]
+  have e2 : {k | k ∈ Set.Ico a (a + T) ∧ E k = 0 ∧ deriv E k < 0} =
+      ↑(fin.toFinset.filter fun k => deriv E k < 0) := by ext k; simp [and_assoc]
+  rw [e1, e2, Set.ncard_coe_finset, Set.ncard_coe_finset]
+  omega
+
+/-- One right-mover forces a left-mover, and one left-mover forces a right-mover. -/
+theorem opposite_partner {E : ℝ → ℝ} {T : ℝ} (hT : 0 < T) (cont : Continuous E)
+    (per : Function.Periodic E T) (simple : ∀ k, E k = 0 → deriv E k ≠ 0) {k₀ : ℝ}
+    (h0 : E k₀ = 0) :
+    ∃ k ∈ Set.Ioo k₀ (k₀ + T), E k = 0 ∧ deriv E k * deriv E k₀ < 0 := by
+  have fin := finitely_many_species cont simple k₀ (k₀ + T)
+  have h := slope_signs_cancel hT cont per k₀ fin.toFinset (fun k => by simp)
+    fun k hk => simple k ((fin.mem_toFinset.mp hk).2)
+  by_contra no
+  push Not at no
+  have mem : k₀ ∈ fin.toFinset := by simp [h0, hT]
+  have same : ∀ k ∈ fin.toFinset,
+      SignType.sign (deriv E k) = SignType.sign (deriv E k₀) := by
+    intro k hk
+    obtain ⟨hk1, hk2⟩ := fin.mem_toFinset.mp hk
+    rcases eq_or_lt_of_le hk1.1 with e | l
+    · rw [e]
+    · have p := lt_of_le_of_ne (no k ⟨l, hk1.2⟩ hk2)
+        (mul_ne_zero (simple k hk2) (simple k₀ h0)).symm
+      rcases mul_pos_iff.mp p with q | q
+      · rw [sign_pos q.1, sign_pos q.2]
+      · rw [sign_neg q.1, sign_neg q.2]
+  rw [Finset.sum_congr rfl fun k hk => by rw [same k hk], Finset.sum_const, nsmul_eq_mul] at h
+  rcases mul_eq_zero.mp h with h | h
+  · have := Finset.card_pos.mpr ⟨k₀, mem⟩
+    omega
+  · have := (sign_ne_zero (a := deriv E k₀)).mpr (simple k₀ h0)
+    revert h this
+    cases SignType.sign (deriv E k₀) <;> decide
+
+/-- One particle crossed with nonzero slope forces a second massless point, whatever the slopes of
+the others are. This contains `second_species` of §74. -/
+theorem another_species {E : ℝ → ℝ} {T : ℝ} (hT : 0 < T) (cont : Continuous E)
+    (per : Function.Periodic E T) {k₀ : ℝ} (h0 : E k₀ = 0) (hd : deriv E k₀ ≠ 0) :
+    ∃ k ∈ Set.Ioo k₀ (k₀ + T), E k = 0 := by
+  obtain ⟨R, L⟩ := sign_near_crossing h0 hd
+  obtain ⟨c, hcL, hc1, hc2⟩ := (L.and ((Filter.Eventually.filter_mono nhdsWithin_le_nhds
+    (lt_mem_nhds (show k₀ - T / 2 < k₀ by linarith))).and self_mem_nhdsWithin)).exists
+  obtain ⟨d, hdR, hd1, hd2⟩ := (R.and ((Filter.Eventually.filter_mono nhdsWithin_le_nhds
+    (gt_mem_nhds (show k₀ < k₀ + T / 2 by linarith))).and self_mem_nhdsWithin)).exists
+  have hc2' : c < k₀ := hc2
+  have hd2' : k₀ < d := hd2
+  by_contra no
+  push Not at no
+  have := same_sign cont (show d ≤ c + T by linarith) fun x hx =>
+    no x ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  rw [per c, hcL, hdR] at this
+  have nz := (sign_ne_zero (a := deriv E k₀)).mpr hd
+  revert this nz
+  cases SignType.sign (deriv E k₀) <;> decide
+
+end OneLine
+
+section Rules
+
+/-- A rule on a line of struts: node j receives the amplitude of node j + n with weight w n. -/
+noncomputable def lineHop (w : ℤ → ℂ) (ψ : ℤ → ℂ) (j : ℤ) : ℂ := ∑' n, w n * ψ (j + n)
+
+/-- A wave with phase θ per strut. -/
+noncomputable def lineWave (θ : ℝ) (j : ℤ) : ℂ := Complex.exp (j * θ * Complex.I)
+
+/-- What the rule multiplies a wave by. -/
+noncomputable def ruleFactor (w : ℤ → ℂ) (θ : ℝ) : ℂ :=
+  ∑' n : ℤ, w n * Complex.exp (n * θ * Complex.I)
+
+/-- The energy of a wave of wave number k, when the struts have length a. -/
+noncomputable def ruleEnergy (w : ℤ → ℂ) (a k : ℝ) : ℝ := (ruleFactor w (k * a)).re
+
+/-- The rule turns a wave into the same wave times a number. -/
+theorem lineHop_wave (w : ℤ → ℂ) (θ : ℝ) (j : ℤ) :
+    lineHop w (lineWave θ) j = ruleFactor w θ * lineWave θ j := by
+  rw [lineHop, ruleFactor, ← tsum_mul_right]
+  refine tsum_congr fun n => ?_
+  rw [lineWave, lineWave, mul_assoc (w n), ← Complex.exp_add]
+  congr 2
+  push_cast
+  ring
+
+/-- If the weight back is the conjugate of the weight forward, the number is real: it is an
+energy. -/
+theorem ruleFactor_real (w : ℤ → ℂ) (herm : ∀ n, w (-n) = (starRingEnd ℂ) (w n)) (a k : ℝ) :
+    ruleFactor w (k * a) = (ruleEnergy w a k : ℂ) := by
+  refine (Complex.conj_eq_iff_re.mp ?_).symm
+  rw [ruleFactor, Complex.conj_tsum, ← (Equiv.neg ℤ).tsum_eq]
+  refine tsum_congr fun n => ?_
+  rw [Equiv.neg_apply, herm, map_mul, Complex.conj_conj, ← Complex.exp_conj]
+  congr 2
+  simp
+
+theorem norm_wave_term (w : ℤ → ℂ) (n : ℤ) (θ : ℝ) :
+    ‖w n * Complex.exp (n * θ * Complex.I)‖ = ‖w n‖ := by
+  rw [norm_mul, show ((n : ℂ) * θ * Complex.I) = ((n * θ : ℝ) : ℂ) * Complex.I by push_cast; ring,
+    Complex.norm_exp_ofReal_mul_I, mul_one]
+
+/-- Weights that can be added up give a continuous energy. -/
+theorem ruleEnergy_continuous (w : ℤ → ℂ) (sum : Summable fun n => ‖w n‖) (a : ℝ) :
+    Continuous (ruleEnergy w a) := by
+  refine Complex.continuous_re.comp (continuous_tsum (fun n => by fun_prop) sum fun n k => ?_)
+  exact (norm_wave_term w n _).le
+
+/-- The energy repeats when the wave number grows by 2π/a. -/
+theorem ruleEnergy_periodic (w : ℤ → ℂ) {a : ℝ} (ha : 0 < a) :
+    Function.Periodic (ruleEnergy w a) (2 * π / a) := by
+  intro k
+  refine congrArg Complex.re (tsum_congr fun n => ?_)
+  have e : (n : ℂ) * (((k + 2 * π / a) * a : ℝ) : ℂ) * Complex.I =
+      n * ((k * a : ℝ) : ℂ) * Complex.I + n * (2 * π * Complex.I) := by
+    rw [show (k + 2 * π / a) * a = k * a + 2 * π by field_simp]
+    push_cast
+    ring
+  rw [e, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
+
+/-- If even n times the weights can be added up, the energy has a continuous slope. -/
+theorem ruleEnergy_contDiff (w : ℤ → ℂ) (sum : Summable fun n : ℤ => |(n : ℝ)| * ‖w n‖) (a : ℝ) :
+    ContDiff ℝ 1 (ruleEnergy w a) := by
+  have s0 : Summable fun n => ‖w n‖ := by
+    refine Summable.of_norm_bounded_eventually sum ?_
+    have : ({0} : Set ℤ)ᶜ ∈ (cofinite : Filter ℤ) := (Set.finite_singleton 0).compl_mem_cofinite
+    filter_upwards [this] with n hn
+    have h1 : (1 : ℝ) ≤ |(n : ℝ)| := by exact_mod_cast Int.one_le_abs hn
+    rw [norm_norm]
+    nlinarith [norm_nonneg (w n)]
+  have slope_term : ∀ (n : ℤ) (θ : ℝ),
+      ‖w n * (Complex.exp (n * θ * Complex.I) * (n * Complex.I))‖ = |(n : ℝ)| * ‖w n‖ := by
+    intro n θ
+    rw [← mul_assoc, norm_mul, norm_wave_term, norm_mul, Complex.norm_I, mul_one,
+      Complex.norm_intCast, mul_comm]
+  have der : ∀ θ : ℝ, HasDerivAt (fun θ : ℝ => ruleFactor w θ)
+      (∑' n : ℤ, w n * (Complex.exp (n * θ * Complex.I) * (n * Complex.I))) θ := by
+    intro θ
+    have s1 : Summable fun n : ℤ => w n * Complex.exp (n * ((0 : ℝ) : ℂ) * Complex.I) :=
+      .of_norm (by simpa only [norm_wave_term] using s0)
+    refine hasDerivAt_tsum (g := fun (n : ℤ) (θ : ℝ) => w n * Complex.exp (n * θ * Complex.I))
+      (g' := fun (n : ℤ) (θ : ℝ) => w n * (Complex.exp (n * θ * Complex.I) * (n * Complex.I)))
+      (y₀ := (0 : ℝ)) sum (fun n θ => ?_) (fun n θ => ?_) s1 θ
+    · have : HasDerivAt (fun θ : ℝ => (n : ℂ) * θ * Complex.I) (n * Complex.I) θ := by
+        simpa using ((Complex.ofRealCLM.hasDerivAt (x := θ)).const_mul (n : ℂ)).mul_const Complex.I
+      exact this.cexp.const_mul (w n)
+    · exact (slope_term n θ).le
+  have der2 : ∀ k : ℝ, HasDerivAt (ruleEnergy w a)
+      ((∑' n : ℤ, w n * (Complex.exp (n * (k * a : ℝ) * Complex.I) * (n * Complex.I))).re * a)
+      k := by
+    intro k
+    have h1 := Complex.reCLM.hasFDerivAt.comp_hasDerivAt (k * a) (der (k * a))
+    have h2 := HasDerivAt.comp k h1 (hasDerivAt_mul_const a)
+    exact h2
+  rw [contDiff_one_iff_deriv]
+  refine ⟨fun k => (der2 k).differentiableAt, ?_⟩
+  rw [funext fun k => (der2 k).deriv]
+  have ct : ∀ n : ℤ, Continuous fun θ : ℝ =>
+      w n * (Complex.exp (n * θ * Complex.I) * (n * Complex.I)) := fun n =>
+    continuous_const.mul ((Complex.continuous_exp.comp
+      ((continuous_const.mul Complex.continuous_ofReal).mul continuous_const)).mul continuous_const)
+  have cts : Continuous fun θ : ℝ =>
+      ∑' n : ℤ, w n * (Complex.exp (n * θ * Complex.I) * (n * Complex.I)) :=
+    continuous_tsum ct sum fun n θ => (slope_term n θ).le
+  exact (Complex.continuous_re.comp (cts.comp (continuous_mul_const a))).mul_const a
+
+/-- **No rule with summable weights has a lone mover.** On a line of struts of length a, any rule
+whose weights can be added up has as many right-movers as left-movers. -/
+theorem rule_movers_balance (w : ℤ → ℂ) (sum : Summable fun n => ‖w n‖) {a : ℝ} (ha : 0 < a)
+    (simple : ∀ k, ruleEnergy w a k = 0 → deriv (ruleEnergy w a) k ≠ 0) (b : ℝ) :
+    {k | k ∈ Set.Ico b (b + 2 * π / a) ∧ ruleEnergy w a k = 0 ∧
+        0 < deriv (ruleEnergy w a) k}.ncard =
+      {k | k ∈ Set.Ico b (b + 2 * π / a) ∧ ruleEnergy w a k = 0 ∧
+        deriv (ruleEnergy w a) k < 0}.ncard :=
+  right_movers_eq_left_movers (by positivity) (ruleEnergy_continuous w sum a)
+    (ruleEnergy_periodic w ha) simple b
+
+/-- A rule with summable weights and one species has a partner of opposite handedness. -/
+theorem rule_partner (w : ℤ → ℂ) (sum : Summable fun n => ‖w n‖) {a : ℝ} (ha : 0 < a)
+    (simple : ∀ k, ruleEnergy w a k = 0 → deriv (ruleEnergy w a) k ≠ 0) {k₀ : ℝ}
+    (h0 : ruleEnergy w a k₀ = 0) :
+    ∃ k ∈ Set.Ioo k₀ (k₀ + 2 * π / a), ruleEnergy w a k = 0 ∧
+      deriv (ruleEnergy w a) k * deriv (ruleEnergy w a) k₀ < 0 :=
+  opposite_partner (by positivity) (ruleEnergy_continuous w sum a) (ruleEnergy_periodic w ha)
+    simple h0
+
+end Rules
+
+section WhatMustGo
+
+/-- The long-reach rule: the energy is the phase itself on (−π, π], repeated. -/
+noncomputable def slac (θ : ℝ) : ℝ := toIocMod Real.two_pi_pos (-π) θ
+
+theorem slac_eq {θ : ℝ} (h : θ ∈ Set.Ioc (-π) π) : slac θ = θ :=
+  (toIocMod_eq_self Real.two_pi_pos).mpr ⟨h.1, by linarith [h.2]⟩
+
+/-- The long-reach rule repeats and has one species in a period, a right-mover. So continuity
+cannot be dropped. -/
+theorem slac_one_species : Function.Periodic slac (2 * π) ∧
+    (∀ θ ∈ Set.Ioc (-π) π, slac θ = 0 ↔ θ = 0) ∧ HasDerivAt slac 1 0 := by
+  refine ⟨toIocMod_periodic Real.two_pi_pos (-π), fun θ h => by rw [slac_eq h], ?_⟩
+  refine (hasDerivAt_id (0 : ℝ)).congr_of_eventuallyEq ?_
+  filter_upwards [Ioo_mem_nhds (neg_lt_zero.mpr Real.pi_pos) Real.pi_pos] with θ h
+  exact slac_eq ⟨h.1, h.2.le⟩
+
+/-- The energy of the long-reach rule jumps. -/
+theorem slac_not_continuous : ¬ Continuous slac := by
+  intro cont
+  obtain ⟨per, one, der⟩ := slac_one_species
+  obtain ⟨θ, hθ, h0⟩ := another_species Real.two_pi_pos cont per (k₀ := 0)
+    ((one 0 ⟨neg_lt_zero.mpr Real.pi_pos, Real.pi_pos.le⟩).mpr rfl) (by rw [der.deriv]; simp)
+  rw [zero_add] at hθ
+  rcases le_or_gt θ π with h | h
+  · exact hθ.1.ne' ((one θ ⟨by linarith [hθ.1, Real.pi_pos], h⟩).mp h0)
+  · have : slac (θ - 2 * π) = 0 := by rw [per.sub_eq, h0]
+    have := (one (θ - 2 * π) ⟨by linarith, by linarith [hθ.2, Real.pi_pos]⟩).mp this
+    linarith [hθ.2]
+
+/-- No rule whose weights can be added up has this energy. -/
+theorem slac_needs_long_reach :
+    ¬ ∃ w : ℤ → ℂ, (Summable fun n => ‖w n‖) ∧ ∀ θ, ruleEnergy w 1 θ = slac θ := by
+  rintro ⟨w, sum, h⟩
+  exact slac_not_continuous (funext h ▸ ruleEnergy_continuous w sum 1)
+
+/-- The weights of the long-reach rule fall off only as one over the distance. -/
+noncomputable def slacWeight (n : ℤ) : ℂ := Complex.I * (-1) ^ n / n
+
+/-- They are the Fourier weights of the repeated phase. -/
+theorem slacWeight_eq (n : ℤ) (hn : n ≠ 0) :
+    (∫ θ : ℝ in (-π)..π, (θ : ℂ) * Complex.exp (-(n * θ * Complex.I))) / (2 * π) =
+      slacWeight n := by
+  have hn' : (n : ℂ) ≠ 0 := by exact_mod_cast hn
+  have hpi : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  have I2 := Complex.I_sq
+  have der : ∀ θ : ℝ, HasDerivAt (fun θ : ℝ => ((θ : ℂ) * (Complex.I / n) + 1 / (n : ℂ) ^ 2) *
+      Complex.exp (-(n * θ * Complex.I))) ((θ : ℂ) * Complex.exp (-(n * θ * Complex.I))) θ := by
+    intro θ
+    have h1 : HasDerivAt (fun θ : ℝ => (θ : ℂ)) 1 θ := Complex.ofRealCLM.hasDerivAt
+    have h2 := (((h1.const_mul (n : ℂ)).mul_const Complex.I).fun_neg).cexp
+    have h3 := ((h1.mul_const (Complex.I / n)).add_const (1 / (n : ℂ) ^ 2)).mul h2
+    refine h3.congr_deriv ?_
+    field_simp
+    linear_combination (-(n : ℂ) * θ) * I2
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun θ _ => der θ)
+    (Continuous.intervalIntegrable (by fun_prop) _ _)]
+  have e1 : Complex.exp (-(n * (π : ℝ) * Complex.I)) = (-1) ^ n := by
+    rw [show -((n : ℂ) * (π : ℝ) * Complex.I) = ((-n : ℤ) : ℂ) * (π * Complex.I) by
+      push_cast; ring, Complex.exp_intCast_mul, Complex.exp_pi_mul_I, zpow_neg, ← inv_zpow]
+    norm_num
+  have e2 : Complex.exp (-(n * ((-π : ℝ) : ℂ) * Complex.I)) = (-1) ^ n := by
+    rw [show -((n : ℂ) * ((-π : ℝ) : ℂ) * Complex.I) = (n : ℂ) * (π * Complex.I) by
+      push_cast; ring, Complex.exp_intCast_mul, Complex.exp_pi_mul_I]
+  rw [e1, e2, slacWeight]
+  push_cast
+  field_simp
+  ring
+
+/-- These weights cannot be added up. -/
+theorem slacWeight_not_summable : ¬ Summable fun n => ‖slacWeight n‖ := by
+  intro h
+  refine Real.not_summable_one_div_natCast ((h.comp_injective Nat.cast_injective).congr ?_)
+  intro n
+  simp [slacWeight]
+
+/-- Without the lattice's repeat there is no partner: E = k has one species on the whole line. -/
+theorem repeat_is_needed : ∃ E : ℝ → ℝ, Continuous E ∧ (∀ k, E k = 0 ↔ k = 0) ∧
+    HasDerivAt E 1 0 := ⟨fun k => k, continuous_id, fun _ => Iff.rfl, hasDerivAt_id 0⟩
+
+/-- Nonzero slopes are needed for the count. Here one massless point has slope 0. The other is a
+left-mover, and there is no right-mover. -/
+theorem slope_is_needed : ∃ E : ℝ → ℝ, Continuous E ∧ Function.Periodic E (2 * π) ∧
+    (∀ k ∈ Set.Ico 0 (2 * π), E k = 0 ↔ k = 0 ∨ k = π) ∧ deriv E 0 = 0 ∧ deriv E π = -2 := by
+  have der : ∀ x, HasDerivAt (fun x => Real.sin x * (1 - Real.cos x))
+      (Real.cos x * (1 - Real.cos x) + Real.sin x * Real.sin x) x := by
+    intro x
+    have := (Real.hasDerivAt_sin x).fun_mul ((Real.hasDerivAt_cos x).const_sub 1)
+    simpa using this
+  refine ⟨fun x => Real.sin x * (1 - Real.cos x), by fun_prop, fun x => by simp, ?_, ?_, ?_⟩
+  · intro k hk
+    have pi := Real.pi_pos
+    constructor
+    · intro h
+      have s : Real.sin k = 0 := by
+        rcases mul_eq_zero.mp h with h | h
+        · exact h
+        · have := Real.sin_sq_add_cos_sq k
+          rw [show Real.cos k = 1 by linarith] at this
+          simpa using this
+      obtain ⟨n, rfl⟩ := Real.sin_eq_zero_iff.mp s
+      have h1 : (-1 : ℝ) < n := by nlinarith [hk.1]
+      have h2 : (n : ℝ) < 2 := by nlinarith [hk.2]
+      have h1' : -1 < n := by exact_mod_cast h1
+      have h2' : n < 2 := by exact_mod_cast h2
+      have : n = 0 ∨ n = 1 := by omega
+      rcases this with rfl | rfl <;> simp
+    · rintro (rfl | rfl) <;> simp
+  · rw [(der 0).deriv]; simp
+  · rw [(der π).deriv]; norm_num
+
+/-- The two hands of matter on a line: +1 for right, −1 for left. -/
+def hand : Matrix (Fin 2) (Fin 2) ℝ := !![1, 0; 0, -1]
+
+/-- Two-component matter with Wilson's term of strength r. -/
+noncomputable def wilsonRule (r θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![Real.sin θ, r * (1 - Real.cos θ); r * (1 - Real.cos θ), -Real.sin θ]
+
+/-- A rule that respects the two hands does not mix them. Each hand then has its own energy, to
+which `right_movers_eq_left_movers` applies. -/
+theorem hands_separate (H : Matrix (Fin 2) (Fin 2) ℝ) :
+    hand * H = H * hand ↔ H = !![H 0 0, 0; 0, H 1 1] := by
+  constructor
+  · intro h
+    have h1 := congrFun (congrFun h 0) 1
+    have h2 := congrFun (congrFun h 1) 0
+    simp [hand, Matrix.mul_apply, Fin.sum_univ_two] at h1 h2
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp <;> linarith
+  · intro h
+    rw [h]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [hand, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **Wilson's way out.** With Wilson's term only one massless point is left in a period. The price
+is that the two hands mix: the rule respects them only where the term vanishes. -/
+theorem wilson_way_out (r : ℝ) (hr : r ≠ 0) (θ : ℝ) :
+    ((∃ v : Fin 2 → ℝ, v ≠ 0 ∧ (wilsonRule r θ).mulVec v = 0) ↔ ∃ n : ℤ, n * (2 * π) = θ) ∧
+      (hand * wilsonRule r θ = wilsonRule r θ * hand ↔ ∃ n : ℤ, n * (2 * π) = θ) := by
+  have cs := Real.sin_sq_add_cos_sq θ
+  constructor
+  · rw [Matrix.exists_mulVec_eq_zero_iff, ← Real.cos_eq_one_iff, wilsonRule,
+      Matrix.det_fin_two_of]
+    constructor
+    · intro h
+      have h1 : (r * (1 - Real.cos θ)) ^ 2 = 0 := by
+        nlinarith [sq_nonneg (r * (1 - Real.cos θ)), sq_nonneg (Real.sin θ)]
+      rcases mul_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp h1) with h | h
+      · exact absurd h hr
+      · linarith
+    · intro h
+      rw [h] at cs ⊢
+      nlinarith
+  · rw [hands_separate, ← Real.cos_eq_one_iff]
+    constructor
+    · intro h
+      have := congrFun (congrFun h 0) 1
+      simp [wilsonRule, hr] at this
+      linarith
+    · intro h
+      simp [wilsonRule, h]
+
+end WhatMustGo
+
+section ModifiedHand
+
+/-- **A modified hand.** Let g be a hand (g² = 1) and let the rule satisfy gD + Dg = DgD. Then
+g(1 − D) is again a hand, and the rule exactly reverses it against g. -/
+theorem modified_hand {R : Type*} [Ring R] (g D : R) (g2 : g * g = 1)
+    (gw : g * D + D * g = D * g * D) :
+    (g * (1 - D)) * (g * (1 - D)) = 1 ∧ g * D = -(D * (g * (1 - D))) := by
+  constructor
+  · have h : g * (g * D + D * g) = g * (D * g * D) := by rw [gw]
+    have e : (g * (1 - D)) * (g * (1 - D)) =
+        g * g - g * (g * D + D * g) + g * (D * g * D) := by noncomm_ring
+    rw [e, g2, h]
+    abel
+  · have e : -(D * (g * (1 - D))) = D * g * D - D * g := by noncomm_ring
+    rw [e, ← gw]
+    abel
+
+/-- If V is unitary then D = 1 + V satisfies D + D* = D*D. -/
+theorem one_add_unitary {R : Type*} [Ring R] [StarRing R] (V : R) (hV : star V * V = 1) :
+    (1 + V) + star (1 + V) = star (1 + V) * (1 + V) := by
+  rw [star_add, star_one, add_mul, mul_add, mul_add, hV, one_mul, one_mul, mul_one]
+  abel
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq ι] [DecidableEq n]
+
+open Matrix
+
+/-- Wilson's mass on a truss with any number of axes, lowered by 1. -/
+noncomputable def gapMass (p : ι → ℝ) : ℝ := ∑ i, (1 - Real.cos (p i)) - 1
+
+/-- The plain rule Σ sin(pᵢ) Γᵢ. -/
+noncomputable def plainRule (Γ : ι → Matrix n n ℂ) (p : ι → ℝ) : Matrix n n ℂ :=
+  ∑ i, ((Real.sin (p i) : ℝ) : ℂ) • Γ i
+
+noncomputable def gapSize (p : ι → ℝ) : ℝ := √(gapMass p ^ 2 + ∑ i, Real.sin (p i) ^ 2)
+
+/-- The turning part V of the rule. -/
+noncomputable def turnPart (Γ : ι → Matrix n n ℂ) (p : ι → ℝ) : Matrix n n ℂ :=
+  ((gapSize p)⁻¹ : ℂ) • ((gapMass p : ℂ) • (1 : Matrix n n ℂ) + Complex.I • plainRule Γ p)
+
+/-- The rule D = 1 + V. -/
+noncomputable def turnRule (Γ : ι → Matrix n n ℂ) (p : ι → ℝ) : Matrix n n ℂ := 1 + turnPart Γ p
+
+omit [DecidableEq ι] in
+/-- If every sine vanishes, the mass is −1 at zero phase and at least 1 everywhere else. -/
+theorem gapMass_cases (p : ι → ℝ) (h : ∑ i, Real.sin (p i) ^ 2 = 0) :
+    (∀ i, Real.cos (p i) = 1) ∨ 1 ≤ gapMass p := by
+  have s : ∀ i, Real.sin (p i) = 0 := fun i => by
+    have := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg (Real.sin (p i))).mp h i
+      (Finset.mem_univ i)
+    exact pow_eq_zero_iff two_ne_zero |>.mp this
+  by_cases all : ∀ i, Real.cos (p i) = 1
+  · exact Or.inl all
+  · right
+    push Not at all
+    obtain ⟨i, hi⟩ := all
+    have c : Real.cos (p i) = -1 := by
+      have := Real.sin_sq_add_cos_sq (p i)
+      rw [s i] at this
+      have : (Real.cos (p i) - 1) * (Real.cos (p i) + 1) = 0 := by linarith
+      rcases mul_eq_zero.mp this with h | h
+      · exact absurd (by linarith) hi
+      · linarith
+    have := Finset.single_le_sum (f := fun i => 1 - Real.cos (p i))
+      (fun j _ => by linarith [Real.cos_le_one (p j)]) (Finset.mem_univ i)
+    simp only [c] at this
+    rw [gapMass]
+    linarith
+
+omit [DecidableEq ι] in
+theorem gapSize_pos (p : ι → ℝ) : 0 < gapSize p := by
+  refine Real.sqrt_pos.mpr ?_
+  have h : 0 ≤ ∑ i, Real.sin (p i) ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg _
+  rcases h.eq_or_lt with h | h
+  · rw [← h, add_zero]
+    rcases gapMass_cases p h.symm with c | c
+    · simp [gapMass, c]
+    · positivity
+  · positivity
+
+omit [DecidableEq ι] in
+theorem gapSize_sq (p : ι → ℝ) :
+    gapSize p ^ 2 = gapMass p ^ 2 + ∑ i, Real.sin (p i) ^ 2 :=
+  Real.sq_sqrt (by positivity)
+
+theorem plainRule_sq (Γ : ι → Matrix n n ℂ)
+    (cliff : ∀ i j, Γ i * Γ j + Γ j * Γ i = if i = j then 2 else 0) (p : ι → ℝ) :
+    plainRule Γ p * plainRule Γ p =
+      ((∑ i, Real.sin (p i) ^ 2 : ℝ) : ℂ) • (1 : Matrix n n ℂ) := by
+  have e1 : plainRule Γ p * plainRule Γ p = ∑ i, ∑ j,
+      ((Real.sin (p i) : ℂ) * (Real.sin (p j) : ℂ)) • (Γ i * Γ j) := by
+    simp only [plainRule, Finset.sum_mul_sum, smul_mul_smul_comm]
+  have e2 : plainRule Γ p * plainRule Γ p = ∑ i, ∑ j,
+      ((Real.sin (p i) : ℂ) * (Real.sin (p j) : ℂ)) • (Γ j * Γ i) := by
+    rw [e1, Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [mul_comm]
+  have e3 : (2 : ℂ) • (plainRule Γ p * plainRule Γ p) =
+      (2 : ℂ) • (((∑ i, Real.sin (p i) ^ 2 : ℝ) : ℂ) • (1 : Matrix n n ℂ)) := by
+    rw [two_smul]
+    nth_rw 1 [e1]
+    rw [e2, ← Finset.sum_add_distrib]
+    simp only [← Finset.sum_add_distrib, ← smul_add, cliff, smul_ite, smul_zero,
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
+    rw [smul_smul, ← Finset.sum_smul, show (2 : Matrix n n ℂ) = (2 : ℂ) • 1 by
+      rw [two_smul, one_add_one_eq_two], smul_smul, mul_comm (2 : ℂ)]
+    push_cast
+    simp only [sq]
+  exact smul_right_injective _ (two_ne_zero (α := ℂ)) e3
+
+omit [Fintype n] [DecidableEq ι] in
+theorem turn_star (Γ : ι → Matrix n n ℂ) (herm : ∀ i, (Γ i)ᴴ = Γ i) (p : ι → ℝ) :
+    (turnPart Γ p)ᴴ = ((gapSize p)⁻¹ : ℂ) •
+      ((gapMass p : ℂ) • (1 : Matrix n n ℂ) - Complex.I • plainRule Γ p) := by
+  have h : (plainRule Γ p)ᴴ = plainRule Γ p := by
+    simp only [plainRule, conjTranspose_sum, conjTranspose_smul, herm, Complex.star_def,
+      Complex.conj_ofReal]
+  rw [turnPart, conjTranspose_smul, conjTranspose_add, conjTranspose_smul, conjTranspose_smul, h]
+  simp [sub_eq_add_neg]
+
+/-- V is unitary. -/
+theorem turn_unitary (Γ : ι → Matrix n n ℂ) (herm : ∀ i, (Γ i)ᴴ = Γ i)
+    (cliff : ∀ i j, Γ i * Γ j + Γ j * Γ i = if i = j then 2 else 0) (p : ι → ℝ) :
+    (turnPart Γ p)ᴴ * turnPart Γ p = 1 := by
+  have N : (gapSize p : ℂ) ≠ 0 := by exact_mod_cast (gapSize_pos p).ne'
+  have N2 : (gapSize p : ℂ) ^ 2 = (gapMass p : ℂ) ^ 2 + ((∑ i, Real.sin (p i) ^ 2 : ℝ) : ℂ) := by
+    exact_mod_cast gapSize_sq p
+  rw [turn_star Γ herm, turnPart, smul_mul_smul_comm]
+  have : ((gapMass p : ℂ) • (1 : Matrix n n ℂ) - Complex.I • plainRule Γ p) *
+      ((gapMass p : ℂ) • (1 : Matrix n n ℂ) + Complex.I • plainRule Γ p) =
+      ((gapSize p : ℂ) ^ 2) • (1 : Matrix n n ℂ) := by
+    rw [N2, add_smul, ← plainRule_sq Γ cliff p]
+    simp only [sub_mul, mul_add, smul_mul_smul_comm, mul_one, one_mul, Complex.I_mul_I,
+      mul_comm Complex.I, sq, neg_smul, one_smul]
+    abel
+  rw [this, smul_smul, show ((gapSize p : ℂ)⁻¹ * (gapSize p : ℂ)⁻¹ * (gapSize p : ℂ) ^ 2) = 1 by
+    field_simp, one_smul]
+
+/-- D + D* = D*D, on a truss with any number of axes. -/
+theorem turnRule_relation (Γ : ι → Matrix n n ℂ) (herm : ∀ i, (Γ i)ᴴ = Γ i)
+    (cliff : ∀ i j, Γ i * Γ j + Γ j * Γ i = if i = j then 2 else 0) (p : ι → ℝ) :
+    turnRule Γ p + (turnRule Γ p)ᴴ = (turnRule Γ p)ᴴ * turnRule Γ p :=
+  one_add_unitary (turnPart Γ p) (turn_unitary Γ herm cliff p)
+
+omit [DecidableEq ι] in
+theorem hand_conj (Γ : ι → Matrix n n ℂ) (herm : ∀ i, (Γ i)ᴴ = Γ i) (g : Matrix n n ℂ)
+    (anti : ∀ i, g * Γ i = -(Γ i * g)) (p : ι → ℝ) :
+    g * turnRule Γ p = (turnRule Γ p)ᴴ * g := by
+  have h : g * plainRule Γ p = -(plainRule Γ p * g) := by
+    simp only [plainRule, Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc, anti,
+      smul_neg, Finset.sum_neg_distrib]
+  rw [turnRule, conjTranspose_add, conjTranspose_one, turn_star Γ herm, turnPart]
+  simp only [mul_add, add_mul, mul_one, one_mul, mul_smul_comm, smul_mul_assoc, h,
+    smul_neg, sub_eq_add_neg, neg_mul]
+
+/-- The hand g obeys the relation gD + Dg = DgD. -/
+theorem turnRule_hand (Γ : ι → Matrix n n ℂ) (herm : ∀ i, (Γ i)ᴴ = Γ i)
+    (cliff : ∀ i j, Γ i * Γ j + Γ j * Γ i = if i = j then 2 else 0) (g : Matrix n n ℂ)
+    (g2 : g * g = 1) (anti : ∀ i, g * Γ i = -(Γ i * g)) (p : ι → ℝ) :
+    g * turnRule Γ p + turnRule Γ p * g = turnRule Γ p * g * turnRule Γ p := by
+  have h := hand_conj Γ herm g anti p
+  have h' : turnRule Γ p * g = g * (turnRule Γ p)ᴴ := by
+    calc turnRule Γ p * g = g * (g * turnRule Γ p) * g := by rw [← mul_assoc g, g2, one_mul]
+      _ = g * (turnRule Γ p)ᴴ := by rw [h, mul_assoc, mul_assoc, g2, mul_one]
+  rw [h', mul_assoc, ← turnRule_relation Γ herm cliff p, mul_add]
+
+/-- The size of D: D*D is the number 2(1 + m/N). -/
+theorem turnRule_size (Γ : ι → Matrix n n ℂ) (herm : ∀ i, (Γ i)ᴴ = Γ i)
+    (cliff : ∀ i j, Γ i * Γ j + Γ j * Γ i = if i = j then 2 else 0) (p : ι → ℝ) :
+    (turnRule Γ p)ᴴ * turnRule Γ p =
+      ((2 * (1 + gapMass p / gapSize p) : ℝ) : ℂ) • (1 : Matrix n n ℂ) := by
+  rw [← turnRule_relation Γ herm cliff p, turnRule, conjTranspose_add, conjTranspose_one,
+    turn_star Γ herm, turnPart]
+  ext i j
+  simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
+  push_cast
+  ring
+
+/-- **One species, not 2^d.** Here time is one of the axes, so D is a rule for whole histories and
+not an energy. On a truss with any number of axes the rule D = 1 + V has a massless
+wave only at zero phase, and there it vanishes exactly. -/
+theorem turnRule_one_species [Nonempty n] (Γ : ι → Matrix n n ℂ) (herm : ∀ i, (Γ i)ᴴ = Γ i)
+    (cliff : ∀ i j, Γ i * Γ j + Γ j * Γ i = if i = j then 2 else 0) (p : ι → ℝ) :
+    (∃ v : n → ℂ, v ≠ 0 ∧ turnRule Γ p *ᵥ v = 0) ↔ ∀ i, ∃ k : ℤ, k * (2 * π) = p i := by
+  simp only [← Real.cos_eq_one_iff]
+  constructor
+  · rintro ⟨v, hv, h⟩
+    have h1 : ((turnRule Γ p)ᴴ * turnRule Γ p) *ᵥ v = 0 := by
+      rw [← Matrix.mulVec_mulVec, h, Matrix.mulVec_zero]
+    rw [turnRule_size Γ herm cliff p, Matrix.smul_mulVec, Matrix.one_mulVec] at h1
+    have h2 : 2 * (1 + gapMass p / gapSize p) = 0 := by
+      rcases smul_eq_zero.mp h1 with h | h
+      · exact_mod_cast h
+      · exact absurd h hv
+    have N := gapSize_pos p
+    have h3 : gapMass p = -gapSize p := by
+      field_simp at h2
+      linarith
+    have sq := gapSize_sq p
+    rcases gapMass_cases p (by rw [h3] at sq; linarith) with c | c
+    · exact c
+    · linarith
+  · intro c
+    have s : ∀ i, Real.sin (p i) = 0 := fun i => by
+      have := Real.sin_sq_add_cos_sq (p i)
+      rw [c i] at this
+      simpa using this
+    refine ⟨fun _ => 1, fun h => one_ne_zero (congrFun h (Classical.arbitrary n)), ?_⟩
+    have : turnRule Γ p = 0 := by
+      simp [turnRule, turnPart, plainRule, gapSize, gapMass, c, s]
+    rw [this, Matrix.zero_mulVec]
+
+omit [Fintype n] [DecidableEq ι] in
+/-- The rule is continuous in the phases. How fast its weights fall off with distance is not proved
+here. -/
+theorem turnRule_continuous (Γ : ι → Matrix n n ℂ) : Continuous (turnRule Γ) := by
+  have m : Continuous (gapMass : (ι → ℝ) → ℝ) := by unfold gapMass; fun_prop
+  have N : Continuous (gapSize : (ι → ℝ) → ℝ) := by unfold gapSize; fun_prop
+  have P : Continuous (plainRule Γ) := by unfold plainRule; fun_prop
+  have N' : Continuous fun p : ι → ℝ => ((gapSize p : ℂ))⁻¹ :=
+    (Complex.continuous_ofReal.comp N).inv₀ fun p =>
+      Complex.ofReal_ne_zero.mpr (gapSize_pos p).ne'
+  exact continuous_const.add (N'.smul (((Complex.continuous_ofReal.comp m).smul
+    continuous_const).add (P.const_smul Complex.I)))
+
+omit [Fintype n] [DecidableEq ι] in
+/-- Near zero phase the rule is the ordinary massless one, i Σ vᵢ Γᵢ. -/
+theorem turnRule_slope (Γ : ι → Matrix n n ℂ) (v : ι → ℝ) (a b : n) :
+    HasDerivAt (fun t : ℝ => turnRule Γ (fun i => t * v i) a b)
+      (Complex.I * ∑ i, (v i : ℂ) * Γ i a b) 0 := by
+  have hl : ∀ i, HasDerivAt (fun t : ℝ => t * v i) (v i) 0 := fun i => hasDerivAt_mul_const (v i)
+  have hs : ∀ i, HasDerivAt (fun t : ℝ => Real.sin (t * v i)) (v i) 0 := fun i => by
+    simpa using (hl i).sin
+  have hc : ∀ i, HasDerivAt (fun t : ℝ => 1 - Real.cos (t * v i)) 0 0 := fun i => by
+    simpa using (hl i).cos.const_sub 1
+  have hm : HasDerivAt (fun t : ℝ => gapMass fun i => t * v i) 0 0 := by
+    have := (HasDerivAt.fun_sum (u := Finset.univ) fun i _ => hc i).sub_const 1
+    simpa [gapMass] using this
+  have hq : HasDerivAt (fun t : ℝ => gapMass (fun i => t * v i) ^ 2 +
+      ∑ i, Real.sin (t * v i) ^ 2) 0 0 := by
+    have h1 := hm.fun_pow 2
+    have h2 := HasDerivAt.fun_sum (u := Finset.univ) fun i _ => (hs i).fun_pow 2
+    simpa using h1.fun_add h2
+  have hN : HasDerivAt (fun t : ℝ => gapSize fun i => t * v i) 0 0 := by
+    have := hq.sqrt (by simp [gapMass])
+    simpa [gapSize] using this
+  have hN' := (hN.fun_inv (gapSize_pos _).ne').ofReal_comp
+  have hP : HasDerivAt (fun t : ℝ => ∑ i, ((Real.sin (t * v i) : ℝ) : ℂ) * Γ i a b)
+      (∑ i, (v i : ℂ) * Γ i a b) 0 :=
+    HasDerivAt.fun_sum fun i _ => (hs i).ofReal_comp.mul_const _
+  have hT := (hN'.fun_mul ((hm.ofReal_comp.mul_const ((1 : Matrix n n ℂ) a b)).fun_add
+    (hP.const_mul Complex.I))).const_add ((1 : Matrix n n ℂ) a b)
+  have fe : (fun t : ℝ => turnRule Γ (fun i => t * v i) a b) = fun t : ℝ =>
+      (1 : Matrix n n ℂ) a b + (((gapSize fun i => t * v i)⁻¹ : ℝ) : ℂ) *
+        (((gapMass fun i => t * v i : ℝ) : ℂ) * (1 : Matrix n n ℂ) a b +
+          Complex.I * ∑ i, ((Real.sin (t * v i) : ℝ) : ℂ) * Γ i a b) := by
+    funext t
+    simp [turnRule, turnPart, plainRule, Matrix.sum_apply, mul_add]
+  rw [fe]
+  refine hT.congr_deriv ?_
+  simp [gapSize, gapMass]
+
+/-- **Giving up a little of the hand is enough.** On a truss with any number of axes there is a
+continuous rule D with one species only. It has an exact hand ĝ = g(1 − D), with ĝ² = 1 and
+gD = −Dĝ. This hand depends on the phase, which is what the no-go theorem does not allow. -/
+theorem modified_hand_way_out [Nonempty n] (Γ : ι → Matrix n n ℂ) (herm : ∀ i, (Γ i)ᴴ = Γ i)
+    (cliff : ∀ i j, Γ i * Γ j + Γ j * Γ i = if i = j then 2 else 0) (g : Matrix n n ℂ)
+    (g2 : g * g = 1) (anti : ∀ i, g * Γ i = -(Γ i * g)) :
+    Continuous (turnRule Γ) ∧
+      (∀ p, (∃ v : n → ℂ, v ≠ 0 ∧ turnRule Γ p *ᵥ v = 0) ↔ ∀ i, ∃ k : ℤ, k * (2 * π) = p i) ∧
+      ∀ p, (g * (1 - turnRule Γ p)) * (g * (1 - turnRule Γ p)) = 1 ∧
+        g * turnRule Γ p = -(turnRule Γ p * (g * (1 - turnRule Γ p))) :=
+  ⟨turnRule_continuous Γ, turnRule_one_species Γ herm cliff, fun p =>
+    modified_hand g _ g2 (turnRule_hand Γ herm cliff g g2 anti p)⟩
+
+/-- The off-diagonal blocks of the four matrices of matter in space and time. -/
+def gammaBlock : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ :=
+  ![!![0, -Complex.I; -Complex.I, 0], !![0, -1; 1, 0], !![-Complex.I, 0; 0, Complex.I], 1]
+
+/-- The four matrices of matter in space and time. -/
+def gammaFour (i : Fin 4) : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ :=
+  fromBlocks 0 (gammaBlock i) (gammaBlock i)ᴴ 0
+
+/-- The hand: +1 on the first two components, −1 on the last two. -/
+def gammaHand : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ := fromBlocks 1 0 0 (-1)
+
+/-- Such matrices exist in four dimensions, so the way out is open for ordinary matter. -/
+theorem gammaFour_works : (∀ i, (gammaFour i)ᴴ = gammaFour i) ∧
+    (∀ i j, gammaFour i * gammaFour j + gammaFour j * gammaFour i = if i = j then 2 else 0) ∧
+    gammaHand * gammaHand = 1 ∧ ∀ i, gammaHand * gammaFour i = -(gammaFour i * gammaHand) := by
+  have two : (2 : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) = fromBlocks 2 0 0 2 := by
+    refine one_add_one_eq_two.symm.trans ?_
+    rw [← fromBlocks_one, fromBlocks_add, one_add_one_eq_two, add_zero]
+  have st : ∀ i, (gammaBlock i)ᴴ = (![!![0, Complex.I; Complex.I, 0], !![0, 1; -1, 0],
+      !![Complex.I, 0; 0, -Complex.I], 1] : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ) i := by
+    intro i
+    ext a b
+    fin_cases i <;> fin_cases a <;> fin_cases b <;> simp [gammaBlock, conjTranspose_apply]
+  have b1 : ∀ i j, gammaBlock i * (gammaBlock j)ᴴ + gammaBlock j * (gammaBlock i)ᴴ =
+      if i = j then 2 else 0 := by
+    intro i j
+    rw [st, st]
+    ext a b
+    fin_cases i <;> fin_cases j <;> fin_cases a <;> fin_cases b <;>
+      norm_num [gammaBlock, Matrix.ofNat_apply]
+  have b2 : ∀ i j, (gammaBlock i)ᴴ * gammaBlock j + (gammaBlock j)ᴴ * gammaBlock i =
+      if i = j then 2 else 0 := by
+    intro i j
+    rw [st, st]
+    ext a b
+    fin_cases i <;> fin_cases j <;> fin_cases a <;> fin_cases b <;>
+      norm_num [gammaBlock, Matrix.ofNat_apply]
+  refine ⟨fun i => ?_, fun i j => ?_, ?_, fun i => ?_⟩
+  · simp [gammaFour, fromBlocks_conjTranspose]
+  · rw [gammaFour, gammaFour, fromBlocks_multiply, fromBlocks_multiply, fromBlocks_add]
+    simp only [zero_mul, mul_zero, zero_add, add_zero, b1, b2]
+    split_ifs
+    · exact two.symm
+    · exact fromBlocks_zero
+  · simp [gammaHand, fromBlocks_multiply]
+  · simp [gammaFour, gammaHand, fromBlocks_multiply, fromBlocks_neg]
+
+end ModifiedHand
+
+section Axes
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- **Matter built axis by axis.** With at least one axis, the massless points are all combinations
+of the zeros along the axes, and the hand of each is the product of the signs of the slopes. The
+hands add up to zero: as many right-handed species as left-handed. -/
+theorem axis_hands_cancel [Nonempty ι] (f : ι → ℝ → ℝ) (cont : ∀ i, Continuous (f i))
+    (per : ∀ i, Function.Periodic (f i) (2 * π)) (Z : ι → Finset ℝ)
+    (hZ : ∀ i k, k ∈ Z i ↔ k ∈ Set.Ico 0 (2 * π) ∧ f i k = 0)
+    (simple : ∀ i, ∀ k ∈ Z i, deriv (f i) k ≠ 0) :
+    ∑ k ∈ Fintype.piFinset Z, ∏ i, (SignType.sign (deriv (f i) (k i)) : ℤ) = 0 := by
+  rw [← Finset.prod_univ_sum Z fun i x => (SignType.sign (deriv (f i) x) : ℤ)]
+  refine Finset.prod_eq_zero (Finset.mem_univ (Classical.arbitrary ι)) ?_
+  exact slope_signs_cancel Real.two_pi_pos (cont _) (per _) 0 _ (by simpa using hZ _) (simple _)
+
+/-- The number of species is a multiple of 2^d, where d is the number of axes. -/
+theorem axis_species_count (f : ι → ℝ → ℝ) (cont : ∀ i, Continuous (f i))
+    (per : ∀ i, Function.Periodic (f i) (2 * π)) (Z : ι → Finset ℝ)
+    (hZ : ∀ i k, k ∈ Z i ↔ k ∈ Set.Ico 0 (2 * π) ∧ f i k = 0)
+    (simple : ∀ i, ∀ k ∈ Z i, deriv (f i) k ≠ 0) :
+    2 ^ Fintype.card ι ∣ (Fintype.piFinset Z).card ∧
+      ((Fintype.piFinset Z).Nonempty → 2 ^ Fintype.card ι ≤ (Fintype.piFinset Z).card) := by
+  have even : ∀ i, 2 ∣ (Z i).card := by
+    intro i
+    have h := slope_signs_cancel Real.two_pi_pos (cont i) (per i) 0 (Z i) (by simpa using hZ i)
+      (simple i)
+    rw [sum_sign_eq] at h
+    have e : (Z i).filter (fun k => ¬ 0 < deriv (f i) k) =
+        (Z i).filter fun k => deriv (f i) k < 0 :=
+      Finset.filter_congr fun k hk =>
+        ⟨fun h => lt_of_le_of_ne (not_lt.mp h) (simple i k hk), fun h => h.not_gt⟩
+    have := Finset.card_filter_add_card_filter_not (s := Z i) fun k => 0 < deriv (f i) k
+    rw [e] at this
+    omega
+  have d : 2 ^ Fintype.card ι ∣ (Fintype.piFinset Z).card := by
+    rw [Fintype.card_piFinset, ← Finset.card_univ, ← Finset.prod_const]
+    exact Finset.prod_dvd_prod_of_dvd _ _ fun i _ => even i
+  exact ⟨d, fun h => Nat.le_of_dvd (Finset.card_pos.mpr h) d⟩
+
+end Axes
+
+section ThreeAxes
+
+open MeasureTheory
+
+/-- The unit step along axis i. -/
+def unitStep (i : Fin 3) : Fin 3 → ℝ := Pi.single i 1
+
+theorem sum_steps (y : Fin 3 → ℝ) :
+    y = y 0 • unitStep 0 + y 1 • unitStep 1 + y 2 • unitStep 2 := by
+  ext i
+  fin_cases i <;> simp [unitStep]
+
+theorem det_steps (A : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ)) :
+    A.det = A (unitStep 0) 0 * A (unitStep 1) 1 * A (unitStep 2) 2
+      - A (unitStep 0) 0 * A (unitStep 2) 1 * A (unitStep 1) 2
+      - A (unitStep 1) 0 * A (unitStep 0) 1 * A (unitStep 2) 2
+      + A (unitStep 1) 0 * A (unitStep 2) 1 * A (unitStep 0) 2
+      + A (unitStep 2) 0 * A (unitStep 0) 1 * A (unitStep 1) 2
+      - A (unitStep 2) 0 * A (unitStep 1) 1 * A (unitStep 0) 2 := by
+  rw [ContinuousLinearMap.det, ← LinearMap.det_toMatrix', Matrix.det_fin_three]
+  simp only [LinearMap.toMatrix'_apply, ContinuousLinearMap.coe_coe, unitStep]
+
+/-- A flow on the space of phases, built from the rule f and a test function Φ. -/
+noncomputable def testFlow (f : (Fin 3 → ℝ) → Fin 3 → ℝ) (Φ : (Fin 3 → ℝ) → ℝ) (i : Fin 3)
+    (x : Fin 3 → ℝ) : ℝ :=
+  Φ (f x) * (fderiv ℝ f x (unitStep (i + 1)) 1 * fderiv ℝ f x (unitStep (i + 2)) 2 -
+    fderiv ℝ f x (unitStep (i + 2)) 1 * fderiv ℝ f x (unitStep (i + 1)) 2)
+
+theorem testFlow_differentiable {f : (Fin 3 → ℝ) → Fin 3 → ℝ} (hf : ContDiff ℝ 2 f)
+    {Φ : (Fin 3 → ℝ) → ℝ} (hΦ : ContDiff ℝ 1 Φ) (i : Fin 3) :
+    Differentiable ℝ (testFlow f Φ i) := by
+  have h1 : Differentiable ℝ f := hf.differentiable (by norm_num)
+  have h2 : Differentiable ℝ (fderiv ℝ f) :=
+    (hf.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num)
+  have h3 : Differentiable ℝ Φ := hΦ.differentiable (by norm_num)
+  have h4 : ∀ a j, Differentiable ℝ fun x => fderiv ℝ f x (unitStep a) j := fun a j =>
+    differentiable_pi.mp (h2.clm_apply (differentiable_const _)) j
+  exact (h3.comp h1).mul (((h4 _ _).mul (h4 _ _)).sub ((h4 _ _).mul (h4 _ _)))
+
+/-- What flows out of a small box is the test density times the determinant of the slopes. -/
+theorem testFlow_out {f : (Fin 3 → ℝ) → Fin 3 → ℝ} (hf : ContDiff ℝ 2 f)
+    {Φ : (Fin 3 → ℝ) → ℝ} (hΦ : ContDiff ℝ 1 Φ) (x : Fin 3 → ℝ) :
+    ∑ i, fderiv ℝ (testFlow f Φ i) x (unitStep i) =
+      fderiv ℝ Φ (f x) (unitStep 0) * (fderiv ℝ f x).det := by
+  have h1 : Differentiable ℝ f := hf.differentiable (by norm_num)
+  have h2 : Differentiable ℝ (fderiv ℝ f) :=
+    (hf.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num)
+  have h3 : Differentiable ℝ Φ := hΦ.differentiable (by norm_num)
+  set F := fderiv ℝ f x with hF
+  set S := fderiv ℝ (fderiv ℝ f) x with hS
+  have sym : ∀ v w, S v w = S w v :=
+    hf.contDiffAt.isSymmSndFDerivAt (by simp)
+  have q : ∀ a j, ∃ L : (Fin 3 → ℝ) →L[ℝ] ℝ, HasFDerivAt
+      (fun x => fderiv ℝ f x (unitStep a) j) L x ∧ ∀ v, L v = S v (unitStep a) j := by
+    intro a j
+    have h := (h2 x).hasFDerivAt.clm_apply (hasFDerivAt_const (unitStep a) x)
+    exact ⟨_, hasFDerivAt_pi'.mp h j, fun v => by simp [hS]⟩
+  choose L hL hLv using q
+  have hc : HasFDerivAt (fun x => Φ (f x)) ((fderiv ℝ Φ (f x)).comp F) x :=
+    (h3 (f x)).hasFDerivAt.comp x (h1 x).hasFDerivAt
+  have cv : ∀ v, fderiv ℝ Φ (f x) (F v) = F v 0 * fderiv ℝ Φ (f x) (unitStep 0) +
+      F v 1 * fderiv ℝ Φ (f x) (unitStep 1) + F v 2 * fderiv ℝ Φ (f x) (unitStep 2) := by
+    intro v
+    conv_lhs => rw [sum_steps (F v)]
+    simp only [map_add, map_smul, smul_eq_mul]
+  have hW : ∀ i, fderiv ℝ (testFlow f Φ i) x = _ := fun i =>
+    (hc.fun_mul (((hL (i + 1) 1).fun_mul (hL (i + 2) 2)).fun_sub
+      ((hL (i + 2) 1).fun_mul (hL (i + 1) 2)))).fderiv
+  have i1 : (1 : Fin 3) + 1 = 2 := rfl
+  have i2 : (1 : Fin 3) + 2 = 0 := rfl
+  have i3 : (2 : Fin 3) + 1 = 0 := rfl
+  have i4 : (2 : Fin 3) + 2 = 1 := rfl
+  rw [Fin.sum_univ_three, hW, hW, hW, det_steps]
+  simp only [_root_.add_apply, _root_.sub_apply, _root_.smul_apply, ContinuousLinearMap.comp_apply,
+    smul_eq_mul, hLv, cv, zero_add, i1, i2, i3, i4, ← hF]
+  rw [sym (unitStep 1) (unitStep 0), sym (unitStep 2) (unitStep 0), sym (unitStep 2) (unitStep 1)]
+  ring
+
+/-- The slopes repeat when the rule does. -/
+theorem fderiv_repeat {f : (Fin 3 → ℝ) → Fin 3 → ℝ} {v : Fin 3 → ℝ} (per : ∀ x, f (x + v) = f x)
+    (x : Fin 3 → ℝ) : fderiv ℝ f (x + v) = fderiv ℝ f x := by
+  rw [← fderiv_comp_add_right]
+  exact congrArg (fun g => fderiv ℝ g x) (funext per)
+
+/-- Over a full period nothing flows out, so the total is zero. -/
+theorem period_total_zero {f : (Fin 3 → ℝ) → Fin 3 → ℝ} (hf : ContDiff ℝ 2 f) {T : ℝ}
+    (hT : 0 < T) (per : ∀ x i, f (x + Pi.single i T) = f x)
+    {Φ : (Fin 3 → ℝ) → ℝ} (hΦ : ContDiff ℝ 1 Φ) (c : Fin 3 → ℝ) :
+    ∫ x in Set.Icc c (fun i => c i + T),
+      fderiv ℝ Φ (f x) (unitStep 0) * (fderiv ℝ f x).det = 0 := by
+  have h1 := testFlow_differentiable hf hΦ
+  have cont : Continuous fun x => fderiv ℝ Φ (f x) (unitStep 0) * (fderiv ℝ f x).det := by
+    have a : Continuous (fderiv ℝ Φ) := hΦ.continuous_fderiv (by norm_num)
+    have b : Continuous (fderiv ℝ f) := hf.continuous_fderiv (by norm_num)
+    exact ((a.comp hf.continuous).clm_apply continuous_const).mul
+      (ContinuousLinearMap.continuous_det.comp b)
+  have e := funext (testFlow_out hf hΦ)
+  have hi : IntegrableOn (fun x => ∑ i, fderiv ℝ (testFlow f Φ i) x (Pi.single i 1))
+      (Set.Icc c fun i => c i + T) := by
+    change IntegrableOn (fun x => ∑ i, fderiv ℝ (testFlow f Φ i) x (unitStep i)) _
+    rw [e]
+    exact cont.continuousOn.integrableOn_compact isCompact_Icc
+  have key := integral_divergence_of_hasFDerivAt_off_countable' c (fun i => c i + T)
+    (fun i => by simp [hT.le]) (testFlow f Φ) (fun i => fderiv ℝ (testFlow f Φ i)) ∅
+    Set.countable_empty (fun i => (h1 i).continuous.continuousOn)
+    (fun x _ i => (h1 i x).hasFDerivAt) hi
+  change ∫ x in Set.Icc c (fun i => c i + T),
+    (fun x => fderiv ℝ Φ (f x) (unitStep 0) * (fderiv ℝ f x).det) x = 0
+  rw [← e]
+  refine key.trans (Finset.sum_eq_zero fun i _ => sub_eq_zero.mpr ?_)
+  refine integral_congr_ae (Eventually.of_forall fun x => ?_)
+  have hx : (Fin.insertNth i (c i + T) x : Fin 3 → ℝ) =
+      (Fin.insertNth i (c i) x : Fin 3 → ℝ) + Pi.single i T := by
+    ext j
+    refine Fin.succAboveCases i ?_ (fun j => ?_) j
+    · simp
+    · simp [Fin.succAbove_ne]
+  simp only [testFlow]
+  rw [hx, fderiv_repeat (fun y => per y i), per]
+
+/-- A smooth test density that lives within distance ε of zero, and a function whose slope along
+the first axis it is. -/
+theorem exists_test {ε : ℝ} (hε : 0 < ε) : ∃ Φ : (Fin 3 → ℝ) → ℝ, ContDiff ℝ 1 Φ ∧
+    (∀ y, ε ≤ ‖y‖ → fderiv ℝ Φ y (unitStep 0) = 0) ∧
+      0 < ∫ y, fderiv ℝ Φ y (unitStep 0) := by
+  let β : ContDiffBump (0 : ℝ) := ⟨ε / 2, ε, by positivity, by linarith⟩
+  have bc : Continuous β := β.continuous
+  let B : ℝ → ℝ := fun t => ∫ s in (0 : ℝ)..t, β s
+  have hB : ∀ t, HasDerivAt B (β t) t := fun t => bc.integral_hasStrictDerivAt 0 t |>.hasDerivAt
+  have cB : ContDiff ℝ 1 B := by
+    rw [contDiff_one_iff_deriv]
+    refine ⟨fun t => (hB t).differentiableAt, ?_⟩
+    rw [funext fun t => (hB t).deriv]
+    exact bc
+  have cβ : ContDiff ℝ 1 β := β.contDiff
+  let Φ : (Fin 3 → ℝ) → ℝ := fun y => B (y 0) * (β (y 1) * β (y 2))
+  have pr : ∀ i, ContDiff ℝ 1 fun y : Fin 3 → ℝ => y i := fun i => by fun_prop
+  have cΦ : ContDiff ℝ 1 Φ :=
+    (cB.comp (pr 0)).mul
+      ((cβ.comp (pr 1)).mul (cβ.comp (pr 2)))
+  have val : ∀ y, fderiv ℝ Φ y (unitStep 0) = β (y 0) * (β (y 1) * β (y 2)) := by
+    intro y
+    have h1 : HasDerivAt (fun t : ℝ => Φ (y + t • unitStep 0)) (fderiv ℝ Φ y (unitStep 0)) 0 := by
+      have h := (cΦ.differentiable (by norm_num) y).hasFDerivAt
+      have l : HasDerivAt (fun t : ℝ => y + t • unitStep 0) (unitStep 0) 0 := by
+        simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (unitStep 0)).const_add y
+      have h' : HasFDerivAt Φ (fderiv ℝ Φ y) (y + (0 : ℝ) • unitStep 0) := by simpa using h
+      exact h'.comp_hasDerivAt 0 l
+    have h2 : HasDerivAt (fun t : ℝ => Φ (y + t • unitStep 0))
+        (β (y 0) * (β (y 1) * β (y 2))) 0 := by
+      have l : HasDerivAt (fun t : ℝ => y 0 + t) 1 0 := (hasDerivAt_id (0 : ℝ)).const_add (y 0)
+      have b : HasDerivAt B (β (y 0)) (y 0 + 0) := by simpa using hB (y 0)
+      have := (b.comp (0 : ℝ) l).mul_const (β (y 1) * β (y 2))
+      simpa [Φ, unitStep, Function.comp_def] using this
+    exact h1.unique h2
+  refine ⟨Φ, cΦ, fun y hy => ?_, ?_⟩
+  · rw [val]
+    by_contra h
+    have n : ∀ i, β (y i) ≠ 0 := by
+      intro i
+      fin_cases i <;> intro h0 <;> simp_all
+    have lt : ∀ i, ‖y i‖ < ε := by
+      intro i
+      by_contra h0
+      exact n i (β.zero_of_le_dist (by simpa [β] using not_lt.mp h0))
+    exact absurd ((pi_norm_lt_iff hε).mpr lt) hy.not_gt
+  · rw [funext val]
+    have cont : Continuous fun y : Fin 3 → ℝ => β (y 0) * (β (y 1) * β (y 2)) := by fun_prop
+    refine cont.integral_pos_of_hasCompactSupport_nonneg_ne_zero (x := 0) ?_ ?_ ?_
+    · refine HasCompactSupport.intro (isCompact_closedBall (0 : Fin 3 → ℝ) ε) fun y hy => ?_
+      have hy' : ε < ‖y‖ := by simpa using hy
+      by_contra h
+      have n : ∀ i, β (y i) ≠ 0 := by
+        intro i
+        fin_cases i <;> intro h0 <;> simp_all
+      have lt : ∀ i, ‖y i‖ < ε := by
+        intro i
+        by_contra h0
+        exact n i (β.zero_of_le_dist (by simpa [β] using not_lt.mp h0))
+      exact absurd ((pi_norm_lt_iff hε).mpr lt) hy'.not_gt
+    · exact fun y => mul_nonneg β.nonneg (mul_nonneg β.nonneg β.nonneg)
+    · have : β (0 : ℝ) = 1 := β.one_of_mem_closedBall
+        (Metric.mem_closedBall_self β.rIn_pos.le)
+      simp [this]
+
+/-- Around a massless point with nonzero determinant the rule is one to one, keeps its hand, and
+reaches every small value. -/
+theorem good_patch {f : (Fin 3 → ℝ) → Fin 3 → ℝ} (hf : ContDiff ℝ 2 f) {z : Fin 3 → ℝ}
+    (h0 : f z = 0) (hd : (fderiv ℝ f z).det ≠ 0) {O : Set (Fin 3 → ℝ)} (hO : IsOpen O)
+    (hz : z ∈ O) : ∃ U ⊆ O, IsOpen U ∧ z ∈ U ∧ Set.InjOn f U ∧ f '' U ∈ 𝓝 0 ∧
+      ∀ x ∈ U, SignType.sign (fderiv ℝ f x).det = SignType.sign (fderiv ℝ f z).det := by
+  have st : HasStrictFDerivAt f
+      ((fderiv ℝ f z).toContinuousLinearEquivOfDetNeZero hd : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ)) z := by
+    rw [ContinuousLinearMap.coe_toContinuousLinearEquivOfDetNeZero]
+    have s : ContDiffAt ℝ 2 f z := hf.contDiffAt
+    exact s.hasStrictFDerivAt_fderiv two_ne_zero
+  have cd : Continuous fun x => (fderiv ℝ f x).det :=
+    ContinuousLinearMap.continuous_det.comp (hf.continuous_fderiv (by norm_num))
+  have hs : {x | SignType.sign (fderiv ℝ f x).det = SignType.sign (fderiv ℝ f z).det} ∈ 𝓝 z := by
+    rcases lt_or_gt_of_ne hd with h | h
+    · filter_upwards [cd.continuousAt.eventually (gt_mem_nhds h)] with x hx
+      exact (sign_neg hx).trans (sign_neg h).symm
+    · filter_upwards [cd.continuousAt.eventually (lt_mem_nhds h)] with x hx
+      exact (sign_pos hx).trans (sign_pos h).symm
+  obtain ⟨V, hV, oV, zV⟩ := mem_nhds_iff.mp hs
+  let P := st.toOpenPartialHomeomorph f
+  have zP : z ∈ P.source := st.mem_toOpenPartialHomeomorph_source
+  have oU : IsOpen (P.source ∩ V ∩ O) := (P.open_source.inter oV).inter hO
+  have zU : z ∈ P.source ∩ V ∩ O := ⟨⟨zP, zV⟩, hz⟩
+  refine ⟨P.source ∩ V ∩ O, fun x hx => hx.2, oU, zU,
+    P.injOn.mono fun x hx => hx.1.1, ?_, fun x hx => hV hx.1.2⟩
+  have := st.map_nhds_eq_of_equiv
+  rw [h0] at this
+  rw [← this]
+  exact image_mem_map (oU.mem_nhds zU)
+
+/-- If all massless points of a box lie inside it, their hands add up to zero. -/
+theorem box_hands_cancel {f : (Fin 3 → ℝ) → Fin 3 → ℝ} (hf : ContDiff ℝ 2 f) {T : ℝ}
+    (hT : 0 < T) (per : ∀ x i, f (x + Pi.single i T) = f x) (c : Fin 3 → ℝ)
+    (Z : Finset (Fin 3 → ℝ))
+    (inside : ∀ k ∈ Z, k ∈ Set.pi Set.univ fun i => Set.Ioo (c i) (c i + T))
+    (zero : ∀ k ∈ Z, f k = 0)
+    (all : ∀ k ∈ Set.Icc c (fun i => c i + T), f k = 0 → k ∈ Z)
+    (simple : ∀ k ∈ Z, (fderiv ℝ f k).det ≠ 0) :
+    ∑ k ∈ Z, (SignType.sign (fderiv ℝ f k).det : ℝ) = 0 := by
+  classical
+  obtain ⟨V, hV, dV⟩ := Z.finite_toSet.t2_separation
+  have oB : IsOpen (Set.pi Set.univ fun i => Set.Ioo (c i) (c i + T)) :=
+    isOpen_set_pi Set.finite_univ fun i _ => isOpen_Ioo
+  have patch : ∀ k : Fin 3 → ℝ, ∃ U : Set (Fin 3 → ℝ), k ∈ Z →
+      U ⊆ (Set.pi Set.univ fun i => Set.Ioo (c i) (c i + T)) ∩ V k ∧
+      IsOpen U ∧ k ∈ U ∧ Set.InjOn f U ∧ f '' U ∈ 𝓝 0 ∧
+      ∀ x ∈ U, SignType.sign (fderiv ℝ f x).det = SignType.sign (fderiv ℝ f k).det := by
+    intro k
+    by_cases hk : k ∈ Z
+    · obtain ⟨U, h⟩ := good_patch hf (zero k hk) (simple k hk) (oB.inter (hV k).2)
+        ⟨inside k hk, (hV k).1⟩
+      exact ⟨U, fun _ => h⟩
+    · exact ⟨∅, fun h => absurd h hk⟩
+  choose U hU using patch
+  have oW : IsOpen (⋃ k ∈ Z, U k) := isOpen_biUnion fun k hk => (hU k hk).2.1
+  have sub : (⋃ k ∈ Z, U k) ⊆ Set.Icc c (fun i => c i + T) := by
+    intro x hx
+    obtain ⟨k, hk, hx⟩ := Set.mem_iUnion₂.mp hx
+    have := ((hU k hk).1 hx).1
+    exact ⟨fun i => (this i trivial).1.le, fun i => (this i trivial).2.le⟩
+  have cK : IsCompact (Set.Icc c (fun i => c i + T) \ ⋃ k ∈ Z, U k) := isCompact_Icc.diff oW
+  obtain ⟨δ, δ0, hδ⟩ := cK.exists_forall_le' (f := fun x => ‖f x‖) (a := 0)
+    hf.continuous.norm.continuousOn fun x hx => norm_pos_iff.mpr fun h =>
+      hx.2 (Set.mem_iUnion₂.mpr ⟨x, all x hx.1 h, (hU x (all x hx.1 h)).2.2.1⟩)
+  have im : (⋂ k ∈ Z, f '' U k) ∈ 𝓝 (0 : Fin 3 → ℝ) :=
+    (Filter.biInter_finset_mem Z).mpr fun k hk => (hU k hk).2.2.2.2.1
+  obtain ⟨ρ, ρ0, hρ⟩ := Metric.mem_nhds_iff.mp im
+  obtain ⟨Φ, cΦ, far, pos⟩ := exists_test (lt_min δ0 ρ0)
+  have total := period_total_zero hf hT per cΦ c
+  set φ : (Fin 3 → ℝ) → ℝ := fun y => fderiv ℝ Φ y (unitStep 0) with hφ
+  have cont : Continuous fun x => φ (f x) * (fderiv ℝ f x).det :=
+    (((cΦ.continuous_fderiv (by norm_num)).comp hf.continuous).clm_apply continuous_const).mul
+      (ContinuousLinearMap.continuous_det.comp (hf.continuous_fderiv (by norm_num)))
+  have int : IntegrableOn (fun x => φ (f x) * (fderiv ℝ f x).det)
+      (Set.Icc c fun i => c i + T) := cont.continuousOn.integrableOn_compact isCompact_Icc
+  have step1 : ∫ x in Set.Icc c (fun i => c i + T), φ (f x) * (fderiv ℝ f x).det =
+      ∫ x in ⋃ k ∈ Z, U k, φ (f x) * (fderiv ℝ f x).det := by
+    refine setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Icc sub fun x hx => ?_
+    rw [hφ]
+    simp only
+    rw [far _ ((min_le_left _ _).trans (hδ x hx)), zero_mul]
+  have step2 : ∀ k ∈ Z, ∫ x in U k, φ (f x) * (fderiv ℝ f x).det =
+      (SignType.sign (fderiv ℝ f k).det : ℝ) * ∫ y, φ y := by
+    intro k hk
+    obtain ⟨-, oU, -, inj, -, sg⟩ := hU k hk
+    have e1 : ∫ y, φ y = ∫ y in f '' U k, φ y := by
+      refine (setIntegral_eq_integral_of_forall_compl_eq_zero fun y hy => ?_).symm
+      refine far y ?_
+      by_contra h
+      have : y ∈ ⋂ k ∈ Z, f '' U k :=
+        hρ (by simpa using (not_le.mp h).trans_le (min_le_right _ _))
+      exact hy (Set.mem_iInter₂.mp this k hk)
+    rw [e1, integral_image_eq_integral_abs_det_fderiv_smul volume oU.measurableSet
+      (fun x _ => ((hf.differentiable (by norm_num)) x).hasFDerivAt.hasFDerivWithinAt) inj,
+      ← integral_const_mul]
+    refine setIntegral_congr_fun oU.measurableSet fun x hx => ?_
+    simp only [smul_eq_mul]
+    rw [← sg x hx]
+    conv_lhs => rw [← sign_mul_abs (fderiv ℝ f x).det]
+    ring
+  rw [step1, integral_biUnion_finset Z (fun k hk => (hU k hk).2.1.measurableSet)
+    (fun a ha b hb hab => (dV ha hb hab).mono (fun x hx => ((hU a ha).1 hx).2)
+      fun x hx => ((hU b hb).1 hx).2)
+    fun k hk => int.mono_set ((Set.subset_biUnion_of_mem (u := U) hk).trans sub),
+    Finset.sum_congr rfl step2, ← Finset.sum_mul] at total
+  exact (mul_eq_zero.mp total).resolve_right pos.ne'
+
+/-- Steps of a full period along any choice of axes change nothing. -/
+theorem repeat_all {f : (Fin 3 → ℝ) → Fin 3 → ℝ} {T : ℝ}
+    (per : ∀ x i, f (x + Pi.single i T) = f x) (x s : Fin 3 → ℝ)
+    (hs : ∀ i, s i = 0 ∨ s i = T) : f (x + s) = f x := by
+  have one : ∀ y i, f (y + Pi.single i (s i)) = f y := by
+    intro y i
+    rcases hs i with h | h
+    · rw [h, Pi.single_zero, add_zero]
+    · rw [h, per]
+  have e : x + s = x + Pi.single 0 (s 0) + Pi.single 1 (s 1) + Pi.single 2 (s 2) := by
+    ext i
+    fin_cases i <;> simp
+  rw [e, one, one, one]
+
+/-- In three dimensions, crossings with nonzero determinant are finite in number in any box. -/
+theorem finitely_many_points {f : (Fin 3 → ℝ) → Fin 3 → ℝ} (hf : ContDiff ℝ 2 f)
+    (simple : ∀ k, f k = 0 → (fderiv ℝ f k).det ≠ 0) (a b : Fin 3 → ℝ) :
+    {k | (∀ i, k i ∈ Set.Ico (a i) (b i)) ∧ f k = 0}.Finite := by
+  by_contra inf
+  obtain ⟨x, -, hx⟩ := Set.Infinite.exists_accPt_of_subset_isCompact inf
+    (isCompact_Icc (a := a) (b := b)) fun k hk =>
+      ⟨fun i => (hk.1 i).1, fun i => (hk.1 i).2.le⟩
+  have fr := accPt_iff_frequently_nhdsNE.mp hx
+  have h0 : f x = 0 := by
+    by_contra h
+    have : ∀ᶠ y in 𝓝[≠] x, f y ≠ 0 :=
+      (hf.continuous.continuousAt.eventually_ne h).filter_mono nhdsWithin_le_nhds
+    obtain ⟨y, hy, hy'⟩ := (fr.and_eventually this).exists
+    exact hy' hy.2
+  obtain ⟨U, -, oU, xU, inj, -, -⟩ := good_patch hf h0 (simple x h0) isOpen_univ (Set.mem_univ x)
+  have ev : ∀ᶠ y in 𝓝[≠] x, y ∈ U ∧ y ≠ x :=
+    (Filter.Eventually.filter_mono nhdsWithin_le_nhds (oU.eventually_mem xU)).and
+      self_mem_nhdsWithin
+  obtain ⟨y, hy, hyU, hyx⟩ := (fr.and_eventually ev).exists
+  exact hyx (inj hyU xU (hy.2.trans h0.symm))
+
+/-- **Hands cancel in three dimensions.** Take any smooth rule f of the three phases that repeats
+along each axis. It may mix the axes in any way. At each massless point the hand is the sign of the
+determinant of the slopes. If no determinant is zero, the hands in one period add up to zero. -/
+theorem hands_cancel {f : (Fin 3 → ℝ) → Fin 3 → ℝ} (hf : ContDiff ℝ 2 f) {T : ℝ}
+    (hT : 0 < T) (per : ∀ x i, f (x + Pi.single i T) = f x) (a : Fin 3 → ℝ)
+    (Z : Finset (Fin 3 → ℝ))
+    (hZ : ∀ k, k ∈ Z ↔ (∀ i, k i ∈ Set.Ico (a i) (a i + T)) ∧ f k = 0)
+    (simple : ∀ k ∈ Z, (fderiv ℝ f k).det ≠ 0) :
+    ∑ k ∈ Z, (SignType.sign (fderiv ℝ f k).det : ℤ) = 0 := by
+  have ev : ∀ᶠ η in 𝓝[>] (0 : ℝ), ∀ k ∈ Z, ∀ i, η < a i + T - k i := by
+    refine (Finset.eventually_all Z).mpr fun k hk => eventually_all.mpr fun i => ?_
+    have := (((hZ k).mp hk).1 i).2
+    exact Filter.Eventually.filter_mono nhdsWithin_le_nhds (gt_mem_nhds (by linarith))
+  have evT : ∀ᶠ η in 𝓝[>] (0 : ℝ), η < T :=
+    Filter.Eventually.filter_mono nhdsWithin_le_nhds (gt_mem_nhds hT)
+  obtain ⟨η, hη, hηT, hη0⟩ := (ev.and (evT.and self_mem_nhdsWithin)).exists
+  have η0 : 0 < η := hη0
+  have h := box_hands_cancel hf hT per (fun i => a i - η) Z
+    (fun k hk i _ => ⟨by linarith [(((hZ k).mp hk).1 i).1], by linarith [hη k hk i]⟩)
+    (fun k hk => ((hZ k).mp hk).2) (fun k hk h0 => by
+      let s : Fin 3 → ℝ := fun i => if k i < a i then T else 0
+      have hs : f (k + s) = 0 := by
+        rw [repeat_all per k s fun i => by by_cases h : k i < a i <;> simp [s, h], h0]
+      have mem : k + s ∈ Z := by
+        refine (hZ _).mpr ⟨fun i => ?_, hs⟩
+        have h1 : a i - η ≤ k i := hk.1 i
+        have h2 : k i ≤ a i - η + T := hk.2 i
+        by_cases h : k i < a i
+        · simp only [Pi.add_apply, s, h, ite_true]
+          exact ⟨by linarith, by linarith⟩
+        · simp only [Pi.add_apply, s, h, ite_false, add_zero]
+          exact ⟨not_lt.mp h, by linarith⟩
+      have z : s = 0 := by
+        ext i
+        by_cases h : k i < a i
+        · have h1 : a i - η ≤ k i := hk.1 i
+          have h2 := hη _ mem i
+          simp only [Pi.add_apply, s, h, ite_true] at h2
+          linarith
+        · simp [s, h]
+      rwa [z, add_zero] at mem) simple
+  have c : ∀ s : SignType, ((s : ℤ) : ℝ) = (s : ℝ) := by
+    intro s
+    cases s <;> simp
+  have h' : ((∑ k ∈ Z, (SignType.sign (fderiv ℝ f k).det : ℤ) : ℤ) : ℝ) = 0 := by
+    rw [Int.cast_sum, Finset.sum_congr rfl fun k _ => c _, h]
+  exact_mod_cast h'
+
+/-- **The no-go theorem in three dimensions.** In every period there are as many right-handed
+massless points (determinant above zero) as left-handed ones (below zero). -/
+theorem right_handed_eq_left_handed {f : (Fin 3 → ℝ) → Fin 3 → ℝ} (hf : ContDiff ℝ 2 f) {T : ℝ}
+    (hT : 0 < T) (per : ∀ x i, f (x + Pi.single i T) = f x)
+    (simple : ∀ k, f k = 0 → (fderiv ℝ f k).det ≠ 0) (a : Fin 3 → ℝ) :
+    {k | (∀ i, k i ∈ Set.Ico (a i) (a i + T)) ∧ f k = 0 ∧ 0 < (fderiv ℝ f k).det}.ncard =
+      {k | (∀ i, k i ∈ Set.Ico (a i) (a i + T)) ∧ f k = 0 ∧ (fderiv ℝ f k).det < 0}.ncard := by
+  classical
+  have fin := finitely_many_points hf simple a fun i => a i + T
+  have h := hands_cancel hf hT per a fin.toFinset (fun k => by simp)
+    fun k hk => simple k (fin.mem_toFinset.mp hk).2
+  rw [sum_sign_eq] at h
+  have e1 : {k | (∀ i, k i ∈ Set.Ico (a i) (a i + T)) ∧ f k = 0 ∧ 0 < (fderiv ℝ f k).det} =
+      ↑(fin.toFinset.filter fun k => 0 < (fderiv ℝ f k).det) := by ext k; simp [and_assoc]
+  have e2 : {k | (∀ i, k i ∈ Set.Ico (a i) (a i + T)) ∧ f k = 0 ∧ (fderiv ℝ f k).det < 0} =
+      ↑(fin.toFinset.filter fun k => (fderiv ℝ f k).det < 0) := by ext k; simp [and_assoc]
+  rw [e1, e2, Set.ncard_coe_finset, Set.ncard_coe_finset]
+  omega
+
+/-- One massless point forces another of the opposite hand in the same period. -/
+theorem opposite_hand {f : (Fin 3 → ℝ) → Fin 3 → ℝ} (hf : ContDiff ℝ 2 f) {T : ℝ}
+    (hT : 0 < T) (per : ∀ x i, f (x + Pi.single i T) = f x)
+    (simple : ∀ k, f k = 0 → (fderiv ℝ f k).det ≠ 0) {k₀ : Fin 3 → ℝ} (h0 : f k₀ = 0) :
+    ∃ k, (∀ i, k i ∈ Set.Ico (k₀ i) (k₀ i + T)) ∧ f k = 0 ∧
+      (fderiv ℝ f k).det * (fderiv ℝ f k₀).det < 0 := by
+  have fin := finitely_many_points hf simple k₀ fun i => k₀ i + T
+  have e := right_handed_eq_left_handed hf hT per simple k₀
+  have mem : ∀ i, k₀ i ∈ Set.Ico (k₀ i) (k₀ i + T) := fun i => ⟨le_rfl, by linarith⟩
+  have f1 : {k | (∀ i, k i ∈ Set.Ico (k₀ i) (k₀ i + T)) ∧ f k = 0 ∧
+      0 < (fderiv ℝ f k).det}.Finite := fin.subset fun k hk => ⟨hk.1, hk.2.1⟩
+  have f2 : {k | (∀ i, k i ∈ Set.Ico (k₀ i) (k₀ i + T)) ∧ f k = 0 ∧
+      (fderiv ℝ f k).det < 0}.Finite := fin.subset fun k hk => ⟨hk.1, hk.2.1⟩
+  rcases lt_or_gt_of_ne (simple k₀ h0) with h | h
+  · have p := (Set.ncard_pos f2).mpr ⟨k₀, mem, h0, h⟩
+    rw [← e] at p
+    obtain ⟨k, h1, h2, h3⟩ := (Set.ncard_pos f1).mp p
+    exact ⟨k, h1, h2, mul_neg_of_pos_of_neg h3 h⟩
+  · have p := (Set.ncard_pos f1).mpr ⟨k₀, mem, h0, h⟩
+    rw [e] at p
+    obtain ⟨k, h1, h2, h3⟩ := (Set.ncard_pos f2).mp p
+    exact ⟨k, h1, h2, mul_neg_of_neg_of_pos h3 h⟩
+
+/-- The three numbers that split the two bands of a 2 × 2 rule. -/
+noncomputable def splitting (H : Matrix (Fin 2) (Fin 2) ℂ) : Fin 3 → ℝ :=
+  ![(H 0 1).re, -(H 0 1).im, ((H 0 0).re - (H 1 1).re) / 2]
+
+/-- The two bands meet exactly when the splitting is zero. -/
+theorem bands_meet_iff {H : Matrix (Fin 2) (Fin 2) ℂ} (herm : H.IsHermitian) :
+    (∃ c : ℝ, H = (c : ℂ) • 1) ↔ splitting H = 0 := by
+  constructor
+  · rintro ⟨c, rfl⟩
+    ext i
+    fin_cases i <;> simp [splitting]
+  · intro h
+    have h1 := congrFun h 0
+    have h2 := congrFun h 1
+    have h3 := congrFun h 2
+    simp only [splitting, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+      Pi.zero_apply] at h1 h2 h3
+    have d : ∀ i, (H i i).im = 0 := fun i => by
+      have := congrArg Complex.im (herm.apply i i)
+      simp at this
+      linarith
+    have o : H 0 1 = 0 := Complex.ext h1 (by simpa using h2)
+    have o' : H 1 0 = 0 := by rw [← herm.apply 1 0, o, star_zero]
+    refine ⟨(H 0 0).re, ?_⟩
+    ext i j
+    fin_cases i <;> fin_cases j
+    · exact Complex.ext (by simp) (by simpa using d 0)
+    · simpa using o
+    · simpa using o'
+    · exact Complex.ext (by simp; linarith) (by simpa using d 1)
+
+/-- **Any two-band rule in three dimensions.** Let H(k) be a Hermitian 2 × 2 rule whose entries are
+smooth and repeat along each axis. Count the points in a period where its two bands meet, and call
+the sign of the determinant the hand. If no determinant is zero, right and left are equal. -/
+theorem two_band_no_go (H : (Fin 3 → ℝ) → Matrix (Fin 2) (Fin 2) ℂ)
+    (herm : ∀ k, (H k).IsHermitian) (smooth : ∀ i j, ContDiff ℝ 2 fun k => H k i j) {T : ℝ}
+    (hT : 0 < T) (per : ∀ k i, H (k + Pi.single i T) = H k)
+    (simple : ∀ k, (∃ c : ℝ, H k = (c : ℂ) • 1) →
+      (fderiv ℝ (fun k => splitting (H k)) k).det ≠ 0) (a : Fin 3 → ℝ) :
+    {k | (∀ i, k i ∈ Set.Ico (a i) (a i + T)) ∧ (∃ c : ℝ, H k = (c : ℂ) • 1) ∧
+        0 < (fderiv ℝ (fun k => splitting (H k)) k).det}.ncard =
+      {k | (∀ i, k i ∈ Set.Ico (a i) (a i + T)) ∧ (∃ c : ℝ, H k = (c : ℂ) • 1) ∧
+        (fderiv ℝ (fun k => splitting (H k)) k).det < 0}.ncard := by
+  simp only [fun k => bands_meet_iff (herm k)] at simple ⊢
+  have re : ∀ i j, ContDiff ℝ 2 fun k => (H k i j).re := fun i j =>
+    Complex.reCLM.contDiff.comp (smooth i j)
+  have im : ∀ i j, ContDiff ℝ 2 fun k => (H k i j).im := fun i j =>
+    Complex.imCLM.contDiff.comp (smooth i j)
+  refine right_handed_eq_left_handed (f := fun k => splitting (H k)) ?_ hT
+    (fun k i => by rw [per]) simple a
+  refine contDiff_pi.mpr fun i => ?_
+  fin_cases i
+  · exact re 0 1
+  · exact (im 0 1).neg
+  · exact ((re 0 0).sub (re 1 1)).div_const 2
+
+/-- A rule of finite reach on a cubic truss: node x receives from node x + n with matrix h n, for
+the finitely many steps n in S. This is its value on a wave with phases k. -/
+noncomputable def reachRule (S : Finset (Fin 3 → ℤ)) (h : (Fin 3 → ℤ) → Matrix (Fin 2) (Fin 2) ℂ)
+    (k : Fin 3 → ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  ∑ n ∈ S, Complex.exp (((∑ j, n j * k j : ℝ) : ℂ) * Complex.I) • h n
+
+/-- **Every rule of finite reach obeys the no-go theorem.** -/
+theorem reachRule_no_go (S : Finset (Fin 3 → ℤ)) (h : (Fin 3 → ℤ) → Matrix (Fin 2) (Fin 2) ℂ)
+    (herm : ∀ k, (reachRule S h k).IsHermitian)
+    (simple : ∀ k, (∃ c : ℝ, reachRule S h k = (c : ℂ) • 1) →
+      (fderiv ℝ (fun k => splitting (reachRule S h k)) k).det ≠ 0) (a : Fin 3 → ℝ) :
+    {k | (∀ i, k i ∈ Set.Ico (a i) (a i + 2 * π)) ∧ (∃ c : ℝ, reachRule S h k = (c : ℂ) • 1) ∧
+        0 < (fderiv ℝ (fun k => splitting (reachRule S h k)) k).det}.ncard =
+      {k | (∀ i, k i ∈ Set.Ico (a i) (a i + 2 * π)) ∧ (∃ c : ℝ, reachRule S h k = (c : ℂ) • 1) ∧
+        (fderiv ℝ (fun k => splitting (reachRule S h k)) k).det < 0}.ncard := by
+  refine two_band_no_go (reachRule S h) herm (fun i j => ?_) Real.two_pi_pos (fun k i => ?_)
+    simple a
+  · simp only [reachRule, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+    refine ContDiff.sum fun n _ => ContDiff.mul (ContDiff.cexp (ContDiff.mul ?_ contDiff_const))
+      contDiff_const
+    have c : ContDiff ℝ 2 fun k : Fin 3 → ℝ => ∑ j, (n j : ℝ) * k j :=
+      ContDiff.sum fun j _ => contDiff_const.mul (by fun_prop)
+    exact Complex.ofRealCLM.contDiff.comp c
+  · refine Finset.sum_congr rfl fun n _ => ?_
+    have e : (∑ j, n j * (k + Pi.single i (2 * π) : Fin 3 → ℝ) j : ℝ) =
+        (∑ j, n j * k j) + n i * (2 * π) := by
+      simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
+      congr 1
+      rw [Finset.sum_eq_single i (fun j _ hj => by simp [hj]) (by simp), Pi.single_eq_same]
+    have e' : (((∑ j, n j * k j : ℝ) + n i * (2 * π) : ℝ) : ℂ) * Complex.I =
+        ((∑ j, n j * k j : ℝ) : ℂ) * Complex.I + n i * (2 * π * Complex.I) := by
+      push_cast
+      ring
+    rw [e, e', Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
+
+/-- For a rule built axis by axis the determinant is the product of the slopes along the axes, so
+the hand here is the one of `axis_hands_cancel`. -/
+theorem axis_rule_det (f : Fin 3 → ℝ → ℝ) (k : Fin 3 → ℝ)
+    (d : ∀ i, DifferentiableAt ℝ (f i) (k i)) :
+    (fderiv ℝ (fun k i => f i (k i) : (Fin 3 → ℝ) → Fin 3 → ℝ) k).det =
+      ∏ i, deriv (f i) (k i) := by
+  have h : HasFDerivAt (fun k i => f i (k i) : (Fin 3 → ℝ) → Fin 3 → ℝ)
+      (ContinuousLinearMap.pi fun i => deriv (f i) (k i) •
+        (ContinuousLinearMap.proj i : (Fin 3 → ℝ) →L[ℝ] ℝ)) k :=
+    hasFDerivAt_pi.mpr fun i =>
+      (d i).hasDerivAt.comp_hasFDerivAt k (hasFDerivAt_apply i k)
+  rw [h.fderiv, det_steps, Fin.prod_univ_three]
+  simp [unitStep]
+
+/-- The plain rule sin k along each axis meets every condition of the theorem, so the theorem is
+not empty. -/
+theorem plain_rule_qualifies :
+    ContDiff ℝ 2 (fun k i => Real.sin (k i) : (Fin 3 → ℝ) → Fin 3 → ℝ) ∧
+    (∀ (k : Fin 3 → ℝ) i, (fun j => Real.sin ((k + Pi.single i (2 * π) : Fin 3 → ℝ) j)) =
+      fun j => Real.sin (k j)) ∧
+    ∀ k : Fin 3 → ℝ, (fun i => Real.sin (k i)) = 0 →
+      (fderiv ℝ (fun k i => Real.sin (k i) : (Fin 3 → ℝ) → Fin 3 → ℝ) k).det ≠ 0 := by
+  refine ⟨contDiff_pi.mpr fun i => Real.contDiff_sin.comp (by fun_prop), fun k i => ?_,
+    fun k h => ?_⟩
+  · ext j
+    by_cases e : j = i
+    · subst e
+      simp
+    · simp [e]
+  · rw [axis_rule_det (fun _ => Real.sin) k fun i => Real.differentiable_sin _]
+    refine Finset.prod_ne_zero_iff.mpr fun i _ h0 => ?_
+    have h1 : Real.sin (k i) = 0 := congrFun h i
+    have := Real.sin_sq_add_cos_sq (k i)
+    rw [Real.deriv_sin] at h0
+    rw [h1, h0] at this
+    norm_num at this
+
+end ThreeAxes
+
+end HandsCancel
+
+/-! ## §110 Red and blue shift
+
+Light is a train of crests. Its shift is the time your clock shows between two crests, over the time the sender's clock
+showed: `shift`, `shift_is_ratio`. Three things change it, and all three come from this one definition.
+
+* **Motion.** Each crest has farther to go: `motion_shift`, for any direction. Away is red and closer is blue, `away_is_red`;
+  sideways is red too, `sideways_is_red`. The full Doppler formula, with lamp and eye both moving in any direction: `doppler`. Only relative motion counts: `shift_hides_who_moves`.
+* **Gravity.** On a truss that does not change, no beat is lost on the way, `same_beat_everywhere`. So only the clocks differ,
+  and a lower clock runs slow: `climbing_is_red`. From the edge of a black hole there is no limit: `horizon_shift`.
+* **Stretching.** When space grows on the way, the shift is the growth: `stretch_shift`. §17 wrote this rule down; here it
+  follows from light crossing a fixed number of stretching struts.
+
+Passed on from station to station, shifts multiply: `shifts_multiply`, `all_three`.
+
+What is assumed. Light runs at speed one, a moving clock shows √(1 − v²) (§94), and a resting clock shows 1 + φ in weak gravity
+(§86) or the time in the metric near a hole (§107). Space stretches evenly. The results for motion and stretching use smooth
+space, so they leave out the tiny lag of light on a truss (§68). None of this tells QTS from Einstein's theory. -/
+
+namespace Shifts
+open Filter Topology
+
+/-! ### One definition -/
+
+/-- **The shift.** Light sent at time t arrives at time `arr t`. `sent` and `heard` are what the two clocks show. The shift is
+    the time heard between two crests over the time sent between them: above 1 is red, below 1 is blue. -/
+noncomputable def shift (sent heard arr : ℝ → ℝ) (t : ℝ) : ℝ := deriv (fun s => heard (arr s)) t / deriv sent t
+
+theorem shift_eq {sent heard arr : ℝ → ℝ} {t p q r : ℝ} (hs : HasDerivAt sent p t) (hh : HasDerivAt heard q (arr t))
+    (ha : HasDerivAt arr r t) : shift sent heard arr t = q * r / p := by
+  have h : HasDerivAt (fun s => heard (arr s)) (q * r) t := hh.comp t ha
+  rw [shift, h.deriv, hs.deriv]
+
+/-- It is the ratio of the times between crests, for crests close together. -/
+theorem shift_is_ratio {sent heard arr : ℝ → ℝ} {t : ℝ} (hs : DifferentiableAt ℝ sent t)
+    (hh : DifferentiableAt ℝ (fun s => heard (arr s)) t) (h0 : deriv sent t ≠ 0) :
+    Tendsto (fun s => (heard (arr s) - heard (arr t)) / (sent s - sent t)) (𝓝[≠] t) (𝓝 (shift sent heard arr t)) := by
+  have a := hasDerivAt_iff_tendsto_slope.mp hh.hasDerivAt
+  have b := hasDerivAt_iff_tendsto_slope.mp hs.hasDerivAt
+  refine (a.div b h0).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with s hs'
+  have : s - t ≠ 0 := sub_ne_zero.mpr hs'
+  simp only [Pi.div_apply, slope_def_field]
+  exact div_div_div_cancel_right₀ this _ _
+
+/-- **Shifts multiply.** Pass the light on at once from a station on the way: the whole shift is the product. So motion,
+    gravity and stretching combine by multiplying. -/
+theorem shifts_multiply {sent mid heard arr₁ arr₂ : ℝ → ℝ} {t p q r a b : ℝ} (hs : HasDerivAt sent p t)
+    (hm : HasDerivAt mid q (arr₁ t)) (hh : HasDerivAt heard r (arr₂ (arr₁ t))) (h1 : HasDerivAt arr₁ a t)
+    (h2 : HasDerivAt arr₂ b (arr₁ t)) (q0 : q ≠ 0) :
+    shift sent heard (fun s => arr₂ (arr₁ s)) t = shift sent mid arr₁ t * shift mid heard arr₂ (arr₁ t) := by
+  rw [shift_eq hs hm h1, shift_eq hm hh h2, shift_eq (arr := fun s => arr₂ (arr₁ s)) hs hh (h2.comp t h1)]
+  by_cases p0 : p = 0
+  · simp [p0]
+  · field_simp
+
+/-! ### Motion -/
+
+section Motion
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- **The shift from motion, in any direction.** A lamp at X + t·v sends light to someone at rest at the origin. Each crest
+    has a little farther to go, and the lamp's clock runs slow. -/
+theorem motion_shift (X v : E) (t : ℝ) (away : X + t • v ≠ 0) :
+    shift (fun s => s * √(1 - ‖v‖ ^ 2)) id (fun s => s + ‖X + s • v‖) t
+      = (1 + inner ℝ (X + t • v) v / ‖X + t • v‖) / √(1 - ‖v‖ ^ 2) := by
+  have hl : HasDerivAt (fun s : ℝ => X + s • v) v t := by
+    simpa using ((hasDerivAt_id t).smul_const v).const_add X
+  have hn : HasDerivAt (fun s : ℝ => ‖X + s • v‖) (inner ℝ (X + t • v) v / ‖X + t • v‖) t := by
+    have h2 := (hl.norm_sq).sqrt (by positivity)
+    simp only [Real.sqrt_sq (norm_nonneg _)] at h2
+    convert h2 using 1
+    field_simp
+  have hs : HasDerivAt (fun s : ℝ => s * √(1 - ‖v‖ ^ 2)) (√(1 - ‖v‖ ^ 2)) t := by
+    simpa using (hasDerivAt_id t).mul_const (√(1 - ‖v‖ ^ 2))
+  have ha : HasDerivAt (fun s => s + ‖X + s • v‖) (1 + inner ℝ (X + t • v) v / ‖X + t • v‖) t := (hasDerivAt_id t).fun_add hn
+  rw [shift_eq hs (hasDerivAt_id _) ha, one_mul]
+
+/-- **Sideways motion is red too.** When the lamp passes straight across, only its slow clock is left. -/
+theorem sideways_is_red (X v : E) (t : ℝ) (away : X + t • v ≠ 0) (across : inner ℝ (X + t • v) v = 0) (v0 : v ≠ 0)
+    (v1 : ‖v‖ < 1) : 1 < shift (fun s => s * √(1 - ‖v‖ ^ 2)) id (fun s => s + ‖X + s • v‖) t := by
+  have hv := norm_pos_iff.mpr v0
+  rw [motion_shift X v t away, across, zero_div, add_zero,
+    one_lt_div (Real.sqrt_pos.mpr (by nlinarith))]
+  rw [Real.sqrt_lt' one_pos]; nlinarith
+
+end Motion
+
+section Both
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- How arrival times change when both move. Light leaves the lamp, at X + s·v, and meets the eye, at Y + r·w, at the time
+    r = `arr s`. Here D is the line from the lamp to the eye along which the light ran. -/
+theorem arrival_rate {X Y v w : E} {arr : ℝ → ℝ} (w1 : ‖w‖ < 1) (t : ℝ)
+    (light : ∀ s, arr s - s = ‖(Y + arr s • w) - (X + s • v)‖) {D : E} (hD : D = (Y + arr t • w) - (X + t • v)) (D0 : D ≠ 0) :
+    HasDerivAt arr ((1 - inner ℝ D v / ‖D‖) / (1 - inner ℝ D w / ‖D‖)) t := by
+  have b : 0 < 1 - ‖w‖ := by linarith
+  have dn : 0 < ‖D‖ := norm_pos_iff.mpr D0
+  have le1 : inner ℝ D w / ‖D‖ ≤ ‖w‖ := by
+    rw [div_le_iff₀ dn, mul_comm]; exact real_inner_le_norm D w
+  have c : 0 < 1 - inner ℝ D w / ‖D‖ := by linarith
+  -- arrival times cannot jump
+  have lip : ∀ s, |arr s - arr t| ≤ (1 + ‖v‖) / (1 - ‖w‖) * |s - t| := by
+    intro s
+    have h := abs_norm_sub_norm_le ((Y + arr s • w) - (X + s • v)) ((Y + arr t • w) - (X + t • v))
+    rw [← light s, ← light t, show (Y + arr s • w) - (X + s • v) - ((Y + arr t • w) - (X + t • v))
+      = (arr s - arr t) • w - (s - t) • v by module] at h
+    have h2 := norm_sub_le ((arr s - arr t) • w) ((s - t) • v)
+    rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs] at h2
+    have h3 : |arr s - arr t| ≤ |arr s - s - (arr t - t)| + |s - t| := by
+      have := abs_add_le (arr s - s - (arr t - t)) (s - t)
+      rwa [show arr s - s - (arr t - t) + (s - t) = arr s - arr t by ring] at this
+    rw [div_mul_eq_mul_div, le_div_iff₀ b]; nlinarith
+  have big : (fun s => arr s - arr t) =O[𝓝 t] fun s => s - t :=
+    Asymptotics.IsBigO.of_bound _ (Eventually.of_forall lip)
+  have cont : Tendsto arr (𝓝 t) (𝓝 (arr t)) := by
+    have z : Tendsto (fun s => s - t) (𝓝 t) (𝓝 0) := by
+      simpa using (continuous_id.sub continuous_const).tendsto (x := t) (f := fun s : ℝ => s - t)
+    simpa using (big.trans_tendsto z).add_const (arr t)
+  -- the distance, as a function of both times
+  have dN : HasFDerivAt (fun p : ℝ × ℝ => ‖(Y + p.1 • w) - (X + p.2 • v)‖)
+      ((1 / ‖D‖) • (innerSL ℝ D).comp ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight w - (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight v))
+      (arr t, t) := by
+    have l : HasFDerivAt (fun p : ℝ × ℝ => (Y + p.1 • w) - (X + p.2 • v))
+        ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight w - (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight v) (arr t, t) :=
+      ((hasFDerivAt_fst.smul_const w).const_add Y).fun_sub ((hasFDerivAt_snd.smul_const v).const_add X)
+    have q := (l.norm_sq).sqrt (by rw [← hD]; positivity)
+    simp only [Real.sqrt_sq (norm_nonneg _), ← hD] at q
+    convert q using 1
+    ext <;> simp <;> field_simp
+  have both : Tendsto (fun s => (arr s, s)) (𝓝 t) (𝓝 (arr t, t)) := cont.prodMk_nhds tendsto_id
+  have pair : (fun s => ((arr s, s) : ℝ × ℝ) - (arr t, t)) =O[𝓝 t] fun s => s - t :=
+    big.prod_left (Asymptotics.isBigO_refl _ _)
+  have small := ((hasFDerivAt_iff_isLittleO.mp dN).comp_tendsto both).trans_isBigO pair
+  rw [hasDerivAt_iff_isLittleO]
+  have := small.const_mul_left (1 - inner ℝ D w / ‖D‖)⁻¹
+  refine this.congr_left fun s => ?_
+  simp only [Function.comp, ← light]
+  simp
+  have c' : ‖D‖ - inner ℝ D w ≠ 0 := by
+    have := (div_lt_one dn).mp (show inner ℝ D w / ‖D‖ < 1 by linarith)
+    linarith
+  field_simp
+  ring
+
+/-- **The full Doppler formula.** Lamp and eye both move, at any speeds below light and in any directions. With n the
+    direction in which the light runs,
+    1 + z = (1 − n·v)/√(1 − v²) · √(1 − w²)/(1 − n·w). -/
+theorem doppler {X Y v w : E} {arr : ℝ → ℝ} (w1 : ‖w‖ < 1) (t : ℝ)
+    (light : ∀ s, arr s - s = ‖(Y + arr s • w) - (X + s • v)‖) {D : E} (hD : D = (Y + arr t • w) - (X + t • v)) (D0 : D ≠ 0) :
+    shift (fun s => s * √(1 - ‖v‖ ^ 2)) (fun s => s * √(1 - ‖w‖ ^ 2)) arr t
+      = (1 - inner ℝ D v / ‖D‖) / √(1 - ‖v‖ ^ 2) * (√(1 - ‖w‖ ^ 2) / (1 - inner ℝ D w / ‖D‖)) := by
+  have h : ∀ u s : ℝ, HasDerivAt (fun s : ℝ => s * u) u s := fun u s => by simpa using (hasDerivAt_id s).mul_const u
+  rw [shift_eq (h _ t) (h _ _) (arrival_rate w1 t light hD D0), mul_div_assoc', div_mul_div_comm, div_div,
+    mul_comm (√(1 - ‖w‖ ^ 2)), mul_comm (√(1 - ‖v‖ ^ 2))]
+
+/-- **Moving together shows no shift.** Lamp and eye with the same velocity see each other's true colours, whatever the
+    speed and direction. So a shared motion through the truss leaves no trace here. -/
+theorem together_no_shift {X Y v : E} {arr : ℝ → ℝ} (v1 : ‖v‖ < 1) (t : ℝ)
+    (light : ∀ s, arr s - s = ‖(Y + arr s • v) - (X + s • v)‖) (D0 : (Y + arr t • v) - (X + t • v) ≠ 0) :
+    shift (fun s => s * √(1 - ‖v‖ ^ 2)) (fun s => s * √(1 - ‖v‖ ^ 2)) arr t = 1 := by
+  rw [doppler v1 t light rfl D0, div_mul_div_cancel₀ (Real.sqrt_pos.mpr (by nlinarith [norm_nonneg v])).ne', div_self]
+  have dn := norm_pos_iff.mpr D0
+  have : inner ℝ ((Y + arr t • v) - (X + t • v)) v / ‖(Y + arr t • v) - (X + t • v)‖ ≤ ‖v‖ := by
+    rw [div_le_iff₀ dn, mul_comm]; exact real_inner_le_norm _ v
+  linarith
+
+end Both
+
+/-- The shift along the line of sight, at speed v away (v < 0: coming closer). -/
+noncomputable def away (v : ℝ) : ℝ := √((1 + v) / (1 - v))
+
+theorem away_eq {v : ℝ} (h0 : -1 < v) (h1 : v < 1) : (1 + v) / √(1 - v ^ 2) = away v := by
+  have a : 0 < 1 + v := by linarith
+  have b : 0 < 1 - v := by linarith
+  rw [away, show 1 - v ^ 2 = (1 + v) * (1 - v) by ring, Real.sqrt_mul a.le, Real.sqrt_div a.le]
+  have sa := Real.sqrt_pos.mpr a
+  have sb := Real.sqrt_pos.mpr b
+  rw [div_eq_div_iff (by positivity) sb.ne']
+  nlinarith [Real.mul_self_sqrt a.le]
+
+/-- The lamp moves away and the eye rests. -/
+theorem lamp_moves {v : ℝ} (h0 : -1 < v) (h1 : v < 1) (t : ℝ) :
+    shift (fun s => s * √(1 - v ^ 2)) id (fun s => s + v * s) t = away v := by
+  have hs : HasDerivAt (fun s : ℝ => s * √(1 - v ^ 2)) (√(1 - v ^ 2)) t := by
+    simpa using (hasDerivAt_id t).mul_const (√(1 - v ^ 2))
+  have ha : HasDerivAt (fun s : ℝ => s + v * s) (1 + v) t := by
+    simpa using (hasDerivAt_id t).fun_add ((hasDerivAt_id t).const_mul v)
+  rw [shift_eq hs (hasDerivAt_id _) ha, one_mul, away_eq h0 h1]
+
+/-- The eye moves away and the lamp rests. Light sent at s reaches the eye, at v·t, at the time t with t − s = v·t. -/
+theorem eye_moves {v : ℝ} (h0 : -1 < v) (h1 : v < 1) {arr : ℝ → ℝ} (light : ∀ s, arr s - s = v * arr s) (t : ℝ) :
+    shift id (fun s => s * √(1 - v ^ 2)) arr t = away v := by
+  have b : 0 < 1 - v := by linarith
+  have e : arr = fun s => s / (1 - v) := by
+    funext s; rw [eq_div_iff b.ne']; linarith [light s]
+  have hh : HasDerivAt (fun s : ℝ => s * √(1 - v ^ 2)) (√(1 - v ^ 2)) (arr t) := by
+    simpa using (hasDerivAt_id (arr t)).mul_const (√(1 - v ^ 2))
+  have ha : HasDerivAt arr (1 / (1 - v)) t := by rw [e]; exact (hasDerivAt_id t).div_const _
+  rw [shift_eq (hasDerivAt_id t) hh ha, ← away_eq h0 h1, div_one, mul_one_div]
+  have p : 0 < 1 - v ^ 2 := by nlinarith
+  rw [div_eq_div_iff b.ne' (Real.sqrt_pos.mpr p).ne', Real.mul_self_sqrt p.le]; ring
+
+/-- **Only relative motion counts.** The shift does not say who moves. So it cannot show the truss's own frame. -/
+theorem shift_hides_who_moves {v : ℝ} (h0 : -1 < v) (h1 : v < 1) {arr : ℝ → ℝ}
+    (light : ∀ s, arr s - s = v * arr s) (t t' : ℝ) :
+    shift (fun s => s * √(1 - v ^ 2)) id (fun s => s + v * s) t = shift id (fun s => s * √(1 - v ^ 2)) arr t' := by
+  rw [lamp_moves h0 h1, eye_moves h0 h1 light]
+
+/-- **Away is red, closer is blue.** -/
+theorem away_is_red {v : ℝ} (h0 : -1 < v) (h1 : v < 1) : (1 < away v ↔ 0 < v) ∧ (away v < 1 ↔ v < 0) := by
+  have b : 0 < 1 - v := by linarith
+  have a : 0 < 1 + v := by linarith
+  constructor
+  · rw [away, Real.lt_sqrt zero_le_one, one_pow, one_lt_div b]; constructor <;> intro <;> linarith
+  · rw [away, Real.sqrt_lt' one_pos, one_pow, div_lt_one b]; constructor <;> intro <;> linarith
+
+/-- Coming and going at the same speed undo each other. -/
+theorem there_and_back {v : ℝ} (h0 : -1 < v) (h1 : v < 1) : away v * away (-v) = 1 := by
+  have b : 0 < 1 - v := by linarith
+  have a : 0 < 1 + v := by linarith
+  rw [away, away, ← Real.sqrt_mul (by positivity), sub_neg_eq_add, ← sub_eq_add_neg, div_mul_div_cancel₀ b.ne', div_self a.ne',
+    Real.sqrt_one]
+
+/-- **Speeds add so that shifts multiply.** -/
+theorem speeds_add {v w : ℝ} (v0 : -1 < v) (v1 : v < 1) (w0 : -1 < w) (w1 : w < 1) :
+    away ((v + w) / (1 + v * w)) = away v * away w := by
+  have a : 0 < 1 + v := by linarith
+  have b : 0 < 1 - v := by linarith
+  have c : 0 < 1 + w := by linarith
+  have d : 0 < 1 - w := by linarith
+  have e : 0 < 1 + v * w := by nlinarith [mul_pos a c, mul_pos b d]
+  rw [away, away, away, ← Real.sqrt_mul (by positivity)]
+  congr 1
+  have f : 1 - (v + w) / (1 + v * w) = (1 - v) * (1 - w) / (1 + v * w) := by field_simp; ring
+  have g : 1 + (v + w) / (1 + v * w) = (1 + v) * (1 + w) / (1 + v * w) := by field_simp; ring
+  rw [f, g, div_div_div_cancel_right₀ e.ne', div_mul_div_comm]
+
+/-! ### Gravity -/
+
+/-- **On a truss that stays the same, every node keeps the beat.** Let each tick follow from the two before it by a rule that
+    does not change with time. If the wave repeats after P ticks once, it does so at every node for ever. Light climbing
+    out of a well gains or loses no beats; only the length of a tick differs. -/
+theorem same_beat_everywhere {V A : Type*} (rule : (V → A) → (V → A) → V → A) (u : ℕ → V → A)
+    (wave : ∀ n, u (n + 2) = rule (u (n + 1)) (u n)) (P : ℕ) (h0 : u P = u 0) (h1 : u (P + 1) = u 1) (n : ℕ) :
+    u (n + P) = u n := by
+  have key : ∀ n, u (n + P) = u n ∧ u (n + 1 + P) = u (n + 1) := by
+    intro n
+    induction n with
+    | zero => exact ⟨by rw [zero_add, h0], by rw [zero_add, add_comm, h1]⟩
+    | succ n ih =>
+      refine ⟨ih.2, ?_⟩
+      rw [show n + 1 + 1 + P = (n + P) + 2 by ring, wave, show n + P + 1 = n + 1 + P by ring, ih.1, ih.2, ← wave]
+  exact (key n).1
+
+/-- The same for light rays in smooth space: where nothing changes with time, a ray sent later is the same ray later. -/
+theorem late_copy {c x : ℝ → ℝ} (ray : ∀ t, HasDerivAt x (c (x t)) t) (d t : ℝ) :
+    HasDerivAt (fun s => x (s - d)) (c (x (t - d))) t := by
+  simpa using (ray (t - d)).comp_sub_const t d
+
+/-- **The shift from gravity.** Every crest takes equally long, D, so only the clocks differ: N₁ is how fast the lamp's clock
+    runs and N₂ the eye's. -/
+theorem gravity_shift (N₁ N₂ D t : ℝ) :
+    shift (fun s => s * N₁) (fun s => s * N₂) (fun s => s + D) t = N₂ / N₁ := by
+  have h : ∀ N s : ℝ, HasDerivAt (fun s : ℝ => s * N) N s := fun N s => by simpa using (hasDerivAt_id s).mul_const N
+  have ha : HasDerivAt (fun s => s + D) 1 t := (hasDerivAt_id t).add_const D
+  rw [shift_eq (h N₁ t) (h N₂ _) ha, mul_one]
+
+/-- **Climbing is red, falling is blue.** With the resting clocks of §94: light from potential φ₁ seen at φ₂. -/
+theorem climbing_is_red {φ₁ φ₂ : ℝ} (h1 : -1 < φ₁) (D t : ℝ) :
+    (1 < shift (restingClock φ₁) (restingClock φ₂) (fun s => s + D) t ↔ φ₁ < φ₂) ∧
+      (shift (restingClock φ₁) (restingClock φ₂) (fun s => s + D) t < 1 ↔ φ₂ < φ₁) := by
+  have p : 0 < 1 + φ₁ := by linarith
+  have e : shift (restingClock φ₁) (restingClock φ₂) (fun s => s + D) t = (1 + φ₂) / (1 + φ₁) := gravity_shift _ _ D t
+  rw [e, one_lt_div p, div_lt_one p]
+  constructor <;> constructor <;> intro <;> linarith
+
+/-- In weak gravity the shift is the difference in potential, with an error of second order. -/
+theorem gravity_shift_weak {φ₁ φ₂ : ℝ} (h1 : |φ₁| ≤ 1 / 2) :
+    |(1 + φ₂) / (1 + φ₁) - 1 - (φ₂ - φ₁)| ≤ 2 * |φ₁| * |φ₂ - φ₁| := by
+  have p : 1 / 2 ≤ 1 + φ₁ := by linarith [(abs_le.mp h1).1]
+  have q : 0 < 1 + φ₁ := by linarith
+  rw [show (1 + φ₂) / (1 + φ₁) - 1 - (φ₂ - φ₁) = -(φ₁ * (φ₂ - φ₁)) / (1 + φ₁) by field_simp; ring, abs_div, abs_neg, abs_mul,
+    abs_of_pos q, div_le_iff₀ q]
+  nlinarith [mul_nonneg (abs_nonneg φ₁) (abs_nonneg (φ₂ - φ₁))]
+
+/-- How fast a clock at rest runs at distance r from a hole with horizon at 2m: the square root of the
+    `holeRate` in §107's metric. -/
+noncomputable def holeClock (m r : ℝ) : ℝ := √(SmoothLimit.HolesAndCosmos.holeRate m 0 r)
+
+theorem holeClock_eq (m r : ℝ) : holeClock m r = √(1 - 2 * m / r) := by
+  simp [holeClock, SmoothLimit.HolesAndCosmos.holeRate]
+
+/-- **From the edge of a black hole the redshift has no limit.** Light sent from ever closer to the horizon reaches any fixed
+    eye outside ever redder. -/
+theorem horizon_shift {m R : ℝ} (hm : 0 < m) (hR : 2 * m < R) (D t : ℝ) :
+    Tendsto (fun r => shift (fun s => s * holeClock m r) (fun s => s * holeClock m R) (fun s => s + D) t) (𝓝[>] (2 * m))
+      atTop := by
+  have hR0 : 0 < R := by linarith
+  have top : 0 < holeClock m R := holeClock_eq m R ▸ Real.sqrt_pos.mpr (by rw [sub_pos, div_lt_one hR0]; exact hR)
+  simp only [gravity_shift, div_eq_mul_inv]
+  refine Tendsto.const_mul_atTop top (tendsto_inv_nhdsGT_zero.comp ?_)
+  refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+  · have c : ContinuousAt (holeClock m) (2 * m) := by
+      rw [show holeClock m = fun r => √(1 - 2 * m / r) from funext (holeClock_eq m)]
+      exact (continuousAt_const.sub (continuousAt_const.div continuousAt_id (by simp; exact hm.ne'))).sqrt
+    have z : holeClock m (2 * m) = 0 := by simp [holeClock_eq, div_self (show 2 * m ≠ 0 by positivity)]
+    simpa only [ContinuousAt, z] using c.tendsto.mono_left nhdsWithin_le_nhds
+  · filter_upwards [self_mem_nhdsWithin] with r hr
+    have hr : 2 * m < r := hr
+    exact holeClock_eq m r ▸ Real.sqrt_pos.mpr (by rw [sub_pos, div_lt_one (by linarith)]; exact hr)
+
+/-- Up a tower of 22.5 metres light reddens by gh/c², about 2.5 parts in 10¹⁵. Pound and Rebka measured this in 1960. -/
+theorem tower_shift : 2.45e-15 < 9.80665 * 22.5 / SI.c ^ 2 ∧ 9.80665 * 22.5 / SI.c ^ 2 < 2.46e-15 := by
+  constructor <;> norm_num [SI]
+
+/-! ### Stretching space -/
+
+/-- **The shift from stretching.** Space grows as a(t) during the time S. Each crest sets out at s and runs at the speed of
+    light, a·x' = 1, over the same number χ of stretching struts. Then the shift is the growth on the way:
+    1 + z = a(arrival)/a(departure). Nothing is assumed about how arrival times change. -/
+theorem stretch_shift {a : ℝ → ℝ} {S : Set ℝ} (So : IsOpen S) (Sc : Convex ℝ S) (ca : ContinuousOn a S) (pa : ∀ s ∈ S, 0 < a s)
+    {arr : ℝ → ℝ} {χ t : ℝ} (ht : t ∈ S) (hS : ∀ s ∈ S, arr s ∈ S) (x : ℝ → ℝ → ℝ)
+    (light : ∀ s ∈ S, ∀ r ∈ S, HasDerivAt (x s) (1 / a r) r) (start : ∀ s ∈ S, x s s = 0) (stop : ∀ s ∈ S, x s (arr s) = χ) :
+    shift id id arr t = a (arr t) / a t := by
+  set F := x t
+  have dF : ∀ r ∈ S, HasDerivAt F (1 / a r) r := light t ht
+  -- two rays differ by a constant
+  have same : ∀ s ∈ S, F (arr s) = F s + χ := by
+    intro s hs
+    have k : ∀ r ∈ S, HasDerivWithinAt (fun r => F r - x s r) 0 S r := fun r hr => by
+      simpa using ((dF r hr).fun_sub (light s hs r hr)).hasDerivWithinAt
+    have := Sc.is_const_of_fderivWithin_eq_zero (𝕜 := ℝ) (f := fun r => F r - x s r)
+      (fun r hr => (k r hr).differentiableWithinAt)
+      (fun r hr => by
+        have := (k r hr).hasFDerivWithinAt.fderivWithin (So.uniqueDiffWithinAt hr)
+        rw [this]; ext; simp) (hS s hs) hs
+    simp only [start s hs, stop s hs] at this
+    linarith
+  have inj : Set.InjOn F S := by
+    refine (strictMonoOn_of_deriv_pos Sc (fun r hr => (dF r hr).continuousAt.continuousWithinAt) ?_).injOn
+    intro r hr
+    have hr := interior_subset hr
+    rw [(dF r hr).deriv]; exact one_div_pos.mpr (pa r hr)
+  have h1 := hS t ht
+  have p0 := pa _ ht
+  have p1 := pa _ h1
+  have st : HasStrictDerivAt F (1 / a (arr t)) (arr t) := by
+    refine hasStrictDerivAt_of_hasDerivAt_of_continuousAt (f' := fun r => 1 / a r) ?_ ?_
+    · filter_upwards [So.mem_nhds h1] with r hr using dF r hr
+    · exact continuousAt_const.div (ca.continuousAt (So.mem_nhds h1)) p1.ne'
+  have n0 : 1 / a (arr t) ≠ 0 := (one_div_pos.mpr p1).ne'
+  set g := st.localInverse F _ _ n0
+  have dg : HasDerivAt g (1 / a (arr t))⁻¹ (F (arr t)) := (st.to_localInverse n0).hasDerivAt
+  have right : ∀ᶠ y in 𝓝 (F (arr t)), F (g y) = y := (st.hasStrictFDerivAt_equiv n0).eventually_right_inverse
+  have g0 : g (F (arr t)) = arr t := (st.hasStrictFDerivAt_equiv n0).localInverse_apply_image
+  have inS : ∀ᶠ y in 𝓝 (F (arr t)), g y ∈ S := dg.continuousAt.eventually (by rw [g0]; exact So.mem_nhds h1)
+  have go : Tendsto (fun s => F s + χ) (𝓝 t) (𝓝 (F (arr t))) := by
+    rw [same t ht]; exact (dF t ht).continuousAt.tendsto.add_const χ
+  have e : arr =ᶠ[𝓝 t] fun s => g (F s + χ) := by
+    filter_upwards [So.mem_nhds ht, go.eventually right, go.eventually inS] with s hs h h'
+    exact inj (hS s hs) h' (by rw [same s hs, h])
+  have da : HasDerivAt arr ((1 / a (arr t))⁻¹ * (1 / a t)) t := by
+    refine HasDerivAt.congr_of_eventuallyEq ?_ e
+    refine HasDerivAt.comp t (h₂ := g) (h := fun s => F s + χ) ?_ ((dF t ht).add_const χ)
+    rw [← same t ht]; exact dg
+  rw [shift_eq (hasDerivAt_id t) (hasDerivAt_id _) da]
+  field_simp
+
+/-- **Growing space reddens, shrinking space turns light blue.** -/
+theorem stretching_is_red {a₀ a₁ : ℝ} (h : 0 < a₀) : (1 < a₁ / a₀ ↔ a₀ < a₁) ∧ (a₁ / a₀ < 1 ↔ a₁ < a₀) :=
+  ⟨one_lt_div h, div_lt_one h⟩
+
+/-- **Light can be sent too late.** In space that grows as e^(Ht), a crest sent at s covers e^(−Hs)/H struts at most, however
+    long it runs. Past that distance its redshift has no meaning: it never arrives. -/
+theorem never_arrives {H : ℝ} (hH : 0 < H) {x : ℝ → ℝ} {s : ℝ}
+    (light : ∀ r, HasDerivAt x (1 / Real.exp (H * r)) r) (start : x s = 0) (r : ℝ) : x r < Real.exp (-(H * s)) / H := by
+  have k : ∀ r, HasDerivAt (fun r => x r + Real.exp (-(H * r)) / H) 0 r := fun r => by
+    have h := (((hasDerivAt_id r).const_mul H).fun_neg.exp).div_const H
+    have e : 1 / Real.exp (H * r) + Real.exp (-(H * id r)) * -(H * 1) / H = 0 := by
+      rw [one_div, ← Real.exp_neg, id, mul_one, mul_neg, neg_div, mul_div_cancel_right₀ _ hH.ne', add_neg_cancel]
+    exact e ▸ (light r).fun_add h
+  have := is_const_of_deriv_eq_zero (fun r => (k r).differentiableAt) (fun r => (k r).deriv) r s
+  simp only [start, zero_add] at this
+  have : 0 < Real.exp (-(H * r)) / H := by positivity
+  linarith
+
+/-! ### All three together -/
+
+/-- **All three at once.** A lamp moving away at v, in a well at φ, far off in growing space: each factor is above 1, and so
+    is the product, which is the whole shift when the light is passed on between stations (`shifts_multiply`). -/
+theorem all_three {v φ a₀ a₁ : ℝ} (v0 : 0 < v) (v1 : v < 1) (p0 : -1 < φ) (p1 : φ < 0) (h0 : 0 < a₀) (h1 : a₀ < a₁) :
+    1 < away v * (1 / (1 + φ)) * (a₁ / a₀) := by
+  have A := ((away_is_red (by linarith) v1).1).mpr v0
+  have B : 1 < 1 / (1 + φ) := by rw [one_lt_div (by linarith)]; linarith
+  have C := (one_lt_div h0).mpr h1
+  exact one_lt_mul_of_lt_of_le (one_lt_mul_of_lt_of_le A B.le) C.le
+
+end Shifts
 
 /-! ## Axiom audit -/
 
@@ -15102,5 +23869,476 @@ end HeavyPairs
 #print axioms HeavyPairs.pair_cost_doubles
 #print axioms HeavyPairs.pair_energy
 #print axioms HeavyPairs.limit_bounds_struts
+#print axioms SmoothLimit.FallingFrames.slope_add
+#print axioms SmoothLimit.FallingFrames.slope_mul
+#print axioms SmoothLimit.FallingFrames.slope_sum
+#print axioms SmoothLimit.FallingFrames.slope_const
+#print axioms SmoothLimit.FallingFrames.slope_coord
+#print axioms SmoothLimit.FallingFrames.slope_near
+#print axioms SmoothLimit.FallingFrames.slope_smooth
+#print axioms SmoothLimit.FallingFrames.slope_comm
+#print axioms SmoothLimit.FallingFrames.slope_comp
+#print axioms SmoothLimit.FallingFrames.push_smooth
+#print axioms SmoothLimit.FallingFrames.seen_smooth
+#print axioms SmoothLimit.FallingFrames.seen_symm
+#print axioms SmoothLimit.FallingFrames.seen_matrix
+#print axioms SmoothLimit.FallingFrames.christoffel_symm
+#print axioms SmoothLimit.FallingFrames.slope_lowered
+#print axioms SmoothLimit.FallingFrames.slope_seen
+#print axioms SmoothLimit.FallingFrames.push_comm
+#print axioms SmoothLimit.FallingFrames.lowered_seen
+#print axioms SmoothLimit.FallingFrames.inverse_seen
+#print axioms SmoothLimit.FallingFrames.raise_index
+#print axioms SmoothLimit.FallingFrames.christoffel_seen
+#print axioms SmoothLimit.FallingFrames.fallMap_smooth
+#print axioms SmoothLimit.FallingFrames.fallMap_zero
+#print axioms SmoothLimit.FallingFrames.push_fallMap
+#print axioms SmoothLimit.FallingFrames.pushM_fallMap
+#print axioms SmoothLimit.FallingFrames.fallMap_deriv
+#print axioms SmoothLimit.FallingFrames.push2_fallMap
+#print axioms SmoothLimit.FallingFrames.seen_level
+#print axioms SmoothLimit.FallingFrames.falling_frame_exists
+#print axioms SmoothLimit.FallingFrames.straighten
+#print axioms SmoothLimit.FallingFrames.det_smooth
+#print axioms SmoothLimit.FallingFrames.christoffel_diff
+#print axioms SmoothLimit.FallingFrames.ricci_loop
+#print axioms SmoothLimit.FallingFrames.turn_seen
+#print axioms SmoothLimit.FallingFrames.christoffel_seen_slope
+#print axioms SmoothLimit.FallingFrames.dcarryM_apply
+#print axioms SmoothLimit.FallingFrames.carryM_apply
+#print axioms SmoothLimit.FallingFrames.dturn_seen
+#print axioms SmoothLimit.FallingFrames.loop_algebra
+#print axioms SmoothLimit.FallingFrames.loop_seen
+#print axioms SmoothLimit.FallingFrames.ricci_seen
+#print axioms SmoothLimit.FallingFrames.contract_trace
+#print axioms SmoothLimit.FallingFrames.einstein_seen
+#print axioms SmoothLimit.FallingFrames.truss_counts_everywhere
+#print axioms SmoothLimit.FallingFrames.relabel_inj
+#print axioms SmoothLimit.FallingFrames.full_einstein_any_frame
+#print axioms SmoothLimit.FallingFrames.full_einstein_everywhere
+#print axioms SpacetimeGravity.FlatSpace.inside_iff
+#print axioms SpacetimeGravity.FlatSpace.within_iff
+#print axioms SpacetimeGravity.FlatSpace.side_swap
+#print axioms SpacetimeGravity.FlatSpace.meet_swap
+#print axioms SpacetimeGravity.FlatSpace.inside_swap
+#print axioms SpacetimeGravity.FlatSpace.within_swap
+#print axioms SpacetimeGravity.FlatSpace.OnceRound.oriented
+#print axioms SpacetimeGravity.FlatSpace.has_angle
+#print axioms SpacetimeGravity.FlatSpace.turn_is_angle
+#print axioms SpacetimeGravity.FlatSpace.turns_close_in_order
+#print axioms SpacetimeGravity.FlatSpace.corner_covers
+#print axioms SpacetimeGravity.FlatSpace.turns_close
+#print axioms SpacetimeGravity.FlatSpace.next_corner
+#print axioms SpacetimeGravity.FlatSpace.same_end
+#print axioms SpacetimeGravity.FlatSpace.boosts_close_around
+#print axioms SpacetimeGravity.FlatSpace.form_symm
+#print axioms SpacetimeGravity.FlatSpace.form_add
+#print axioms SpacetimeGravity.FlatSpace.form_sub
+#print axioms SpacetimeGravity.FlatSpace.form_smul
+#print axioms SpacetimeGravity.FlatSpace.form_sum
+#print axioms SpacetimeGravity.FlatSpace.form_gap
+#print axioms SpacetimeGravity.FlatSpace.table_weights
+#print axioms SpacetimeGravity.FlatSpace.weigh_bijective
+#print axioms SpacetimeGravity.FlatSpace.wall_from_normal
+#print axioms SpacetimeGravity.FlatSpace.shadow_plane
+#print axioms SpacetimeGravity.FlatSpace.shadow_weights
+#print axioms SpacetimeGravity.FlatSpace.EndOn.sum
+#print axioms SpacetimeGravity.FlatSpace.reach
+#print axioms SpacetimeGravity.FlatSpace.shadows_thick
+#print axioms SpacetimeGravity.FlatSpace.wall_shadow
+#print axioms SpacetimeGravity.FlatSpace.walls_shadow
+#print axioms SpacetimeGravity.FlatSpace.turn_scale
+#print axioms SpacetimeGravity.FlatSpace.turn_walls
+#print axioms SpacetimeGravity.FlatSpace.det_of_room
+#print axioms SpacetimeGravity.FlatSpace.angle_is_turn
+#print axioms SpacetimeGravity.FlatSpace.flat_gap
+#print axioms SpacetimeGravity.FlatSpace.weights_inside
+#print axioms SpacetimeGravity.FlatSpace.two_over
+#print axioms SpacetimeGravity.FlatSpace.tri_mem
+#print axioms SpacetimeGravity.FlatSpace.tri_has
+#print axioms SpacetimeGravity.FlatSpace.tri_sub
+#print axioms SpacetimeGravity.FlatSpace.angles_around
+#print axioms SpacetimeGravity.FlatSpace.shadows_go_round
+#print axioms SpacetimeGravity.FlatSpace.square_to_three
+#print axioms SpacetimeGravity.FlatSpace.square_to_time
+#print axioms SpacetimeGravity.FlatSpace.form_smul_both
+#print axioms SpacetimeGravity.FlatSpace.unit_of
+#print axioms SpacetimeGravity.FlatSpace.plane_in_space
+#print axioms SpacetimeGravity.FlatSpace.plane_with_time
+#print axioms SpacetimeGravity.FlatSpace.area_edges
+#print axioms SpacetimeGravity.FlatSpace.flat_truss_has_no_curvature
+#print axioms SpacetimeGravity.FlatSpace.noTime_pos
+#print axioms SpacetimeGravity.FlatSpace.flat_sq
+#print axioms SpacetimeGravity.FlatSpace.angle_is_ordinary_turn
+#print axioms SpacetimeGravity.FlatSpace.det_of_solid
+#print axioms SpacetimeGravity.FlatSpace.turn_walls98
+#print axioms SpacetimeGravity.FlatSpace.ordinary_angle_is_turn
+#print axioms SpacetimeGravity.FlatSpace.flat_space_has_no_curvature
+#print axioms SpacetimeGravity.FlatSpace.ring_det
+#print axioms SpacetimeGravity.FlatSpace.ring_walls
+#print axioms SpacetimeGravity.FlatSpace.ring_det98
+#print axioms SpacetimeGravity.FlatSpace.ring_walls98
+#print axioms SpacetimeGravity.FlatSpace.ring_minors
+#print axioms SpacetimeGravity.FlatSpace.ring_real
+#print axioms SpacetimeGravity.FlatSpace.ring_placed
+#print axioms SpacetimeGravity.FlatSpace.ring_real98
+#print axioms SpacetimeGravity.FlatSpace.strictly_inside
+#print axioms SpacetimeGravity.FlatSpace.ring_surrounds
+#print axioms SpacetimeGravity.FlatSpace.flat_ring
+#print axioms SpacetimeGravity.FlatSpace.flat_ring98
+#print axioms SpacetimeGravity.FlatSpace.flat_ring_kinds
+#print axioms NearFlat.one_strut
+#print axioms NearFlat.slope
+#print axioms NearFlat.area_slope
+#print axioms NearFlat.missing_slope
+#print axioms NearFlat.slope_sum
+#print axioms NearFlat.slope_smooth
+#print axioms NearFlat.dArea_smooth
+#print axioms NearFlat.dmissing_smooth
+#print axioms NearFlat.near_flat_law
+#print axioms NearFlat.linear_symm
+#print axioms NearFlat.linear_is_hessian
+#print axioms NearFlat.unfelt_is_conserved
+#print axioms NearFlat.det_twice
+#print axioms NearFlat.table_twice
+#print axioms NearFlat.wall_twice
+#print axioms NearFlat.turn_twice
+#print axioms NearFlat.gap_twice
+#print axioms NearFlat.area16_twice
+#print axioms NearFlat.spacetime_smooth
+#print axioms NearFlat.sq_twice
+#print axioms NearFlat.euclidean_smooth
+#print axioms NearFlat.near_flat_law_in_time
+#print axioms NearFlat.near_flat_law_euclidean
+#print axioms NearFlat.turn_scale
+#print axioms NearFlat.round_boosts
+#print axioms NearFlat.round_angles
+#print axioms NearFlat.vol_across
+#print axioms NearFlat.vol_swap
+#print axioms NearFlat.vol_flat
+#print axioms NearFlat.across_mix
+#print axioms NearFlat.reach
+#print axioms NearFlat.wall_column
+#print axioms NearFlat.five_places
+#print axioms NearFlat.Spots.all
+#print axioms NearFlat.Spots.sum
+#print axioms NearFlat.unit_direction
+#print axioms NearFlat.flat_column
+#print axioms NearFlat.co_scale
+#print axioms NearFlat.sizes_out
+#print axioms NearFlat.table_size
+#print axioms NearFlat.flat_angle
+#print axioms NearFlat.Layout.move_zero
+#print axioms NearFlat.Layout.self
+#print axioms NearFlat.same_triangle
+#print axioms NearFlat.angle_symm
+#print axioms NearFlat.missing_round
+#print axioms NearFlat.layout_block
+#print axioms NearFlat.ring_angle
+#print axioms NearFlat.flat_round
+#print axioms NearFlat.struts_move
+#print axioms NearFlat.size_move
+#print axioms NearFlat.moving_nodes_invisible
+#print axioms NearFlat.moved_flat_solves
+#print axioms NearFlat.push_moves
+#print axioms NearFlat.push_unfelt
+#print axioms NearFlat.linear_symm_in_time
+#print axioms NearFlat.linear_invisible
+#print axioms NearFlat.push_at_node
+#print axioms NearFlat.balance_at_every_node
+#print axioms NearFlat.source_balances
+#print axioms NearFlat.cubic_zero
+#print axioms NearFlat.Table.Fair.closed
+#print axioms NearFlat.Table.Closed.trade
+#print axioms NearFlat.Table.Closed.trade'
+#print axioms NearFlat.Table.Closed.gather
+#print axioms NearFlat.Table.Closed.triple
+#print axioms NearFlat.Table.Closed.zero
+#print axioms NearFlat.Table.Closed.sub
+#print axioms NearFlat.ten_numbers_decide
+#print axioms NearFlat.eta_symm
+#print axioms NearFlat.einsteinTable_cost
+#print axioms NearFlat.einsteinTable_fair
+#print axioms NearFlat.einstein_from_ten
+#print axioms NearFlat.order_12
+#print axioms NearFlat.order_13
+#print axioms NearFlat.bent_closed
+#print axioms NearFlat.Table.Closed.fair
+#print axioms NearFlat.bent_entries
+#print axioms NearFlat.background_forced
+#print axioms NearFlat.background_is_open
+#print axioms SmoothLimit.HolesAndCosmos.near_diff
+#print axioms SmoothLimit.HolesAndCosmos.slope_diff
+#print axioms SmoothLimit.HolesAndCosmos.slope_slope
+#print axioms SmoothLimit.HolesAndCosmos.slope_congr
+#print axioms SmoothLimit.HolesAndCosmos.inverse_at
+#print axioms SmoothLimit.HolesAndCosmos.det_ne
+#print axioms SmoothLimit.HolesAndCosmos.inverse_slope
+#print axioms SmoothLimit.HolesAndCosmos.ricci_at
+#print axioms SmoothLimit.HolesAndCosmos.einstein_at
+#print axioms SmoothLimit.HolesAndCosmos.slope_one
+#print axioms SmoothLimit.HolesAndCosmos.contDiff_one
+#print axioms SmoothLimit.HolesAndCosmos.d2_one
+#print axioms SmoothLimit.HolesAndCosmos.slope_mul
+#print axioms SmoothLimit.HolesAndCosmos.d2_mul
+#print axioms SmoothLimit.HolesAndCosmos.d2_comm
+#print axioms SmoothLimit.HolesAndCosmos.slope_neg
+#print axioms SmoothLimit.HolesAndCosmos.d2_neg
+#print axioms SmoothLimit.HolesAndCosmos.slope_const
+#print axioms SmoothLimit.HolesAndCosmos.d2_const
+#print axioms SmoothLimit.HolesAndCosmos.diagonal_slope
+#print axioms SmoothLimit.HolesAndCosmos.diagonal_d2
+#print axioms SmoothLimit.HolesAndCosmos.diagonal_smooth
+#print axioms SmoothLimit.HolesAndCosmos.diagonal_inverse
+#print axioms SmoothLimit.HolesAndCosmos.ricci_diagonal
+#print axioms SmoothLimit.HolesAndCosmos.einstein_diagonal
+#print axioms SmoothLimit.HolesAndCosmos.expanding_ricci
+#print axioms SmoothLimit.HolesAndCosmos.expanding_einstein
+#print axioms SmoothLimit.HolesAndCosmos.Round.d2_zero
+#print axioms SmoothLimit.HolesAndCosmos.sq_smooth
+#print axioms SmoothLimit.HolesAndCosmos.sin_smooth
+#print axioms SmoothLimit.HolesAndCosmos.sq_slope
+#print axioms SmoothLimit.HolesAndCosmos.sq_d2
+#print axioms SmoothLimit.HolesAndCosmos.sin_sq_deriv
+#print axioms SmoothLimit.HolesAndCosmos.sin_slope
+#print axioms SmoothLimit.HolesAndCosmos.sin_d2
+#print axioms SmoothLimit.HolesAndCosmos.cap_slope
+#print axioms SmoothLimit.HolesAndCosmos.cap_d2
+#print axioms SmoothLimit.HolesAndCosmos.round_bend
+#print axioms SmoothLimit.HolesAndCosmos.round_arith
+#print axioms SmoothLimit.HolesAndCosmos.spherical_ne
+#print axioms SmoothLimit.HolesAndCosmos.spherical_ricci
+#print axioms SmoothLimit.HolesAndCosmos.spherical_einstein
+#print axioms SmoothLimit.HolesAndCosmos.friedmann_iff_einstein
+#print axioms SmoothLimit.HolesAndCosmos.fluid_thins
+#print axioms SmoothLimit.HolesAndCosmos.scaled_neg
+#print axioms SmoothLimit.HolesAndCosmos.speeds_up_iff
+#print axioms SmoothLimit.HolesAndCosmos.speeds_up_w
+#print axioms SmoothLimit.HolesAndCosmos.fluid_dilutes
+#print axioms SmoothLimit.HolesAndCosmos.powerlaw_universe
+#print axioms SmoothLimit.HolesAndCosmos.growth_exponent
+#print axioms SmoothLimit.HolesAndCosmos.deSitter_einstein
+#print axioms SmoothLimit.HolesAndCosmos.round_one
+#print axioms SmoothLimit.HolesAndCosmos.still_apply
+#print axioms SmoothLimit.HolesAndCosmos.still_einstein
+#print axioms SmoothLimit.HolesAndCosmos.holeRate_deriv
+#print axioms SmoothLimit.HolesAndCosmos.holeRate_deriv2
+#print axioms SmoothLimit.HolesAndCosmos.holeRate_smooth
+#print axioms SmoothLimit.HolesAndCosmos.black_hole
+#print axioms SmoothLimit.HolesAndCosmos.schwarzschild_vacuum
+#print axioms SmoothLimit.HolesAndCosmos.falling_bend
+#print axioms SmoothLimit.HolesAndCosmos.falling_arith
+#print axioms SmoothLimit.HolesAndCosmos.falling_inverse
+#print axioms SmoothLimit.HolesAndCosmos.falling_smooth
+#print axioms SmoothLimit.HolesAndCosmos.falling_slope
+#print axioms SmoothLimit.HolesAndCosmos.falling_d2
+#print axioms SmoothLimit.HolesAndCosmos.falling_einstein
+#print axioms SmoothLimit.HolesAndCosmos.black_hole_falling
+#print axioms SmoothLimit.HolesAndCosmos.horizon_is_ordinary
+#print axioms SmoothLimit.HolesAndCosmos.hole_horizon
+#print axioms SmoothLimit.HolesAndCosmos.still_forced
+#print axioms SmoothLimit.HolesAndCosmos.lift_smooth
+#print axioms SmoothLimit.HolesAndCosmos.lift_slope
+#print axioms SmoothLimit.HolesAndCosmos.lift_round
+#print axioms SmoothLimit.HolesAndCosmos.birkhoff
+#print axioms SmoothLimit.HolesAndCosmos.still_christoffel
+#print axioms SmoothLimit.HolesAndCosmos.hole_mul
+#print axioms SmoothLimit.HolesAndCosmos.hole_ne
+#print axioms SmoothLimit.HolesAndCosmos.planar_falls
+#print axioms SmoothLimit.HolesAndCosmos.planar_pace
+#print axioms SmoothLimit.HolesAndCosmos.fall_keeps
+#print axioms SmoothLimit.HolesAndCosmos.orbitV_derived
+#print axioms SmoothLimit.HolesAndCosmos.photonV_derived
+#print axioms SmoothLimit.HolesAndCosmos.circle_falls
+#print axioms SmoothLimit.HolesAndCosmos.light_circles
+#print axioms SmoothLimit.HolesAndCosmos.matter_circles
+#print axioms Histories.StationaryCounts.arrow_add
+#print axioms Histories.StationaryCounts.arrow_ne
+#print axioms Histories.StationaryCounts.arrow_cont
+#print axioms Histories.StationaryCounts.tamed_le
+#print axioms Histories.StationaryCounts.cont_of
+#print axioms Histories.StationaryCounts.weight_off
+#print axioms Histories.StationaryCounts.tamed_cont
+#print axioms Histories.StationaryCounts.sum_tamed
+#print axioms Histories.StationaryCounts.parabola
+#print axioms Histories.StationaryCounts.phase_core
+#print axioms Histories.StationaryCounts.bell_pos
+#print axioms Histories.StationaryCounts.square_done
+#print axioms Histories.StationaryCounts.bell_sum_exact
+#print axioms Histories.StationaryCounts.bell_beats
+#print axioms Histories.StationaryCounts.bell_slope
+#print axioms Histories.StationaryCounts.bell_phase
+#print axioms Histories.StationaryCounts.model_eq
+#print axioms Histories.StationaryCounts.model_norm
+#print axioms Histories.StationaryCounts.model_ne
+#print axioms Histories.StationaryCounts.size_of
+#print axioms Histories.StationaryCounts.stationary_counts
+#print axioms Histories.StationaryCounts.ratio_settles
+#print axioms Histories.StationaryCounts.total_ne
+#print axioms Histories.StationaryCounts.fades
+#print axioms Histories.StationaryCounts.bell_total_ne
+#print axioms Histories.StationaryCounts.average_settles
+#print axioms Histories.StationaryCounts.average_history
+#print axioms Histories.StationaryCounts.average_spread
+#print axioms Histories.StationaryCounts.average_law
+#print axioms Histories.StationaryCounts.stationary_phase
+#print axioms Histories.StationaryCounts.stationary_phase_size
+#print axioms Histories.StationaryCounts.general_average_settles
+#print axioms Histories.StationaryCounts.general_total_ne
+#print axioms Histories.StationaryCounts.general_average_law
+#print axioms Histories.StationaryCounts.others_fade
+#print axioms Histories.StationaryCounts.others_fade_bell
+#print axioms Histories.StationaryCounts.stationary_phase_smooth
+#print axioms Histories.StationaryCounts.tent_cont
+#print axioms Histories.StationaryCounts.tent_norm
+#print axioms Histories.StationaryCounts.tent_integrable
+#print axioms Histories.StationaryCounts.tent_fourier
+#print axioms Histories.StationaryCounts.swap_sum
+#print axioms Histories.StationaryCounts.tent_limit
+#print axioms Histories.StationaryCounts.root_model
+#print axioms Histories.StationaryCounts.root_cont
+#print axioms Histories.StationaryCounts.root_limit
+#print axioms Histories.StationaryCounts.many_exact
+#print axioms Histories.StationaryCounts.many_diagonal
+#print axioms Histories.StationaryCounts.eigen_ne
+#print axioms Histories.StationaryCounts.manyModel_ne
+#print axioms Histories.StationaryCounts.manyModel_norm
+#print axioms Histories.StationaryCounts.many_struts
+#print axioms Histories.StationaryCounts.window
+#print axioms Histories.StationaryCounts.smooth_window
+#print axioms Histories.StationaryCounts.slopeX_smooth
+#print axioms Histories.StationaryCounts.slopeX_has
+#print axioms Histories.StationaryCounts.chord_smooth
+#print axioms Histories.StationaryCounts.chord_cont
+#print axioms Histories.StationaryCounts.chord_apply
+#print axioms Histories.StationaryCounts.chord_eq
+#print axioms Histories.StationaryCounts.chord_zero
+#print axioms Histories.StationaryCounts.spread_smooth
+#print axioms Histories.StationaryCounts.parts_many
+#print axioms Histories.StationaryCounts.free_open
+#print axioms Histories.StationaryCounts.chord_symm
+#print axioms Histories.StationaryCounts.undo_smooth
+#print axioms Histories.StationaryCounts.field_slope
+#print axioms Histories.StationaryCounts.field_smooth
+#print axioms Histories.StationaryCounts.field_off
+#print axioms Histories.StationaryCounts.spread_amp
+#print axioms Histories.StationaryCounts.slice_cs
+#print axioms Histories.StationaryCounts.field_parts
+#print axioms Histories.StationaryCounts.gain
+#print axioms Histories.StationaryCounts.reduce
+#print axioms Histories.StationaryCounts.one_bound
+#print axioms Histories.StationaryCounts.total_bound
+#print axioms Histories.StationaryCounts.controlled
+#print axioms Histories.StationaryCounts.slopeS_smooth
+#print axioms Histories.StationaryCounts.slopeS_has
+#print axioms Histories.StationaryCounts.slopeS_amp
+#print axioms Histories.StationaryCounts.total_moves
+#print axioms Histories.StationaryCounts.chord_flat
+#print axioms Histories.StationaryCounts.same_size
+#print axioms Histories.StationaryCounts.bend_inner
+#print axioms Histories.StationaryCounts.bend_symm
+#print axioms Histories.StationaryCounts.far_tiny
+#print axioms Histories.StationaryCounts.total_integrable
+#print axioms Histories.StationaryCounts.parabola_slopes
+#print axioms Histories.StationaryCounts.many_phase_zero
+#print axioms Histories.StationaryCounts.manyModel_same
+#print axioms Histories.StationaryCounts.many_phase
+#print axioms Histories.StationaryCounts.many_size
+#print axioms Histories.StationaryCounts.many_total_ne
+#print axioms Histories.StationaryCounts.many_average_settles
+#print axioms Histories.StationaryCounts.many_average_law
+#print axioms Histories.StationaryCounts.many_others_fade
+#print axioms HandsCancel.sign_near_crossing
+#print axioms HandsCancel.same_sign
+#print axioms HandsCancel.crossing_sum
+#print axioms HandsCancel.finitely_many_species
+#print axioms HandsCancel.slope_signs_cancel
+#print axioms HandsCancel.sum_sign_eq
+#print axioms HandsCancel.right_movers_eq_left_movers
+#print axioms HandsCancel.opposite_partner
+#print axioms HandsCancel.another_species
+#print axioms HandsCancel.lineHop_wave
+#print axioms HandsCancel.ruleFactor_real
+#print axioms HandsCancel.norm_wave_term
+#print axioms HandsCancel.ruleEnergy_continuous
+#print axioms HandsCancel.ruleEnergy_periodic
+#print axioms HandsCancel.ruleEnergy_contDiff
+#print axioms HandsCancel.rule_movers_balance
+#print axioms HandsCancel.rule_partner
+#print axioms HandsCancel.slac_eq
+#print axioms HandsCancel.slac_one_species
+#print axioms HandsCancel.slac_not_continuous
+#print axioms HandsCancel.slac_needs_long_reach
+#print axioms HandsCancel.slacWeight_eq
+#print axioms HandsCancel.slacWeight_not_summable
+#print axioms HandsCancel.repeat_is_needed
+#print axioms HandsCancel.slope_is_needed
+#print axioms HandsCancel.hands_separate
+#print axioms HandsCancel.wilson_way_out
+#print axioms HandsCancel.modified_hand
+#print axioms HandsCancel.one_add_unitary
+#print axioms HandsCancel.gapMass_cases
+#print axioms HandsCancel.gapSize_pos
+#print axioms HandsCancel.gapSize_sq
+#print axioms HandsCancel.plainRule_sq
+#print axioms HandsCancel.turn_star
+#print axioms HandsCancel.turn_unitary
+#print axioms HandsCancel.turnRule_relation
+#print axioms HandsCancel.hand_conj
+#print axioms HandsCancel.turnRule_hand
+#print axioms HandsCancel.turnRule_size
+#print axioms HandsCancel.turnRule_one_species
+#print axioms HandsCancel.turnRule_continuous
+#print axioms HandsCancel.turnRule_slope
+#print axioms HandsCancel.modified_hand_way_out
+#print axioms HandsCancel.gammaFour_works
+#print axioms HandsCancel.axis_hands_cancel
+#print axioms HandsCancel.axis_species_count
+#print axioms HandsCancel.sum_steps
+#print axioms HandsCancel.det_steps
+#print axioms HandsCancel.testFlow_differentiable
+#print axioms HandsCancel.testFlow_out
+#print axioms HandsCancel.fderiv_repeat
+#print axioms HandsCancel.period_total_zero
+#print axioms HandsCancel.exists_test
+#print axioms HandsCancel.good_patch
+#print axioms HandsCancel.box_hands_cancel
+#print axioms HandsCancel.repeat_all
+#print axioms HandsCancel.finitely_many_points
+#print axioms HandsCancel.hands_cancel
+#print axioms HandsCancel.right_handed_eq_left_handed
+#print axioms HandsCancel.opposite_hand
+#print axioms HandsCancel.bands_meet_iff
+#print axioms HandsCancel.two_band_no_go
+#print axioms HandsCancel.reachRule_no_go
+#print axioms HandsCancel.axis_rule_det
+#print axioms HandsCancel.plain_rule_qualifies
+#print axioms Shifts.shift_eq
+#print axioms Shifts.shift_is_ratio
+#print axioms Shifts.shifts_multiply
+#print axioms Shifts.motion_shift
+#print axioms Shifts.sideways_is_red
+#print axioms Shifts.arrival_rate
+#print axioms Shifts.doppler
+#print axioms Shifts.together_no_shift
+#print axioms Shifts.away_eq
+#print axioms Shifts.lamp_moves
+#print axioms Shifts.eye_moves
+#print axioms Shifts.shift_hides_who_moves
+#print axioms Shifts.away_is_red
+#print axioms Shifts.there_and_back
+#print axioms Shifts.speeds_add
+#print axioms Shifts.same_beat_everywhere
+#print axioms Shifts.late_copy
+#print axioms Shifts.gravity_shift
+#print axioms Shifts.climbing_is_red
+#print axioms Shifts.gravity_shift_weak
+#print axioms Shifts.holeClock_eq
+#print axioms Shifts.horizon_shift
+#print axioms Shifts.tower_shift
+#print axioms Shifts.stretch_shift
+#print axioms Shifts.stretching_is_red
+#print axioms Shifts.never_arrives
+#print axioms Shifts.all_three
 
 end QTS

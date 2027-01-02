@@ -23,8 +23,7 @@ namespace QTS
 What is assumed. No wall or triangle lies exactly along light. A block has one direction of time: `room` < 0 alone would
 also allow three, and `spatial` rules out every such block with an angle in it. Every triangle is compared with flat
 spacetime, so the truss has no edge. Around a triangle in space, `missing` does not count how many light cones meet.
-That angles around a triangle that contains time add up to a full turn in flat spacetime is the usual geometry of the
-plane, used to define `whole` and not proved here. Stationary action and G are assumed as before. -/
+That flat spacetime has nothing missing, so that `whole` is the right comparison, is proved in §105. Stationary action and G are assumed as before. -/
 
 namespace SpacetimeGravity
 open FullGravity

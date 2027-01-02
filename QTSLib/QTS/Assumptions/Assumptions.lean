@@ -41,8 +41,7 @@ What the theorems rest on, in groups.
 
 **3. Taken from established physics, not derived from the truss.**
 * The Regge–Newton bridge (`ReggeNewtonBridge`) from weak-field GR. It can always be met by choice of
-  curvature (`bridge_exists`, §83), so its content is the meaning given to curvature. The lapse in §37; the
-  Schwarzschild effective potentials (`photonV`, `orbitV`, §47); light deflection, Hawking
+  curvature (`bridge_exists`, §83), so its content is the meaning given to curvature. The lapse in §37; light deflection, Hawking
   evaporation and gravitational-wave loss rates (§51); Schwarzschild's interior solution (§54).
 * Morris–Thorne / Ford–Roman scaling (`ThroatBounds`), with O(1) factors explicit.
 * Uniform background and linear gravity in the Jeans analysis (`jeansSq`, §50).
@@ -54,8 +53,9 @@ What the theorems rest on, in groups.
   a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
   say which waves could keep pace with a ship, not how strongly it couples to them.
 * Full gravity (§69, §98, §100): the nonlinear equations follow in Regge's form, with and without time in the blocks,
-  from stationary action. §102 proves two steps towards that from adding up histories; the step itself is assumed. §101 gets
-  Einstein's full equations from short struts point by point, in a freely falling frame. That whole solutions converge to
+  from stationary action. §102 proves two steps towards that from adding up histories; the step itself is assumed. §101 and §104
+  get Einstein's full equations from short struts point by point, in a freely falling frame. Friedmann's equations, the
+  horizon and the orbit potentials (§12, §17, §47) then follow from Einstein's (§107). That whole solutions converge to
   Einstein's is the conclusion of published studies, not proved here.
 * Bell test (§72): switch settings are independent of the truss's starting state.
 * Three dimensions (§65): pull spreads evenly over a surface growing as r^(d−1); Newtonian orbits.

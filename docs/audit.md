@@ -16,7 +16,11 @@ Lean cannot check whether an assumption is true of nature, or whether a definiti
 |---|---|
 | Blocks had no direction of time | Schläfli's identity and the full equations hold with time in every block, and such trusses exist: `full_gravity_in_time`, `sliced_truss_exists` (§100) |
 | Nothing led from short struts to smooth spacetime | The truss rule becomes Einstein's full equations in a falling frame: `bend_settles`, `full_einstein` (§101) |
-| Nothing led to stationary action | Still assumed. Two steps towards it from Feynman's rule are proved: `gravity_over_histories`, `others_cancel` (§102) |
+| Nothing led to stationary action | Still assumed. Steps towards it from Feynman's rule are proved: `gravity_over_histories`, `others_cancel` (§102), `many_average_law` (§108) |
+| A falling frame at every point was a hypothesis | Proved: `falling_frame_exists`, `full_einstein_everywhere` (§104) |
+| That flat spacetime has nothing missing round a triangle was taken from geometry | Proved: `flat_truss_has_no_curvature` (§105) |
+| Friedmann's equations, the horizon and the orbit potentials were borrowed | They follow from Einstein's equations: `friedmann_iff_einstein`, `black_hole`, `orbitV_derived` (§107) |
+| The doubling theorem covered only rules built axis by axis | Any smooth two-band rule in three dimensions: `two_band_no_go` (§109) |
 | The general gravity rule (`TrussRule`, §80) had no example, so its theorems might have been empty | Every 4×4 geometry has a rule, and the geometry is unique: `every_geometry`, `geometry_unique` (§83) |
 | Nothing showed that the 45° condition of §82 can be met | Einstein's rule meets it: `einstein_has_light_struts` (§83) |
 | Throats and the collapse model had no example | `throat_exists`, `collapse_cap_reached` (§83) |
@@ -35,7 +39,7 @@ Ordered by how much depends on it.
 
 | Missing | Why it matters | Kind of problem |
 |---|---|---|
-| **Convergence of whole solutions.** §98 and §100 prove Regge's nonlinear equations, with and without time. §101 gets Einstein's full equations from the rule of §85, point by point, in a falling frame. Still missing: that Regge's equations reduce to the rule of §85 when a truss is nearly flat, and that whole solutions close in on Einstein's | Black holes, cosmology and light deflection in QTS still use formulas taken from general relativity | The first: may fail strut by strut, and need averaging ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)). The second: hard; published studies support it |
+| **Convergence of whole solutions.** §98 and §100 prove Regge's nonlinear equations, with and without time. §101 gets Einstein's full equations from the rule of §85, point by point, in a falling frame. Still missing: that Regge's equations reduce to the rule of §85 when a truss is nearly flat (§106 leaves long waves, five extra strut modes and ten numbers), and that whole solutions close in on Einstein's | Black holes, cosmology and orbits follow from Einstein's equations (§107), so until this is done they are not derived from the truss itself. Light deflection still uses a borrowed formula | The first: may fail strut by strut, and need averaging ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)). The second: hard; published studies support it |
 | **An answer to the everyday-effects problem (§76).** A lattice with a preferred frame normally shows up strongly at low energy once forces are included | The most serious known objection to QTS | Open in physics. §91 narrows it: the nodes share the symmetry, and struts cannot, whether few or fading with distance (§92). An answer needs a rule that is not linear with fixed, summable weights, or a reason the frame stays hidden |
 | **One energy for both directions.** Masses at rest pull each other equally (§88). For moving matter, §85 (matter makes gravity) and §86 (gravity moves matter) are not derived from one shared energy | Action and reaction between moving bodies need it | Within reach for weak gravity |
 | **The ray rule for packets (§86)** | Falling is derived from it; it is assumed, not proved from the wave rule | Known mathematics, not yet in Lean |

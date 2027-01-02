@@ -152,11 +152,18 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Origins.SmoothLimit` — From the truss rule to Einstein's equations on smooth spacetime (§101)
 - `QTS.Origins.Histories` — Two steps towards stationary action, from adding up histories (§102)
 - `QTS.Origins.HeavyPairs` — Lagging light finds it harder to turn into matter (§103)
+- `QTS.Origins.FallingFrames` — Gravity vanishes at any point for whoever falls with it, and Einstein's law looks the same to all (§104)
+- `QTS.Origins.FlatSpace` — Blocks that go once round a triangle in flat spacetime leave nothing missing (§105)
+- `QTS.Origins.NearFlat` — Regge's nonlinear equations close to a flat truss (§106)
+- `QTS.Origins.HolesAndCosmos` — Friedmann's equations, black holes and orbits, from Einstein's equations (§107)
+- `QTS.Origins.StationaryCounts` — Averages over histories settle on the one whose action is stationary (§108)
+- `QTS.Origins.HandsCancel` — Massless particles on a lattice come in pairs of opposite hand (§109)
+- `QTS.Origins.Shifts` — Red and blue shift from motion, gravity and stretching space (§110)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 773 results; every one
+`QTS.lean` imports every module and runs `#print axioms` on 1244 results; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.

@@ -83,12 +83,30 @@ Gravity far from weak, on a truss built from four-dimensional blocks.
 - Differences along struts settle on derivatives: `bend_settles`.
 - Gravity need not be weak. To someone falling freely, space looks flat right where they are, and there the nonlinear terms vanish. So a truss laid in that frame counts Einstein's full curvature, `truss_counts_einstein`, and obeys its law, up to an error that vanishes faster than the struts squared, exactly when G = 8πG·T holds there: `full_einstein`. A curved example: `tidal_curved`.
 
-**Towards stationary action (§102).** Use Feynman's rule: every history counts, each with an arrow that turns with its action. Add up all lengths of one strut. Regge's equation, summed like this, equals ħ times a sum over the slope of the weight, exactly: `gravity_over_histories`. Where the action is never stationary, the whole sum is at most ħ times a fixed number: `others_cancel`. That only stationary histories survive when ħ is small is the standard conclusion, not proved here.
+**Towards stationary action (§102).** Use Feynman's rule: every history counts, each with an arrow that turns with its action. Add up all lengths of one strut. Regge's equation, summed like this, equals ħ times a sum over the slope of the weight, exactly: `gravity_over_histories`. Where the action is never stationary, the whole sum is at most ħ times a fixed number: `others_cancel`. §108 shows when a stationary history wins.
+
+### Six results that build on this (§104–§109)
+
+- **Falling frames exist (§104).** At every point of a smooth spacetime, someone falling freely sees flat space: `falling_frame_exists`. So §101 works everywhere, in any coordinates: `full_einstein_everywhere`.
+- **Flat space closes up (§105).** Blocks that fit together round a triangle in flat spacetime leave nothing missing: `flat_truss_has_no_curvature`.
+- **Close to flat (§106).** Regge's equations become linear and symmetric, `near_flat_law`, and moving the nodes of a flat truss is invisible, `moving_nodes_invisible`. A rule of this kind is Einstein's up to ten numbers, `background_forced`. That the truss gives the right ten is not proved.
+- **Black holes and the expanding universe (§107).** From Einstein's equations: Friedmann's equations, `friedmann_iff_einstein`; black holes, also at the horizon, `black_hole_falling`; that no other round empty solution exists, `birkhoff`; and orbits, `orbitV_derived`.
+- **One history wins (§108).** For small ħ, averages over histories settle on the one whose action is stationary: `many_average_law`. This needs a single such history with no flat direction, so it does not yet cover a truss, whose nodes can move for free.
+- **Why extra species appear (§109).** In three dimensions, any smooth two-band rule has as many right-handed massless particles as left-handed ones, if each is simple: `two_band_no_go`. This is Nielsen and Ninomiya's theorem. Ways round it, and their price: `wilson_way_out`, `modified_hand_way_out`.
+
+### Red and blue shift (§110)
+
+Light is a train of crests. If more of your time passes between two crests than passed for the sender, the light looks redder. If less, bluer. All three causes follow from this one definition:
+
+- **Motion.** Away is red, closer is blue: `away_is_red`. Sideways motion is slightly red: `sideways_is_red`. The full Doppler formula, with both sides moving in any direction, is `doppler`. The shift never shows who is moving: `shift_hides_who_moves`.
+- **Gravity.** No beat is lost on the way, `same_beat_everywhere`, but lower clocks run slow. So climbing light is red and falling light is blue: `climbing_is_red`. From the edge of a black hole the redshift has no limit: `horizon_shift`.
+- **Stretching space.** The shift is how much space grew on the way: `stretch_shift`.
+
+These shifts are the ones Einstein's theory gives, so measuring them does not favour QTS.
 
 **What this does not show.**
 
 - §101 uses the gravity rule of §85 and works point by point. That Regge's equations reduce to that rule on a fine truss is not proved. That whole solutions of Regge's nonlinear equations (§98, §100) close in on Einstein's is supported by published work ([Cheeger, Müller and Schrader 1984](https://projecteuclid.org/euclid.cmp/1103940867), [Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)), not by a proof here.
-- That a falling frame exists at every point is a standard fact, taken as given.
 - Stationary action is still assumed in §98 and §100. G and Λ are not predicted.
 - Only measurement can show that nature obeys these equations. See [the tests of gravity](#tests-of-gravity).
 
@@ -209,7 +227,7 @@ The [audit](docs/audit.md) lists the missing mathematics, ordered by how much de
 - **Solutions of full general relativity.** The full equations are proved on the truss in Regge's form (§98, §100). Einstein's smooth equations follow from the rule of §85, one point at a time (§101). Not proved: that the two rules agree on a fine truss, and that whole solutions close in on Einstein's.
 - **Everyday effects.** A preferred frame at the Planck scale generally causes effects far larger than observed, unless parameters are finely tuned ([Collins et al. 2004](https://arxiv.org/abs/gr-qc/0403053)). Shorter struts do not help in the simple model of §76: `jitter_any_spacing`. QTS has no answer yet.
 - **Dark matter.** QTS does not replace it. The extension tried in §56 adds a pull inside the solar system that conflicts with measurements: `debye_solar_excess`.
-- **Extra species of matter** on the truss are not dealt with (§74).
+- **Extra species of matter** on the truss are not dealt with (§74). §109 shows what any cure must give up.
 - **Off-axis protons.** Their energies use only the leading term of the lag, and the proton model is rough.
 
 ## Checking the proofs
@@ -232,7 +250,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 902 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 773 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity, is not in Mathlib, so the general `Regge4` takes it as an explicit assumption. It is proved here in two dimensions (`schlafli_2d`) and in four (`FullGravity.schlafli_truss`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 1374 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 1244 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity, is not in Mathlib, so the general `Regge4` takes it as an explicit assumption. It is proved here in two dimensions (`schlafli_2d`) and in four (`FullGravity.schlafli_truss`).
 
 ## Feedback
 
