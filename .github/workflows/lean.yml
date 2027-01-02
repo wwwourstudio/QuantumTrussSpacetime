@@ -10,7 +10,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: lean-${{ github.ref }}
+  # On main every commit gets its own run, so a quick second merge never cancels one (the badge shows that as failing).
+  group: lean-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
   cancel-in-progress: true
 
 jobs:
