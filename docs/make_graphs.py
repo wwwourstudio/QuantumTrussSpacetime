@@ -442,6 +442,11 @@ TOPS = {
     "Time, smooth space and the action": ["SpacetimeGravity.full_gravity_in_time", "SpacetimeGravity.boosts_close",
         "SpacetimeGravity.sliced_truss_exists", "SmoothLimit.full_einstein", "SmoothLimit.tidal_curved",
         "Histories.gravity_over_histories", "Histories.others_cancel"],
+    "Built on the smooth limit": ["SmoothLimit.FallingFrames.full_einstein_everywhere",
+        "SpacetimeGravity.FlatSpace.flat_truss_has_no_curvature", "NearFlat.near_flat_law_in_time",
+        "NearFlat.moving_nodes_invisible", "SmoothLimit.HolesAndCosmos.friedmann_iff_einstein",
+        "SmoothLimit.HolesAndCosmos.birkhoff", "Histories.StationaryCounts.many_average_law",
+        "HandsCancel.two_band_no_go"],
     "The hidden symmetry": ["no_fastest_boost", "finite_rule_picks_a_frame", "symmetric_rule_diverges"],
     "The price of negative energy": ["gap_floor", "news_price", "free_strut_iff", "wormhole_bill"],
     "The four assumptions behind weak gravity": [
@@ -505,7 +510,7 @@ What the hardest questions about QTS rest on, and how far the proofs go. {LEGEND
 
 | Question | Answer so far |
 |---|---|
-| Does general relativity follow from the truss? | Its linear, weak-field equations do, and the four assumptions behind them are now [traced to simpler ones](#the-four-assumptions-behind-weak-gravity). The full, nonlinear equations are proved on the truss, in Regge's form (§98). With time in every block they hold too (§100). With short struts, the rule of §85 gives Einstein's full equations at a point, in a falling frame (§101). That whole solutions close in on his is not proved here. |
+| Does general relativity follow from the truss? | Its linear, weak-field equations do, and the four assumptions behind them are now [traced to simpler ones](#the-four-assumptions-behind-weak-gravity). The full, nonlinear equations are proved on the truss, in Regge's form (§98). With time in every block they hold too (§100). With short struts, the rule of §85 gives Einstein's full equations at every point (§101, §104). Black holes, the expanding universe and orbits follow from those (§107). That whole solutions close in on his is not proved here. |
 | Can QTS predict particle masses, the strength of gravity and dark energy? | No. It is proved that the present rules fit other values equally well. One measured number links strut length and G. |
 | Is space really a truss? | No proof can say. Any given strut length can be refuted by observation; no measurement so far reaches the Planck length. |
 
@@ -523,7 +528,7 @@ What the hardest questions about QTS rest on, and how far the proofs go. {LEGEND
 
 {drill(gravity)}
 
-**Still needed.** Convergence of whole solutions. The nonlinear equations are proved on a truss in Regge's form ([`full_gravity`](subgraphs.md#fullgravityfull_gravity), §98), and with time in every block ([`full_gravity_in_time`](subgraphs.md#spacetimegravityfull_gravity_in_time), §100). With short struts, the rule of §85 gives Einstein's full equations at a point, in a falling frame ([`full_einstein`](subgraphs.md#smoothlimitfull_einstein), §101). Others have cut a lattice into simplices with diagonals and recovered the graviton of general relativity ([review, section on the lattice weak-field expansion](https://arxiv.org/abs/0901.0964)), and studies of triangulated space conclude that it converges to Einstein's theory ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)). That is not yet proved in Lean.
+**Still needed.** Convergence of whole solutions. The nonlinear equations are proved on a truss in Regge's form ([`full_gravity`](subgraphs.md#fullgravityfull_gravity), §98), and with time in every block ([`full_gravity_in_time`](subgraphs.md#spacetimegravityfull_gravity_in_time), §100). With short struts, the rule of §85 gives Einstein's full equations at every point ([`full_einstein`](subgraphs.md#smoothlimitfull_einstein), §101; [`full_einstein_everywhere`](subgraphs.md#smoothlimitfallingframesfull_einstein_everywhere), §104). That Regge's equations reduce to the rule of §85 near a flat truss is proved only in part (§106). Others have cut a lattice into simplices with diagonals and recovered the graviton of general relativity ([review, section on the lattice weak-field expansion](https://arxiv.org/abs/0901.0964)), and studies of triangulated space conclude that it converges to Einstein's theory ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)). That is not yet proved in Lean.
 
 ## The four assumptions behind weak gravity
 

@@ -23,8 +23,8 @@ An ordinary particle is a zero of f that is crossed upwards.
   of §59 avoids this only because 2sin(θ/2) repeats every 4π, not 2π. It lives on a truss with twice
   as many nodes, and its extra copies come from there.
 
-**Scope.** This covers rules of the form Σ γᵢ fᵢ(θᵢ). The general theorem, for rules that mix
-directions, is due to Nielsen and Ninomiya and is not proved here. Wilson's term (§19) is outside
+**Scope.** This covers rules of the form Σ γᵢ fᵢ(θᵢ). For rules that mix directions, §109 proves the
+theorem of Nielsen and Ninomiya for two bands in three dimensions. Wilson's term (§19) is outside
 it: it removes the copies by giving up the symmetry that keeps the particle massless. -/
 
 section SpeciesDoubling

@@ -20,9 +20,12 @@ The truss rule for gravity (`bend`, §85) counts differences along struts. This 
   there the nonlinear terms of Einstein's curvature vanish: `einstein_falling`. So a truss laid in that frame counts
   Einstein's full curvature, and its law becomes G = 8πG·T exactly: `truss_counts_einstein`, `full_einstein`.
 
-What is not proved. That a falling frame exists at every point is a standard fact, taken as a hypothesis (`Falling`);
-`tidal_curved` gives a curved example. The rule used here is the one of §85, checked point by point.
-That Regge's nonlinear equations reduce to it on a fine truss is not proved, nor that whole solutions of Regge's nonlinear equations (§98, §100) close in on solutions of Einstein's is not proved. -/
+The falling frame is a hypothesis here (`Falling`); §104 proves that there is one at every point. `tidal_curved` gives a
+curved example.
+
+What is not proved. The rule used here is the one of §85, checked point by point. That
+Regge's nonlinear equations reduce to it on a fine truss is not proved (§106 goes part of the way), nor that whole
+solutions of Regge's nonlinear equations (§98, §100) close in on solutions of Einstein's. -/
 
 namespace SmoothLimit
 

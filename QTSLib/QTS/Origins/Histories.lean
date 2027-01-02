@@ -20,9 +20,8 @@ every history counts, and each carries an arrow that turns with its action.
   times a sum over the slope of the weight φ: `gravity_over_histories`.
 * Where the action is never stationary, the whole sum is at most ħ times a fixed number: `others_cancel`.
 
-What is not proved. That only histories near a stationary action survive when ħ is small: this also needs them to add up
-to more than order ħ, which is the standard conclusion. The sums are not divided by the total weight, so they are not yet
-averages. That nature adds up histories is assumed, and G is not predicted. -/
+The sums here are not divided by the total weight. §108 does that, and shows that a stationary history wins when ħ is small,
+for actions with one such history and no flat direction. That nature adds up histories is assumed, and G is not predicted. -/
 
 namespace Histories
 open MeasureTheory
