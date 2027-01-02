@@ -4946,6 +4946,35 @@ flowchart BT
 
 ## Red and blue shift
 
+### `Shifts.doppler`
+
+```mermaid
+flowchart BT
+  n0[("AddMonoid.continuousConstSMul_nat<br/>Asymptotics.IsBigO.of_bound<br/>Asymptotics.IsBigO.prod_left<br/>Asymptotics.IsBigO.trans_tendsto<br/>Asymptotics.IsLittleO.comp_tendsto<br/>Asymptotics.IsLittleO.congr_left<br/>and 32 more")]:::base
+  n1[("HasDerivAt.comp<br/>HasDerivAt.deriv")]:::base
+  n2[("HasDerivAt.mul_const<br/>hasDerivAt_id")]:::base
+  n3[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n4["Shifts.arrival_rate"]:::proved
+  n5("Shifts.shift"):::definition
+  n6["Shifts.shift_eq"]:::proved
+  n7["Shifts.doppler"]:::proved
+  n3 --> n0
+  n0 --> n4
+  n3 --> n1
+  n1 --> n6
+  n3 --> n2
+  n2 --> n7
+  n5 --> n6
+  n4 --> n7
+  n6 --> n7
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
 ### `Shifts.motion_shift`
 
 ```mermaid

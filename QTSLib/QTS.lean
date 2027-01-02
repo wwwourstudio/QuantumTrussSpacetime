@@ -1498,6 +1498,9 @@ namespace QTS
 #print axioms Shifts.shifts_multiply
 #print axioms Shifts.motion_shift
 #print axioms Shifts.sideways_is_red
+#print axioms Shifts.arrival_rate
+#print axioms Shifts.doppler
+#print axioms Shifts.together_no_shift
 #print axioms Shifts.away_eq
 #print axioms Shifts.lamp_moves
 #print axioms Shifts.eye_moves

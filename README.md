@@ -98,7 +98,7 @@ Gravity far from weak, on a truss built from four-dimensional blocks.
 
 Light is a train of crests. If more of your time passes between two crests than passed for the sender, the light looks redder. If less, bluer. All three causes follow from this one definition:
 
-- **Motion.** Away is red, closer is blue: `away_is_red`. Sideways motion is slightly red: `sideways_is_red`. The shift never shows who is moving: `shift_hides_who_moves`.
+- **Motion.** Away is red, closer is blue: `away_is_red`. Sideways motion is slightly red: `sideways_is_red`. The full Doppler formula, with both sides moving in any direction, is `doppler`. The shift never shows who is moving: `shift_hides_who_moves`.
 - **Gravity.** No beat is lost on the way, `same_beat_everywhere`, but lower clocks run slow. So climbing light is red and falling light is blue: `climbing_is_red`. From the edge of a black hole the redshift has no limit: `horizon_shift`.
 - **Stretching space.** The shift is how much space grew on the way: `stretch_shift`.
 
@@ -250,7 +250,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 1371 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 1241 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity, is not in Mathlib, so the general `Regge4` takes it as an explicit assumption. It is proved here in two dimensions (`schlafli_2d`) and in four (`FullGravity.schlafli_truss`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 1374 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 1244 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity, is not in Mathlib, so the general `Regge4` takes it as an explicit assumption. It is proved here in two dimensions (`schlafli_2d`) and in four (`FullGravity.schlafli_truss`).
 
 ## Feedback
 

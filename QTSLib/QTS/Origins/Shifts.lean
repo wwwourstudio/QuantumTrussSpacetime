@@ -19,7 +19,7 @@ Light is a train of crests. Its shift is the time your clock shows between two c
 showed: `shift`, `shift_is_ratio`. Three things change it, and all three come from this one definition.
 
 * **Motion.** Each crest has farther to go: `motion_shift`, for any direction. Away is red and closer is blue, `away_is_red`;
-  sideways is red too, `sideways_is_red`. Only relative motion counts: `shift_hides_who_moves`.
+  sideways is red too, `sideways_is_red`. The full Doppler formula, with lamp and eye both moving in any direction: `doppler`. Only relative motion counts: `shift_hides_who_moves`.
 * **Gravity.** On a truss that does not change, no beat is lost on the way, `same_beat_everywhere`. So only the clocks differ,
   and a lower clock runs slow: `climbing_is_red`. From the edge of a black hole there is no limit: `horizon_shift`.
 * **Stretching.** When space grows on the way, the shift is the growth: `stretch_shift`. §17 wrote this rule down; here it
@@ -99,6 +99,87 @@ theorem sideways_is_red (X v : E) (t : ℝ) (away : X + t • v ≠ 0) (across :
   rw [Real.sqrt_lt' one_pos]; nlinarith
 
 end Motion
+
+section Both
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- How arrival times change when both move. Light leaves the lamp, at X + s·v, and meets the eye, at Y + r·w, at the time
+    r = `arr s`. Here D is the line from the lamp to the eye along which the light ran. -/
+theorem arrival_rate {X Y v w : E} {arr : ℝ → ℝ} (w1 : ‖w‖ < 1) (t : ℝ)
+    (light : ∀ s, arr s - s = ‖(Y + arr s • w) - (X + s • v)‖) {D : E} (hD : D = (Y + arr t • w) - (X + t • v)) (D0 : D ≠ 0) :
+    HasDerivAt arr ((1 - inner ℝ D v / ‖D‖) / (1 - inner ℝ D w / ‖D‖)) t := by
+  have b : 0 < 1 - ‖w‖ := by linarith
+  have dn : 0 < ‖D‖ := norm_pos_iff.mpr D0
+  have le1 : inner ℝ D w / ‖D‖ ≤ ‖w‖ := by
+    rw [div_le_iff₀ dn, mul_comm]; exact real_inner_le_norm D w
+  have c : 0 < 1 - inner ℝ D w / ‖D‖ := by linarith
+  -- arrival times cannot jump
+  have lip : ∀ s, |arr s - arr t| ≤ (1 + ‖v‖) / (1 - ‖w‖) * |s - t| := by
+    intro s
+    have h := abs_norm_sub_norm_le ((Y + arr s • w) - (X + s • v)) ((Y + arr t • w) - (X + t • v))
+    rw [← light s, ← light t, show (Y + arr s • w) - (X + s • v) - ((Y + arr t • w) - (X + t • v))
+      = (arr s - arr t) • w - (s - t) • v by module] at h
+    have h2 := norm_sub_le ((arr s - arr t) • w) ((s - t) • v)
+    rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs] at h2
+    have h3 : |arr s - arr t| ≤ |arr s - s - (arr t - t)| + |s - t| := by
+      have := abs_add_le (arr s - s - (arr t - t)) (s - t)
+      rwa [show arr s - s - (arr t - t) + (s - t) = arr s - arr t by ring] at this
+    rw [div_mul_eq_mul_div, le_div_iff₀ b]; nlinarith
+  have big : (fun s => arr s - arr t) =O[𝓝 t] fun s => s - t :=
+    Asymptotics.IsBigO.of_bound _ (Eventually.of_forall lip)
+  have cont : Tendsto arr (𝓝 t) (𝓝 (arr t)) := by
+    have z : Tendsto (fun s => s - t) (𝓝 t) (𝓝 0) := by
+      simpa using (continuous_id.sub continuous_const).tendsto (x := t) (f := fun s : ℝ => s - t)
+    simpa using (big.trans_tendsto z).add_const (arr t)
+  -- the distance, as a function of both times
+  have dN : HasFDerivAt (fun p : ℝ × ℝ => ‖(Y + p.1 • w) - (X + p.2 • v)‖)
+      ((1 / ‖D‖) • (innerSL ℝ D).comp ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight w - (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight v))
+      (arr t, t) := by
+    have l : HasFDerivAt (fun p : ℝ × ℝ => (Y + p.1 • w) - (X + p.2 • v))
+        ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight w - (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight v) (arr t, t) :=
+      ((hasFDerivAt_fst.smul_const w).const_add Y).fun_sub ((hasFDerivAt_snd.smul_const v).const_add X)
+    have q := (l.norm_sq).sqrt (by rw [← hD]; positivity)
+    simp only [Real.sqrt_sq (norm_nonneg _), ← hD] at q
+    convert q using 1
+    ext <;> simp <;> field_simp
+  have both : Tendsto (fun s => (arr s, s)) (𝓝 t) (𝓝 (arr t, t)) := cont.prodMk_nhds tendsto_id
+  have pair : (fun s => ((arr s, s) : ℝ × ℝ) - (arr t, t)) =O[𝓝 t] fun s => s - t :=
+    big.prod_left (Asymptotics.isBigO_refl _ _)
+  have small := ((hasFDerivAt_iff_isLittleO.mp dN).comp_tendsto both).trans_isBigO pair
+  rw [hasDerivAt_iff_isLittleO]
+  have := small.const_mul_left (1 - inner ℝ D w / ‖D‖)⁻¹
+  refine this.congr_left fun s => ?_
+  simp only [Function.comp, ← light]
+  simp
+  have c' : ‖D‖ - inner ℝ D w ≠ 0 := by
+    have := (div_lt_one dn).mp (show inner ℝ D w / ‖D‖ < 1 by linarith)
+    linarith
+  field_simp
+  ring
+
+/-- **The full Doppler formula.** Lamp and eye both move, at any speeds below light and in any directions. With n the
+    direction in which the light runs,
+    1 + z = (1 − n·v)/√(1 − v²) · √(1 − w²)/(1 − n·w). -/
+theorem doppler {X Y v w : E} {arr : ℝ → ℝ} (w1 : ‖w‖ < 1) (t : ℝ)
+    (light : ∀ s, arr s - s = ‖(Y + arr s • w) - (X + s • v)‖) {D : E} (hD : D = (Y + arr t • w) - (X + t • v)) (D0 : D ≠ 0) :
+    shift (fun s => s * √(1 - ‖v‖ ^ 2)) (fun s => s * √(1 - ‖w‖ ^ 2)) arr t
+      = (1 - inner ℝ D v / ‖D‖) / √(1 - ‖v‖ ^ 2) * (√(1 - ‖w‖ ^ 2) / (1 - inner ℝ D w / ‖D‖)) := by
+  have h : ∀ u s : ℝ, HasDerivAt (fun s : ℝ => s * u) u s := fun u s => by simpa using (hasDerivAt_id s).mul_const u
+  rw [shift_eq (h _ t) (h _ _) (arrival_rate w1 t light hD D0), mul_div_assoc', div_mul_div_comm, div_div,
+    mul_comm (√(1 - ‖w‖ ^ 2)), mul_comm (√(1 - ‖v‖ ^ 2))]
+
+/-- **Moving together shows no shift.** Lamp and eye with the same velocity see each other's true colours, whatever the
+    speed and direction. So a shared motion through the truss leaves no trace here. -/
+theorem together_no_shift {X Y v : E} {arr : ℝ → ℝ} (v1 : ‖v‖ < 1) (t : ℝ)
+    (light : ∀ s, arr s - s = ‖(Y + arr s • v) - (X + s • v)‖) (D0 : (Y + arr t • v) - (X + t • v) ≠ 0) :
+    shift (fun s => s * √(1 - ‖v‖ ^ 2)) (fun s => s * √(1 - ‖v‖ ^ 2)) arr t = 1 := by
+  rw [doppler v1 t light rfl D0, div_mul_div_cancel₀ (Real.sqrt_pos.mpr (by nlinarith [norm_nonneg v])).ne', div_self]
+  have dn := norm_pos_iff.mpr D0
+  have : inner ℝ ((Y + arr t • v) - (X + t • v)) v / ‖(Y + arr t • v) - (X + t • v)‖ ≤ ‖v‖ := by
+    rw [div_le_iff₀ dn, mul_comm]; exact real_inner_le_norm _ v
+  linarith
+
+end Both
 
 /-- The shift along the line of sight, at speed v away (v < 0: coming closer). -/
 noncomputable def away (v : ℝ) : ℝ := √((1 + v) / (1 - v))
