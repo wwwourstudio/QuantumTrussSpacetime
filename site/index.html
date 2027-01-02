@@ -236,7 +236,18 @@
   </div></div>
 </section>
 
-<section id="time" class="stage story">
+<section id="bend" class="stage story">
+  <div class="gl" data-gl="bend" role="img" aria-label="Six triangles round one point. As their outer struts shorten they close into a cone, and two rays of light cross."></div>
+  <div class="wrap pin"><div class="txt">
+    <h2>Change a strut and <em>space bends.</em></h2>
+    <p>Six triangles meet at a point. Shorten the outer struts and they close into a cone. Two straight rays of light then cross.</p>
+    <div class="play"><label for="e">Outer struts <span id="ev"></span></label><input type="range" id="e" min="56" max="130" value="80"><p class="say" id="es" aria-live="polite"></p></div>
+    <p><strong style="color:var(--ink)">New:</strong> we proved the full law of gravity on a truss, not just the weak version. And however you build it, no tip is ever infinitely sharp.</p>
+    <details class="m"><summary>The math</summary><div><span class="eq">Σ (∂A/∂ℓ) δ = −8πG T</span><p>A is a triangle’s area, ℓ a strut’s length, δ the missing angle and T the push of matter. This is Regge’s form of Einstein’s equations. The picture is in 2D; the proof is for 4D blocks. Still missing: blocks with a time direction, and the step to Einstein’s smooth equations.</p></div></details>
+  </div></div>
+</section>
+
+<section id="time" class="stage story r">
   <div class="gl" data-gl="time" role="img" aria-label="Two zigzag paths of light climbing a lattice. Time runs up."></div>
   <div class="wrap pin"><div class="txt">
     <h2>Time is light <em>changing direction.</em></h2>
@@ -251,7 +262,7 @@
   </div></div>
 </section>
 
-<section id="loops" class="stage story r">
+<section id="loops" class="stage story">
   <div class="gl" data-gl="loop" role="img" aria-label="Six strands running round a ring. Strands that meet themselves glow."></div>
   <div class="wrap pin"><div class="txt">
     <h2>Could you visit <em>your own past?</em></h2>
@@ -266,7 +277,7 @@
   </div></div>
 </section>
 
-<section id="waves" class="stage story">
+<section id="waves" class="stage story r">
   <div class="gl" data-gl="wave" role="img" aria-label="A lattice sheet. Breaking a strut sends ripples across it."></div>
   <div class="wrap pin"><div class="txt">
     <h2>Break a strut and <em>space rings.</em></h2>
@@ -617,6 +628,35 @@ const grad = t => cA.setHex(CY).lerp(new T.Color(VI), clamp(t, 0, 1));
     // light falls twice as much as slow matter: bend the ray with 2∇Φ
     let x = -3.5, y = 1.15, vx = 1, vy = 0; const h = 7 / RN; for (let i = 0; i <= RN; i++) { pts[i].set(x, y, 0.35); const q = x * x + y * y + 0.12, a = -2 * 0.17 * m / (q * Math.sqrt(q)); vx += a * x * h; vy += a * y * h; const n = Math.hypot(vx, vy); vx /= n; vy /= n; x += vx * h; y += vy * h; }
     for (let i = 0; i < RN; i++) ray.put(i, pts[i], pts[i + 1]); ray.done(); for (let i = 0; i < 5; i++) ph.put(i, pts[Math.floor(((t * 0.3 + i / 5) % 1) * RN)]); ph.done();
+  };
+})();
+
+/* ---------- full gravity: six triangles round a point, and two rays of light ---------- */
+(() => {
+  const sl = $('e'), th = e => 2 * Math.asin(e / 2), B = 0.28, miss = e => 360 - 6 * th(e) * 57.29578;
+  const say = () => { const e = sl.value / 100, m = Math.round(miss(e)); set('ev', Math.abs(m) < 5 ? 'same as the rest' : Math.round(Math.abs(e - 1) * 100) + '% ' + (e < 1 ? 'shorter' : 'longer')); set('es', Math.abs(m) < 5 ? 'Flat. The rays never meet.' : m < 0 ? -m + '° too much. The rays spread apart.' : m + '° missing. ' + (B / Math.sin(m / 114.59) < 1 ? 'The rays cross.' : 'The rays lean together.')); };
+  const s = stage('bend', { queue: v => { const r = v.length() / 2.5; return [r, 1 - r]; }, dir: [0, 0.42, 1], turn: 0.35, tilt: 0.2, spin: 0.3, fits: gl ? [[...ring(2.5), ...ring(2.2, 1.2), ...ring(2.2, -1.2)]] : [] }); sl.oninput = () => { say(); if (s) s.dirty = true; }; say(); if (!s) return;
+  const R = 2.5, N = 5, at = [], E = [], seen = {}, id = (k, i, j) => i ? 1 + 3 * i * (i - 1) + (k * i + j) % (6 * i) : 0, U = Array.from({ length: 6 }, () => V(0, 0, 0)), off = V(0, 0, 0);
+  for (let k = 0; k < 6; k++) for (let i = 0; i <= N; i++) for (let j = 0; j < Math.max(1, i); j++) at[id(k, i, j)] = [k, i, j];
+  const link = (a, b, big) => { const q = Math.min(a, b) + '_' + Math.max(a, b); if (!seen[q]) { seen[q] = 1; E.push([a, b, big]); } };
+  for (let k = 0; k < 6; k++) for (let i = 1; i <= N; i++) for (let j = 0; j < i; j++) { link(id(k, i - 1, j), id(k, i, j), j ? 0 : 1); if (j < i - 1) link(id(k, i - 1, j), id(k, i, j + 1), 0); link(id(k, i, j), id(k, i, j + 1), i === N ? 2 : 0); }
+  const P = at.map(() => V(0, 0, 0)), tb = tubes(E.length, 0.011, metal(0xffffff, { transparent: true, opacity: 0.9 }), 7), nd = balls(P.length, 0.034, metal(0xffffff), 10); s.root.add(tb, nd);
+  E.forEach(([, , big], i) => tb.setColorAt(i, cA.setHex(big === 2 ? AM : big ? 0xd5ecf6 : 0x4f8096))); at.forEach(([k, i, j], n) => nd.setColorAt(n, cA.setHex(i === N ? AM : j ? 0x6fb0c4 : 0xffffff)));
+  const fg = new T.BufferGeometry(); fg.setAttribute('position', new T.BufferAttribute(new Float32Array(54), 3)); const face = new T.Mesh(fg, fade(new T.MeshBasicMaterial({ color: 0x1d6f86, transparent: true, opacity: 0.2, side: T.DoubleSide, depthWrite: false }))); face.frustumCulled = false; s.root.add(face);
+  const tip = glow(1, 1.1, CY); s.root.add(tip);
+  const RN = 110, L = 1.02, rays = [1, -1].map(g => { const o = { g, t: tubes(RN, 0.02, new T.MeshBasicMaterial({ color: 0xfff2c4, toneMapped: false })), h: glow(3, 0.5, 0xfff2c4), p: Array.from({ length: RN + 1 }, () => V(0, 0, 0)), ok: [] }; s.root.add(o.t, o.h); return o; });
+  const far = V(0, 0, 99), w = V(0, 0, 0); let e = sl.value / 100;
+  // a point at distance r and angle a, measured along the surface itself
+  const on = (r, a, q, out) => { const k = Math.min(5, Math.floor(a / q)), b = a - k * q, u = U[k]; w.copy(U[(k + 1) % 6]).addScaledVector(u, -Math.cos(q)).multiplyScalar(1 / Math.sin(q)); out.copy(u).multiplyScalar(r * Math.cos(b) * R).addScaledVector(w, r * Math.sin(b) * R).add(off); return r <= Math.cos(q / 2) / Math.cos(b - q / 2); };
+  s.tick = (t, dt) => {
+    const to = sl.value / 100; e += (to - e) * (calm() ? 1 : Math.min(1, dt * 6)); const q = th(e), z = e > 1 ? Math.sqrt((e * e - 1) / 3) : 0, h = e < 1 ? Math.sqrt(1 - e * e) : 0, c = Math.sqrt(1 - z * z - h * h);
+    U.forEach((u, k) => { const f = 4.1 + k * Math.PI / 3; u.set(c * Math.cos(f), (k % 2 ? z : -z) - h, c * Math.sin(f)); }); off.set(0, h * R / 2, 0);
+    at.forEach(([k, i, j], n) => { P[n].copy(U[k]).multiplyScalar((i - j) / N * R).addScaledVector(U[(k + 1) % 6], j / N * R).add(off); nd.put(n, P[n], i === N && !j || !i ? 1.9 : 0.8); }); nd.done();
+    E.forEach(([a, b, big], i) => tb.put(i, P[a], P[b], big ? 2.3 : 0.8)); tb.done();
+    const fp = fg.attributes.position; U.forEach((u, k) => { const v = U[(k + 1) % 6]; fp.setXYZ(3 * k, off.x, off.y, off.z); fp.setXYZ(3 * k + 1, u.x * R, u.y * R + off.y, u.z * R); fp.setXYZ(3 * k + 2, v.x * R, v.y * R + off.y, v.z * R); }); fp.needsUpdate = true;
+    tip.put(0, off); tip.done(); tip.material.opacity = 0.12 + 0.75 * clamp(Math.abs(1 - e) * 2.4, 0, 1);
+    rays.forEach(o => { const all = 6 * q; for (let i = 0; i <= RN; i++) { const x = L * (1 - 2 * i / RN), a = Math.atan2(B, x); o.ok[i] = on(Math.hypot(x, B), o.g > 0 ? a % all : ((all - a) % all + all) % all, q, o.p[i]); o.p[i].y += 0.02; }
+      for (let i = 0; i < RN; i++) o.t.put(i, o.p[i], o.p[i + 1], o.ok[i] && o.ok[i + 1] ? 1 : 0); o.t.done(); for (let i = 0; i < 3; i++) { const n = Math.floor(((t * 0.22 + i / 3) % 1) * RN); o.h.put(i, o.ok[n] ? o.p[n] : far); } o.h.done(); });
   };
 })();
 
