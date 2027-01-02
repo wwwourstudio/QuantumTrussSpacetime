@@ -20,6 +20,14 @@ it; `docs/cosmic-ray-test.md` does.
 What is not proved. `fastEnergy` keeps only the leading part of the lag and assumes that all matter lags like light. How much
 rarer pairs become, and what a telescope then sees, comes from published work, not from here. -/
 
+/-- On a compact set, a continuous function that is always positive stays above some fixed positive number. -/
+theorem stays_above {α : Type*} [TopologicalSpace α] {s : Set α} (hs : IsCompact s) {f : α → ℝ}
+    (hf : ContinuousOn f s) (pos : ∀ x ∈ s, 0 < f x) : ∃ c > 0, ∀ x ∈ s, c ≤ f x := by
+  rcases s.eq_empty_or_nonempty with rfl | ne
+  · exact ⟨1, one_pos, fun x h => absurd h (Set.notMem_empty x)⟩
+  · obtain ⟨m, hm, least⟩ := hs.exists_isMinOn ne hf
+    exact ⟨f m, pos m hm, fun x hx => least hx⟩
+
 namespace HeavyPairs
 
 /-- Energy of a fast particle of mass m and momentum q on a truss, to leading order: the truss takes away χq³/(24E_P²),

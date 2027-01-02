@@ -447,6 +447,8 @@ TOPS = {
         "NearFlat.moving_nodes_invisible", "SmoothLimit.HolesAndCosmos.friedmann_iff_einstein",
         "SmoothLimit.HolesAndCosmos.birkhoff", "Histories.StationaryCounts.many_average_law",
         "HandsCancel.two_band_no_go"],
+    "Six bodies": ["SixBodies.one_future", "SixBodies.momentum_kept", "SixBodies.hexagon_turns",
+        "SixBodies.hexagon_can_turn"],
     "Edge computing and straight light": ["EdgeComputing.fewest_rounds", "EdgeComputing.cannot_count",
         "EdgeComputing.lossy_agree", "StraightLight.light_is_not_twisted"],
     "Red and blue shift": ["Shifts.doppler", "Shifts.motion_shift", "Shifts.shift_hides_who_moves", "Shifts.same_beat_everywhere",

@@ -575,7 +575,7 @@ theorem modified_hand {R : Type*} [Ring R] (g D : R) (g2 : g * g = 1)
     abel
 
 /-- If V is unitary then D = 1 + V satisfies D + D* = D*D. -/
-theorem one_add_unitary {R : Type*} [Ring R] [StarRing R] (V : R) (hV : star V * V = 1) :
+theorem one_add_unitary {n : Type*} [Fintype n] [DecidableEq n] (V : Matrix n n ℂ) (hV : star V * V = 1) :
     (1 + V) + star (1 + V) = star (1 + V) * (1 + V) := by
   rw [star_add, star_one, add_mul, mul_add, mul_add, hV, one_mul, one_mul, mul_one]
   abel
@@ -1169,9 +1169,9 @@ theorem box_hands_cancel {f : (Fin 3 → ℝ) → Fin 3 → ℝ} (hf : ContDiff 
     have := ((hU k hk).1 hx).1
     exact ⟨fun i => (this i trivial).1.le, fun i => (this i trivial).2.le⟩
   have cK : IsCompact (Set.Icc c (fun i => c i + T) \ ⋃ k ∈ Z, U k) := isCompact_Icc.diff oW
-  obtain ⟨δ, δ0, hδ⟩ := cK.exists_forall_le' (f := fun x => ‖f x‖) (a := 0)
-    hf.continuous.norm.continuousOn fun x hx => norm_pos_iff.mpr fun h =>
-      hx.2 (Set.mem_iUnion₂.mpr ⟨x, all x hx.1 h, (hU x (all x hx.1 h)).2.2.1⟩)
+  have up : ∀ x ∈ Set.Icc c (fun i => c i + T) \ ⋃ k ∈ Z, U k, 0 < ‖f x‖ := fun x hx =>
+    norm_pos_iff.mpr fun h => hx.2 (Set.mem_iUnion₂.mpr ⟨x, all x hx.1 h, (hU x (all x hx.1 h)).2.2.1⟩)
+  obtain ⟨δ, δ0, hδ⟩ := stays_above cK hf.continuous.norm.continuousOn up
   have im : (⋂ k ∈ Z, f '' U k) ∈ 𝓝 (0 : Fin 3 → ℝ) :=
     (Filter.biInter_finset_mem Z).mpr fun k hk => (hU k hk).2.2.2.2.1
   obtain ⟨ρ, ρ0, hρ⟩ := Metric.mem_nhds_iff.mp im

@@ -1395,7 +1395,7 @@ theorem ring_surrounds (k : Fin 2) : Surrounds ringBlocks (ringNodes k) {0, 1, 2
       have a := strictly_inside _ f v hv (side f c h) x h1
       have b := strictly_inside _ (-f) (-v) (by simpa using hv)
         (side (-f) c' fun a => by simpa using h' a) x h2
-      simp only [LinearMap.neg_apply] at b
+      have b : 0 < -f x := b
       linarith
   have c01 := cut (r 2) 0 1 (ringNodes k 3) (by rw [rn]; norm_num [ringRow])
     (fun a => by rw [rn]; fin_cases a <;> norm_num [ringRow, ringBlocks])
@@ -1403,13 +1403,14 @@ theorem ring_surrounds (k : Fin 2) : Surrounds ringBlocks (ringNodes k) {0, 1, 2
   have c02 := cut (r 3) 0 2 (ringNodes k 4) (by rw [rn]; norm_num [ringRow])
     (fun a => by rw [rn]; fin_cases a <;> norm_num [ringRow, ringBlocks])
     (fun a => by rw [rn]; fin_cases a <;> norm_num [ringRow, ringBlocks])
+  have mix : ∀ v, (r 3 - (2 : ℝ) • r 2) v = r 3 v - (2 : ℝ) • r 2 v := fun _ => rfl
   have c12 := cut (r 3 - (2 : ℝ) • r 2) 1 2 (ringNodes k 4)
-    (by simp only [LinearMap.sub_apply, LinearMap.smul_apply, rn]; norm_num [ringRow])
+    (by simp only [mix, rn]; norm_num [ringRow])
     (fun a => by
-      simp only [LinearMap.sub_apply, LinearMap.smul_apply, rn]
+      simp only [mix, rn]
       fin_cases a <;> norm_num [ringRow, ringBlocks])
     (fun a => by
-      simp only [LinearMap.sub_apply, LinearMap.smul_apply, rn]
+      simp only [mix, rn]
       fin_cases a <;> norm_num [ringRow, ringBlocks])
   have all : ∀ c, ({0, 1, 2} : Finset (Fin 6)) ⊆ Finset.univ.map (ringBlocks c) := by decide
   refine ⟨fun c c' ne _ _ => ?_, fun _ => 1 / 3, fun _ _ => by norm_num, by norm_num, ?_⟩

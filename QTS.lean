@@ -150,6 +150,7 @@ import Mathlib
   §110 Red and blue shift           — motion, gravity and stretching, from one definition
   §111 Edge computing on a truss     — limits of devices that only talk to neighbours
   §112 Light keeps its direction of swing — a prediction to compare with the oldest light
+  §113 Six bodies pulling on each other — one future, kept momentum, one exact dance
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -14284,6 +14285,14 @@ it; `docs/cosmic-ray-test.md` does.
 What is not proved. `fastEnergy` keeps only the leading part of the lag and assumes that all matter lags like light. How much
 rarer pairs become, and what a telescope then sees, comes from published work, not from here. -/
 
+/-- On a compact set, a continuous function that is always positive stays above some fixed positive number. -/
+theorem stays_above {α : Type*} [TopologicalSpace α] {s : Set α} (hs : IsCompact s) {f : α → ℝ}
+    (hf : ContinuousOn f s) (pos : ∀ x ∈ s, 0 < f x) : ∃ c > 0, ∀ x ∈ s, c ≤ f x := by
+  rcases s.eq_empty_or_nonempty with rfl | ne
+  · exact ⟨1, one_pos, fun x h => absurd h (Set.notMem_empty x)⟩
+  · obtain ⟨m, hm, least⟩ := hs.exists_isMinOn ne hf
+    exact ⟨f m, pos m hm, fun x hx => least hx⟩
+
 namespace HeavyPairs
 
 /-- Energy of a fast particle of mass m and momentum q on a truss, to leading order: the truss takes away χq³/(24E_P²),
@@ -16469,7 +16478,7 @@ theorem ring_surrounds (k : Fin 2) : Surrounds ringBlocks (ringNodes k) {0, 1, 2
       have a := strictly_inside _ f v hv (side f c h) x h1
       have b := strictly_inside _ (-f) (-v) (by simpa using hv)
         (side (-f) c' fun a => by simpa using h' a) x h2
-      simp only [LinearMap.neg_apply] at b
+      have b : 0 < -f x := b
       linarith
   have c01 := cut (r 2) 0 1 (ringNodes k 3) (by rw [rn]; norm_num [ringRow])
     (fun a => by rw [rn]; fin_cases a <;> norm_num [ringRow, ringBlocks])
@@ -16477,13 +16486,14 @@ theorem ring_surrounds (k : Fin 2) : Surrounds ringBlocks (ringNodes k) {0, 1, 2
   have c02 := cut (r 3) 0 2 (ringNodes k 4) (by rw [rn]; norm_num [ringRow])
     (fun a => by rw [rn]; fin_cases a <;> norm_num [ringRow, ringBlocks])
     (fun a => by rw [rn]; fin_cases a <;> norm_num [ringRow, ringBlocks])
+  have mix : ∀ v, (r 3 - (2 : ℝ) • r 2) v = r 3 v - (2 : ℝ) • r 2 v := fun _ => rfl
   have c12 := cut (r 3 - (2 : ℝ) • r 2) 1 2 (ringNodes k 4)
-    (by simp only [LinearMap.sub_apply, LinearMap.smul_apply, rn]; norm_num [ringRow])
+    (by simp only [mix, rn]; norm_num [ringRow])
     (fun a => by
-      simp only [LinearMap.sub_apply, LinearMap.smul_apply, rn]
+      simp only [mix, rn]
       fin_cases a <;> norm_num [ringRow, ringBlocks])
     (fun a => by
-      simp only [LinearMap.sub_apply, LinearMap.smul_apply, rn]
+      simp only [mix, rn]
       fin_cases a <;> norm_num [ringRow, ringBlocks])
   have all : ∀ c, ({0, 1, 2} : Finset (Fin 6)) ⊆ Finset.univ.map (ringBlocks c) := by decide
   refine ⟨fun c c' ne _ _ => ?_, fun _ => 1 / 3, fun _ _ => by norm_num, by norm_num, ?_⟩
@@ -19988,7 +19998,7 @@ theorem stationary_phase (hU : IsOpen U) (h0 : t₀ ∈ U) (hs : tsupport φ ⊆
     · rw [dslope_of_ne _ e, slope_def_field, z, sub_zero]
       exact div_ne_zero (fun w => e (only t ht w)) (sub_ne_zero.mpr e)
   obtain ⟨c, c0, hc⟩ : ∃ c > 0, ∀ t ∈ tsupport φ, c ≤ |dslope L t₀ t| :=
-    cs.isCompact.exists_forall_le' (continuous_abs.comp_continuousOn slope) pos
+    stays_above cs.isCompact (continuous_abs.comp_continuousOn slope) pos
   rw [← model_eq _ k]
   refine phase_core hU h0 hs hA hL hK hφ hφ' z c0 (fun t ht => ?_) (C := max C1 (max C2 C3))
     (fun t => (h1 t).trans (le_max_left _ _)) (fun t => (h2 t).trans ((le_max_left _ _).trans (le_max_right _ _)))
@@ -20259,7 +20269,7 @@ theorem many_diagonal (k : ι → ℝ) (hk : ∀ i, k i ≠ 0) (φ : 𝓢(Euclid
     Tendsto (fun ħ => (∫ x, φ x * arrow ħ ((∑ i, k i * x i ^ 2) / 2)) / (√ħ : ℂ) ^ Fintype.card ι) (𝓝[>] 0)
       (𝓝 (φ 0 * ∏ i, model (k i))) := by
   obtain ⟨ψ, hψ⟩ : ∃ ψ : 𝓢(EuclideanSpace ℝ ι, ℂ), 𝓕 ψ = φ := ⟨𝓕⁻ φ, FourierTransform.fourier_fourierInv_eq φ⟩
-  have h1 : ∀ x, 𝓕 (ψ : EuclideanSpace ℝ ι → ℂ) x = φ x := fun x => by rw [← SchwartzMap.fourier_coe, hψ]
+  have h1 : ∀ x, 𝓕 (ψ : EuclideanSpace ℝ ι → ℂ) x = φ x := fun x => by rw [← hψ]; rfl
   have l := tent_limit ψ ψ.continuous ψ.integrable (fun ħ i => 2 * π ^ 2 * ħ / k i * Complex.I)
     (fun i => by fun_prop) fun ħ _ i => by
       have : (2 * π ^ 2 * ħ / k i * Complex.I : ℂ) = ((2 * π ^ 2 * ħ / k i : ℝ) : ℂ) * Complex.I := by push_cast; ring
@@ -21799,7 +21809,7 @@ theorem modified_hand {R : Type*} [Ring R] (g D : R) (g2 : g * g = 1)
     abel
 
 /-- If V is unitary then D = 1 + V satisfies D + D* = D*D. -/
-theorem one_add_unitary {R : Type*} [Ring R] [StarRing R] (V : R) (hV : star V * V = 1) :
+theorem one_add_unitary {n : Type*} [Fintype n] [DecidableEq n] (V : Matrix n n ℂ) (hV : star V * V = 1) :
     (1 + V) + star (1 + V) = star (1 + V) * (1 + V) := by
   rw [star_add, star_one, add_mul, mul_add, mul_add, hV, one_mul, one_mul, mul_one]
   abel
@@ -22393,9 +22403,9 @@ theorem box_hands_cancel {f : (Fin 3 → ℝ) → Fin 3 → ℝ} (hf : ContDiff 
     have := ((hU k hk).1 hx).1
     exact ⟨fun i => (this i trivial).1.le, fun i => (this i trivial).2.le⟩
   have cK : IsCompact (Set.Icc c (fun i => c i + T) \ ⋃ k ∈ Z, U k) := isCompact_Icc.diff oW
-  obtain ⟨δ, δ0, hδ⟩ := cK.exists_forall_le' (f := fun x => ‖f x‖) (a := 0)
-    hf.continuous.norm.continuousOn fun x hx => norm_pos_iff.mpr fun h =>
-      hx.2 (Set.mem_iUnion₂.mpr ⟨x, all x hx.1 h, (hU x (all x hx.1 h)).2.2.1⟩)
+  have up : ∀ x ∈ Set.Icc c (fun i => c i + T) \ ⋃ k ∈ Z, U k, 0 < ‖f x‖ := fun x hx =>
+    norm_pos_iff.mpr fun h => hx.2 (Set.mem_iUnion₂.mpr ⟨x, all x hx.1 h, (hU x (all x hx.1 h)).2.2.1⟩)
+  obtain ⟨δ, δ0, hδ⟩ := stays_above cK hf.continuous.norm.continuousOn up
   have im : (⋂ k ∈ Z, f '' U k) ∈ 𝓝 (0 : Fin 3 → ℝ) :=
     (Filter.biInter_finset_mem Z).mpr fun k hk => (hU k hk).2.2.2.2.1
   obtain ⟨ρ, ρ0, hρ⟩ := Metric.mem_nhds_iff.mp im
@@ -23430,6 +23440,145 @@ theorem light_is_not_twisted (w : Fin 4 → ℝ) (w0 : w 0 ≠ 0) (A : Fin 4 →
 
 end StraightLight
 
+/-! ## §113 Six bodies pulling on each other
+
+Two bodies have a formula. For three or more, no general formula in terms of a fixed set of simple functions is known, and
+Poincaré showed why the usual road to one is closed. Six bodies are harder still. In QTS time goes in ticks, so the question is
+what each tick does.
+
+* **One future.** From any start, for any number of bodies, there is exactly one path, and a computer finds it tick by tick:
+  `one_future`.
+* **Momentum is kept exactly** at every tick, for any masses: `momentum_kept`.
+* **One exact answer.** Six equal bodies in a hexagon pull each one straight to the middle, `hexagon_pull`, and can turn for ever
+  like a wheel, `hexagon_turns`, if the ticks are short enough, `hexagon_can_turn`.
+
+What is assumed. Newton's pull (§9b gives its 1/r² from the truss), all bodies in one plane, a constant tick, and the pull taken
+at the middle of each step. Where two bodies meet, the pull is set to zero, which is not physics.
+
+What is not shown. This is not a general formula. The turning hexagon is exact but, in a numerical run, not stable: the smallest
+nudge grows until the six fly out of step. Nothing here needs space to be a truss: only time in ticks. -/
+
+namespace SixBodies
+
+/-- The pull on body i from all the others, by Newton's law: each pulls along the line between them, as 1/distance². -/
+noncomputable def pull {ι : Type*} [Fintype ι] (G : ℝ) (m : ι → ℝ) (q : ι → ℂ) (i : ι) : ℂ :=
+  ∑ j, ((G * m j / ‖q j - q i‖ ^ 3 : ℝ) : ℂ) * (q j - q i)
+
+/-- Bodies that move in ticks of length τ: each tick changes the last step by the pull. -/
+def Moves {ι : Type*} [Fintype ι] (G τ : ℝ) (m : ι → ℝ) (q : ℕ → ι → ℂ) : Prop :=
+  ∀ n i, q (n + 2) i = 2 * q (n + 1) i - q n i + (τ ^ 2 : ℝ) * pull G m (q (n + 1)) i
+
+/-- All the pulls together cancel. -/
+theorem pulls_cancel {ι : Type*} [Fintype ι] (G : ℝ) (m : ι → ℝ) (q : ι → ℂ) :
+    ∑ i, (m i : ℂ) * pull G m q i = 0 := by
+  have e : ∑ i, (m i : ℂ) * pull G m q i = -∑ i, (m i : ℂ) * pull G m q i := by
+    simp only [pull, Finset.mul_sum]
+    conv_lhs => rw [Finset.sum_comm]
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [norm_sub_rev (q i) (q j)]; push_cast; ring
+  exact self_eq_neg.mp e
+
+/-- **Momentum is kept exactly**, at every tick, for any number of bodies. -/
+theorem momentum_kept {ι : Type*} [Fintype ι] (G τ : ℝ) (m : ι → ℝ) (q : ℕ → ι → ℂ) (h : Moves G τ m q) (n : ℕ) :
+    ∑ i, (m i : ℂ) * (q (n + 1) i - q n i) = ∑ i, (m i : ℂ) * (q 1 i - q 0 i) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    have c := pulls_cancel G m (q (n + 1))
+    rw [← ih, ← sub_eq_zero, ← Finset.sum_sub_distrib]
+    calc _ = (τ ^ 2 : ℝ) * ∑ i, (m i : ℂ) * pull G m (q (n + 1)) i := by
+            rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by rw [h n i]; ring
+      _ = 0 := by rw [c, mul_zero]
+
+/-- **Every start has exactly one future**, and a computer can find it tick by tick. There is no general formula, and none
+    is needed to go on. -/
+theorem one_future {ι : Type*} [Fintype ι] (G τ : ℝ) (m : ι → ℝ) (a b : ι → ℂ) :
+    ∃! q : ℕ → ι → ℂ, Moves G τ m q ∧ q 0 = a ∧ q 1 = b := by
+  let next : (ι → ℂ) × (ι → ℂ) → (ι → ℂ) × (ι → ℂ) := fun s =>
+    (s.2, fun i => 2 * s.2 i - s.1 i + (τ ^ 2 : ℝ) * pull G m s.2 i)
+  have st : ∀ n, (next^[n + 1] (a, b)).1 = (next^[n] (a, b)).2 := fun n => by rw [Function.iterate_succ_apply']
+  refine ⟨fun n => (next^[n] (a, b)).1, ⟨fun n i => ?_, rfl, rfl⟩, fun p ⟨hp, p0, p1⟩ => ?_⟩
+  · simp only [st]; rw [Function.iterate_succ_apply']
+  · have all : ∀ n, (p n, p (n + 1)) = next^[n] (a, b) := fun n => by
+      induction n with
+      | zero => simp [p0, p1]
+      | succ n ih =>
+        rw [Function.iterate_succ_apply', ← ih]
+        exact Prod.ext rfl (funext fun i => hp n i)
+    funext n; rw [← all n]
+
+/-- Turn all the bodies together, and the pulls turn with them. -/
+theorem pull_turns {ι : Type*} [Fintype ι] (G : ℝ) (m : ι → ℝ) (q : ι → ℂ) (u : ℂ) (hu : ‖u‖ = 1) (i : ι) :
+    pull G m (fun j => u * q j) i = u * pull G m q i := by
+  simp only [pull, Finset.mul_sum, ← mul_sub, norm_mul, hu, one_mul]
+  exact Finset.sum_congr rfl fun j _ => by ring
+
+/-- The corners of a hexagon with sides of length 1. -/
+noncomputable def corner (k : Fin 6) : ℂ :=
+  ⟨![1, 1 / 2, -1 / 2, -1, -1 / 2, 1 / 2] k, ![0, 1 / 2, 1 / 2, 0, -1 / 2, -1 / 2] k * √3⟩
+
+/-- How far apart two corners are: 1, √3 or 2. -/
+theorem corner_far (i j : Fin 6) : ‖corner j - corner i‖ = ![0, 1, √3, 2, √3, 1] (j - i) := by
+  have s : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have p : (0 : ℝ) ≤ ![0, 1, √3, 2, √3, 1] (j - i) := by
+    generalize j - i = k; fin_cases k <;> simp
+  rw [← sq_eq_sq₀ (norm_nonneg _) p, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
+  fin_cases i <;> fin_cases j <;> simp [corner] <;> ring_nf <;> norm_num [s]
+
+/-- How strongly a hexagon of six equal bodies pulls each corner inward. -/
+noncomputable def grip : ℝ := 5 / 4 + 1 / √3
+
+/-- **Six equal bodies in a hexagon pull each one straight to the middle**, all equally hard. -/
+theorem hexagon_pull (G M R : ℝ) (hR : 0 < R) (i : Fin 6) :
+    pull G (fun _ => M) (fun j => R * corner j) i = -((G * M * grip / R ^ 3 : ℝ) : ℂ) * (R * corner i) := by
+  have s : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have s0 : √3 ≠ 0 := by positivity
+  have c1 : (√3)⁻¹ = √3 / 3 := by field_simp; nlinarith [s]
+  have base : ∑ j, (((‖corner j - corner i‖ ^ 3)⁻¹ : ℝ) : ℂ) * (corner j - corner i) = -(grip : ℂ) * corner i := by
+    simp only [corner_far, grip, one_div, c1]
+    have c3' : ((√3 : ℂ) ^ 3) = ((3 * √3 : ℝ) : ℂ) := by
+      rw [← Complex.ofReal_pow]; congr 1; rw [pow_succ, s]
+    apply Complex.ext
+    · fin_cases i <;> simp [Fin.sum_univ_six, corner, c3'] <;> ring_nf <;> norm_num [s] <;> ring_nf
+    · fin_cases i <;> simp [Fin.sum_univ_six, corner, c3'] <;> ring_nf <;> norm_num [s] <;> ring_nf
+  calc _ = ((G * M / R ^ 3 : ℝ) : ℂ) * R * ∑ j, (((‖corner j - corner i‖ ^ 3)⁻¹ : ℝ) : ℂ) * (corner j - corner i) := by
+          rw [pull, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [← mul_sub, norm_mul, Complex.norm_real, Real.norm_of_nonneg hR.le, mul_pow, div_mul_eq_div_div,
+            div_eq_mul_inv (G * M / R ^ 3)]
+          push_cast; ring
+    _ = _ := by rw [base]; push_cast; ring
+
+/-- **An exact answer to one six-body problem.** Six equal bodies in a hexagon turn for ever like a wheel, the same at every
+    tick, if each tick turns them by θ with 2 − 2 cos θ = τ² · G M · grip / R³. -/
+theorem hexagon_turns (G M R τ θ : ℝ) (hR : 0 < R) (rate : 2 - 2 * cos θ = τ ^ 2 * (G * M * grip / R ^ 3)) :
+    Moves G τ (fun _ : Fin 6 => M) fun n j => Complex.exp (θ * Complex.I) ^ n * (R * corner j) := by
+  intro n i
+  have u : ‖Complex.exp (θ * Complex.I) ^ (n + 1)‖ = 1 := by rw [norm_pow, Complex.norm_exp_ofReal_mul_I, one_pow]
+  simp only
+  rw [pull_turns _ _ _ _ u, hexagon_pull G M R hR]
+  have w : Complex.exp (θ * Complex.I) ^ 2 + 1 = 2 * cos θ * Complex.exp (θ * Complex.I) := by
+    rw [Complex.ofReal_cos, Complex.cos, neg_mul, Complex.exp_neg]
+    field_simp [Complex.exp_ne_zero]
+  have r : ((τ ^ 2 : ℝ) : ℂ) * ((G * M * grip / R ^ 3 : ℝ) : ℂ) = 2 - 2 * (cos θ : ℂ) := by
+    rw [← Complex.ofReal_mul, ← rate]; push_cast; ring
+  linear_combination (Complex.exp (θ * Complex.I) ^ n * (R * corner i)) * w
+    + (Complex.exp (θ * Complex.I) ^ (n + 1) * (R * corner i)) * r
+
+/-- Such a turn exists whenever the ticks are short enough. -/
+theorem hexagon_can_turn (G M R τ : ℝ) (hG : 0 ≤ G) (hM : 0 ≤ M) (hR : 0 < R)
+    (short : τ ^ 2 * (G * M * grip / R ^ 3) ≤ 4) :
+    ∃ θ, 2 - 2 * cos θ = τ ^ 2 * (G * M * grip / R ^ 3) := by
+  have g : 0 ≤ grip := by unfold grip; positivity
+  have p : 0 ≤ τ ^ 2 * (G * M * grip / R ^ 3) := by positivity
+  refine ⟨arccos (1 - τ ^ 2 * (G * M * grip / R ^ 3) / 2), ?_⟩
+  rw [cos_arccos (by linarith) (by linarith)]; ring
+
+end SixBodies
+
 /-! ## Axiom audit -/
 
 #print axioms planck_bridge
@@ -24200,6 +24349,7 @@ end StraightLight
 #print axioms Histories.others_cancel
 #print axioms Histories.gravity_over_histories
 #print axioms Histories.falling_measures_coupling
+#print axioms stays_above
 #print axioms HeavyPairs.pair_cost
 #print axioms HeavyPairs.matter_lag_helps
 #print axioms HeavyPairs.pair_cost_doubles
@@ -24689,5 +24839,13 @@ end StraightLight
 #print axioms EdgeComputing.brokenRing_total
 #print axioms StraightLight.nothing_from_nothing
 #print axioms StraightLight.light_is_not_twisted
+#print axioms SixBodies.pulls_cancel
+#print axioms SixBodies.momentum_kept
+#print axioms SixBodies.one_future
+#print axioms SixBodies.pull_turns
+#print axioms SixBodies.corner_far
+#print axioms SixBodies.hexagon_pull
+#print axioms SixBodies.hexagon_turns
+#print axioms SixBodies.hexagon_can_turn
 
 end QTS

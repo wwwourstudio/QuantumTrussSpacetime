@@ -161,11 +161,12 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Origins.Shifts` — Red and blue shift from motion, gravity and stretching space (§110)
 - `QTS.Origins.EdgeComputing` — What devices that talk only to their neighbours can do, and how fast (§111)
 - `QTS.Origins.StraightLight` — The light of the truss is never twisted on its way (§112)
+- `QTS.Origins.SixBodies` — What can be said exactly when many bodies pull on each other, tick by tick (§113)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 1257 results; every one
+`QTS.lean` imports every module and runs `#print axioms` on 1266 results; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.

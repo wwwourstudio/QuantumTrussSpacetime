@@ -228,6 +228,14 @@ These test the assumptions behind §98–§102. None of them shows that space is
 
 On a truss very energetic light lags, which makes it harder for light to turn into matter: `pair_cost` (§103). Showers from cosmic rays should then look dimmer to telescopes. We wrote a [prediction](docs/cosmic-ray-test.md) down, then ran it on Auger's public data. The result is **no answer**: our test turned out too weak to see the effect. The closest [published limit](https://arxiv.org/abs/2608.05106), itself rough, still allows struts up to a few Planck lengths.
 
+### Six bodies (§113)
+
+There is no known general formula for three or more bodies pulling on each other. With time in ticks, some things are still exact.
+
+- Every start has exactly one future, found tick by tick: `one_future`.
+- Momentum is kept exactly at every tick: `momentum_kept`.
+- Six equal bodies in a hexagon can turn for ever like a wheel: `hexagon_turns`. In a numerical run the smallest nudge breaks it up.
+
 ### More experiments
 
 [A ranked list](docs/experiments.md), cheapest first. The most urgent one: two telescopes together hint that the oldest light has been turned by 0.277° ± 0.057° ([2026](https://arxiv.org/abs/2608.06480)), while QTS says light is never turned, `light_is_not_twisted` (§112). The hint is [disputed](https://arxiv.org/abs/2612.13768).
@@ -264,7 +272,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 1387 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 1257 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity, is not in Mathlib, so the general `Regge4` takes it as an explicit assumption. It is proved here in two dimensions (`schlafli_2d`) and in four (`FullGravity.schlafli_truss`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 1396 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 1266 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity, is not in Mathlib, so the general `Regge4` takes it as an explicit assumption. It is proved here in two dimensions (`schlafli_2d`) and in four (`FullGravity.schlafli_truss`).
 
 ## Feedback
 
