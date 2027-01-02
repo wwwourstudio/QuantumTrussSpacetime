@@ -439,6 +439,9 @@ TOPS = {
         "well_depth", "action_reaction", "corner_frees", "flat_traps"],
     "Full gravity": ["FullGravity." + n for n in ("full_gravity", "schlafli_truss", "every_truss_exists",
         "tip_is_finite", "einstein_from_light", "eight_are_not_enough")],
+    "Time, smooth space and the action": ["SpacetimeGravity.full_gravity_in_time", "SpacetimeGravity.boosts_close",
+        "SpacetimeGravity.sliced_truss_exists", "SmoothLimit.full_einstein", "SmoothLimit.tidal_curved",
+        "Histories.gravity_over_histories", "Histories.others_cancel"],
     "The hidden symmetry": ["no_fastest_boost", "finite_rule_picks_a_frame", "symmetric_rule_diverges"],
     "The price of negative energy": ["gap_floor", "news_price", "free_strut_iff", "wormhole_bill"],
     "The four assumptions behind weak gravity": [
@@ -482,13 +485,17 @@ whole = overview({
     "cosmic": (P, "Cosmic-ray predictions", "remodelling_ticks"),
     "gw": (M, "Gravity and light equally fast:<br/>GW170817"),
     "regge": (P, "Full gravity on a truss<br/>(Regge's equations)", "FullGravity.full_gravity"),
-    "gr": (O, "Smooth limit:<br/>Einstein's full equations"),
+    "time4": (P, "Full gravity on blocks<br/>with time", "SpacetimeGravity.full_gravity_in_time"),
+    "point": (P, "Einstein's full equations,<br/>point by point", "SmoothLimit.full_einstein"),
+    "hist": (A, "Every history counts<br/>(Feynman's rule)"),
+    "stat": (P, "Regge's equation, summed<br/>over histories", "Histories.gravity_over_histories"),
+    "gr": (O, "Whole solutions close in<br/>on Einstein's"),
     "em": (P, "Electric and magnetic fields", "light_is_maxwell"),
     "photon": (O, "Photons"),
     "const": (O, "Strength of gravity,<br/>masses, dark energy"),
 }, [("strut", "tensor"), ("tensor", "geo"), ("fit", "geo"), ("geo", "ein"), ("same", "ein"), ("energy", "wave"),
     ("tick", "wave"), ("wave", "light"), ("wave", "lag"), ("light", "made"), ("lag", "cosmic"), ("ein", "gw"),
-    ("ein", "newton"), ("newton", "bend"), ("strut", "regge"), ("regge", "gr", 1), ("wave", "em", 1), ("em", "photon", 1), ("newton", "const", 1)])
+    ("ein", "newton"), ("newton", "bend"), ("strut", "regge"), ("regge", "time4"), ("time4", "gr", 1), ("ein", "point"), ("point", "gr", 1), ("hist", "stat"), ("stat", "time4", 1), ("wave", "em", 1), ("em", "photon", 1), ("newton", "const", 1)])
 
 doc = f"""# Dependency graphs
 
@@ -498,7 +505,7 @@ What the hardest questions about QTS rest on, and how far the proofs go. {LEGEND
 
 | Question | Answer so far |
 |---|---|
-| Does general relativity follow from the truss? | Its linear, weak-field equations do, and the four assumptions behind them are now [traced to simpler ones](#the-four-assumptions-behind-weak-gravity). The full, nonlinear equations are proved on the truss, in Regge's form (§98). That they become Einstein's when struts are short is not proved here. |
+| Does general relativity follow from the truss? | Its linear, weak-field equations do, and the four assumptions behind them are now [traced to simpler ones](#the-four-assumptions-behind-weak-gravity). The full, nonlinear equations are proved on the truss, in Regge's form (§98). With time in every block they hold too (§100). With short struts, the rule of §85 gives Einstein's full equations at a point, in a falling frame (§101). That whole solutions close in on his is not proved here. |
 | Can QTS predict particle masses, the strength of gravity and dark energy? | No. It is proved that the present rules fit other values equally well. One measured number links strut length and G. |
 | Is space really a truss? | No proof can say. Any given strut length can be refuted by observation; no measurement so far reaches the Planck length. |
 
@@ -516,7 +523,7 @@ What the hardest questions about QTS rest on, and how far the proofs go. {LEGEND
 
 {drill(gravity)}
 
-**Still needed.** The smooth limit. The nonlinear equations are proved on a truss in Regge's form ([`full_gravity`](subgraphs.md#fullgravityfull_gravity), §98), for blocks with ordinary angles. Others have cut a lattice into simplices with diagonals and recovered the graviton of general relativity ([review, section on the lattice weak-field expansion](https://arxiv.org/abs/0901.0964)), and studies of triangulated space conclude that it converges to Einstein's theory ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)). That is not yet proved in Lean.
+**Still needed.** Convergence of whole solutions. The nonlinear equations are proved on a truss in Regge's form ([`full_gravity`](subgraphs.md#fullgravityfull_gravity), §98), and with time in every block ([`full_gravity_in_time`](subgraphs.md#spacetimegravityfull_gravity_in_time), §100). With short struts, the rule of §85 gives Einstein's full equations at a point, in a falling frame ([`full_einstein`](subgraphs.md#smoothlimitfull_einstein), §101). Others have cut a lattice into simplices with diagonals and recovered the graviton of general relativity ([review, section on the lattice weak-field expansion](https://arxiv.org/abs/0901.0964)), and studies of triangulated space conclude that it converges to Einstein's theory ([Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)). That is not yet proved in Lean.
 
 ## The four assumptions behind weak gravity
 

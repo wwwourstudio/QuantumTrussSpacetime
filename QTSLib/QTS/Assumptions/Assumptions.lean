@@ -53,9 +53,10 @@ What the theorems rest on, in groups.
 * Space travel (§58): special relativity, momentum conservation in the ship's frame, thrust 2P/c on
   a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
   say which waves could keep pace with a ship, not how strongly it couples to them.
-* Full gravity (§69, §98): the nonlinear equations follow in Regge's form, for blocks with Euclidean angles,
-  from stationary action. That they converge to Einstein's when struts are short is the conclusion of
-  published studies, not proved here.
+* Full gravity (§69, §98, §100): the nonlinear equations follow in Regge's form, with and without time in the blocks,
+  from stationary action. §102 proves two steps towards that from adding up histories; the step itself is assumed. §101 gets
+  Einstein's full equations from short struts point by point, in a freely falling frame. That whole solutions converge to
+  Einstein's is the conclusion of published studies, not proved here.
 * Bell test (§72): switch settings are independent of the truss's starting state.
 * Three dimensions (§65): pull spreads evenly over a surface growing as r^(d−1); Newtonian orbits.
 

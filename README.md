@@ -70,7 +70,29 @@ Gravity far from weak, on a truss built from four-dimensional blocks.
 - **Light decides.** Check gravity's weak law along nine struts of light, and all of it follows, except one constant, the same everywhere: `nine_light_struts`, `einstein_from_light`. Eight struts are never enough: `eight_are_not_enough`. [Jacobson 1995](https://arxiv.org/abs/gr-qc/9504004) took a similar step in smooth spacetime.
 - **Naked singularities, kept finite.** All the curvature of a truss sits at the tips of cones, one on each triangle, with no horizon around them. Every tip is finite: `tip_is_finite`.
 
-**What this does not show.** The blocks have ordinary angles, without the minus sign of time. Regge's equations are the truss version of Einstein's. Their curvature is known to match smooth curvature when struts are short ([Cheeger, Müller and Schrader 1984](https://projecteuclid.org/euclid.cmp/1103940867)), but that step is not in Lean. G and Λ are not predicted. Only measurement can show that nature obeys these equations.
+### Time, smooth space and the action (§100–§102)
+
+**Blocks with time (§100).** Every block now has a direction of time.
+
+- Around some triangles, walls turn by ordinary angles. Around others they turn by changes of speed. One rule covers both: `turn_moves`. In flat spacetime the changes of speed around a point add up to zero: `boosts_close`.
+- Schläfli's identity holds with time in it, `SpacetimeGravity.schlafli_truss`, and so do the full equations: `full_gravity_in_time`.
+- Such spacetimes exist. Put the nodes on slices of time, so that every block has corners on exactly two, and every block is real: `sliced_truss_exists`.
+
+**Einstein's smooth equations (§101).** Shrink the struts, and the truss's simpler rule for gravity (§85) becomes Einstein's.
+
+- Differences along struts settle on derivatives: `bend_settles`.
+- Gravity need not be weak. To someone falling freely, space looks flat right where they are, and there the nonlinear terms vanish. So a truss laid in that frame counts Einstein's full curvature, `truss_counts_einstein`, and obeys its law, up to an error that vanishes faster than the struts squared, exactly when G = 8πG·T holds there: `full_einstein`. A curved example: `tidal_curved`.
+
+**Towards stationary action (§102).** Use Feynman's rule: every history counts, each with an arrow that turns with its action. Add up all lengths of one strut. Regge's equation, summed like this, equals ħ times a sum over the slope of the weight, exactly: `gravity_over_histories`. Where the action is never stationary, the whole sum is at most ħ times a fixed number: `others_cancel`. That only stationary histories survive when ħ is small is the standard conclusion, not proved here.
+
+**What this does not show.**
+
+- §101 uses the gravity rule of §85 and works point by point. That Regge's equations reduce to that rule on a fine truss is not proved. That whole solutions of Regge's nonlinear equations (§98, §100) close in on Einstein's is supported by published work ([Cheeger, Müller and Schrader 1984](https://projecteuclid.org/euclid.cmp/1103940867), [Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)), not by a proof here.
+- That a falling frame exists at every point is a standard fact, taken as given.
+- Stationary action is still assumed in §98 and §100. G and Λ are not predicted.
+- Only measurement can show that nature obeys these equations. See [the tests of gravity](#tests-of-gravity).
+
+**One tetrahedron of light (§99).** A U(1) field on the six struts of one tetrahedron, with whole-number flux, is described by exactly three whole numbers, and its energy has a lower bound, which is reached: `cycle_coordinates_complete`, `cell_quadratic_form_coercive`. This is one cell. It says nothing about a mass gap in infinite space.
 
 **The hidden symmetry (§91).** The most serious objection to QTS is that a lattice should pick out a frame of rest, and nature shows none. This locates the problem:
 
@@ -159,13 +181,32 @@ Published measurements so far neither confirm nor exclude QTS with Planck-length
 | [Photon arrival times, LHAASO 2024](https://arxiv.org/abs/2402.06009) | No energy-dependent delay | Compatible; the energy scale reached is about 6 × 10⁷ times too low to see the effect |
 | [Speed of light in different directions, Nagel et al. 2015](https://arxiv.org/abs/1412.6954) | Same to about 10⁻¹⁸ | Compatible; QTS predicts about 10⁻⁵⁸ for visible light |
 
+### Tests of gravity
+
+These test the assumptions behind §98–§102. None of them shows that space is a truss: smooth spacetime passes them too.
+
+| Assumption | Measurement | Result |
+|---|---|---|
+| All matter feels gravity equally | [MICROSCOPE 2022](https://arxiv.org/abs/2209.15487) | Titanium and platinum fall alike to 2.7 parts in 10¹⁵. By `falling_measures_coupling`, this is also how well their couplings agree |
+| Earth and Moon fall towards the Sun alike | [Lunar laser ranging 2020](https://arxiv.org/abs/2012.12032) | The difference is (−2.1 ± 2.4) × 10⁻¹⁴. This tests what they are made of and their own gravity together |
+| Light falls twice as much as matter at rest (`light_falls_double`) | [Cassini, in Will's 2014 review](https://arxiv.org/abs/1403.7377) | From the delay of radio signals passing the Sun: γ − 1 = (2.1 ± 2.3) × 10⁻⁵, where 0 means exactly twice |
+| Gravity travels as fast as light | [GW170817](https://arxiv.org/abs/1710.05834) | Between −3 × 10⁻¹⁵ and +7 × 10⁻¹⁶ of the speed of light |
+| The nonlinear equations, for two orbiting stars | [Double pulsar 2021](https://arxiv.org/abs/2112.06795) | The waves they give off match Einstein's to 1.3 × 10⁻⁴ (95% confidence) |
+| The nonlinear equations, for merging black holes | [GW250114](https://arxiv.org/abs/2509.08099) | Ringing as predicted, to tens of percent |
+| No sign of struts at short range | [Torsion balance 2020](https://arxiv.org/abs/2002.11761) | Newton's law holds down to 52 μm. That is about 3 × 10³⁰ Planck lengths |
+| The strength G | [CODATA 2022](https://arxiv.org/abs/2409.03787) | 6.67430(15) × 10⁻¹¹. Experiments disagree by more than their errors, as did a [new one at NIST in 2026](https://iopscience.iop.org/article/10.1088/1681-7575/ae570f), and QTS cannot say which is right |
+
+### A cosmic-ray test
+
+On a truss very energetic light lags, which makes it harder for light to turn into matter: `pair_cost` (§103). Showers from cosmic rays should then look dimmer to telescopes. We wrote a [prediction](docs/cosmic-ray-test.md) down, then ran it on Auger's public data. The result is **no answer**: our test turned out too weak to see the effect. The closest [published limit](https://arxiv.org/abs/2608.05106), itself rough, still allows struts up to a few Planck lengths.
+
 ## What is still open
 
 The [audit](docs/audit.md) lists the missing mathematics, ordered by how much depends on it.
 
 - **Is space a truss?** No proof can say. Observation can rule out any given strut length, `lag_bounds_spacing`, but short enough struts pass any test, `short_struts_pass` (§71).
 - **Gravity's strength, particle masses, dark energy.** The present rules fit other values equally well, so they cannot predict them: `no_formula_for_gravity`, `any_mass_ratio`, `vacuum_energy_unfelt` (§70). That takes a new rule.
-- **Full general relativity.** Only the weak-field equations are proved.
+- **Solutions of full general relativity.** The full equations are proved on the truss in Regge's form (§98, §100). Einstein's smooth equations follow from the rule of §85, one point at a time (§101). Not proved: that the two rules agree on a fine truss, and that whole solutions close in on Einstein's.
 - **Everyday effects.** A preferred frame at the Planck scale generally causes effects far larger than observed, unless parameters are finely tuned ([Collins et al. 2004](https://arxiv.org/abs/gr-qc/0403053)). Shorter struts do not help in the simple model of §76: `jitter_any_spacing`. QTS has no answer yet.
 - **Dark matter.** QTS does not replace it. The extension tried in §56 adds a pull inside the solar system that conflicts with measurements: `debye_solar_excess`.
 - **Extra species of matter** on the truss are not dealt with (§74).
@@ -191,7 +232,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 832 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 703 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity in higher dimensions, is not yet in Mathlib, so it is an explicit assumption of `Regge4`; the two-dimensional case is proved (`schlafli_2d`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 902 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 773 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity, is not in Mathlib, so the general `Regge4` takes it as an explicit assumption. It is proved here in two dimensions (`schlafli_2d`) and in four (`FullGravity.schlafli_truss`).
 
 ## Feedback
 

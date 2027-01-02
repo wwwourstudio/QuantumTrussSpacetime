@@ -53,3 +53,35 @@ Given as true energy over seen energy, less one. Shower depth changes by less th
 ## What would decide it
 
 Finding protons among the highest-energy particles, one by one. Auger's upgrade, [AugerPrime](https://arxiv.org/abs/1604.03637), is built to tell light particles from heavy ones. With protons picked out, the missing 10 to 24% should either be there or not.
+
+## Results
+
+Run on 2 January 2027, after the text above was fixed. The data is Auger's [public release](https://doi.org/10.5281/zenodo.10488964) (file `dataSummarySD1500.csv`), and the script is [`cosmic_ray_test.py`](cosmic_ray_test.py).
+
+**No answer. And the prediction above had a mistake in it.**
+
+| Events used | In the line | At the top | Δ |
+|---|---|---|---|
+| All hybrid events (the test as written) | 390 | 51 | −0.005 ± 0.015 |
+| Spectrum quality | 298 | 49 | −0.005 ± 0.017 |
+| Depth quality | 388 | 51 | −0.004 ± 0.015 |
+| Calibration quality | 331 | 51 | +0.038 ± 0.015 |
+
+Read by the rule above, the first row would count against "all protons and Planck-length struts". That reading is wrong, and we do not claim it.
+
+**The mistake.** The expected dip of −0.05 ignored that the lower-energy events, which set the line, would lose light as well. The line then tilts and soaks up most of the effect. To see how much is left, we took the real events, shrank each telescope energy by the predicted loss and ran the same test again:
+
+| If every particle were | Expected shift in Δ |
+|---|---|
+| Protons | −0.014 |
+| Helium | −0.007 |
+| Nitrogen | −0.001 |
+
+The error is ±0.015. So this test could not have seen the effect, even if it were there.
+
+**Two more cautions**
+
+- The calibration-quality events give a different answer. None of them has a telescope energy below 2.5 × 10¹⁸ eV, right where the line starts. A cut there would tilt the line, and that is probably why. The test as written did not say which quality cut to use, so all four are shown.
+- The signal on the ground might change too. That was not worked out.
+
+**What would do better.** A longer stretch of energy, so that the line is set where nothing is lost; all of Auger's events instead of a tenth; and events known to be protons.

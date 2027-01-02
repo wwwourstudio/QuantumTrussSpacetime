@@ -20,9 +20,9 @@ The nonlinear equations of gravity on a truss of four-dimensional blocks.
 * **Schläfli's identity**, assumed in §18, is proved here in four dimensions, for any truss.
 * **Full gravity.** With it, stationary action gives Regge's equations with nothing assumed about the geometry.
 
-What is not proved. Blocks here have ordinary (Euclidean) angles, without the minus sign of time. That Regge's equations
-become Einstein's when the struts are short is the conclusion of published studies, not proved here. Stationary
-action, the area law for it and the coupling to matter are assumed, and G and Λ are not predicted. Every triangle is
+What is not proved. Blocks here have ordinary (Euclidean) angles; §100 adds time. That solutions of Regge's equations
+close in on Einstein's when the struts are short is the conclusion of published studies; §101 proves the step for the rule
+of §85. Stationary action (see §102), the area law for it and the coupling to matter are assumed, and G and Λ are not predicted. Every triangle is
 compared with a full turn, so the truss has no edge. -/
 
 namespace FullGravity

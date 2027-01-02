@@ -133,6 +133,11 @@
   §96 Minds and memory              — how wide a moment is, what memory costs, and what no mind can know
   §97 Coupled sources               — what any correction to the matter source must cancel
   §98 Full gravity                  — Schläfli's identity in 4D; the nonlinear (Regge) equations; light decides
+  §99 One tetrahedron of light      — whole-number flux on six struts, and a lower bound on its energy
+  §100 Gravity with a direction of time— the full equations on blocks that contain time
+  §101 The smooth limit             — short struts give Einstein's equations, point by point
+  §102 Towards stationary action    — two steps from adding up histories
+  §103 Light, air and cosmic rays   — lagging light finds it harder to turn into matter
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -245,6 +250,11 @@ import QTS.Origins.TimeTravel
 import QTS.Origins.Minds
 import QTS.Origins.CoupledAction
 import QTS.Origins.FullGravity
+import QTS.Origins.TetrahedralU1Cell
+import QTS.Origins.SpacetimeGravity
+import QTS.Origins.SmoothLimit
+import QTS.Origins.Histories
+import QTS.Origins.HeavyPairs
 
 open Real Filter Topology
 
@@ -955,5 +965,75 @@ namespace QTS
 #print axioms FullGravity.full_gravity
 #print axioms FullGravity.tip_is_finite
 #print axioms FullGravity.naked_iff
+#print axioms TetrahedralU1Cell.linkFlux_satisfies_gauss
+#print axioms TetrahedralU1Cell.cycle_coordinates_complete
+#print axioms TetrahedralU1Cell.fourth_plaquette_relation
+#print axioms TetrahedralU1Cell.kinetic_expansion
+#print axioms TetrahedralU1Cell.kinetic_coercive_identity
+#print axioms TetrahedralU1Cell.kinetic_ge_coordinate_norm
+#print axioms TetrahedralU1Cell.magneticDifferenceEnergy_nonneg
+#print axioms TetrahedralU1Cell.magneticEnergy_nonneg
+#print axioms TetrahedralU1Cell.kineticEnergy_ge_fluxMoment
+#print axioms TetrahedralU1Cell.cell_quadratic_form_coercive
+#print axioms TetrahedralU1Cell.rayleigh_quotient_of_normalized
+#print axioms SpacetimeGravity.turn_moves
+#print axioms SpacetimeGravity.boost_is_difference
+#print axioms SpacetimeGravity.boosts_close
+#print axioms SpacetimeGravity.angle_moves
+#print axioms SpacetimeGravity.schlafli_block
+#print axioms SpacetimeGravity.gap_symm
+#print axioms SpacetimeGravity.block_symm
+#print axioms SpacetimeGravity.block_diag
+#print axioms SpacetimeGravity.tri_area
+#print axioms SpacetimeGravity.tri_room
+#print axioms SpacetimeGravity.tri_area_ne
+#print axioms SpacetimeGravity.tri_hingeArea
+#print axioms SpacetimeGravity.gap_smooth
+#print axioms SpacetimeGravity.area_smooth
+#print axioms SpacetimeGravity.real31_open
+#print axioms SpacetimeGravity.hingeArea_smooth
+#print axioms SpacetimeGravity.turn_changes
+#print axioms SpacetimeGravity.missing_moves
+#print axioms SpacetimeGravity.schlafli_truss
+#print axioms SpacetimeGravity.full_gravity_in_time
+#print axioms SpacetimeGravity.side_sq
+#print axioms SpacetimeGravity.corners_det
+#print axioms SpacetimeGravity.slices_corner
+#print axioms SpacetimeGravity.clear_works
+#print axioms SpacetimeGravity.det_of_clear
+#print axioms SpacetimeGravity.two_slices_det_eq
+#print axioms SpacetimeGravity.two_slices_mul
+#print axioms SpacetimeGravity.two_slices_det
+#print axioms SpacetimeGravity.two_walls_solid
+#print axioms SpacetimeGravity.two_slices_real
+#print axioms SpacetimeGravity.sliced_truss_exists
+#print axioms SmoothLimit.Settles.add
+#print axioms SmoothLimit.Settles.sub
+#print axioms SmoothLimit.Settles.smul
+#print axioms SmoothLimit.Settles.sum
+#print axioms SmoothLimit.Settles.onward
+#print axioms SmoothLimit.Settles.backward
+#print axioms SmoothLimit.differences_settle
+#print axioms SmoothLimit.bend_settles
+#print axioms SmoothLimit.smooth_einstein
+#print axioms SmoothLimit.einstein_on_truss
+#print axioms SmoothLimit.d2_symm
+#print axioms SmoothLimit.slope_mul_zero
+#print axioms SmoothLimit.einstein_falling
+#print axioms SmoothLimit.truss_counts_einstein
+#print axioms SmoothLimit.full_einstein
+#print axioms SmoothLimit.tidal_curved
+#print axioms Histories.arrow_norm
+#print axioms Histories.arrow_moves
+#print axioms Histories.histories_core
+#print axioms Histories.arrow_integrable
+#print axioms Histories.others_cancel
+#print axioms Histories.gravity_over_histories
+#print axioms Histories.falling_measures_coupling
+#print axioms HeavyPairs.pair_cost
+#print axioms HeavyPairs.matter_lag_helps
+#print axioms HeavyPairs.pair_cost_doubles
+#print axioms HeavyPairs.pair_energy
+#print axioms HeavyPairs.limit_bounds_struts
 
 end QTS
