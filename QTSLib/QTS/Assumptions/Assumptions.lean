@@ -36,8 +36,8 @@ What the theorems rest on, in groups.
   is light's if the two share the same 45° members (§82).
 
 **2. Known mathematics not yet in Mathlib.**
-* Schläfli's identity in 3D/4D (`Regge4.schlafli`), required only on admissible (nondegenerate) edge
-  lengths.
+* Schläfli's identity in 3D (`Regge4.schlafli`, for models with edges as hinges), required only on
+  admissible (nondegenerate) edge lengths. In 4D it is proved (§98).
 
 **3. Taken from established physics, not derived from the truss.**
 * The Regge–Newton bridge (`ReggeNewtonBridge`) from weak-field GR. It can always be met by choice of
@@ -53,8 +53,9 @@ What the theorems rest on, in groups.
 * Space travel (§58): special relativity, momentum conservation in the ship's frame, thrust 2P/c on
   a perfect sail, and exponentially growing speeds for the departure rule. The truss-drag results
   say which waves could keep pace with a ship, not how strongly it couples to them.
-* Weak gravity (§69): only the linear equations follow. That the full equations of triangulated space
-  converge to Einstein's is the conclusion of published studies, not proved here.
+* Full gravity (§69, §98): the nonlinear equations follow in Regge's form, for blocks with Euclidean angles,
+  from stationary action. That they converge to Einstein's when struts are short is the conclusion of
+  published studies, not proved here.
 * Bell test (§72): switch settings are independent of the truss's starting state.
 * Three dimensions (§65): pull spreads evenly over a surface growing as r^(d−1); Newtonian orbits.
 

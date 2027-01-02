@@ -49,7 +49,7 @@
   §15 Quantum gauge sector          — U(1) Kogut–Susskind: gauge invariance, energy ≤ Φ² (quadratic at small Φ), EPR log d
   §16 Causality                     — strict time function ⇔ no closed loops (finite truss)
   §17 Cosmology                     — Friedmann eras, acceleration iff w < −1/3, de Sitter
-  §18 Regge dynamics (3+1D)         — ∂S/∂ℓ_k = Σ_h ∂A_h/∂ℓ_k δ_h; flat solves; = −8πG T_k (Schläfli assumed)
+  §18 Regge dynamics (3+1D)         — ∂S/∂ℓ_k = Σ_h ∂A_h/∂ℓ_k δ_h; flat solves; = −8πG T_k (Schläfli: §98)
   §19 Matter                        — lattice Dirac: Clifford algebra, on-shell, doublers, Wilson, gauge hopping
   §20 Quantum states                — density matrices, Hermitian observables, no-signaling, no-cloning
   §21 Corrected QTS claims          — τ < 0 throats, exotic struts (T > μc²), RG +b, Hermitian Ĥ
@@ -128,6 +128,11 @@
   §91 The hidden symmetry           — nodes have no frame of rest; finitely many struts must pick one
   §92 Fading struts                 — struts that fade with distance pick a frame too
   §93 The price of negative energy  — how low it can go, who pays, and what entanglement changes
+  §94 Time                          — clocks, before and after, a beginning, and the arrow
+  §95 Time travel                   — the future, messages to the past, and what a loop in time demands
+  §96 Minds and memory              — how wide a moment is, what memory costs, and what no mind can know
+  §97 Coupled sources               — what any correction to the matter source must cancel
+  §98 Full gravity                  — Schläfli's identity in 4D; the nonlinear (Regge) equations; light decides
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -239,6 +244,7 @@ import QTS.Origins.Time
 import QTS.Origins.TimeTravel
 import QTS.Origins.Minds
 import QTS.Origins.CoupledAction
+import QTS.Origins.FullGravity
 
 open Real Filter Topology
 
@@ -933,5 +939,21 @@ namespace QTS
 #print axioms CoupledAction.residual_identity
 #print axioms CoupledAction.correction_required
 #print axioms CoupledAction.mixed_variation
+#print axioms FullGravity.nine_are_light
+#print axioms FullGravity.nine_light_struts
+#print axioms FullGravity.eight_are_not_enough
+#print axioms FullGravity.light_decides
+#print axioms FullGravity.einstein_from_light
+#print axioms FullGravity.closing_costs_nothing
+#print axioms FullGravity.walls_close
+#print axioms FullGravity.hinge_area
+#print axioms FullGravity.schlafli_block
+#print axioms FullGravity.equal_struts_solid
+#print axioms FullGravity.heron_agrees
+#print axioms FullGravity.schlafli_truss
+#print axioms FullGravity.every_truss_exists
+#print axioms FullGravity.full_gravity
+#print axioms FullGravity.tip_is_finite
+#print axioms FullGravity.naked_iff
 
 end QTS

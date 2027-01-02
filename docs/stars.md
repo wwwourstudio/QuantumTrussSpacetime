@@ -46,5 +46,5 @@ Stars like the Sun use heat. Hot fusion has one best energy, and more heat makes
 - **No star result tests QTS.** §24, §54 and §90 are ordinary physics in Lean. None of them uses the truss of space, so none supports it or counts against it.
 - **Gravity that holds the star together** is Newton's law from the truss (§9). §54 does not yet take it from there.
 - **Heat transport, nuclear reaction rates and the burning of heavier elements** are not modelled.
-- **Neutron stars** need nonlinear general relativity, which QTS has not derived ([audit](audit.md)).
+- **Neutron stars** need nonlinear gravity. QTS now has it on a truss (§98), but has not solved it for a star ([audit](audit.md)).
 - **Crystals in three dimensions.** That a particular pattern is best there is much harder than on a ring.

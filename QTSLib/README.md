@@ -146,11 +146,12 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Origins.TimeTravel` — The future, messages to the past, and what a loop in time demands (§95)
 - `QTS.Origins.Minds` — How wide a moment is, what memory costs, and what no mind can know (§96)
 - `QTS.Origins.CoupledAction` — What any correction to the matter source must cancel (§97)
+- `QTS.Origins.FullGravity` — Full gravity on any truss: Schläfli's identity in 4D, Regge's nonlinear equations, light decides (§98)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 687 results; every one
+`QTS.lean` imports every module and runs `#print axioms` on 703 results; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.
