@@ -145,6 +145,8 @@
   §108 Stationary histories win     — averages settle on the stationary one
   §109 Why extra species must appear— massless particles come in pairs of opposite hand
   §110 Red and blue shift           — motion, gravity and stretching, from one definition
+  §111 Edge computing on a truss     — limits of devices that only talk to neighbours
+  §112 Light keeps its direction of swing — a prediction to compare with the oldest light
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -269,6 +271,8 @@ import QTS.Origins.HolesAndCosmos
 import QTS.Origins.StationaryCounts
 import QTS.Origins.HandsCancel
 import QTS.Origins.Shifts
+import QTS.Origins.EdgeComputing
+import QTS.Origins.StraightLight
 
 open Real Filter Topology
 
@@ -1520,5 +1524,18 @@ namespace QTS
 #print axioms Shifts.stretching_is_red
 #print axioms Shifts.never_arrives
 #print axioms Shifts.all_three
+#print axioms EdgeComputing.too_few_rounds
+#print axioms EdgeComputing.gossip_local
+#print axioms EdgeComputing.gossip_reaches
+#print axioms EdgeComputing.fewest_rounds
+#print axioms EdgeComputing.total_needs_all
+#print axioms EdgeComputing.cannot_count
+#print axioms EdgeComputing.lossy_total
+#print axioms EdgeComputing.heard_share
+#print axioms EdgeComputing.lossy_step
+#print axioms EdgeComputing.lossy_agree
+#print axioms EdgeComputing.brokenRing_total
+#print axioms StraightLight.nothing_from_nothing
+#print axioms StraightLight.light_is_not_twisted
 
 end QTS

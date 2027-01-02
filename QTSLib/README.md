@@ -159,11 +159,13 @@ Modules form a chain in the order below; importing a module brings in the module
 - `QTS.Origins.StationaryCounts` — Averages over histories settle on the one whose action is stationary (§108)
 - `QTS.Origins.HandsCancel` — Massless particles on a lattice come in pairs of opposite hand (§109)
 - `QTS.Origins.Shifts` — Red and blue shift from motion, gravity and stretching space (§110)
+- `QTS.Origins.EdgeComputing` — What devices that talk only to their neighbours can do, and how fast (§111)
+- `QTS.Origins.StraightLight` — The light of the truss is never twisted on its way (§112)
 
 ### Assumptions
 - `QTS.Assumptions.Assumptions` — Every physical hypothesis as a named structure (§43)
 
 ## Main file
 
-`QTS.lean` imports every module and runs `#print axioms` on 1244 results; every one
+`QTS.lean` imports every module and runs `#print axioms` on 1257 results; every one
 reports only `propext`, `Classical.choice`, `Quot.sound`.

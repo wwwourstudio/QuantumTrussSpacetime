@@ -104,6 +104,16 @@ Light is a train of crests. If more of your time passes between two crests than 
 
 These shifts are the ones Einstein's theory gives, so measuring them does not favour QTS.
 
+### Edge computing (§111)
+
+Read node as device and strut as link. Devices work from their neighbours alone, with no server.
+
+- A device can know an answer after n rounds exactly when everything the answer depends on is within n links: `fewest_rounds`.
+- Identical devices on a ring cannot count themselves: `cannot_count`.
+- Even when links keep failing, devices agree on the true average, with a proved error: `lossy_agree`.
+
+These hold for any network. They do not test whether space is a truss.
+
 **What this does not show.**
 
 - §101 uses the gravity rule of §85 and works point by point. That Regge's equations reduce to that rule on a fine truss is not proved. That whole solutions of Regge's nonlinear equations (§98, §100) close in on Einstein's is supported by published work ([Cheeger, Müller and Schrader 1984](https://projecteuclid.org/euclid.cmp/1103940867), [Brewin and Gentle 2001](https://arxiv.org/abs/gr-qc/0006017)), not by a proof here.
@@ -218,6 +228,10 @@ These test the assumptions behind §98–§102. None of them shows that space is
 
 On a truss very energetic light lags, which makes it harder for light to turn into matter: `pair_cost` (§103). Showers from cosmic rays should then look dimmer to telescopes. We wrote a [prediction](docs/cosmic-ray-test.md) down, then ran it on Auger's public data. The result is **no answer**: our test turned out too weak to see the effect. The closest [published limit](https://arxiv.org/abs/2608.05106), itself rough, still allows struts up to a few Planck lengths.
 
+### More experiments
+
+[A ranked list](docs/experiments.md), cheapest first. The most urgent one: two telescopes together hint that the oldest light has been turned by 0.277° ± 0.057° ([2026](https://arxiv.org/abs/2608.06480)), while QTS says light is never turned, `light_is_not_twisted` (§112). The hint is [disputed](https://arxiv.org/abs/2612.13768).
+
 ## What is still open
 
 The [audit](docs/audit.md) lists the missing mathematics, ordered by how much depends on it.
@@ -250,7 +264,7 @@ lake env lean ../QTS.lean
 
 The library is pinned to Lean 4.37.0-rc2 and a fixed Mathlib version. `QTS.lean` has also been checked with Lean 4.38.0-rc2 and the Mathlib of 1 January 2027, without errors or warnings.
 
-**Axioms.** There is no `sorry` and no added `axiom`. All 1374 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 1244 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity, is not in Mathlib, so the general `Regge4` takes it as an explicit assumption. It is proved here in two dimensions (`schlafli_2d`) and in four (`FullGravity.schlafli_truss`).
+**Axioms.** There is no `sorry` and no added `axiom`. All 1387 theorems in `QTS.lean` depend only on Lean's standard three: `propext`, `Classical.choice` and `Quot.sound`. The file prints this for 1257 results. GitHub rebuilds the library, checks the axioms of every theorem and checks that the dependency graphs match the proofs on each change. One classical result, Schläfli's identity, is not in Mathlib, so the general `Regge4` takes it as an explicit assumption. It is proved here in two dimensions (`schlafli_2d`) and in four (`FullGravity.schlafli_truss`).
 
 ## Feedback
 

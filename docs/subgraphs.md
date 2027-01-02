@@ -531,100 +531,106 @@ flowchart BT
   n4[("tendsto_const_nhds<br/>tendsto_nhds_unique")]:::base
   n5[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
   n6("V4"):::definition
-  n7("grip"):::definition
-  n8("lap"):::definition
-  n9("runArr"):::definition
-  n10("verlet"):::definition
-  n11("hop"):::definition
-  n12["lap_selfadjoint"]:::proved
-  n13("vol"):::definition
-  n14("home"):::definition
-  n15["hop_mono"]:::proved
-  n16["hop_range"]:::proved
-  n17("joined"):::definition
-  n18["vol_add1"]:::proved
-  n19["vol_add2"]:::proved
-  n20["vol_add3"]:::proved
-  n21["vol_smul1"]:::proved
-  n22["vol_smul2"]:::proved
-  n23["vol_smul3"]:::proved
-  n24("evened"):::definition
-  n25("homing"):::definition
-  n26["lap_hop"]:::proved
-  n27("lost"):::definition
-  n28("[anonymous]"):::definition
-  n29["home.eq_def"]:::proved
-  n30["home_range"]:::proved
-  n31["home_mono"]:::proved
-  n32["home_tendsto"]:::proved
-  n33["homing_edge"]:::proved
-  n34["homing_hop"]:::proved
-  n35["homing_start"]:::proved
-  n36["well_depth"]:::proved
-  n0 --> n12
+  n7("Within"):::definition
+  n8("grip"):::definition
+  n9("heat"):::definition
+  n10("lap"):::definition
+  n11("runArr"):::definition
+  n12("verlet"):::definition
+  n13("EdgeComputing.lossy"):::definition
+  n14("hop"):::definition
+  n15["lap_selfadjoint"]:::proved
+  n16("vol"):::definition
+  n17("home"):::definition
+  n18["hop_mono"]:::proved
+  n19["hop_range"]:::proved
+  n20("joined"):::definition
+  n21["vol_add1"]:::proved
+  n22["vol_add2"]:::proved
+  n23["vol_add3"]:::proved
+  n24["vol_smul1"]:::proved
+  n25["vol_smul2"]:::proved
+  n26["vol_smul3"]:::proved
+  n27("evened"):::definition
+  n28("homing"):::definition
+  n29["lap_hop"]:::proved
+  n30("lost"):::definition
+  n31("[anonymous]"):::definition
+  n32["home.eq_def"]:::proved
+  n33["home_range"]:::proved
+  n34["home_mono"]:::proved
+  n35["home_tendsto"]:::proved
+  n36["homing_edge"]:::proved
+  n37["homing_hop"]:::proved
+  n38["homing_start"]:::proved
+  n39["well_depth"]:::proved
   n0 --> n15
-  n0 --> n16
   n0 --> n18
   n0 --> n19
-  n0 --> n20
   n0 --> n21
   n0 --> n22
   n0 --> n23
+  n0 --> n24
+  n0 --> n25
   n0 --> n26
   n0 --> n29
+  n0 --> n32
   n5 --> n1
-  n1 --> n32
+  n1 --> n35
   n5 --> n2
-  n2 --> n33
+  n2 --> n36
   n5 --> n3
-  n3 --> n34
+  n3 --> n37
   n5 --> n4
-  n4 --> n35
+  n4 --> n38
   n5 --> n0
-  n7 --> n11
-  n8 --> n12
-  n6 --> n13
-  n11 --> n14
-  n11 --> n15
-  n11 --> n16
-  n13 --> n17
-  n13 --> n18
-  n13 --> n19
-  n13 --> n20
-  n13 --> n21
-  n13 --> n22
-  n13 --> n23
-  n17 --> n24
-  n14 --> n25
-  n11 --> n26
-  n8 --> n26
-  n25 --> n27
-  n24 --> n28
-  n14 --> n28
-  n9 --> n28
-  n10 --> n28
-  n18 --> n28
-  n19 --> n28
-  n20 --> n28
-  n21 --> n28
-  n22 --> n28
-  n23 --> n28
-  n28 --> n29
-  n29 --> n30
-  n16 --> n30
-  n30 --> n31
-  n15 --> n31
+  n9 --> n13
+  n8 --> n14
+  n10 --> n15
+  n6 --> n16
+  n14 --> n17
+  n14 --> n18
+  n14 --> n19
+  n16 --> n20
+  n16 --> n21
+  n16 --> n22
+  n16 --> n23
+  n16 --> n24
+  n16 --> n25
+  n16 --> n26
+  n20 --> n27
+  n17 --> n28
+  n14 --> n29
+  n10 --> n29
+  n28 --> n30
+  n13 --> n31
+  n7 --> n31
+  n27 --> n31
+  n17 --> n31
+  n11 --> n31
+  n12 --> n31
+  n21 --> n31
+  n22 --> n31
+  n23 --> n31
+  n24 --> n31
+  n25 --> n31
+  n26 --> n31
   n31 --> n32
-  n25 --> n32
   n32 --> n33
-  n32 --> n34
-  n32 --> n35
-  n33 --> n36
-  n34 --> n36
+  n19 --> n33
+  n33 --> n34
+  n18 --> n34
+  n34 --> n35
+  n28 --> n35
   n35 --> n36
-  n26 --> n36
-  n12 --> n36
-  n27 --> n36
+  n35 --> n37
+  n35 --> n38
+  n36 --> n39
+  n37 --> n39
+  n38 --> n39
+  n29 --> n39
+  n15 --> n39
+  n30 --> n39
   classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
   classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
   classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
@@ -4944,6 +4950,167 @@ flowchart BT
   classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
 ```
 
+## Edge computing and straight light
+
+### `EdgeComputing.fewest_rounds`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("EdgeComputing.DependsOn"):::definition
+  n3("EdgeComputing.gossip"):::definition
+  n4("IsLocal"):::definition
+  n5("Within"):::definition
+  n6("EdgeComputing.Knows"):::definition
+  n7["Within.self"]:::proved
+  n8["Within.succ"]:::proved
+  n9["EdgeComputing.gossip_local"]:::proved
+  n10["speed_limit"]:::proved
+  n11["EdgeComputing.gossip_reaches"]:::proved
+  n12["EdgeComputing.too_few_rounds"]:::proved
+  n13["EdgeComputing.fewest_rounds"]:::proved
+  n0 --> n7
+  n0 --> n8
+  n0 --> n9
+  n1 --> n0
+  n4 --> n6
+  n5 --> n7
+  n5 --> n8
+  n3 --> n9
+  n4 --> n9
+  n4 --> n10
+  n8 --> n10
+  n3 --> n11
+  n7 --> n11
+  n8 --> n11
+  n2 --> n12
+  n10 --> n12
+  n6 --> n13
+  n9 --> n13
+  n11 --> n13
+  n12 --> n13
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `EdgeComputing.cannot_count`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2["EdgeComputing.cannot_count"]:::proved
+  n0 --> n2
+  n1 --> n0
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `EdgeComputing.lossy_agree`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("heat"):::definition
+  n3("share"):::definition
+  n4("EdgeComputing.Heard"):::definition
+  n5("EdgeComputing.lossy"):::definition
+  n6["heat_total"]:::proved
+  n7["share_nonneg"]:::proved
+  n8["share_sum"]:::proved
+  n9["heat_eq"]:::proved
+  n10["EdgeComputing.heard_share"]:::proved
+  n11["EdgeComputing.lossy_total"]:::proved
+  n12["EdgeComputing.lossy_step"]:::proved
+  n13["heat_le"]:::proved
+  n14["le_heat"]:::proved
+  n15["EdgeComputing.lossy_agree"]:::proved
+  n0 --> n6
+  n0 --> n7
+  n0 --> n8
+  n0 --> n9
+  n1 --> n0
+  n3 --> n4
+  n2 --> n5
+  n2 --> n6
+  n3 --> n7
+  n3 --> n8
+  n2 --> n9
+  n3 --> n9
+  n4 --> n10
+  n7 --> n10
+  n5 --> n11
+  n6 --> n11
+  n5 --> n12
+  n9 --> n12
+  n9 --> n13
+  n7 --> n13
+  n8 --> n13
+  n9 --> n14
+  n7 --> n14
+  n8 --> n14
+  n10 --> n15
+  n12 --> n15
+  n11 --> n15
+  n13 --> n15
+  n14 --> n15
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
+### `StraightLight.light_is_not_twisted`
+
+```mermaid
+flowchart BT
+  n0[("Algebra and logic<br/>(Mathlib)")]:::base
+  n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
+  n2("Node"):::definition
+  n3("ahead"):::definition
+  n4("back"):::definition
+  n5("field"):::definition
+  n6["StraightLight.nothing_from_nothing"]:::proved
+  n7["back_ahead"]:::proved
+  n8("current"):::definition
+  n9["light_is_maxwell"]:::proved
+  n10["StraightLight.light_is_not_twisted"]:::proved
+  n0 --> n6
+  n0 --> n7
+  n1 --> n0
+  n2 --> n3
+  n2 --> n4
+  n3 --> n5
+  n3 --> n6
+  n4 --> n6
+  n3 --> n7
+  n4 --> n7
+  n4 --> n8
+  n5 --> n8
+  n7 --> n9
+  n8 --> n9
+  n6 --> n10
+  n9 --> n10
+  classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
+  classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
+  classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
+  classDef open fill:#c93c37,stroke:#7d1f1b,color:#ffffff
+  classDef definition fill:#d8dee4,stroke:#57606a,color:#1f1f1f
+  classDef base fill:#6e4fb5,stroke:#402a75,color:#ffffff
+```
+
 ## Red and blue shift
 
 ### `Shifts.doppler`
@@ -5735,71 +5902,77 @@ flowchart BT
   n0[("Algebra and logic<br/>(Mathlib)")]:::base
   n1[("Lean's three axioms<br/>propext, Classical.choice, Quot.sound")]:::base
   n2("V4"):::definition
-  n3("grip"):::definition
-  n4("runArr"):::definition
-  n5("verlet"):::definition
-  n6("TrussRule"):::definition
-  n7("hop"):::definition
-  n8("vol"):::definition
-  n9("home"):::definition
-  n10("joined"):::definition
-  n11["vol_add1"]:::proved
-  n12["vol_add2"]:::proved
-  n13["vol_add3"]:::proved
-  n14["vol_same"]:::proved
-  n15["vol_smul1"]:::proved
-  n16["vol_smul2"]:::proved
-  n17["vol_smul3"]:::proved
-  n18["vol_swap"]:::proved
-  n19("evened"):::definition
-  n20("[anonymous]"):::definition
-  n21("layer3"):::definition
-  n22("layer2"):::definition
-  n23("ruleOf"):::definition
-  n24["rule_geometry"]:::proved
-  n25["every_geometry"]:::proved
-  n0 --> n11
-  n0 --> n12
-  n0 --> n13
+  n3("Within"):::definition
+  n4("grip"):::definition
+  n5("heat"):::definition
+  n6("runArr"):::definition
+  n7("verlet"):::definition
+  n8("EdgeComputing.lossy"):::definition
+  n9("TrussRule"):::definition
+  n10("hop"):::definition
+  n11("vol"):::definition
+  n12("home"):::definition
+  n13("joined"):::definition
+  n14["vol_add1"]:::proved
+  n15["vol_add2"]:::proved
+  n16["vol_add3"]:::proved
+  n17["vol_same"]:::proved
+  n18["vol_smul1"]:::proved
+  n19["vol_smul2"]:::proved
+  n20["vol_smul3"]:::proved
+  n21["vol_swap"]:::proved
+  n22("evened"):::definition
+  n23("[anonymous]"):::definition
+  n24("layer3"):::definition
+  n25("layer2"):::definition
+  n26("ruleOf"):::definition
+  n27["rule_geometry"]:::proved
+  n28["every_geometry"]:::proved
   n0 --> n14
   n0 --> n15
   n0 --> n16
   n0 --> n17
   n0 --> n18
-  n0 --> n24
+  n0 --> n19
+  n0 --> n20
+  n0 --> n21
+  n0 --> n27
   n1 --> n0
-  n2 --> n6
-  n3 --> n7
-  n2 --> n8
-  n7 --> n9
-  n8 --> n10
-  n8 --> n11
-  n8 --> n12
-  n8 --> n13
-  n8 --> n14
-  n8 --> n15
-  n8 --> n16
-  n8 --> n17
-  n8 --> n18
-  n10 --> n19
-  n19 --> n20
-  n9 --> n20
-  n4 --> n20
-  n5 --> n20
+  n5 --> n8
+  n2 --> n9
+  n4 --> n10
+  n2 --> n11
+  n10 --> n12
+  n11 --> n13
+  n11 --> n14
+  n11 --> n15
+  n11 --> n16
+  n11 --> n17
+  n11 --> n18
+  n11 --> n19
   n11 --> n20
-  n12 --> n20
-  n13 --> n20
-  n15 --> n20
-  n16 --> n20
-  n17 --> n20
-  n20 --> n21
-  n21 --> n22
-  n6 --> n23
+  n11 --> n21
+  n13 --> n22
+  n8 --> n23
+  n3 --> n23
   n22 --> n23
+  n12 --> n23
+  n6 --> n23
+  n7 --> n23
   n14 --> n23
+  n15 --> n23
+  n16 --> n23
   n18 --> n23
+  n19 --> n23
+  n20 --> n23
   n23 --> n24
   n24 --> n25
+  n9 --> n26
+  n25 --> n26
+  n17 --> n26
+  n21 --> n26
+  n26 --> n27
+  n27 --> n28
   classDef proved fill:#1a7f37,stroke:#0f5323,color:#ffffff
   classDef assumed fill:#f2c14e,stroke:#8a6100,color:#1f1f1f
   classDef measured fill:#2f6fd0,stroke:#1b4380,color:#ffffff
