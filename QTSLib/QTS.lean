@@ -147,6 +147,7 @@
   §110 Red and blue shift           — motion, gravity and stretching, from one definition
   §111 Edge computing on a truss     — limits of devices that only talk to neighbours
   §112 Light keeps its direction of swing — a prediction to compare with the oldest light
+  §113 Six bodies pulling on each other — one future, kept momentum, one exact dance
 
   Scope. Every theorem is proved from its stated hypotheses. Physical content enters only as
   hypotheses or structure fields (listed in §43). Numerical and observational results are not
@@ -273,6 +274,7 @@ import QTS.Origins.HandsCancel
 import QTS.Origins.Shifts
 import QTS.Origins.EdgeComputing
 import QTS.Origins.StraightLight
+import QTS.Origins.SixBodies
 
 open Real Filter Topology
 
@@ -1048,6 +1050,7 @@ namespace QTS
 #print axioms Histories.others_cancel
 #print axioms Histories.gravity_over_histories
 #print axioms Histories.falling_measures_coupling
+#print axioms stays_above
 #print axioms HeavyPairs.pair_cost
 #print axioms HeavyPairs.matter_lag_helps
 #print axioms HeavyPairs.pair_cost_doubles
@@ -1537,5 +1540,13 @@ namespace QTS
 #print axioms EdgeComputing.brokenRing_total
 #print axioms StraightLight.nothing_from_nothing
 #print axioms StraightLight.light_is_not_twisted
+#print axioms SixBodies.pulls_cancel
+#print axioms SixBodies.momentum_kept
+#print axioms SixBodies.one_future
+#print axioms SixBodies.pull_turns
+#print axioms SixBodies.corner_far
+#print axioms SixBodies.hexagon_pull
+#print axioms SixBodies.hexagon_turns
+#print axioms SixBodies.hexagon_can_turn
 
 end QTS

@@ -666,7 +666,7 @@ theorem stationary_phase (hU : IsOpen U) (h0 : t₀ ∈ U) (hs : tsupport φ ⊆
     · rw [dslope_of_ne _ e, slope_def_field, z, sub_zero]
       exact div_ne_zero (fun w => e (only t ht w)) (sub_ne_zero.mpr e)
   obtain ⟨c, c0, hc⟩ : ∃ c > 0, ∀ t ∈ tsupport φ, c ≤ |dslope L t₀ t| :=
-    cs.isCompact.exists_forall_le' (continuous_abs.comp_continuousOn slope) pos
+    stays_above cs.isCompact (continuous_abs.comp_continuousOn slope) pos
   rw [← model_eq _ k]
   refine phase_core hU h0 hs hA hL hK hφ hφ' z c0 (fun t ht => ?_) (C := max C1 (max C2 C3))
     (fun t => (h1 t).trans (le_max_left _ _)) (fun t => (h2 t).trans ((le_max_left _ _).trans (le_max_right _ _)))
@@ -937,7 +937,7 @@ theorem many_diagonal (k : ι → ℝ) (hk : ∀ i, k i ≠ 0) (φ : 𝓢(Euclid
     Tendsto (fun ħ => (∫ x, φ x * arrow ħ ((∑ i, k i * x i ^ 2) / 2)) / (√ħ : ℂ) ^ Fintype.card ι) (𝓝[>] 0)
       (𝓝 (φ 0 * ∏ i, model (k i))) := by
   obtain ⟨ψ, hψ⟩ : ∃ ψ : 𝓢(EuclideanSpace ℝ ι, ℂ), 𝓕 ψ = φ := ⟨𝓕⁻ φ, FourierTransform.fourier_fourierInv_eq φ⟩
-  have h1 : ∀ x, 𝓕 (ψ : EuclideanSpace ℝ ι → ℂ) x = φ x := fun x => by rw [← SchwartzMap.fourier_coe, hψ]
+  have h1 : ∀ x, 𝓕 (ψ : EuclideanSpace ℝ ι → ℂ) x = φ x := fun x => by rw [← hψ]; rfl
   have l := tent_limit ψ ψ.continuous ψ.integrable (fun ħ i => 2 * π ^ 2 * ħ / k i * Complex.I)
     (fun i => by fun_prop) fun ħ _ i => by
       have : (2 * π ^ 2 * ħ / k i * Complex.I : ℂ) = ((2 * π ^ 2 * ħ / k i : ℝ) : ℂ) * Complex.I := by push_cast; ring
